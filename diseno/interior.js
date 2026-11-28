@@ -420,7 +420,7 @@ function unidadFrigorifico(comp, c) {
   const base = c.z[0] + t;
   const alto = base + u.alto_compartimento;
   const entre = [c.x[0] + t, c.x[1] - t];
-  const centro = (entre[0] + entre[1]) / 2;
+  const centro = TRASERA + u.centro_desde_trasera;
   const trasera = c.y[1] - t;
   panel(comp, 'encimera_frigo_remoto_balda', entre, [c.y[0], trasera], [alto, alto + t]);
   frente(comp, 'encimera_puerta_registro_frigo', c, 'y', 0,
@@ -517,9 +517,10 @@ function cocina() {
   const z = [SUELO, COTA_ENCIMERA - enc.tablero];
   const f = R.FREGADERO;
   const trasera = ['y', 1];
-  const inicioFregadero = fin - f.ancho - 2 * (f.margen + ESPESOR);
+  const centro = (TRASERA + fin) / 2;
   const anchoFrigo = R.FRIGORIFICO.marco.ancho + 2 * R.FRENTE.junta;
-  const inicioFrigo = inicioFregadero - anchoFrigo;
+  const inicioFrigo = centro - anchoFrigo / 2;
+  const inicioFregadero = centro + anchoFrigo / 2;
   const mVitro = { x: [TRASERA, inicioFrigo], y, z };
   const mFrigo = { x: [inicioFrigo, inicioFregadero], y, z };
   const mFregadero = { x: [inicioFregadero, fin], y, z };

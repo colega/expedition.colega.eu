@@ -17,8 +17,9 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Costado de la cocina**, el izquierdo:
   - Encimera de 620 de fondo, de la trasera al baño, a 988 (R79, R84, R95).
     Fregadero junto al baño y vitro de dos fuegos junto a la trasera (R28).
-  - Frigorífico **Vitrifrigo C130L CHR HP** gris de 130 L, justo bajo la
-    encimera, entre el fregadero y la vitro (R130). El aparato mide
+  - Frigorífico **Vitrifrigo C130L CHR HP** gris de 130 L, centrado justo
+    bajo la encimera (R130). Los módulos de la vitro y del fregadero
+    miden 545,5 mm de ancho cada uno. El aparato mide
     525 × 565 × 767 mm (ancho × fondo × alto). El marco Door Inside va
     a ras de los frentes, con la bisagra hacia la vitro. El hueco de
     montaje mide 542 × 598 × 773 mm. Debajo, un cajón con 493 × 476 × 73 mm

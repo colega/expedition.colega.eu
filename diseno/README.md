@@ -17,6 +17,14 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Costado de la cocina**, el izquierdo:
   - Encimera de 620 de fondo, de la trasera al baño, a 988 (R79, R84, R95).
     Fregadero junto al baño y vitro de dos fuegos junto a la trasera (R28).
+  - Frigorífico **Vitrifrigo C130L CHR HP** gris de 130 L, justo bajo la
+    encimera, entre el fregadero y la vitro (R130). El aparato mide
+    525 × 565 × 767 mm (ancho × fondo × alto). El marco Door Inside va
+    a ras de los frentes, con la bisagra hacia la vitro. El hueco de
+    montaje mide 542 × 598 × 773 mm. Debajo, un cajón con 493 × 476 × 73 mm
+    útiles. La unidad refrigerante remota queda bajo la vitro, con registro
+    desde el pasillo y dos pasos de 170 × 170 mm al exterior por el costado
+    izquierdo. [Ficha de Vitrifrigo](https://www.vitrifrigo.com/es_es/frigorifico-congelador-c130l-chr-hp-gris)
   - Altos de 422 por el horno, desde 1678 (R86).
   - Baño de 1417 x 750 por dentro (R32). La ducha es una puerta giratoria de
     50, a 150 de la pared y entre dos columnas de baldas: cerrada lleva el
@@ -96,6 +104,12 @@ elevado de 50 (R3). De la trasera a la cabina:
   sin deflector en el techo.
 
 ## Pendiente
+
+- **Frigorífico.** Definir la fijación de la balda y de la unidad remota,
+  las guías y el cierre de viaje del cajón, y el trazado de la línea
+  frigorífica y de la alimentación protegida de 24 V. Detallar el
+  sellado del registro y las rejillas exteriores con protección de
+  abertura máxima de 5 mm. [Manual de Vitrifrigo](https://www.vitrifrigo.com/es_es/amfile/file/download/file/318/product/809/)
 
 - **Depósito de agua.** Dimensionar los apoyos y el anclaje para la carga
   del depósito lleno (R127).

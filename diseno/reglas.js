@@ -102,10 +102,11 @@ export const SUELO_ELEVADO = { alto: 50.0, travesanos: 600.0 };
 export const PISO = SUELO_ELEVADO.alto;
 
 // R26 Los tableros de la carpinteria son de 18. Puertas y cajones vuelan 18
-//     sobre la cara del mueble, con 3 de junta, y van en gris lacado: cuatro
-//     bahias en la encimera, con un cajon de 220 arriba, y cuatro en los altos.
+//     sobre la cara del mueble, con 3 de junta, y van en gris lacado. La
+//     cocina lleva frentes de cajón de 220 arriba, salvo el del frigorífico
+//     (R130). Los altos llevan cuatro puertas.
 export const ESPESOR = 18.0;
-export const FRENTE = { grueso: 18.0, vuelo: 18.0, junta: 3.0, bahias_encimera: 4,
+export const FRENTE = { grueso: 18.0, vuelo: 18.0, junta: 3.0,
   alto_cajon: 220.0, bahias_altos: 4 };
 
 // R27 Paramentos, tabiques y carpinteria en plastico blanco lacado. El suelo
@@ -302,13 +303,13 @@ export const CUADRO_230 = { modelo: 'Schneider Resi9 MP MIP11108T', alto: 198.0,
 export const CABLES = { bateria: 19.0, multiplus: 14.0, cargador: 9.0, orion_tr: 7.5, alterna: 13.0 };
 
 // --- cocina --------------------------------------------------------------
-// R79 La cocina va en el costado izquierdo y corre de la trasera al baño en
-//     dos modulos iguales, sin columna de despensa.
+// R79 La cocina va en el costado izquierdo y corre de la trasera al baño,
+//     con módulos para la vitro, el frigorífico y el fregadero (R130).
 // R95 La encimera tiene 620 de fondo, medidos en el tablero, del costado al
 //     canto. El tablero vuela 22 sobre la carcasa: tapa los frentes de 18 y
 //     deja 4 de goteron.
-// R84 Bajo el tablero quedan 900 libres, lo que pide una nevera de compresor
-//     para meterla debajo. Con el tablero de 38 la encimera queda a 988.
+// R84 Del suelo a la cara inferior de la encimera hay 900. Con el tablero
+//     de 38 la encimera queda a 988.
 export const ENCIMERA = { fondo: 620.0, vuelo: 22.0, hueco: 900.0, tablero: 38.0 };
 // R28 Mirando de frente a la encimera, el fregadero va a la izquierda, junto
 //     al baño, y la vitro de dos fuegos a la derecha, junto a la trasera, con
@@ -321,6 +322,20 @@ export const FREGADERO = { ancho: 400.0, fondo: 450.0, cuba: 150.0, margen: 30.0
   pared: 80.0 };
 export const VITRO = { largo: 520.0, ancho: 300.0, grueso: 8.0, holgura_hueco: 30.0,
   fuegos: 2, margen: 40.0, retranqueo: 40.0 };
+// R130 Vitrifrigo C130L CHR HP gris de 130 L, justo bajo la encimera por
+//      su marco Door Inside. La puerta queda a ras de los frentes. El
+//      frigorífico apoya en una balda fija y debajo queda un cajón extraíble.
+//      La unidad refrigerante independiente va en el bajo de la vitro,
+//      con registro desde el pasillo y dos rejillas directas al exterior.
+export const FRIGORIFICO = { modelo: 'Vitrifrigo C130L CHR HP', volumen_l: 130,
+  ancho: 525.0, alto: 767.0, fondo: 565.0, puerta: 42.0,
+  hueco: { ancho: 542.0, alto: 771.0, fondo: 567.0 },
+  marco: { ancho: 588.0, alto: 779.0 },
+  cajon: { fondo: 500.0, tablero: 12.0, guia: 12.5 },
+  unidad: { ancho: 294.0, fondo: 170.0, alto: 180.0, holgura_pared: 75.0,
+    alto_compartimento: 400.0 },
+  rejilla: { paso: 170.0, borde: 12.0, camisa: 3.0, grueso: 3.0, separacion_x: 130.0,
+    centros_z: [100.0, 300.0], lamas: 7 } };
 // Los altos de la cocina corren de la trasera al baño con 472.4 de fondo.
 export const ALTO_COCINA_FONDO = 472.4;
 

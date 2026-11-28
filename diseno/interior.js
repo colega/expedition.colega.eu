@@ -190,7 +190,7 @@ const ejes = (eje, a, otro, b, z) => ({ [eje]: a, [otro]: b, z });
 // delantera el frente se cierra con una tapa como la trasera (R101).
 // inicioCostados da la cota inferior de los costados que se acortan (R127).
 function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde = 0.0,
-  delantera = false, inicioCostados = [] } = {}) {
+  delantera = false, inicioCostados = [], conTecho = true } = {}) {
   const [eje, lado] = caraTrasera(c, trasera);
   const otro = otroEje(eje);
   let tras, dentro;
@@ -212,9 +212,11 @@ function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde = 0.0,
     panel(comp, `${nombre}_costado${k + 1}`, e.x, e.y, e.z);
   });
   const entre = [c[otro][0] + t, c[otro][1] - t];
-  for (const [etiqueta, z] of [['suelo', [c.z[0], c.z[0] + t]], ['techo', [c.z[1] - t, c.z[1]]]]) {
-    e = ejes(eje, dentro, otro, entre, z);
-    panel(comp, `${nombre}_${etiqueta}`, e.x, e.y, e.z);
+  e = ejes(eje, dentro, otro, entre, [c.z[0], c.z[0] + t]);
+  panel(comp, nombre + '_suelo', e.x, e.y, e.z);
+  if (conTecho) {
+    e = ejes(eje, dentro, otro, entre, [c.z[1] - t, c.z[1]]);
+    panel(comp, nombre + '_techo', e.x, e.y, e.z);
   }
 }
 
@@ -349,23 +351,112 @@ function plataforma(comp, nombre, c) {
 }
 
 // ----------------------------------------------------------------- cocina
-// Cajones y puertas bajo la encimera, en bahias iguales (R26).
-//
-// Van en la cara del pasillo, la contraria al costado de la cocina.
-function frentesDeEncimera(comp, nombre, c, t = ESPESOR) {
-  const conf = R.FRENTE;
-  const bahias = Math.trunc(conf.bahias_encimera);
-  const junta = conf.junta;
-  const [x0, x1] = c.x;
-  const paso = (x1 - x0) / bahias;
-  const zInt = [c.z[0] + t, c.z[1] - t];
-  const zCajon = [zInt[1] - conf.alto_cajon, zInt[1]];
-  const zPuerta = [zInt[0], zCajon[0] - junta];
-  for (let k = 0; k < bahias; k++) {
-    const rango = [x0 + paso * k + junta / 2, x0 + paso * (k + 1) - junta / 2];
-    frente(comp, `${nombre}_cajon_${k + 1}`, c, 'y', 0, rango, zCajon);
-    frente(comp, `${nombre}_puerta_${k + 1}`, c, 'y', 0, rango, zPuerta);
+// Los módulos laterales llevan un frente de cajón arriba y una puerta debajo (R26).
+function frentesDeEncimera(comp, nombre, c, basePuerta) {
+  const { junta, alto_cajon } = R.FRENTE;
+  const x = [c.x[0] + junta / 2, c.x[1] - junta / 2];
+  const alto = c.z[1] - ESPESOR;
+  const baseCajon = alto - alto_cajon;
+  frente(comp, 'encimera_cajon_' + nombre, c, 'y', 0, x, [baseCajon, alto]);
+  frente(comp, 'encimera_puerta_' + nombre, c, 'y', 0, x, [basePuerta, baseCajon - junta]);
+}
+
+// El marco comparte el plano de los frentes. La balda soporta el aparato
+// y por debajo quedan la caja extraíble del cajón y el juego para sus guías.
+function frigorificoDeCocina(comp, c) {
+  const r = R.FRIGORIFICO;
+  const t = ESPESOR, junta = R.FRENTE.junta;
+  const centro = (c.x[0] + c.x[1]) / 2;
+  const aLoAncho = (ancho) => [centro - ancho / 2, centro + ancho / 2];
+  const paso = aLoAncho(r.hueco.ancho);
+  const dentro = [c.y[0], c.y[1] - t];
+  const caraFrente = c.y[0] - VUELO;
+  const centroZ = c.z[1] - r.marco.alto / 2;
+  const apoyo = centroZ - r.alto / 2;
+  const sueloCajon = c.z[0] + t;
+  const balda = [apoyo - t, apoyo];
+  if (c.z[1] - apoyo < r.hueco.alto || dentro[1] - caraFrente < r.hueco.fondo) {
+    throw new Error('El hueco del Vitrifrigo no alcanza las cotas de empotramiento de R130.');
   }
+
+  panel(comp, 'encimera_frigo_trasera', c.x, [dentro[1], c.y[1]], c.z);
+  panel(comp, 'encimera_frigo_costado1', [c.x[0], paso[0]], dentro, c.z);
+  panel(comp, 'encimera_frigo_costado2', [paso[1], c.x[1]], dentro, c.z);
+  panel(comp, 'encimera_frigo_suelo', paso, dentro, [c.z[0], sueloCajon]);
+  panel(comp, 'encimera_frigo_balda', paso, dentro, balda);
+
+  const frigo = componente('frigorifico', COCINA);
+  const x = aLoAncho(r.ancho), z = [apoyo, apoyo + r.alto];
+  const trasPuerta = caraFrente + r.puerta;
+  bloque(frigo, 'vitrifrigo_cuerpo', x, [trasPuerta, caraFrente + r.fondo], z);
+  const puerta = bloque(frigo, 'vitrifrigo_puerta', x, [caraFrente, trasPuerta], z);
+  // Tirador embutido en el lado del fregadero y bisagra hacia la vitro.
+  const tiradorX = [x[1] - 139, x[1] - 19], tiradorZ = [z[1] - 51, z[1] - 19];
+  restar(frigo, puerta, bloque(frigo, 'corte_tirador', tiradorX, [caraFrente - 1, caraFrente + 8], tiradorZ));
+  bloque(frigo, 'vitrifrigo_tirador', tiradorX, [caraFrente + 5, caraFrente + 8], tiradorZ);
+  anillo(frigo, 'vitrifrigo_marco', 'y', 'x', [centro, centroZ],
+    [r.marco.alto, r.marco.ancho], [r.alto + 2, r.ancho + 2], [caraFrente, c.y[0]]);
+
+  const cajon = componente('cajon_frigorifico', COCINA);
+  const cajaX = [paso[0] + r.cajon.guia, paso[1] - r.cajon.guia];
+  const cajaY = [dentro[0], dentro[0] + r.cajon.fondo];
+  const cajaZ = [sueloCajon + junta, balda[0] - junta];
+  frente(cajon, 'encimera_cajon_frigo', c, 'y', 0, aLoAncho(r.marco.ancho),
+    [sueloCajon + junta / 2, c.z[1] - r.marco.alto - junta]);
+  const tc = r.cajon.tablero;
+  panel(cajon, 'cajon_frigo_fondo', cajaX, cajaY, [cajaZ[0], cajaZ[0] + tc]);
+  const paredZ = [cajaZ[0] + tc, cajaZ[1]];
+  panel(cajon, 'cajon_frigo_costado1', [cajaX[0], cajaX[0] + tc], cajaY, paredZ);
+  panel(cajon, 'cajon_frigo_costado2', [cajaX[1] - tc, cajaX[1]], cajaY, paredZ);
+  const entre = [cajaX[0] + tc, cajaX[1] - tc];
+  panel(cajon, 'cajon_frigo_frontal', entre, [cajaY[0], cajaY[0] + tc], paredZ);
+  panel(cajon, 'cajon_frigo_trasera', entre, [cajaY[1] - tc, cajaY[1]], paredZ);
+}
+
+// El compartimento remoto lleva un registro por el pasillo y ventila por el costado.
+function unidadFrigorifico(comp, c) {
+  const { unidad: u, rejilla: r } = R.FRIGORIFICO;
+  const t = ESPESOR, junta = R.FRENTE.junta;
+  const base = c.z[0] + t;
+  const alto = base + u.alto_compartimento;
+  const entre = [c.x[0] + t, c.x[1] - t];
+  const centro = (entre[0] + entre[1]) / 2;
+  const trasera = c.y[1] - t;
+  panel(comp, 'encimera_frigo_remoto_balda', entre, [c.y[0], trasera], [alto, alto + t]);
+  frente(comp, 'encimera_puerta_registro_frigo', c, 'y', 0,
+    [c.x[0] + junta / 2, c.x[1] - junta / 2], [base, alto + t - junta / 2]);
+
+  const motor = componente('unidad_frigorifico', COCINA);
+  const fondo = trasera - u.holgura_pared;
+  bloque(motor, 'vitrifrigo_unidad_remota', [centro - u.ancho / 2, centro + u.ancho / 2],
+    [fondo - u.fondo, fondo], [base, base + u.alto]);
+
+  const rejillas = componente('rejillas_frigorifico', COCINA);
+  const exterior = c.y[1] + R.MURO.panel + R.MURO.aislamiento;
+  const pasoCamisa = r.paso + 2 * r.camisa;
+  const pasoLamas = r.paso / (r.lamas + 1);
+  for (const [k, altura] of r.centros_z.entries()) {
+    const cx = centro + (k === 0 ? -r.separacion_x : r.separacion_x);
+    const cz = base + altura;
+    const x = [cx - pasoCamisa / 2, cx + pasoCamisa / 2];
+    const z = [cz - pasoCamisa / 2, cz + pasoCamisa / 2];
+    const nombre = k === 0 ? 'rejilla_frigo_entrada' : 'rejilla_frigo_salida';
+    cortarMuro(x, [c.y[1] - 1, exterior + 1], z);
+    const tapa = comp.cuerpo('encimera_vitro_trasera');
+    restar(comp, tapa, bloque(comp, 'corte_rejilla', x, [trasera - 1, c.y[1] + 1], z));
+    const centroRejilla = [cx, cz];
+    const paso = [r.paso, r.paso];
+    const camisa = [pasoCamisa, pasoCamisa];
+    const marco = [pasoCamisa + 2 * r.borde, pasoCamisa + 2 * r.borde];
+    anillo(rejillas, nombre + '_camisa', 'y', 'x', centroRejilla, camisa, paso, [trasera, exterior]);
+    anillo(rejillas, nombre + '_marco', 'y', 'x', centroRejilla, marco, paso, [exterior, exterior + r.grueso]);
+    for (let lama = 0; lama < r.lamas; lama++) {
+      const abajo = cz - r.paso / 2 + (lama + 1) * pasoLamas - r.grueso / 2;
+      bloque(rejillas, nombre + '_lama_' + (lama + 1), [cx - r.paso / 2, cx + r.paso / 2],
+        [exterior, exterior + r.grueso], [abajo, abajo + r.grueso]);
+    }
+  }
+  return alto + t + junta / 2;
 }
 
 // Abre un hueco en la encimera para el fregadero o la vitro.
@@ -414,7 +505,7 @@ function vitroceramica(comp, compEncimera, xBorde, yPared, hacia, cota, tablero)
   }
 }
 
-// Encimera de la trasera al baño, en dos modulos iguales, y sus altos.
+// Encimera de la trasera al baño, con el frigorífico entre la vitro y el fregadero.
 //
 // R79, R95 y R84: la carcasa va del suelo al tablero, con el fondo de la
 // regla menos lo que vuela el tablero. El fregadero va junto al baño y la
@@ -422,22 +513,29 @@ function vitroceramica(comp, compEncimera, xBorde, yPared, hacia, cota, tablero)
 function cocina() {
   const enc = R.ENCIMERA;
   const fin = BANO.x[0];
-  const medio = (TRASERA + fin) / 2.0;
   const y = [COSTADO_COCINA - (enc.fondo - enc.vuelo), COSTADO_COCINA];
   const z = [SUELO, COTA_ENCIMERA - enc.tablero];
-  const cajas = [{ x: [TRASERA, medio], y: [...y], z: [...z] },
-    { x: [medio, fin], y: [...y], z: [...z] }];
-  const comp = componente('encimera', COCINA);
-  cajas.forEach((c, k) => carcasa(comp, `encimera_${k + 1}`, c));
-  const env = envolventeDe(cajas);
-  const tablero = panel(comp, 'encimera_tablero', env.x, [env.y[0] - enc.vuelo, env.y[1]],
-    [env.z[1], COTA_ENCIMERA]);
   const f = R.FREGADERO;
+  const trasera = ['y', 1];
+  const inicioFregadero = fin - f.ancho - 2 * (f.margen + ESPESOR);
+  const anchoFrigo = R.FRIGORIFICO.marco.ancho + 2 * R.FRENTE.junta;
+  const inicioFrigo = inicioFregadero - anchoFrigo;
+  const mVitro = { x: [TRASERA, inicioFrigo], y, z };
+  const mFrigo = { x: [inicioFrigo, inicioFregadero], y, z };
+  const mFregadero = { x: [inicioFregadero, fin], y, z };
+  const comp = componente('encimera', COCINA);
+  carcasa(comp, 'encimera_vitro', mVitro, { trasera });
+  carcasa(comp, 'encimera_fregadero', mFregadero, { trasera, conTecho: false });
+  const tablero = panel(comp, 'encimera_tablero', [TRASERA, fin], [y[0] - enc.vuelo, y[1]],
+    [z[1], COTA_ENCIMERA]);
   fregaderoDeCocina(componente('fregadero', COCINA), comp,
     [fin - f.margen - f.ancho, fin - f.margen], COSTADO_COCINA, -1.0, COTA_ENCIMERA, tablero);
   vitroceramica(componente('vitroceramica', COCINA), comp,
     TRASERA, COSTADO_COCINA, -1.0, COTA_ENCIMERA, tablero);
-  frentesDeEncimera(comp, 'encimera', env);
+  frigorificoDeCocina(comp, mFrigo);
+  const basePuertaVitro = unidadFrigorifico(comp, mVitro);
+  frentesDeEncimera(comp, 'vitro', mVitro, basePuertaVitro);
+  frentesDeEncimera(comp, 'fregadero', mFregadero, SUELO + ESPESOR);
   resumen.encimera = comp.cuerpos.length;
 
   // R86: los altos, de la trasera al baño, de tablero de 20 por el horno

@@ -139,11 +139,9 @@ algo:
   fregadero y de la vitro, que van embutidos en la encimera. Salta la puerta de
   la ducha, que se mueve, y el toallero, que cuelga del tabique.
 - **choques**: interferencias entre muebles, midiendo el volumen común de
-  verdad, no el solape de cajas envolventes. Solo debería sacar las dos del
-  fregadero: la cuba pasando por el techo del módulo de abajo (2,1 l) y el aro
-  montando sobre el tablero (0,3 l). Que sea de verdad y no de cajas importa
-  porque hay piezas que no son cajas: la caja envolvente de una ele, como la
-  esquina del baño (R70), abarca también el hueco.
+  verdad de los sólidos. El aro del fregadero se apoya sobre el borde del
+  hueco del tablero (0,3 l de solape). La caja envolvente de una ele, como
+  la esquina del baño (R70), incluye también el hueco.
 - **sin_color**: cuerpos sin material o con uno que el visor no conoce. Debe
   salir vacío.
 - **deposito_agua**: medidas exteriores e interiores del depósito y su
@@ -229,7 +227,8 @@ Caja
                      Victron, su bastidor y el cuadro de 230) y cableado
                      (R119 a R125)
     Cocina           encimera, altos_cocina, fregadero, vitroceramica,
-                     ventana_cocina
+                     frigorifico, cajon_frigorifico, unidad_frigorifico,
+                     rejillas_frigorifico, ventana_cocina
     Comedor          sofa (3 módulos), calefactor_agua, prefiltrado_agua,
                      bomba_agua, vaso_expansion_agua, mesa, aparador,
                      deposito_agua, altos_comedor, ventana_comedor
@@ -295,7 +294,7 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 651 cuerpos, 433 en el interior.
+Al día, el modelo da 0 fuera de sitio: 697 cuerpos, 479 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.
@@ -332,12 +331,6 @@ Pendiente de decidir (lo propio del diseño, en `diseno/README.md`):
   (R21).
 - **La ventana de las almohadas no va centrada en la cama**: su centro está en
   x 1546.1 y el de la cama en 1585 (R93).
-- **El primer módulo de la encimera**, el de la trasera, toca dos paredes y
-  lleva la trasera contra la de la rampa, no contra el costado. No se ve, que
-  los frentes van aparte, pero la caja está girada.
-- **El fregadero atraviesa el tablero y el techo del módulo de abajo.** El aro
-  monta 8 mm sobre la encimera y la cuba pasa por el techo del módulo, que no
-  lleva su hueco. Es el corte que le falta al mueble, no un choque de diseño.
 - **Espesor de techo para el aire**: admite de 25 a 60 mm y el techo son 65
   (panel 50 + aislamiento 15). Hará falta rebajar el aislamiento en el
   perímetro del hueco o poner marco adaptador (R23).

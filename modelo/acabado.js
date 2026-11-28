@@ -36,6 +36,10 @@ const MATERIALES = {
   rampa_abierta: 'Acero',
   alto_cabina: 'Blanco lacado',
   encimera: 'Blanco lacado',
+  frigorifico: 'Negro mate',
+  cajon_frigorifico: 'Blanco lacado',
+  unidad_frigorifico: 'Negro mate',
+  rejillas_frigorifico: 'Aluminio anodizado',
   altos_cocina: 'Blanco lacado',
   sofa: 'Blanco lacado',
   calefactor_agua: 'Inox',
@@ -63,6 +67,7 @@ const MATERIALES = {
 
 // El de un cuerpo con nombre propio, que manda sobre todo lo demas.
 const CUERPO_MATERIAL = {
+  vitrifrigo_puerta: 'Gris lacado',
   // R101: la tapa del escalon es donde se pisa, asi que va en la madera del
   // suelo y no en el lacado del resto del mueble
   escalon_cama_techo: 'Roble',

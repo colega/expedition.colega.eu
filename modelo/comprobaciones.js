@@ -15,6 +15,7 @@ const VEHICULO = new Set(['paredes', 'pared_suelo', 'pared_techo', 'pared_fronta
   'cabina', 'remates', 'bajos', 'techo', 'puerta_lateral', 'trampilla_garaje',
   'trampilla_garaje_izq', 'rampa', 'rampa_abierta']);
 
+const vaEnElMuro = (nombre) => nombre.startsWith('ventan') || nombre === 'rejillas_frigorifico';
 const conCuerpos = (modelo) => [...modelo.componentes.values()].filter((c) => c.cuerpos.length);
 const r1 = (v) => Math.round(v * 10) / 10;
 
@@ -39,8 +40,8 @@ export function verificar(modelo) {
   let contados = 0;
   for (const comp of conCuerpos(modelo)) {
     if (VEHICULO.has(comp.nombre)) continue;
-    // los vidrios y marcos de ventana pueden ocupar el muro
-    const limites = LIMITES[comp.nombre.startsWith('ventan') ? 'muro' : 'interior'];
+    // Las ventanas y las rejillas del frigorífico se alojan en el muro.
+    const limites = LIMITES[vaEnElMuro(comp.nombre) ? 'muro' : 'interior'];
     for (const cuerpo of comp.cuerpos) {
       contados++;
       const b = envolvente(cuerpo.forma);
@@ -70,10 +71,11 @@ export function huecos(modelo) {
     // de la pared a proposito, ni el toallero, que cuelga del tabique (R106),
     // ni la plataforma del inodoro, que tiene el armario entre ella y la pared,
     // ni los equipos de agua, que van dentro del mobiliario (R126 a R129).
-    if (VEHICULO.has(comp.nombre) || comp.nombre.startsWith('ventan')
+    if (VEHICULO.has(comp.nombre) || vaEnElMuro(comp.nombre)
         || comp.nombre.startsWith('ducha_') || comp.nombre === 'toallero'
         || comp.nombre === 'plataforma_wc'
         || ['calefactor_agua', 'deposito_agua', 'prefiltrado_agua', 'bomba_agua', 'vaso_expansion_agua'].includes(comp.nombre)
+        || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
         // R119 a R123: lo electrico va dentro del garaje, contra sus tableros
         || ['mampara', 'electrico', 'cableado'].includes(comp.nombre)) continue;
     const cajas = comp.cuerpos.map((c) => envolvente(c.forma));

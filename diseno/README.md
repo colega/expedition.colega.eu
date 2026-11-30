@@ -120,10 +120,22 @@ elevado de 50 (R3). De la trasera a la cabina:
   y al Isotemp. Toda el agua sanitaria debe pasar por el reactor en servicio
   normal. No instalarlo en la salida caliente del boiler. Buscar ubicación
   accesible para mantenimiento, preferentemente cerca de la presurización.
-  Confirmar plano dimensional, cartucho (5 µm propuesto), racores, caudal/dosis validados,
-  pérdida de carga y rango de tensión (prever DC-DC estabilizado si procede),
-  monitorización y alarmas. Presupuesto y compra pendientes. No modificar
-  todavía la geometría sin verificar las cotas del equipo elegido.
+  Confirmar plano dimensional, cartucho (5 µm propuesto), racores,
+  caudal/dosis validados, pérdida de carga, rango de tensión (prever DC-DC
+  estabilizado si procede), monitorización y alarmas. Presupuesto y compra
+  pendientes.
+
+  El arcón del tramo largo mide **1235,3 × 555,4 × 404 mm** entre tableros
+  (largo × fondo × alto). La geometría actual deja una franja junto al
+  costado de **910,8 × 140 × 404 mm**. Desplazando el Refix **202 mm hacia
+  el Isotemp** surge un hueco rectangular más profundo de **238,5 × 347,9 ×
+  404 mm** entre el Refix y la bomba. Si hace falta más longitud, mover
+  la bomba **40 mm hacia la trasera** amplía ese hueco a **278,5 × 347,9 ×
+  404 mm**. Son holguras brutas calculadas con las envolventes de los sólidos
+  del inventario. Hay que descontar la fijación y los racores. Con la tapa
+  retirada, el paso vertical frente al respaldo tiene **215,9 mm** de fondo
+  en ese hueco. La ubicación y la geometría definitivas requieren el plano
+  de la variante OP/MB40 con el vaso, las bocas y la cota de extracción.
 
 - [x] **Bomba de agua sanitaria (R129).** Shurflo Aqua King II Supreme 5.0
   (4158-163-E75) incorporada al modelo, junto al prefiltrado y al Refix.

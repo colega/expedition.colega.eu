@@ -109,16 +109,18 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
-- [ ] **Reactor UV-C de agua sanitaria.** Elegido el WM aquatec UV-100 OP
-  (valorar variante OP-MB40 con prefiltro y sensor de caudal), LED UV-C a
-  24 V CC. [Ficha del fabricante](https://uv-c.tech/en/uv-100-op/) ·
-  [OP-MB40](https://uv-c.tech/de/uv-100-op-mb40/).
+- [ ] **Reactor UV-C de agua sanitaria.** Elegido el WM aquatec UV-100 OP/MB40
+  el 30/11/2026, con prefiltro y sensor de caudal integrados, LED UV-C a
+  24 V CC, 50 W y rango declarado 3–40 L/min. El usuario acepta el límite
+  inferior de 3 L/min: diseñar el uso y control para no dispensar agua sin
+  tratamiento fuera del rango validado; confirmar comportamiento de arranque
+  y caudales bajos con el fabricante. [Ficha OP/MB40](https://uv-c.tech/de/uv-100-op-mb40/).
   Incorporarlo después de la Supreme y el Refix, con el filtrado fino previo
   que exija el reactor, y antes de la bifurcación a los colectores de agua fría
   y al Isotemp. Toda el agua sanitaria debe pasar por el reactor en servicio
   normal. No instalarlo en la salida caliente del boiler. Buscar ubicación
   accesible para mantenimiento, preferentemente cerca de la presurización.
-  Confirmar variante, plano dimensional, racores, caudal/dosis validados,
+  Confirmar plano dimensional, cartucho (5 µm propuesto), racores, caudal/dosis validados,
   pérdida de carga y rango de tensión (prever DC-DC estabilizado si procede),
   monitorización y alarmas. Presupuesto y compra pendientes. No modificar
   todavía la geometría sin verificar las cotas del equipo elegido.
@@ -160,7 +162,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   estática en la entrada del Isotemp. El corte de la bomba es de 55 ± 2 psi y
   el Isotemp admite hasta 55 psi de la bomba. Dimensionar un reductor si
   hace falta para respetar ese límite. [Manual de Pentair](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/manuals/911-1026-aqua-king-fresh-water-pumps-iom.pdf) · [Manual del Isotemp, §4.4](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf)
-- **Validación del tratamiento UV-C.** Confirmar variante del UV-100, caudal
+- **Validación del tratamiento UV-C.** Confirmar funcionamiento del UV-100 OP/MB40, caudal
   efectivo y dosis validada, calidad del agua de entrada, protección ante
   fallo y necesidad de limitar el caudal. Ver «Cambios pendientes».
 - **Uniones y anclaje del bastidor.** No están dibujadas las escuadras de

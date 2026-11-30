@@ -109,6 +109,54 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
+- [ ] **Redistribución del arcón de agua (R126, R128, R129).** Acordada
+  el 30/11/2026, pendiente de aplicar al CAD. Sustituir en el diseño el
+  Basic 24 por el **Isotemp Slim 20**, un serpentín, 230 V / 750 W,
+  mezcladora termostática (referencia 602031S000003 en el manual consultado;
+  verificar referencia vigente). Envolvente 645 × 285 × 295 mm, con
+  apoyos y mezcladora según [manual, fig. 13](https://media.s-bol.com/xkkzYmKVGMpr/original.pdf#page=14).
+  El refrigerante del motor se separa mediante intercambiador externo;
+  el serpentín único pertenece al circuito hidrónico de la célula.
+  No se ha comprado ni modificado aún la geometría.
+
+  - **Zona de la trasera:** boiler y prefiltrado Atlas en paralelo,
+    longitudinales, con el boiler hacia el pasillo y el prefiltrado hacia
+    el costado exterior. Orientar las tomas del boiler hacia el centro del
+    arcón; conservar acceso a la resistencia, mezcladora, válvula de seguridad
+    y vaciado. Mantener el soporte de filtros extraíble por la tapa; adaptar
+    su fijación al costado exterior y comprobar que el respaldo y el boiler
+    no obstaculizan la extracción vertical. Prefiltrado solo para llenado
+    del depósito, no conectado directamente a la distribución.
+  - **Zona próxima al depósito:** trasladar la Supreme al extremo de cabina,
+    fijada verticalmente en una pared rígida, con apoyos elásticos, motor
+    arriba preferiblemente y filtro accesible con vaso hacia abajo, si la
+    disposición de conexiones lo permite. Aspiración corta desde una toma
+    dedicada del depósito, llave de corte y manguera apta para aspiración;
+    la toma de aspiración definitiva aún no está dibujada. Mantener los
+    tramos flexibles de desacoplamiento y el acceso al filtro.
+  - Agrupar Refix DD 2 vertical (Ø132 × 269 mm; contar soporte, toma inferior,
+    T y acceso a precarga), Aquatec OP/MB40 y colectores/llaves en la zona
+    próxima al depósito. Vaso en derivación mediante T de impulsión, no en
+    serie. UV-C después de bomba y antes de la bifurcación fría/ACS.
+    Colectores y llaves accesibles levantando el asiento; prever sensor
+    de fugas en el fondo, corte de bomba, aislamiento térmico del ACS y
+    tuberías hidrónicas respecto del agua fría y UV-C. Mantener separada
+    la descarga de seguridad y sin llave entre esta y el boiler.
+  - **Comprobación de espacio:** arcón interior 1235,3 × 555,4 × 404 mm.
+    Envolvente actual del prefiltrado incluido soporte: 535 × 207,5 mm
+    en planta, 379 mm de alto según inventario (z=85…464). Junto al Slim
+    quedan 555,4 − 207,5 − 285 = 62,9 mm de margen transversal bruto
+    (por ejemplo 15 mm en cada extremo y 32,9 mm entre equipos).
+    Con 15 mm de margen trasero del boiler quedan 575,3 mm de largo
+    bruto hacia el depósito. El Slim deja 109 mm bajo la tapa.
+    No confundir estos márgenes con holguras de servicio: descontar racores,
+    soportes, mangueras, radios de curvatura, pasos de extracción y aislamiento.
+    La envolvente de la bomba con accesorios debe recalcularse en vertical;
+    las dimensiones definitivas del MB40 y colectores no se han confirmado.
+    Comprobar colisiones, anclajes y accesibilidad en CAD, y actualizar las
+    reglas, inventario y documentación del diseño tras aplicar la decisión.
+    Las cotas del croquis son orientativas, no una validación de montaje.
+
 - [ ] **Reactor UV-C de agua sanitaria.** Elegido el WM aquatec UV-100 OP/MB40
   el 30/11/2026, con prefiltro y sensor de caudal integrados, LED UV-C a
   24 V CC, 50 W y rango declarado 3–40 L/min. El usuario acepta el límite
@@ -125,17 +173,10 @@ elevado de 50 (R3). De la trasera a la cabina:
   estabilizado si procede), monitorización y alarmas. Presupuesto y compra
   pendientes.
 
-  El arcón del tramo largo mide **1235,3 × 555,4 × 404 mm** entre tableros
-  (largo × fondo × alto). La geometría actual deja una franja junto al
-  costado de **910,8 × 140 × 404 mm**. Desplazando el Refix **202 mm hacia
-  el Isotemp** surge un hueco rectangular más profundo de **238,5 × 347,9 ×
-  404 mm** entre el Refix y la bomba. Si hace falta más longitud, mover
-  la bomba **40 mm hacia la trasera** amplía ese hueco a **278,5 × 347,9 ×
-  404 mm**. Son holguras brutas calculadas con las envolventes de los sólidos
-  del inventario. Hay que descontar la fijación y los racores. Con la tapa
-  retirada, el paso vertical frente al respaldo tiene **215,9 mm** de fondo
-  en ese hueco. La ubicación y la geometría definitivas requieren el plano
-  de la variante OP/MB40 con el vaso, las bocas y la cota de extracción.
+  La ubicación se resolverá con la redistribución del arcón descrita arriba.
+  Las cotas de huecos calculadas para la disposición actual de Basic 24,
+  bomba y Refix no son aplicables automáticamente a la nueva disposición.
+  Confirmar el plano de la variante OP/MB40 y el acceso de extracción.
 
 - [x] **Bomba de agua sanitaria (R129).** Shurflo Aqua King II Supreme 5.0
   (4158-163-E75) incorporada al modelo, junto al prefiltrado y al Refix.
@@ -188,9 +229,9 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Calefactor de agua (R126).** Requisito actualizado 30/11/2026: basta un
   serpentín en el boiler; el refrigerante del motor se aísla del circuito de
   la célula mediante un intercambiador externo. La calefacción hidrónica de
-  la célula alimentará el serpentín único. Reevaluar capacidad 15–24 L y
-  verificar referencias exactas; el Basic 24 L de doble serpentín sigue
-  representado en CAD y no es una elección definitiva. Estudiar prioridad ACS
+  la célula alimentará el serpentín único. El Slim 20 es el modelo acordado
+  para la redistribución pendiente; el Basic 24 sigue representado en CAD.
+  Verificar referencia exacta y condiciones de instalación del Slim. Estudiar prioridad ACS
   y precalentamiento para ducha, potencia efectiva del serpentín, caudales,
   protecciones y mantenimiento; resistencia de 230 V. Sin cambio geométrico.
 - **Prefiltrado de llenado.** Definir la fijación extraíble, las acometidas

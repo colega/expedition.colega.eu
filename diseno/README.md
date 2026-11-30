@@ -142,6 +142,14 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Pendiente
 
+- **Distribución de agua sanitaria.** Criterio del propietario (30/11/2026):
+  cruzar el falso suelo únicamente con dos tuberías continuas de distribución,
+  una fría y otra caliente, sin cruces ni uniones ocultas; hacer las
+  derivaciones y uniones accesibles en los muebles del comedor y de la cocina.
+  Estudiar un diámetro y sistema de racores comunes para facilitar repuestos
+  y reparaciones en viaje; multicapa de 20 mm como propuesta, aún no elegida.
+  Comprobar altura con aislamiento y fijación; avisar antes de elevar el suelo.
+
 - **Aislamiento inferior y protección contra heladas.** La caja real no tiene
   aislamiento inferior, aunque el modelo representa una capa `aisl_suelo` de
   15 mm. Aclarar y corregir esa discrepancia. Estudiar aislamiento del suelo

@@ -600,7 +600,7 @@ function racorAgua(comp, nombre, eje, tramo, centro, radio, paso) {
   comp.poner(nombre, exterior.cut(cilindroEntre(eje, centro, tramo, paso)));
 }
 
-// R126: Isotemp horizontal, con sus tomas en el extremo de la trasera.
+// R126: Isotemp Slim horizontal, con sus tomas hacia el centro del arcón.
 function calefactorAgua(tramo) {
   const comp = componente('calefactor_agua', COMEDOR);
   const r = R.CALEFACTOR_AGUA;
@@ -608,29 +608,44 @@ function calefactorAgua(tramo) {
   const radio = r.diametro / 2;
   const centroY = tramo.y[1] - ESPESOR - r.margen_pasillo - radio;
   const ejeZ = base + r.alto - radio;
-  const cola = tramo.x[1] - ESPESOR - r.margen_cabina;
-  const extremo = cola - r.largo;
-  const frente = extremo + r.frente;
-  const acumulador = cilindroEntre('x', [centroY, ejeZ], [frente, cola], radio);
-  comp.poner('isotemp_basic_24', acumulador);
+  const cola = tramo.x[0] + ESPESOR + r.margen_trasera;
+  const extremo = cola + r.largo;
+  const frente = extremo - r.frente;
+  const acumulador = cilindroEntre('x', [centroY, ejeZ], [cola, frente], radio);
+  comp.poner('isotemp_slim_20', acumulador);
 
   const { apoyo, tapa, racor } = r;
   const cuna = [[-radio, 0], [radio, 0], [apoyo.hombro, apoyo.alto], [-apoyo.hombro, apoyo.alto]]
     .map(([y, z]) => [centroY + y, base + z]);
-  [apoyo.inicio, apoyo.inicio + apoyo.distancia].forEach((avance, i) => {
-    const forma = prismaForma('x', extremo + avance, apoyo.fondo, cuna);
-    comp.poner(`calefactor_cuna_${i + 1}`, forma.cut(acumulador));
+  const primerApoyo = extremo - apoyo.primero_desde_frente - apoyo.distancia;
+  [primerApoyo, primerApoyo + apoyo.distancia].forEach((x, i) => {
+    let forma = prismaForma('x', x, apoyo.fondo, cuna).cut(acumulador);
+    for (const y of [centroY - apoyo.entre_taladros / 2, centroY + apoyo.entre_taladros / 2]) {
+      forma = forma.cut(cilindroForma([x, y], [base, base + apoyo.alto], apoyo.agujero / 2));
+    }
+    comp.poner(`calefactor_cuna_${i + 1}`, forma);
   });
 
   const { semiancho: a, abajo, arriba, chaflan: ch } = tapa;
   const contorno = [[-a + ch, abajo], [a - ch, abajo], [a, abajo + ch], [a, arriba - ch],
     [a - ch, arriba], [-a + ch, arriba], [-a, arriba - ch], [-a, abajo + ch]]
     .map(([y, z]) => [centroY + y, ejeZ + z]);
-  prisma(comp, 'calefactor_tapa_resistencia', 'x', frente - tapa.vuelo / 2, tapa.vuelo, contorno);
+  prisma(comp, 'calefactor_tapa_resistencia', 'x', frente + tapa.vuelo / 2, tapa.vuelo, contorno);
   for (const [nombre, y, z, vuelo] of r.bocas) {
-    racorAgua(comp, `calefactor_${nombre}`, 'x', [frente - vuelo, frente],
+    racorAgua(comp, `calefactor_${nombre}`, 'x', [frente, frente + vuelo],
       [centroY + y, ejeZ + z], racor.radio, racor.paso);
   }
+
+  const m = r.mezcladora;
+  bloque(comp, 'calefactor_sanitaria_mezcladora', [extremo - m.fondo, extremo - racor.radio],
+    [centroY + m.y - m.semiancho, centroY + m.y + m.semiancho],
+    [ejeZ + m.z - racor.radio, ejeZ + m.z + m.alto]);
+  const v = r.seguridad;
+  const x = frente + v.avance, y = centroY + v.y, z = ejeZ + v.z;
+  bloque(comp, 'calefactor_sanitaria_valvula_seguridad', [x - v.fondo / 2, x + v.fondo / 2],
+    [y - racor.radio, y - racor.radio + v.ancho], [z - v.alto / 2, z + v.alto / 2]);
+  racorAgua(comp, 'calefactor_sanitaria_vaciado', 'z', [z - v.alto / 2 - v.desague, z - v.alto / 2],
+    [x, y], racor.radio, racor.paso);
 }
 
 // R128: la malla y el cabezal doble quedan unidos en serie en el mismo soporte.
@@ -638,8 +653,8 @@ function prefiltradoAgua(tramo) {
   const comp = componente('prefiltrado_agua', COMEDOR);
   const r = R.PREFILTRADO_AGUA;
   const { malla, duo, union, soporte } = r;
-  const pared = tramo.y[1] - ESPESOR;
-  const y = pared - r.eje_desde_pasillo;
+  const pared = tramo.y[0] + ESPESOR;
+  const y = pared + r.eje_desde_costado;
   const z = bajoTapaSofa(tramo.z[0]) - r.margen_tapa;
   const entrada = tramo.x[0] + ESPESOR + r.margen_trasera;
   const finMalla = entrada + malla.largo;
@@ -671,54 +686,53 @@ function prefiltradoAgua(tramo) {
   racorAgua(comp, 'prefiltro_union_entre_cabezales', 'x', [finMalla, inicioDuo],
     [y, z - malla.cabecera / 2], union.radio, union.paso);
 
-  // Ángulo desmontable desde el asiento, sujeto al lado del arcón que da al paso.
-  const ala = y - soporte.ala;
+  // Ángulo sujeto al costado exterior y extraíble con el respaldo retirado.
+  const ala = y + soporte.ala;
   const g = soporte.grueso;
   prisma(comp, 'prefiltro_soporte_extraible', 'x', (entrada + salida) / 2, salida - entrada,
-    [[ala, z], [pared - g, z], [pared - g, z - soporte.alto], [pared, z - soporte.alto],
+    [[ala, z], [pared + g, z], [pared + g, z - soporte.alto], [pared, z - soporte.alto],
       [pared, z + g], [ala, z + g]]);
 }
 
-// R129: bomba y filtro de aspiración de la red sanitaria.
-function bombaAgua(trasera, y, base, r) {
+// R129: la bomba se dibuja en los ejes de su plano y se monta de pie.
+function bombaAgua(cabina, costado, fondo, r) {
   const comp = componente('bomba_agua', COMEDOR);
-  const frente = trasera + r.desde_trasera;
   const c = r.cabezal;
-  const motor = frente + c.hasta;
+  const motor = c.hasta;
   comp.poner('bomba_shurflo_4158_motor',
-    cilindroEntre('x', [y, base + r.eje_motor], [motor, frente + r.largo], r.radio_motor));
+    cilindroEntre('x', [0, r.eje_motor], [motor, r.largo], r.radio_motor));
   const a = c.ancho / 2, bajo = c.base, alto = r.alto, ch = c.chaflan;
   const seccion = [[-a + ch, bajo], [a - ch, bajo], [a, bajo + ch], [a, alto - ch],
-    [a - ch, alto], [-a + ch, alto], [-a, alto - ch], [-a, bajo + ch]]
-    .map(([u, z]) => [y + u, base + z]);
-  const inicioCabezal = frente + c.desde_frente;
+    [a - ch, alto], [-a + ch, alto], [-a, alto - ch], [-a, bajo + ch]];
+  const inicioCabezal = c.desde_frente;
   prisma(comp, 'bomba_shurflo_4158_cabezal', 'x', (inicioCabezal + motor) / 2,
     motor - inicioCabezal, seccion);
 
-  const bocasX = frente + r.bocas.desde_frente;
-  const bocasZ = base + r.bocas.alto;
-  bloque(comp, 'bomba_tapa_presostato', [frente, frente + r.tapa.largo],
-    [y - r.tapa.ancho / 2, y + r.tapa.ancho / 2], [base + r.tapa.base, base + r.tapa.base + r.tapa.alto]);
-  const [impulsion, aspiracion] = [y - r.bocas.ancho / 2, y + r.bocas.ancho / 2];
-  racorAgua(comp, 'bomba_boca_impulsion', 'y', [impulsion, y - a],
+  const bocasX = r.bocas.desde_frente;
+  const bocasZ = r.bocas.alto;
+  bloque(comp, 'bomba_tapa_presostato', [0, r.tapa.largo],
+    [-r.tapa.ancho / 2, r.tapa.ancho / 2], [r.tapa.base, r.tapa.base + r.tapa.alto]);
+  const [impulsion, aspiracion] = [-r.bocas.ancho / 2, r.bocas.ancho / 2];
+  racorAgua(comp, 'bomba_boca_impulsion', 'y', [impulsion, -a],
     [bocasX, bocasZ], r.bocas.radio, r.bocas.paso);
-  racorAgua(comp, 'bomba_boca_aspiracion', 'y', [y + a, aspiracion],
+  racorAgua(comp, 'bomba_boca_aspiracion', 'y', [a, aspiracion],
     [bocasX, bocasZ], r.bocas.radio, r.bocas.paso);
 
   const apoyo = r.base;
   const primerEje = bocasX + apoyo.desde_bocas;
-  const apoyoZ = [base, base + apoyo.alto];
+  const apoyoZ = [0, apoyo.alto];
   [primerEje, primerEje + apoyo.entre_ejes].forEach((x, i) => {
     let forma = cajaForma([x - apoyo.largo / 2, x + apoyo.largo / 2],
-      [y - apoyo.ancho / 2, y + apoyo.ancho / 2], apoyoZ);
-    for (const centro of [y - apoyo.entre_ejes / 2, y + apoyo.entre_ejes / 2]) {
+      [-apoyo.ancho / 2, apoyo.ancho / 2], apoyoZ);
+    for (const centro of [-apoyo.entre_ejes / 2, apoyo.entre_ejes / 2]) {
       const agujero = cilindroForma([x, centro], apoyoZ, apoyo.agujero / 2);
       forma = forma.cut(agujero);
     }
     comp.poner(`bomba_apoyo_elastico_${i + 1}`, forma);
   });
 
-  // El filtro queda en la aspiración y su vaso se desmonta hacia el suelo.
+  // El cabezal del filtro gira alrededor de la aspiración para que el vaso
+  // siga apuntando hacia el suelo cuando el motor quede arriba.
   const f = r.filtro;
   const extremo = aspiracion + f.largo;
   const ejeVaso = aspiracion + f.eje_vaso;
@@ -728,7 +742,8 @@ function bombaAgua(trasera, y, base, r) {
   const finTuerca = aspiracion + f.tuerca;
   const cabezal = cilindroForma(centroVaso, [plano, plano + f.alto_cabezal], f.radio_cabezal);
   const cuello = cilindroEntre('y', ejeBocas, [finTuerca, ejeVaso], f.radio_cuerpo);
-  comp.poner('bomba_filtro_aspiracion_cabezal', cabezal.fuse(cuello));
+  const orientarVaso = (forma) => forma.rotate(90, [bocasX, 0, bocasZ], [0, 1, 0]);
+  comp.poner('bomba_filtro_aspiracion_cabezal', orientarVaso(cabezal.fuse(cuello)));
   const adaptador = r.adaptador;
   racorAgua(comp, 'bomba_filtro_aspiracion_tuerca', 'y', [aspiracion, finTuerca],
     ejeBocas, adaptador.radio_tuerca, r.bocas.paso);
@@ -736,8 +751,9 @@ function bombaAgua(trasera, y, base, r) {
     ejeBocas, r.bocas.radio, r.bocas.paso);
   const vaso = cilindroForma(centroVaso, [plano - f.alto, plano], f.radio_vaso);
   const hueco = cilindroForma(centroVaso, [plano - f.alto + f.pared, plano], f.radio_vaso - f.pared);
-  comp.poner('bomba_filtro_aspiracion_vaso', vaso.cut(hueco));
-  cilindro(comp, 'bomba_filtro_aspiracion_malla_50', centroVaso, [plano - f.alto + f.pared, plano], f.radio_malla);
+  comp.poner('bomba_filtro_aspiracion_vaso', orientarVaso(vaso.cut(hueco)));
+  const malla = cilindroForma(centroVaso, [plano - f.alto + f.pared, plano], f.radio_malla);
+  comp.poner('bomba_filtro_aspiracion_malla_50', orientarVaso(malla));
 
   for (const [nombre, boca, sentido] of [['aspiracion', extremo, 1], ['impulsion', impulsion, -1]]) {
     const union = boca + sentido * adaptador.tuerca;
@@ -747,12 +763,17 @@ function bombaAgua(trasera, y, base, r) {
     racorAgua(comp, `bomba_adaptador_${nombre}_espiga`, 'y', ord(union, espiga),
       ejeBocas, adaptador.radio_espiga, adaptador.paso);
   }
+  const posicion = [cabina, costado + r.eje_desde_costado, fondo + r.frente_sobre_fondo];
+  for (const pieza of comp.cuerpos) {
+    pieza.forma = pieza.forma.rotate(-90, [0, 0, 0], [0, 1, 0]).translate(posicion);
+  }
 }
 
 // R129: vaso vertical de la impulsión de agua fría, con acceso a su precarga.
-function vasoExpansion(trasera, y, base, r) {
+function vasoExpansion(cabina, costado, base, r) {
   const comp = componente('vaso_expansion_agua', COMEDOR);
-  const x = trasera + r.desde_trasera;
+  const x = cabina - r.desde_cabina;
+  const y = costado + r.eje_desde_costado;
   const centro = [x, y];
   const radio = r.diametro / 2;
   const toma = base + r.hueco_inferior;
@@ -761,6 +782,15 @@ function vasoExpansion(trasera, y, base, r) {
   redondear(vaso, r.radio_fondos, (arista) => arista.geomType === 'CIRCLE');
   racorAgua(comp, 'vaso_expansion_toma', 'z', [toma, cuerpo[0]], centro, r.radio_toma, r.paso_toma);
   cilindro(comp, 'vaso_expansion_tapon_precarga', centro, [cuerpo[1], toma + r.alto], r.radio_tapon);
+
+  const te = r.te;
+  const ejeTe = toma - te.alto;
+  const tramoTe = [x - te.largo / 2, x + te.largo / 2];
+  const tronco = cilindroEntre('x', [y, ejeTe], tramoTe, te.radio);
+  const rama = cilindroForma(centro, [ejeTe, toma], r.radio_toma);
+  const pasoTronco = cilindroEntre('x', [y, ejeTe], tramoTe, r.paso_toma);
+  const pasoRama = cilindroForma(centro, [ejeTe, toma], r.paso_toma);
+  comp.poner('vaso_expansion_te_impulsion', tronco.fuse(rama).cut(pasoTronco.fuse(pasoRama)));
 
   const a = r.soporte;
   const z = base + a.alto;
@@ -850,10 +880,10 @@ function comedor() {
   calefactorAgua(tramo);
   prefiltradoAgua(tramo);
   const presion = R.PRESURIZACION_AGUA;
-  const ejeAgua = tramo.y[0] + ESPESOR + presion.eje_desde_costado;
-  const traseraArcon = tramo.x[0] + ESPESOR;
-  bombaAgua(traseraArcon, ejeAgua, SUELO + ESPESOR, presion.bomba);
-  vasoExpansion(traseraArcon, ejeAgua, SUELO + ESPESOR, presion.vaso);
+  const cabinaArcon = tramo.x[1] - ESPESOR;
+  const costadoArcon = tramo.y[0] + ESPESOR;
+  bombaAgua(cabinaArcon, costadoArcon, SUELO + ESPESOR, presion.bomba);
+  vasoExpansion(cabinaArcon, costadoArcon, SUELO + ESPESOR, presion.vaso);
 
   const m = R.MESA;
   const comp = componente('mesa', COMEDOR);

@@ -38,26 +38,30 @@ elevado de 50 (R3). De la trasera a la cabina:
   - Colchoneta de los perros, a ras del colchón (R53).
 - **Costado de la puerta**, el derecho, el de la acera:
   - Sofá en L con la mesa junto a la trasera (R20, R13).
-  - Isotemp Basic de 24 L, doble serpentín (602431BD00003), en horizontal
-    dentro del arcón del tramo largo del sofá (R126). Mide 470 × 390 ×
-    395 mm con apoyos y quedan 9 mm bajo la tapa. Sus seis conexiones miran
-    al centro del arcón. Lleva mezcladora termostática y resistencia de
-    750 W a 230 V. [Manual de Indel Marine](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf)
+  - **Isotemp Slim 20 (602031S000003)** con mezcladora termostática y
+    resistencia de 750 W a 230 V (R126). En horizontal, hacia la trasera y
+    del lado del pasillo. Mide **645 × 285 × 295 mm** con apoyos. Quedan
+    **109 mm bajo la tapa** y **300 mm libres ante las conexiones** hacia
+    el centro del arcón, para servicio. Su único serpentín pertenece al
+    circuito hidrónico de la célula. La aportación del motor se prevé por un
+    intercambiador externo que separa ambos refrigerantes.
+    [Manual de Indel Marine, figs. 5 y 13](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf#page=14)
   - Prefiltrado de llenado de tres etapas (R128), hacia la trasera del mismo
     arcón. Primero va una malla inoxidable lavable Hydra Mini RAH de 90 µm,
     seguida de un DP BIG 10 DUO con cartuchos CPP BIG SX de polipropileno
-    de 5 y 1 µm. El soporte se extrae por la tapa del asiento para desenroscar los
-    vasos fuera del arcón. [Hydra Mini](https://www.atlasfiltri.com.br/sites/default/files/prodotti/resources/HydraMINI_EN.pdf) · [DP BIG](https://www.atlasfiltri.com/sites/default/files/prodotti/resources/DP_BIG_2.pdf)
-  - Presurización del agua sanitaria junto al prefiltrado, del lado del
-    costado (R129). Bomba **Shurflo Aqua King II Supreme 5.0 (4158-163-E75)**
-    de 24 V, con un caudal de 18,9 L/min a descarga libre y cuatro anclajes
-    Ø4,76 en un cuadrado de 101,6 mm. Lleva el filtro de aspiración de
-    malla 50 de la E75, con vaso hacia abajo, y dos adaptadores a manguera
-    de ½″. En el modelo hay 37 mm en sentido longitudinal entre el cuerpo
-    y el soporte del Refix. Bajo el vaso del filtro quedan 54 mm para
-    soltarlo y extraerlo por el asiento. El **Refix DD 2**, de 2 L y
-    Ø132 × 269 mm, queda en vertical con 50 mm bajo la toma para la T de
-    impulsión fría. [Ficha de la bomba](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/pds-4158-163-x75.pdf) · [Ficha del filtro](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/sf-255-water-strainers-ds.pdf) · [Ficha del Refix](https://reflex-winkelmann.de/en/products/7381500)
+    de 5 y 1 µm. La batería va en paralelo al Slim, fijada al costado
+    exterior. Quedan **55,4 mm entre equipos**. Para extraer el soporte con
+    los vasos por arriba se retiran la tapa y el cojín del respaldo.
+    El prefiltrado pertenece al circuito de llenado del depósito.
+    [Hydra Mini](https://www.atlasfiltri.com.br/sites/default/files/prodotti/resources/HydraMINI_EN.pdf) · [DP BIG](https://www.atlasfiltri.com/sites/default/files/prodotti/resources/DP_BIG_2.pdf)
+  - Presurización del agua sanitaria en el extremo de cabina, próximo al
+    depósito (R129). La **Shurflo Aqua King II Supreme 5.0 (4158-163-E75)** de
+    24 V va de pie contra el tabique, sobre sus cuatro apoyos elásticos,
+    con el motor arriba y el filtro de malla 50 hacia el pasillo. Su vaso
+    sale hacia abajo y tiene **72 mm hasta el fondo**. El **Refix DD 2** de
+    2 L (Ø132 × 269 mm) va junto a la bomba, con el tapón de precarga
+    arriba y conectado en derivación por la T inferior de impulsión.
+    [Ficha de la bomba](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/pds-4158-163-x75.pdf) · [Ficha del filtro](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/sf-255-water-strainers-ds.pdf) · [Ficha del Refix](https://reflex-winkelmann.de/en/products/7381500)
   - Aparador entre el sofá y la puerta, con reborde redondeado (R36, R100).
   - Depósito de agua de polietileno blanco bajo el aparador, el retorno y la
     esquina del sofá (R127). El hueco entre tableros mide 1177,7 × 1055,4 ×
@@ -109,53 +113,9 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
-- [ ] **Redistribución del arcón de agua (R126, R128, R129).** Acordada
-  el 30/11/2026, pendiente de aplicar al CAD. Sustituir en el diseño el
-  Basic 24 por el **Isotemp Slim 20**, un serpentín, 230 V / 750 W,
-  mezcladora termostática (referencia 602031S000003 en el manual consultado;
-  verificar referencia vigente). Envolvente 645 × 285 × 295 mm, con
-  apoyos y mezcladora según [manual, fig. 13](https://media.s-bol.com/xkkzYmKVGMpr/original.pdf#page=14).
-  El refrigerante del motor se separa mediante intercambiador externo;
-  el serpentín único pertenece al circuito hidrónico de la célula.
-  No se ha comprado ni modificado aún la geometría.
-
-  - **Zona de la trasera:** boiler y prefiltrado Atlas en paralelo,
-    longitudinales, con el boiler hacia el pasillo y el prefiltrado hacia
-    el costado exterior. Orientar las tomas del boiler hacia el centro del
-    arcón; conservar acceso a la resistencia, mezcladora, válvula de seguridad
-    y vaciado. Mantener el soporte de filtros extraíble por la tapa; adaptar
-    su fijación al costado exterior y comprobar que el respaldo y el boiler
-    no obstaculizan la extracción vertical. Prefiltrado solo para llenado
-    del depósito, no conectado directamente a la distribución.
-  - **Zona próxima al depósito:** trasladar la Supreme al extremo de cabina,
-    fijada verticalmente en una pared rígida, con apoyos elásticos, motor
-    arriba preferiblemente y filtro accesible con vaso hacia abajo, si la
-    disposición de conexiones lo permite. Aspiración corta desde una toma
-    dedicada del depósito, llave de corte y manguera apta para aspiración;
-    la toma de aspiración definitiva aún no está dibujada. Mantener los
-    tramos flexibles de desacoplamiento y el acceso al filtro.
-  - Agrupar Refix DD 2 vertical (Ø132 × 269 mm; contar soporte, toma inferior,
-    T y acceso a precarga), Aquatec OP/MB40 y colectores/llaves en la zona
-    próxima al depósito. Vaso en derivación mediante T de impulsión, no en
-    serie. UV-C después de bomba y antes de la bifurcación fría/ACS.
-    Colectores y llaves accesibles levantando el asiento; prever sensor
-    de fugas en el fondo, corte de bomba, aislamiento térmico del ACS y
-    tuberías hidrónicas respecto del agua fría y UV-C. Mantener separada
-    la descarga de seguridad y sin llave entre esta y el boiler.
-  - **Comprobación de espacio:** arcón interior 1235,3 × 555,4 × 404 mm.
-    Envolvente actual del prefiltrado incluido soporte: 535 × 207,5 mm
-    en planta, 379 mm de alto según inventario (z=85…464). Junto al Slim
-    quedan 555,4 − 207,5 − 285 = 62,9 mm de margen transversal bruto
-    (por ejemplo 15 mm en cada extremo y 32,9 mm entre equipos).
-    Con 15 mm de margen trasero del boiler quedan 575,3 mm de largo
-    bruto hacia el depósito. El Slim deja 109 mm bajo la tapa.
-    No confundir estos márgenes con holguras de servicio: descontar racores,
-    soportes, mangueras, radios de curvatura, pasos de extracción y aislamiento.
-    La envolvente de la bomba con accesorios debe recalcularse en vertical;
-    las dimensiones definitivas del MB40 y colectores no se han confirmado.
-    Comprobar colisiones, anclajes y accesibilidad en CAD, y actualizar las
-    reglas, inventario y documentación del diseño tras aplicar la decisión.
-    Las cotas del croquis son orientativas, no una validación de montaje.
+- [x] **Redistribución del arcón de agua (R126, R128, R129).** Slim 20 y
+  prefiltrado en paralelo hacia la trasera. Supreme vertical y Refix con
+  su T en el extremo de cabina.
 
 - [ ] **Reactor UV-C de agua sanitaria.** Elegido el WM aquatec UV-100 OP/MB40
   el 30/11/2026, con prefiltro y sensor de caudal integrados, LED UV-C a
@@ -173,10 +133,12 @@ elevado de 50 (R3). De la trasera a la cabina:
   estabilizado si procede), monitorización y alarmas. Presupuesto y compra
   pendientes.
 
-  La ubicación se resolverá con la redistribución del arcón descrita arriba.
-  Las cotas de huecos calculadas para la disposición actual de Basic 24,
-  bomba y Refix no son aplicables automáticamente a la nueva disposición.
-  Confirmar el plano de la variante OP/MB40 y el acceso de extracción.
+  El inventario deja un hueco bruto de **501,3 × 255,4 × 404 mm** junto al
+  costado exterior, entre el Atlas y el soporte del Refix, fuera de la zona
+  de servicio del Slim. El encaje del conjunto UV-C con racores y la
+  trayectoria del cartucho dependen del plano acotado del OP/MB40.
+  Reservar acceso desde el asiento para colectores y llaves, y un punto
+  bajo para el sensor de fugas y el corte de bomba.
 
 - [x] **Bomba de agua sanitaria (R129).** Shurflo Aqua King II Supreme 5.0
   (4158-163-E75) incorporada al modelo, junto al prefiltrado y al Refix.
@@ -226,26 +188,29 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 - **Depósito de agua.** Dimensionar los apoyos y el anclaje para la carga
   del depósito lleno (R127).
-- **Calefactor de agua (R126).** Requisito actualizado 30/11/2026: basta un
-  serpentín en el boiler; el refrigerante del motor se aísla del circuito de
-  la célula mediante un intercambiador externo. La calefacción hidrónica de
-  la célula alimentará el serpentín único. El Slim 20 es el modelo acordado
-  para la redistribución pendiente; el Basic 24 sigue representado en CAD.
-  Verificar referencia exacta y condiciones de instalación del Slim. Estudiar prioridad ACS
-  y precalentamiento para ducha, potencia efectiva del serpentín, caudales,
-  protecciones y mantenimiento; resistencia de 230 V. Sin cambio geométrico.
-- **Prefiltrado de llenado.** Definir la fijación extraíble, las acometidas
-  desmontables y el desagüe de lavado, y comprobar el caudal de llenado con
-  los cartuchos instalados frente al objetivo de 15–20 L/min (R128).
-- **Montaje de la presurización (R129).** Definir las fijaciones al arcón y
-  dejar libre la extracción del filtro al tender las mangueras flexibles.
-  Dimensionar el cable por distancia y caída de tensión. Pentair indica
-  un fusible de 7,5 A para la E75. Su arranque es de 40 ± 2 psi (2,8 bar
-  nominales). Ajustar la precarga del Refix, de fábrica a 4 bar, con el
-  circuito despresurizado y según el arranque medido. Verificar la presión
-  estática en la entrada del Isotemp. El corte de la bomba es de 55 ± 2 psi y
-  el Isotemp admite hasta 55 psi de la bomba. Dimensionar un reductor si
-  hace falta para respetar ese límite. [Manual de Pentair](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/manuals/911-1026-aqua-king-fresh-water-pumps-iom.pdf) · [Manual del Isotemp, §4.4](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf)
+- **Montaje del Slim 20 (R126).** Confirmar la plantilla antes de taladrar.
+  La fig. 13 del manual de 2022 da 450 mm entre fijaciones longitudinales y
+  la edición anterior da 445 mm. Dimensionar los anclajes para el depósito
+  lleno, el intercambiador externo del motor y el circuito hidrónico de la
+  célula, incluida la prioridad de ACS. Aislar térmicamente ACS e hidrónica
+  respecto al agua fría y al UV-C. Mantener el vaciado de seguridad con
+  descarga libre y comunicado con el boiler cuando se aísle el ACS.
+- **Prefiltrado de llenado (R128).** Detallar la fijación extraíble al
+  costado, el respaldo desmontable, las acometidas desmontables y el desagüe
+  de lavado. Comprobar el caudal de llenado con los cartuchos instalados
+  frente al objetivo de 15–20 L/min.
+- **Montaje de la presurización (R129).** Definir la toma dedicada del
+  depósito, su llave de corte, la aspiración y los tramos flexibles.
+  Conservar la trayectoria de extracción del filtro al tender las mangueras.
+  Dimensionar las fijaciones al tabique y el cable por distancia y caída de
+  tensión. Pentair indica un fusible de 7,5 A para la E75. Su arranque es de
+  40 ± 2 psi (2,8 bar nominales). Ajustar la precarga del Refix, de fábrica
+  a 4 bar, con el circuito despresurizado y según el arranque medido.
+  Verificar la presión estática en la entrada del Isotemp. El corte de la
+  bomba es de 55 ± 2 psi y el Isotemp admite hasta 55 psi de la bomba.
+  Dimensionar un reductor si hace falta para respetar ese límite.
+  [Manual de Pentair](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/manuals/911-1026-aqua-king-fresh-water-pumps-iom.pdf)
+  · [Manual del Isotemp, §4.4](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf)
 - **Validación del tratamiento UV-C.** Confirmar funcionamiento del UV-100 OP/MB40, caudal
   efectivo y dosis validada, calidad del agua de entrada, protección ante
   fallo y necesidad de limitar el caudal. Ver «Cambios pendientes».

@@ -356,48 +356,47 @@ export const SOFA = { fin_x: -422.3, fondo: 591.4, retorno: 500.0 };
 export const ASIENTO = 490.0;
 export const COJIN_ASIENTO = 50.0;
 export const RESPALDO = { abajo: 150.0, arriba: 90.0, alto: 880.0 };
-// R126 Isotemp Basic 24 de doble serpentín, 602431BD00003, con mezcladora
-//      termostática y resistencia de 230 V / 750 W. Horizontal en el arcón
-//      del tramo largo. Figura 12a de Indel Marine: 470 × 390 × 395 mm con
-//      apoyos, y 280 entre sus ejes. Las bocas quedan hacia la trasera para
-//      acceder desde el centro del arcón; sus detalles siguen la figura 4.
+// R126 Isotemp Slim 20 (602031S000003), un serpentín, mezcladora y resistencia
+//      de 230 V / 750 W. Horizontal hacia la trasera, del lado del pasillo.
+//      Fig. 13 del manual de 2022: 645 × 285 × 295 mm, fijaciones longitudinales
+//      a 450 mm. Las bocas simplificadas siguen la fig. 5 y dan al centro.
+//      El serpentín pertenece al circuito hidrónico de la célula.
 export const CALEFACTOR_AGUA = {
-  largo: 470.0, diametro: 390.0, alto: 395.0,
-  margen_cabina: 40.0, margen_pasillo: 15.0, frente: 85.0,
-  apoyo: { inicio: 140.0, distancia: 280.0, fondo: 32.0, alto: 75.0, hombro: 142.0 },
-  tapa: { vuelo: 40.0, semiancho: 94.0, abajo: -88.0, arriba: 158.0, chaflan: 25.0 },
+  largo: 645.0, diametro: 285.0, alto: 295.0,
+  margen_trasera: 15.0, margen_pasillo: 15.0, frente: 80.0,
+  apoyo: { primero_desde_frente: 130.0, distancia: 450.0, fondo: 39.0, alto: 48.0,
+    hombro: 87.0, entre_taladros: 245.0, agujero: 8.5 },
+  tapa: { vuelo: 16.0, semiancho: 60.0, abajo: -60.0, arriba: 98.0, chaflan: 19.0 },
   racor: { radio: 12.0, paso: 7.5 },
+  mezcladora: { y: 77.0, z: 43.0, fondo: 36.0, semiancho: 19.0, alto: 35.0 },
+  seguridad: { y: -76.0, z: -78.0, avance: 48.0, ancho: 74.0, fondo: 31.0, alto: 24.0, desague: 22.0 },
   bocas: [
-    ['motor_ida', 117.0, -64.0, 45.0],
-    ['motor_retorno', -117.0, -64.0, 45.0],
-    ['hidronico_ida', 130.0, 18.0, 45.0],
-    ['hidronico_retorno', 57.0, -120.0, 45.0],
-    ['sanitaria_entrada_fria', -52.0, -120.0, 85.0],
-    ['sanitaria_salida_mezclada', -130.0, 18.0, 70.0],
+    ['hidronico_ida', -75.0, -29.0, 36.0],
+    ['hidronico_retorno', 75.0, -29.0, 36.0],
+    ['sanitaria_entrada_fria', -38.0, -78.0, 62.0],
+    ['sanitaria_salida_mezclada', 77.0, 43.0, 80.0],
   ],
 };
 // R128 Prefiltrado de llenado, en el extremo de la trasera del arcón:
 //      Hydra Mini PM RAH (RA6412223) de 90 µm, seguido de un DP BIG 10 DUO
 //      opaco (RA1702712) con cartuchos BIG SX de PP de 5 y 1 µm. Las
-//      dimensiones generales son las de Atlas Filtri. El soporte sale
-//      por arriba para descolgar los vasos fuera del arcón.
+//      dimensiones generales son las de Atlas Filtri. El soporte se fija
+//      al costado exterior y se extrae por arriba con el respaldo retirado.
 export const PREFILTRADO_AGUA = {
-  margen_trasera: 45.0, margen_tapa: 12.0, eje_desde_pasillo: 115.0,
+  margen_trasera: 45.0, margen_tapa: 12.0, eje_desde_costado: 107.5,
   malla: { largo: 103.0, ancho: 84.0, alto: 272.0, cabecera: 44.0,
     pared: 3.0, descarga: 65.0, radio_descarga: 16.0, radio_malla: 23.0, paso_descarga: 10.0 },
   duo: { largo: 390.0, ancho: 185.0, alto: 375.0, cabecera: 44.0, cartuchos: [5, 1] },
   union: { largo: 42.0, radio: 18.0, paso: 10.0 },
   soporte: { grueso: 4.0, ala: 30.0, alto: 100.0 },
 };
-// R129 Presurización entre el costado y el prefiltrado. Shurflo Aqua King II
-//      Supreme 5.0 (4158-163-E75, 24 V), con filtro de aspiración de malla 50
-//      hacia el pasillo y dos adaptadores a espiga de 1/2". El plano Pentair
-//      acota el cuerpo, las bocas y los cuatro anclajes. Las formas del
-//      cabezal, del filtro y de los adaptadores se simplifican para el encaje.
-//      Refix DD 2 vertical, con la toma inferior para la T de impulsión fría.
+// R129 Shurflo Aqua King II Supreme 5.0 (4158-163-E75, 24 V) en el tabique
+//      del extremo de cabina, con motor arriba y filtro de aspiración
+//      orientado hacia abajo. El plano Pentair acota cuerpo, bocas y apoyos.
+//      Refix DD 2 al lado, vertical y en derivación por una T de impulsión.
 export const PRESURIZACION_AGUA = {
-  eje_desde_costado: 222.0,
-  bomba: { desde_trasera: 70.0, largo: 254.48, alto: 121.16, radio_motor: 38.0, eje_motor: 74.5,
+  bomba: { eje_desde_costado: 331.0, frente_sobre_fondo: 65.0,
+    largo: 254.48, alto: 121.16, radio_motor: 38.0, eje_motor: 74.5,
     cabezal: { desde_frente: 40.0, hasta: 95.0, ancho: 94.0, base: 26.0, chaflan: 8.0 },
     tapa: { largo: 42.0, ancho: 55.0, base: 53.0, alto: 48.0 },
     bocas: { desde_frente: 47.12, alto: 94.49, ancho: 124.97, radio: 10.5, paso: 7.0 },
@@ -407,9 +406,10 @@ export const PRESURIZACION_AGUA = {
       radio_cuerpo: 12.0, radio_vaso: 24.0, alto: 28.0, pared: 2.0, radio_malla: 14.0 },
     adaptador: { tuerca: 16.0, radio_tuerca: 16.0, espiga: 21.0, radio_espiga: 7.5, paso: 5.5 },
   },
-  vaso: { desde_trasera: 430.0, diametro: 132.0, alto: 269.0, hueco_inferior: 50.0,
+  vaso: { desde_cabina: 85.0, eje_desde_costado: 112.0, diametro: 132.0, alto: 269.0, hueco_inferior: 50.0,
     radio_fondos: 35.0, toma: 24.0, radio_toma: 14.0, paso_toma: 10.0,
     alto_tapon: 14.0, radio_tapon: 10.0,
+    te: { largo: 60.0, alto: 21.0, radio: 15.0 },
     soporte: { ancho: 80.0, alto: 180.0, fondo: 16.0, ala: 36.0, grueso: 4.0,
       abrazadera_alto: 20.0, abrazadera_grueso: 3.0 },
   },

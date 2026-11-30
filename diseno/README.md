@@ -145,7 +145,9 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Aislamiento inferior y protección contra heladas.** La caja real no tiene
   aislamiento inferior, aunque el modelo representa una capa `aisl_suelo` de
   15 mm. Aclarar y corregir esa discrepancia. Estudiar aislamiento del suelo
-  original bajo las tuberías del falso suelo (32 mm útiles) y bajo el depósito
+  original bajo las tuberías del falso suelo (actualmente 32 mm útiles, no un
+  límite fijo: se puede elevar el falso suelo si las instalaciones lo requieren;
+  avisar al propietario antes de cambiar la altura) y bajo el depósito
   de agua, sin comprometer el apoyo estructural, los racores ni el vaciado.
   Valorar aislamiento por el exterior, puentes térmicos y temperatura en los
   puntos fríos. Pendiente de decisión; no se cambia aún la geometría (R1, R3,

@@ -106,6 +106,15 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Pendiente
 
+- **Aislamiento inferior y protección contra heladas.** La caja real no tiene
+  aislamiento inferior, aunque el modelo representa una capa `aisl_suelo` de
+  15 mm. Aclarar y corregir esa discrepancia. Estudiar aislamiento del suelo
+  original bajo las tuberías del falso suelo (32 mm útiles) y bajo el depósito
+  de agua, sin comprometer el apoyo estructural, los racores ni el vaciado.
+  Valorar aislamiento por el exterior, puentes térmicos y temperatura en los
+  puntos fríos. Pendiente de decisión; no se cambia aún la geometría (R1, R3,
+  R127).
+
 - **Frigorífico.** Definir la fijación de la balda y de la unidad remota,
   las guías y el cierre de viaje del cajón, y el trazado de la línea
   frigorífica y de la alimentación protegida de 24 V. Detallar el

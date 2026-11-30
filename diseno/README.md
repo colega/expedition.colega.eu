@@ -147,7 +147,11 @@ elevado de 50 (R3). De la trasera a la cabina:
   una fría y otra caliente, sin cruces ni uniones ocultas; hacer las
   derivaciones y uniones accesibles en los muebles del comedor y de la cocina.
   Se admite combinar diámetros de 16 y 20 mm con un único sistema de racores
-  y herramienta con insertos intercambiables. Propuesta por validar: multicapa
+  y herramienta con insertos intercambiables. Priorizar sistemas de fontanería
+  generalista y multiperfil (preferentemente TH), repuestos de comercio local
+  y prensadora manual económica no propietaria; verificar compatibilidad
+  tubo-racor-herramienta según fabricante. Marca pendiente de elección.
+  Propuesta por validar: multicapa
   20 mm en troncales de mayor caudal y 16 mm en derivaciones y troncal caliente
   si el cálculo lo permite. Kit de viaje reducido: algo de tubo de ambos
   diámetros y cuatro manguitos (dos por diámetro), sin inventario amplio.

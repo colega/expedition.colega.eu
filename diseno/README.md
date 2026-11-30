@@ -149,12 +149,20 @@ elevado de 50 (R3). De la trasera a la cabina:
   Se admite combinar diámetros de 16 y 20 mm con un único sistema de racores
   y herramienta con insertos intercambiables. Priorizar sistemas de fontanería
   generalista y multiperfil (preferentemente TH), repuestos de comercio local
-  y prensadora manual económica no propietaria; verificar compatibilidad
-  tubo-racor-herramienta según fabricante. Marca pendiente de elección.
+  y herramienta de prensado no propietaria; verificar compatibilidad
+  tubo-racor-herramienta según fabricante. Instalación fija prensada confirmada;
+  marca pendiente de elección. Para emergencias, racores de compresión roscados
+  compatibles, tubo de repuesto fijado a la pared del armario bajo asiento,
+  manguitos flexibles y herramientas básicas; no hace falta prensadora de viaje.
+  Llaves de aislamiento accesibles en salida de depósito, presurización, UV,
+  entrada/salida de Isotemp y derivaciones fría/caliente de cada grifo; prever
+  cortes de troncales entre muebles, vaciados y etiquetado. Mantener el grupo
+  de seguridad comunicado con el boiler aun aislado, sin válvulas interpuestas;
+  apagar calor y despresurizar antes de intervenir. Refix en derivación.
   Propuesta por validar: multicapa
   20 mm en troncales de mayor caudal y 16 mm en derivaciones y troncal caliente
   si el cálculo lo permite. Kit de viaje reducido: algo de tubo de ambos
-  diámetros y cuatro manguitos (dos por diámetro), sin inventario amplio.
+  diámetros y cuatro manguitos de compresión (dos por diámetro), sin inventario amplio.
   Comprobar altura con aislamiento y fijación; avisar antes de elevar el suelo.
 
 - **Aislamiento inferior y protección contra heladas.** La caja real no tiene

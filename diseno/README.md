@@ -150,7 +150,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   y herramienta con insertos intercambiables. Priorizar sistemas de fontanería
   generalista y multiperfil (preferentemente TH), repuestos de comercio local
   y herramienta de prensado no propietaria; verificar compatibilidad
-  tubo-racor-herramienta según fabricante. Instalación fija prensada confirmada;
+  tubo-racor-herramienta según fabricante; no es obligatorio un ecosistema de
+  marca única si se declara compatibilidad genérica. Instalación fija prensada confirmada;
   marca pendiente de elección. Para emergencias, racores de compresión roscados
   compatibles, tubo de repuesto fijado a la pared del armario bajo asiento,
   manguitos flexibles y herramientas básicas; no hace falta prensadora de viaje.
@@ -184,9 +185,14 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 - **Depósito de agua.** Dimensionar los apoyos y el anclaje para la carga
   del depósito lleno (R127).
-- **Calefactor de agua.** Definir el anclaje al arcón, el cableado de la
-  resistencia y el trazado de los serpentines del motor y de la calefacción
-  hidrónica y el del agua sanitaria (R126).
+- **Calefactor de agua (R126).** Requisito actualizado 30/11/2026: basta un
+  serpentín en el boiler; el refrigerante del motor se aísla del circuito de
+  la célula mediante un intercambiador externo. La calefacción hidrónica de
+  la célula alimentará el serpentín único. Reevaluar capacidad 15–24 L y
+  verificar referencias exactas; el Basic 24 L de doble serpentín sigue
+  representado en CAD y no es una elección definitiva. Estudiar prioridad ACS
+  y precalentamiento para ducha, potencia efectiva del serpentín, caudales,
+  protecciones y mantenimiento; resistencia de 230 V. Sin cambio geométrico.
 - **Prefiltrado de llenado.** Definir la fijación extraíble, las acometidas
   desmontables y el desagüe de lavado, y comprobar el caudal de llenado con
   los cartuchos instalados frente al objetivo de 15–20 L/min (R128).

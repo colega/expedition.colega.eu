@@ -389,20 +389,23 @@ export const PREFILTRADO_AGUA = {
   union: { largo: 42.0, radio: 18.0, paso: 10.0 },
   soporte: { grueso: 4.0, ala: 30.0, alto: 100.0 },
 };
-// R129 Presurización de la red sanitaria en el espacio entre el costado y
-//      el prefiltrado. La Shurflo 4009-231-A54K va sobre su base elástica y
-//      lleva un filtro de aspiración 255-223 hacia el pasillo. El Refix DD 2
-//      de 2 L va en vertical, con su toma inferior reservada para la T de la
-//      impulsión de agua fría. Las cotas generales son las de Pentair y Reflex.
+// R129 Presurización entre el costado y el prefiltrado. Shurflo Aqua King II
+//      Supreme 5.0 (4158-163-E75, 24 V), con filtro de aspiración de malla 50
+//      hacia el pasillo y dos adaptadores a espiga de 1/2". El plano Pentair
+//      acota el cuerpo, las bocas y los cuatro anclajes. Las formas del
+//      cabezal, del filtro y de los adaptadores se simplifican para el encaje.
+//      Refix DD 2 vertical, con la toma inferior para la T de impulsión fría.
 export const PRESURIZACION_AGUA = {
   eje_desde_costado: 222.0,
-  bomba: { desde_trasera: 70.0, largo: 205.0, ancho: 125.0, alto: 111.0,
-    cabezal: 92.0, radio_cabezal: 44.0, radio_motor: 35.0, eje_motor: 64.0,
-    tapa: { largo: 24.0, ancho: 46.0, alto: 38.0 },
-    bocas: { desde_frente: 47.0, alto: 85.0, radio: 10.5, paso: 7.0 },
-    base: { ancho: 105.0, alto: 29.0, largo: 22.0, primer_eje: 111.0, distancia: 73.0 },
-    filtro: { vuelo: 65.0, radio_cuerpo: 12.0, radio_vaso: 24.0, alto: 28.0,
-      pared: 2.0, radio_malla: 14.0 },
+  bomba: { desde_trasera: 70.0, largo: 254.48, alto: 121.16, radio_motor: 38.0, eje_motor: 74.5,
+    cabezal: { desde_frente: 40.0, hasta: 95.0, ancho: 94.0, base: 26.0, chaflan: 8.0 },
+    tapa: { largo: 42.0, ancho: 55.0, base: 53.0, alto: 48.0 },
+    bocas: { desde_frente: 47.12, alto: 94.49, ancho: 124.97, radio: 10.5, paso: 7.0 },
+    base: { ancho: 127.0, alto: 36.5, largo: 22.0, desde_bocas: 76.05,
+      entre_ejes: 101.6, agujero: 4.76 },
+    filtro: { largo: 75.0, eje_vaso: 48.0, tuerca: 20.0, rosca: 13.0, radio_cabezal: 24.0, alto_cabezal: 26.0,
+      radio_cuerpo: 12.0, radio_vaso: 24.0, alto: 28.0, pared: 2.0, radio_malla: 14.0 },
+    adaptador: { tuerca: 16.0, radio_tuerca: 16.0, espiga: 21.0, radio_espiga: 7.5, paso: 5.5 },
   },
   vaso: { desde_trasera: 430.0, diametro: 132.0, alto: 269.0, hueco_inferior: 50.0,
     radio_fondos: 35.0, toma: 24.0, radio_toma: 14.0, paso_toma: 10.0,

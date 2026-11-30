@@ -49,12 +49,15 @@ elevado de 50 (R3). De la trasera a la cabina:
     de 5 y 1 µm. El soporte se extrae por la tapa del asiento para desenroscar los
     vasos fuera del arcón. [Hydra Mini](https://www.atlasfiltri.com.br/sites/default/files/prodotti/resources/HydraMINI_EN.pdf) · [DP BIG](https://www.atlasfiltri.com/sites/default/files/prodotti/resources/DP_BIG_2.pdf)
   - Presurización del agua sanitaria junto al prefiltrado, del lado del
-    costado (R129). Bomba Shurflo 4009-231-A54K de 24 V sobre su base
-    elástica, con filtro de aspiración 255-223 de malla 50. Vaso de membrana
-    Refix DD 2, de 2 L y Ø132 × 269 mm, en vertical, con 50 mm bajo la toma
-    para montar la T de la impulsión fría. Desde la tapa del asiento se
-    accede al filtro de aspiración, al tapón de precarga y a los vasos del
-    prefiltrado. [Pentair](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/4009-series-fresh-water-pumps-ds-4009-231-X54%28K%29.pdf) · [Reflex](https://reflex-winkelmann.de/en/products/7381500)
+    costado (R129). Bomba **Shurflo Aqua King II Supreme 5.0 (4158-163-E75)**
+    de 24 V, con un caudal de 18,9 L/min a descarga libre y cuatro anclajes
+    Ø4,76 en un cuadrado de 101,6 mm. Lleva el filtro de aspiración de
+    malla 50 de la E75, con vaso hacia abajo, y dos adaptadores a manguera
+    de ½″. En el modelo hay 37 mm en sentido longitudinal entre el cuerpo
+    y el soporte del Refix. Bajo el vaso del filtro quedan 54 mm para
+    soltarlo y extraerlo por el asiento. El **Refix DD 2**, de 2 L y
+    Ø132 × 269 mm, queda en vertical con 50 mm bajo la toma para la T de
+    impulsión fría. [Ficha de la bomba](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/pds-4158-163-x75.pdf) · [Ficha del filtro](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/sf-255-water-strainers-ds.pdf) · [Ficha del Refix](https://reflex-winkelmann.de/en/products/7381500)
   - Aparador entre el sofá y la puerta, con reborde redondeado (R36, R100).
   - Depósito de agua de polietileno blanco bajo el aparador, el retorno y la
     esquina del sofá (R127). El hueco entre tableros mide 1177,7 × 1055,4 ×
@@ -106,19 +109,8 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
-- [ ] **Sustituir la bomba de agua sanitaria (R129).** Decisión del 30/11/2026:
-  Shurflo Aqua King II Supreme 5.0, referencia 4158-163-E75 (24 V, 18,9 L/min
-  nominales, presión de parada 3,8 bar, corriente máxima 7 A, envolvente
-  nominal 254 × 127 × 120 mm), en sustitución de la 4009-231-A54K.
-  [Ficha técnica con plano y curva de rendimiento](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/pds-4158-163-x75.pdf).
-  Elegida por la reserva de caudal y presión para el futuro tratamiento de agua.
-  Actualizar la regla R129, geometría, filtro de aspiración y conexiones según
-  la ficha de la variante seleccionada; verificar anclajes, holguras respecto
-  al Refix DD 2 y al prefiltrado, acceso de mantenimiento, protecciones y
-  precarga del vaso. Conservar ubicación en el arcón si es viable. Comprobar
-  el modelo y actualizar la referencia y documentación tras el cambio. El
-  reactor UV-C aún no está elegido: dimensionarlo para el caudal efectivo
-  máximo o limitar el caudal a su rango validado. No se ha comprado la bomba.
+- [x] **Bomba de agua sanitaria (R129).** Shurflo Aqua King II Supreme 5.0
+  (4158-163-E75) incorporada al modelo, junto al prefiltrado y al Refix.
 
 ## Pendiente
 
@@ -145,9 +137,17 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Prefiltrado de llenado.** Definir la fijación extraíble, las acometidas
   desmontables y el desagüe de lavado, y comprobar el caudal de llenado con
   los cartuchos instalados frente al objetivo de 15–20 L/min (R128).
-- **Presurización del agua sanitaria.** Definir los anclajes, las mangueras
-  y la alimentación de la bomba. Ajustar la precarga del vaso según la presión
-  de arranque de la bomba y las instrucciones del fabricante (R129).
+- **Montaje de la presurización (R129).** Definir las fijaciones al arcón y
+  dejar libre la extracción del filtro al tender las mangueras flexibles.
+  Dimensionar el cable por distancia y caída de tensión. Pentair indica
+  un fusible de 7,5 A para la E75. Su arranque es de 40 ± 2 psi (2,8 bar
+  nominales). Ajustar la precarga del Refix, de fábrica a 4 bar, con el
+  circuito despresurizado y según el arranque medido. Verificar la presión
+  estática en la entrada del Isotemp. El corte de la bomba es de 55 ± 2 psi y
+  el Isotemp admite hasta 55 psi de la bomba. Dimensionar un reductor si
+  hace falta para respetar ese límite. [Manual de Pentair](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/manuals/911-1026-aqua-king-fresh-water-pumps-iom.pdf) · [Manual del Isotemp, §4.4](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf)
+- **Reactor UV-C.** Elegirlo para el caudal máximo efectivo en su ramal o
+  limitar ese caudal al rango validado por el fabricante.
 - **Uniones y anclaje del bastidor.** No están dibujadas las escuadras de
   esquina 4040 de Aluxprofile ni las piezas de fijación al suelo, ni las
   escuadras con las que va sujeta cada batería (R124). El anclaje tiene que

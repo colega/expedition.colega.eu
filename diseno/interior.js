@@ -683,42 +683,70 @@ function prefiltradoAgua(tramo) {
 function bombaAgua(trasera, y, base, r) {
   const comp = componente('bomba_agua', COMEDOR);
   const frente = trasera + r.desde_trasera;
-  const motor = frente + r.cabezal;
-  comp.poner('bomba_shurflo_4009_motor',
+  const c = r.cabezal;
+  const motor = frente + c.hasta;
+  comp.poner('bomba_shurflo_4158_motor',
     cilindroEntre('x', [y, base + r.eje_motor], [motor, frente + r.largo], r.radio_motor));
-  const ejeCabezal = base + r.alto - r.radio_cabezal;
-  comp.poner('bomba_shurflo_4009_cabezal',
-    cilindroEntre('x', [y, ejeCabezal], [frente + r.tapa.largo, motor], r.radio_cabezal));
+  const a = c.ancho / 2, bajo = c.base, alto = r.alto, ch = c.chaflan;
+  const seccion = [[-a + ch, bajo], [a - ch, bajo], [a, bajo + ch], [a, alto - ch],
+    [a - ch, alto], [-a + ch, alto], [-a, alto - ch], [-a, bajo + ch]]
+    .map(([u, z]) => [y + u, base + z]);
+  const inicioCabezal = frente + c.desde_frente;
+  prisma(comp, 'bomba_shurflo_4158_cabezal', 'x', (inicioCabezal + motor) / 2,
+    motor - inicioCabezal, seccion);
 
   const bocasX = frente + r.bocas.desde_frente;
   const bocasZ = base + r.bocas.alto;
   bloque(comp, 'bomba_tapa_presostato', [frente, frente + r.tapa.largo],
-    [y - r.tapa.ancho / 2, y + r.tapa.ancho / 2], [bocasZ - r.tapa.alto / 2, bocasZ + r.tapa.alto / 2]);
-  const [impulsion, aspiracion] = [y - r.ancho / 2, y + r.ancho / 2];
-  const asientoBoca = r.radio_cabezal - r.bocas.radio;
-  racorAgua(comp, 'bomba_boca_impulsion', 'y', [impulsion, y - asientoBoca],
+    [y - r.tapa.ancho / 2, y + r.tapa.ancho / 2], [base + r.tapa.base, base + r.tapa.base + r.tapa.alto]);
+  const [impulsion, aspiracion] = [y - r.bocas.ancho / 2, y + r.bocas.ancho / 2];
+  racorAgua(comp, 'bomba_boca_impulsion', 'y', [impulsion, y - a],
     [bocasX, bocasZ], r.bocas.radio, r.bocas.paso);
-  racorAgua(comp, 'bomba_boca_aspiracion', 'y', [y + asientoBoca, aspiracion],
+  racorAgua(comp, 'bomba_boca_aspiracion', 'y', [y + a, aspiracion],
     [bocasX, bocasZ], r.bocas.radio, r.bocas.paso);
 
   const apoyo = r.base;
-  [apoyo.primer_eje, apoyo.primer_eje + apoyo.distancia].forEach((avance, i) => {
-    const x = frente + avance;
-    bloque(comp, `bomba_apoyo_elastico_${i + 1}`, [x - apoyo.largo / 2, x + apoyo.largo / 2],
-      [y - apoyo.ancho / 2, y + apoyo.ancho / 2], [base, base + apoyo.alto]);
+  const primerEje = bocasX + apoyo.desde_bocas;
+  const apoyoZ = [base, base + apoyo.alto];
+  [primerEje, primerEje + apoyo.entre_ejes].forEach((x, i) => {
+    let forma = cajaForma([x - apoyo.largo / 2, x + apoyo.largo / 2],
+      [y - apoyo.ancho / 2, y + apoyo.ancho / 2], apoyoZ);
+    for (const centro of [y - apoyo.entre_ejes / 2, y + apoyo.entre_ejes / 2]) {
+      const agujero = cilindroForma([x, centro], apoyoZ, apoyo.agujero / 2);
+      forma = forma.cut(agujero);
+    }
+    comp.poner(`bomba_apoyo_elastico_${i + 1}`, forma);
   });
 
-  // El vaso de malla se desenrosca desde arriba y el racor queda en la aspiración.
+  // El filtro queda en la aspiración y su vaso se desmonta hacia el suelo.
   const f = r.filtro;
-  const extremo = aspiracion + f.vuelo;
-  const centroVaso = [bocasX, (aspiracion + extremo) / 2];
-  const plano = bocasZ + f.radio_cuerpo / 2;
-  racorAgua(comp, 'bomba_filtro_aspiracion_cabezal', 'y', [aspiracion, extremo],
-    [bocasX, bocasZ], f.radio_cuerpo, r.bocas.paso);
-  const vaso = cilindroForma(centroVaso, [plano, plano + f.alto], f.radio_vaso);
-  const hueco = cilindroForma(centroVaso, [plano, plano + f.alto - f.pared], f.radio_vaso - f.pared);
+  const extremo = aspiracion + f.largo;
+  const ejeVaso = aspiracion + f.eje_vaso;
+  const centroVaso = [bocasX, ejeVaso];
+  const plano = bocasZ - f.radio_cuerpo;
+  const ejeBocas = [bocasX, bocasZ];
+  const finTuerca = aspiracion + f.tuerca;
+  const cabezal = cilindroForma(centroVaso, [plano, plano + f.alto_cabezal], f.radio_cabezal);
+  const cuello = cilindroEntre('y', ejeBocas, [finTuerca, ejeVaso], f.radio_cuerpo);
+  comp.poner('bomba_filtro_aspiracion_cabezal', cabezal.fuse(cuello));
+  const adaptador = r.adaptador;
+  racorAgua(comp, 'bomba_filtro_aspiracion_tuerca', 'y', [aspiracion, finTuerca],
+    ejeBocas, adaptador.radio_tuerca, r.bocas.paso);
+  racorAgua(comp, 'bomba_filtro_aspiracion_boca', 'y', [extremo - f.rosca, extremo],
+    ejeBocas, r.bocas.radio, r.bocas.paso);
+  const vaso = cilindroForma(centroVaso, [plano - f.alto, plano], f.radio_vaso);
+  const hueco = cilindroForma(centroVaso, [plano - f.alto + f.pared, plano], f.radio_vaso - f.pared);
   comp.poner('bomba_filtro_aspiracion_vaso', vaso.cut(hueco));
-  cilindro(comp, 'bomba_filtro_aspiracion_malla_50', centroVaso, [plano, plano + f.alto - f.pared], f.radio_malla);
+  cilindro(comp, 'bomba_filtro_aspiracion_malla_50', centroVaso, [plano - f.alto + f.pared, plano], f.radio_malla);
+
+  for (const [nombre, boca, sentido] of [['aspiracion', extremo, 1], ['impulsion', impulsion, -1]]) {
+    const union = boca + sentido * adaptador.tuerca;
+    const espiga = union + sentido * adaptador.espiga;
+    racorAgua(comp, `bomba_adaptador_${nombre}_tuerca`, 'y', ord(boca, union),
+      ejeBocas, adaptador.radio_tuerca, r.bocas.paso);
+    racorAgua(comp, `bomba_adaptador_${nombre}_espiga`, 'y', ord(union, espiga),
+      ejeBocas, adaptador.radio_espiga, adaptador.paso);
+  }
 }
 
 // R129: vaso vertical de la impulsión de agua fría, con acceso a su precarga.

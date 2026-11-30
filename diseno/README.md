@@ -104,6 +104,22 @@ elevado de 50 (R3). De la trasera a la cabina:
   antiniebla en el parachoques negro y retrovisores de tubo con gran angular,
   sin deflector en el techo.
 
+## Cambios pendientes
+
+- [ ] **Sustituir la bomba de agua sanitaria (R129).** Decisión del 30/11/2026:
+  Shurflo Aqua King II Supreme 5.0, referencia 4158-163-E75 (24 V, 18,9 L/min
+  nominales, presión de parada 3,8 bar, corriente máxima 7 A, envolvente
+  nominal 254 × 127 × 120 mm), en sustitución de la 4009-231-A54K.
+  [Ficha técnica con plano y curva de rendimiento](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/pds-4158-163-x75.pdf).
+  Elegida por la reserva de caudal y presión para el futuro tratamiento de agua.
+  Actualizar la regla R129, geometría, filtro de aspiración y conexiones según
+  la ficha de la variante seleccionada; verificar anclajes, holguras respecto
+  al Refix DD 2 y al prefiltrado, acceso de mantenimiento, protecciones y
+  precarga del vaso. Conservar ubicación en el arcón si es viable. Comprobar
+  el modelo y actualizar la referencia y documentación tras el cambio. El
+  reactor UV-C aún no está elegido: dimensionarlo para el caudal efectivo
+  máximo o limitar el caudal a su rango validado. No se ha comprado la bomba.
+
 ## Pendiente
 
 - **Aislamiento inferior y protección contra heladas.** La caja real no tiene

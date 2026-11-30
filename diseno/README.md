@@ -146,8 +146,11 @@ elevado de 50 (R3). De la trasera a la cabina:
   cruzar el falso suelo únicamente con dos tuberías continuas de distribución,
   una fría y otra caliente, sin cruces ni uniones ocultas; hacer las
   derivaciones y uniones accesibles en los muebles del comedor y de la cocina.
-  Estudiar un diámetro y sistema de racores comunes para facilitar repuestos
-  y reparaciones en viaje; multicapa de 20 mm como propuesta, aún no elegida.
+  Se admite combinar diámetros de 16 y 20 mm con un único sistema de racores
+  y herramienta con insertos intercambiables. Propuesta por validar: multicapa
+  20 mm en troncales de mayor caudal y 16 mm en derivaciones y troncal caliente
+  si el cálculo lo permite. Kit de viaje reducido: algo de tubo de ambos
+  diámetros y cuatro manguitos (dos por diámetro), sin inventario amplio.
   Comprobar altura con aislamiento y fijación; avisar antes de elevar el suelo.
 
 - **Aislamiento inferior y protección contra heladas.** La caja real no tiene

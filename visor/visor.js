@@ -471,6 +471,13 @@ $('ocultarElegido').onclick = () => {
   m.userData.casilla.checked = false;
   m.userData.casilla.onchange();
 };
+// la tecla de borrar oculta el cuerpo elegido, salvo si se escribe en un campo
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Backspace' || !elegido || e.target.closest('input, select, textarea')) return;
+  e.preventDefault();
+  $('ocultarElegido').onclick();
+  pedirDibujo();
+});
 
 // se ve si el cuerpo y todos los grupos por encima estan visibles
 const seVe = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };

@@ -56,7 +56,8 @@ En el visor:
 - Con el ratón se gira (botón izquierdo), se desplaza (derecho) y se acerca
   (rueda).
 - Un clic sobre una pieza la elige: sale su nombre, su material, su ruta en el
-  árbol y sus cotas en el marco del modelo. Desde ahí se puede ocultar.
+  árbol y sus cotas en el marco del modelo. Desde ahí, o con la tecla de
+  borrar, se puede ocultar.
 - **Medir entre aristas**: con el botón **Entre aristas** encendido (que
   enciende las aristas si estaban apagadas), la arista bajo el ratón se
   resalta; un clic elige la primera y otro la segunda. La medida es la

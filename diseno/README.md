@@ -113,6 +113,65 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
+- [ ] **Sustitución de las placas solares (R22).** Decisión del propietario
+  del 01/12/2026, pendiente de aplicar al modelo: sustituir las cuatro Trina
+  Vertex S+ TSM-455NEG9R.25 de 455 Wp por cuatro **LONGi Hi-MO X10
+  LR7-54HVH-490M**, monofaciales, de **1800 × 1134 × 30 mm** y 490 Wp
+  cada una (**1960 Wp** totales, +140 Wp). Mantener los dos strings
+  independientes de dos placas en serie (980 Wp por string) y los dos
+  Victron SmartSolar MPPT 150/35 previstos; verificar Voc en frío, Isc,
+  tensión de trabajo, secciones y protecciones con la ficha exacta antes
+  del montaje. Se descartan los paneles bifaciales y se prioriza la
+  disponibilidad minorista en España. El propietario confirma que no
+  se exige marcado R10 a las placas; no implica validación estructural
+  ni cobertura de garantía para uso en vehículos.
+  [Referencia comercial LONGi](https://energytec.es/placas-solares/1514-panel-longi-490w-black-frame-himo-x10-max-lr7-54hvh-490m.html).
+  Conservar la distribución de R22, con los lados largos en el sentido
+  de la marcha. En la cubierta de 4700 × 2500 mm, mantener los márgenes
+  delantero y trasero de 25 mm, los laterales de 101 mm y los 30 mm
+  entre placas de cada pareja. Resultan una banda central de 1050 mm,
+  149 mm longitudinales hasta el FreshJet (R23) y 174 mm hasta la
+  claraboya cerrada (R110). Las placas ocupan x = [525, 2325] y
+  [-2325, -525], y = [15, 1149] y [-1149, -15]. Revisar tolerancias,
+  apertura de la claraboya y las distancias exigidas por Dometic:
+  si la altura del montaje supera 60 mm, comprobar el mínimo de 150 mm
+  hasta el aire; los 149 mm nominales no bastan en ese caso. Actualizar
+  `PLACA` en `reglas.js`, la documentación eléctrica y el inventario
+  cuando se aplique el cambio; aún no constan compradas ni instaladas.
+
+- [ ] **Soportes de las placas solares: seis travesaños (R22).** Decisión
+  del propietario del 01/12/2026, pendiente de modelar y de validar
+  mecánicamente. Prever seis perfiles transversales de aluminio
+  **Sunfer G1 de 2350 mm** como candidato comercial, tres por pareja de
+  placas; cada perfil es común a las dos placas contiguas. Centrar los
+  perfiles en el ancho de la caja (y = -1175 a 1175) y situar sus ejes
+  a 300, 900 y 1500 mm de un extremo de cada placa: x = ±825, ±1425
+  y ±2025 mm. Así se obtienen dos vanos longitudinales de 600 mm por
+  placa y seis puntos de sujeción propuestos por módulo, con 12 grapas
+  exteriores y seis centrales compartidas en total. Las líneas exteriores
+  quedan a 300 mm de los extremos, dentro de la zona de 250–350 mm
+  indicada para el montaje de cuatro grapas; no se ha verificado que
+  LONGi autorice una tercera línea de apoyo y grapas en el centro.
+  [Perfil Sunfer G1](https://www.obramat.es/productos/perfil-g1-sunfer-2350mm-25043482.html).
+  Validar con LONGi la configuración de seis grapas, la compatibilidad
+  del perfil y de las grapas con marco de 30 mm, longitud mínima de
+  50 mm y solape de 10–12 mm según el manual aplicable; no dar por
+  válidas las grapas Sunfer sin comprobar su ala. Confirmar que los
+  perfiles no interfieren con cajas de conexiones ni cables, que los
+  apoyos son coplanares, que se permite la dilatación y que se mantiene
+  ventilación y acceso para desmontaje. Dimensionar los perfiles, sus
+  apoyos intermedios si proceden, anclajes y fijaciones a la estructura
+  resistente real de la cubierta sándwich para cargas de viento,
+  vibración, fatiga y torsión todoterreno; no confiar sólo en la piel
+  exterior ni en un adhesivo sin justificación. No se presupone que el
+  G1 pueda salvar 2350 mm sin apoyos. Definir altura final y comprobar
+  holguras de R23/R110; no fijar una cota Z definitiva sin resolverlo.
+  Incorporar los seis travesaños al componente `Caja/techo` en
+  `modelo/exterior.js` mediante reglas de diseño, sin modificar otros
+  equipos. Al aplicar la geometría, ejecutar `npm run construir`,
+  revisar comprobaciones y visor, y actualizar la referencia sólo
+  tras verificar los cambios previstos.
+
 - [x] **Redistribución del arcón de agua (R126, R128, R129).** Slim 20 y
   prefiltrado en paralelo hacia la trasera. Supreme vertical y Refix con
   su T en el extremo de cabina.

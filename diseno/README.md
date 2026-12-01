@@ -114,6 +114,31 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
+- [ ] **Tratamiento de agua de cocina bajo el fregadero.** Decisión del
+  01/12/2026: WM aquatec **UV-8 steel KLW (UV-8-STEEL-KLW)**, conjunto
+  de reactor UV-C LED y prefiltro de carbón activo, sin Hygiene-Trio.
+  Sustituye la elección anterior del UV-100 OP/MB40 para toda la vivienda.
+  Instalar solo en la cocina, bajo el fregadero, lo más cerca posible
+  del punto de consumo. No reservar espacio para el reactor en el arcón.
+  [Producto](https://wm-aquatec.de/en/product/uv-8-series-complete-solution-for-water-hygiene) · [Ficha del reactor steel](https://wm-aquatec.de/wp-content/uploads/2025/07/160625_Technisches_Datenblatt_UV-8_steel_11JS.pdf).
+  Precio de referencia: 599,00 € IVA incluido, 01/12/2026; compra pendiente.
+  Propuesta de conexión: derivación fría de cocina → llave de corte →
+  carbón activo → UV-C → salida de consumo; minimizar el tramo posterior.
+  El reactor admite agua de 0–40 °C: no conectarlo al ACS sin validar
+  temperatura y configuración. Definir grifería (salida de agua tratada
+  separada o grifo de varias vías) y comprobar caudal y presión admisibles
+  del conjunto. El reactor steel declara 11–30 V CC, 5 W máximos, 6,9 bar
+  máximos, 8 L/min máximos, 40 mJ/cm² a 2 L/min (16 a 5 y 10 a 8 L/min,
+  ensayos con UVT >98 % y turbidez <1 NTU). Sensor de caudal incorporado.
+  Sus cotas individuales son 192 × 142 × 105 mm (alto × ancho × fondo);
+  confirmar plano del conjunto KLW con cartucho, soporte, racores y
+  espacio para extracción. Prever acceso al cartucho, señalización,
+  alimentación protegida, llaves de aislamiento y protección ante fallo
+  o caudal excesivo. El baño, ducha y boiler ya no pasan por UV-C;
+  mantener higiene del depósito y red y tratar fuentes no potables antes
+  del llenado. Pendiente aplicar al CAD; no modificar la distribución
+  ya modelada del arcón por esta decisión.
+
 - [x] **Placas solares LONGi y sus seis travesaños (R22).** Cuatro LONGi
   Hi-MO X10 de 490 W sobre seis travesaños Sunfer G1 de 2350, con una sección
   provisional de 40 x 40. Pendiente de validar con LONGi y Dometic (ver
@@ -142,7 +167,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   compatibles, tubo de repuesto fijado a la pared del armario bajo asiento,
   manguitos flexibles y herramientas básicas; no hace falta prensadora de viaje.
   Llaves de aislamiento accesibles en salida de depósito, presurización, UV,
-  entrada/salida de Isotemp y derivaciones fría/caliente de cada grifo; prever
+  entrada/salida de Isotemp y derivaciones fría/caliente de cada grifo; el UV-C
+  queda únicamente en la derivación de cocina bajo fregadero; prever
   cortes de troncales entre muebles, vaciados y etiquetado. Mantener el grupo
   de seguridad comunicado con el boiler aun aislado, sin válvulas interpuestas;
   apagar calor y despresurizar antes de intervenir. Refix en derivación.
@@ -176,7 +202,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   la edición anterior da 445 mm. Dimensionar los anclajes para el depósito
   lleno, el intercambiador externo del motor y el circuito hidrónico de la
   célula, incluida la prioridad de ACS. Aislar térmicamente ACS e hidrónica
-  respecto al agua fría y al UV-C. Mantener el vaciado de seguridad con
+  respecto al agua fría. Mantener el vaciado de seguridad con
   descarga libre y comunicado con el boiler cuando se aísle el ACS.
 - **Prefiltrado de llenado (R128).** Detallar la fijación extraíble al
   costado, el respaldo desmontable, las acometidas desmontables y el desagüe

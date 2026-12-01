@@ -70,12 +70,13 @@ export function huecos(modelo) {
     // la pared. R103: la puerta de la ducha tampoco, que se mueve y se separa
     // de la pared a proposito, ni el toallero, que cuelga del tabique (R106),
     // ni la plataforma del inodoro, que tiene el armario entre ella y la pared,
-    // ni los equipos de agua, que van dentro del mobiliario (R126 a R129).
+    // ni los equipos de agua, que van dentro del mobiliario (R126 a R129, R131).
     if (VEHICULO.has(comp.nombre) || vaEnElMuro(comp.nombre)
         || comp.nombre.startsWith('ducha_') || comp.nombre === 'toallero'
         || comp.nombre === 'plataforma_wc'
         || ['calefactor_agua', 'deposito_agua', 'prefiltrado_agua', 'bomba_agua', 'vaso_expansion_agua'].includes(comp.nombre)
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
+        || comp.nombre === 'tratamiento_agua_cocina'
         // R119 a R123: lo electrico va dentro del garaje, contra sus tableros
         || ['mampara', 'electrico', 'cableado'].includes(comp.nombre)) continue;
     const cajas = comp.cuerpos.map((c) => envolvente(c.forma));

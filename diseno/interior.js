@@ -505,6 +505,23 @@ function vitroceramica(comp, compEncimera, xBorde, yPared, hacia, cota, tablero)
   }
 }
 
+// R131: filtro de carbon y reactor UV-C de pie contra la trasera del modulo
+// del fregadero, el reactor del lado del baño.
+function tratamientoAguaCocina(m) {
+  const comp = componente('tratamiento_agua_cocina', COCINA);
+  const r = R.TRATAMIENTO_AGUA_COCINA;
+  const { reactor, filtro } = r;
+  const pared = m.y[1] - ESPESOR;
+  const base = m.z[0] + ESPESOR + r.sobre_suelo;
+  const finReactor = m.x[1] - ESPESOR - r.margen_costado;
+  const inicioReactor = finReactor - reactor.ancho;
+  bloque(comp, 'uv8_reactor_steel', [inicioReactor, finReactor], [pared - reactor.fondo, pared],
+    [base, base + reactor.alto]);
+  const radio = filtro.diametro / 2;
+  cilindro(comp, 'uv8_filtro_carbon', [inicioReactor - r.separacion - radio, pared - radio],
+    [base, base + filtro.alto], radio);
+}
+
 // Encimera de la trasera al baño, con el frigorífico entre la vitro y el fregadero.
 //
 // R79, R95 y R84: la carcasa va del suelo al tablero, con el fondo de la
@@ -537,6 +554,7 @@ function cocina() {
   const basePuertaVitro = unidadFrigorifico(comp, mVitro);
   frentesDeEncimera(comp, 'vitro', mVitro, basePuertaVitro);
   frentesDeEncimera(comp, 'fregadero', mFregadero, SUELO + ESPESOR);
+  tratamientoAguaCocina(mFregadero);
   resumen.encimera = comp.cuerpos.length;
 
   // R86: los altos, de la trasera al baño, de tablero de 20 por el horno

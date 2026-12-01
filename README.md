@@ -228,7 +228,8 @@ Caja
                      (R119 a R125)
     Cocina           encimera, altos_cocina, fregadero, vitroceramica,
                      frigorifico, cajon_frigorifico, unidad_frigorifico,
-                     rejillas_frigorifico, ventana_cocina
+                     rejillas_frigorifico, tratamiento_agua_cocina,
+                     ventana_cocina
     Comedor          sofa (3 módulos), calefactor_agua, prefiltrado_agua,
                      bomba_agua, vaso_expansion_agua, mesa, aparador,
                      deposito_agua, altos_comedor, ventana_comedor
@@ -294,7 +295,7 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 711 cuerpos, 487 en el interior.
+Al día, el modelo da 0 fuera de sitio: 713 cuerpos, 489 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

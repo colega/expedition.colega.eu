@@ -26,6 +26,9 @@ elevado de 50 (R3). De la trasera a la cabina:
     útiles. La unidad refrigerante remota queda bajo la vitro, con registro
     desde el pasillo y dos pasos de 170 × 170 mm al exterior por el costado
     izquierdo. [Ficha de Vitrifrigo](https://www.vitrifrigo.com/es_es/frigorifico-congelador-c130l-chr-hp-gris)
+  - Bajo el fregadero, el tratamiento del agua de la cocina: un WM aquatec
+    UV-8 steel KLW, con filtro de carbón y reactor UV-C de pie contra la
+    trasera del módulo (R131).
   - Altos de 422 por el horno, desde 1678 (R86).
   - Baño de 1417 x 750 por dentro (R32). La ducha es una puerta giratoria de
     50, a 150 de la pared y entre dos columnas de baldas: cerrada lleva el
@@ -114,30 +117,10 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
-- [ ] **Tratamiento de agua de cocina bajo el fregadero.** Decisión del
-  01/12/2026: WM aquatec **UV-8 steel KLW (UV-8-STEEL-KLW)**, conjunto
-  de reactor UV-C LED y prefiltro de carbón activo, sin Hygiene-Trio.
-  Sustituye la elección anterior del UV-100 OP/MB40 para toda la vivienda.
-  Instalar solo en la cocina, bajo el fregadero, lo más cerca posible
-  del punto de consumo. No reservar espacio para el reactor en el arcón.
-  [Producto](https://wm-aquatec.de/en/product/uv-8-series-complete-solution-for-water-hygiene) · [Ficha del reactor steel](https://wm-aquatec.de/wp-content/uploads/2025/07/160625_Technisches_Datenblatt_UV-8_steel_11JS.pdf).
-  Precio de referencia: 599,00 € IVA incluido, 01/12/2026; compra pendiente.
-  Propuesta de conexión: derivación fría de cocina → llave de corte →
-  carbón activo → UV-C → salida de consumo; minimizar el tramo posterior.
-  El reactor admite agua de 0–40 °C: no conectarlo al ACS sin validar
-  temperatura y configuración. Definir grifería (salida de agua tratada
-  separada o grifo de varias vías) y comprobar caudal y presión admisibles
-  del conjunto. El reactor steel declara 11–30 V CC, 5 W máximos, 6,9 bar
-  máximos, 8 L/min máximos, 40 mJ/cm² a 2 L/min (16 a 5 y 10 a 8 L/min,
-  ensayos con UVT >98 % y turbidez <1 NTU). Sensor de caudal incorporado.
-  Sus cotas individuales son 192 × 142 × 105 mm (alto × ancho × fondo);
-  confirmar plano del conjunto KLW con cartucho, soporte, racores y
-  espacio para extracción. Prever acceso al cartucho, señalización,
-  alimentación protegida, llaves de aislamiento y protección ante fallo
-  o caudal excesivo. El baño, ducha y boiler ya no pasan por UV-C;
-  mantener higiene del depósito y red y tratar fuentes no potables antes
-  del llenado. Pendiente aplicar al CAD; no modificar la distribución
-  ya modelada del arcón por esta decisión.
+- [x] **Tratamiento de agua de cocina bajo el fregadero (R131).** WM
+  aquatec UV-8 steel KLW de pie contra la trasera del módulo, el reactor
+  junto al costado del baño y el filtro de carbón a su lado. El filtro es
+  provisional (ver «Pendiente»).
 
 - [x] **Placas solares LONGi y sus seis travesaños (R22).** Cuatro LONGi
   Hi-MO X10 de 490 W sobre seis travesaños Sunfer G1 de 2350, con una sección
@@ -220,6 +203,24 @@ elevado de 50 (R3). De la trasera a la cabina:
   Dimensionar un reductor si hace falta para respetar ese límite.
   [Manual de Pentair](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/manuals/911-1026-aqua-king-fresh-water-pumps-iom.pdf)
   · [Manual del Isotemp, §4.4](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf)
+- **Tratamiento de agua de cocina (R131).** Decisión del 01/12/2026: WM
+  aquatec UV-8 steel KLW, reactor UV-C LED con prefiltro de carbón activo,
+  sin Hygiene-Trio, solo en la derivación fría de la cocina: llave de corte,
+  carbón, UV-C y salida de consumo, con el tramo posterior lo más corto
+  posible. Sustituye al UV-100 para toda la vivienda; baño, ducha y boiler
+  no pasan por UV-C, así que hay que mantener la higiene del depósito y de
+  la red y tratar las fuentes no potables antes del llenado.
+  [Producto](https://wm-aquatec.de/en/product/uv-8-series-complete-solution-for-water-hygiene) · [Ficha del reactor steel](https://wm-aquatec.de/wp-content/uploads/2025/07/160625_Technisches_Datenblatt_UV-8_steel_11JS.pdf).
+  Precio de referencia: 599,00 € IVA incluido, 01/12/2026; compra pendiente.
+  El reactor declara 11–30 V CC, 5 W máximos, 6,9 bar, 8 L/min máximos,
+  40 mJ/cm² a 2 L/min (16 a 5 y 10 a 8 L/min, con UVT >98 % y turbidez
+  <1 NTU), agua de 0–40 °C y sensor de caudal: no conectarlo al ACS. El
+  filtro de carbón está dibujado con 64 × 280 provisionales: confirmar el
+  plano del conjunto KLW con cartucho, soporte, racores y espacio para
+  extraerlo. Faltan las mangueras, el soporte, la grifería (salida tratada
+  separada o grifo de varias vías), la alimentación protegida, las llaves
+  de aislamiento, la señalización y la protección ante fallo o caudal
+  excesivo.
 - **Montaje de las placas solares (R22).** La sección del Sunfer G1 es
   provisional, sin ficha. Con 40 de perfil el montaje queda a 70 del techo, y
   Dometic pide entonces 150 hasta el FreshJet (R23): hay 99, y 124 hasta la

@@ -138,6 +138,8 @@
 {"ruta":"Caja/Interior/Cocina/rejillas_frigorifico","nombre":"rejilla_frigo_salida_lama_5","caja":[-1942.5,-1772.5,1250,1253,387.8,390.8],"litros":0.002,"area":0.0021,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Cocina/rejillas_frigorifico","nombre":"rejilla_frigo_salida_lama_6","caja":[-1942.5,-1772.5,1250,1253,409,412],"litros":0.002,"area":0.0021,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Cocina/rejillas_frigorifico","nombre":"rejilla_frigo_salida_lama_7","caja":[-1942.5,-1772.5,1250,1253,430.3,433.3],"litros":0.002,"area":0.0021,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Cocina/tratamiento_agua_cocina","nombre":"uv8_reactor_steel","caja":[-800,-658,1062,1167,318,510],"litros":2.863,"area":0.1247,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Cocina/tratamiento_agua_cocina","nombre":"uv8_filtro_carbon","caja":[-904,-840,1103,1167,318,598],"litros":0.901,"area":0.0627,"material":"Polietileno blanco","caras":3}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_trasera","caja":[-2285,-600,1165,1185,1678,2100],"litros":14.221,"area":1.5064,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_costado1","caja":[-2285,-2265,712.6,1165,1678,2100],"litros":3.818,"area":0.4168,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_costado2","caja":[-620,-600,712.6,1165,1678,2100],"litros":3.818,"area":0.4168,"material":"Blanco lacado","caras":6}

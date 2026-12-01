@@ -44,6 +44,7 @@ const MATERIALES = {
   sofa: 'Blanco lacado',
   calefactor_agua: 'Inox',
   prefiltrado_agua: 'Negro mate',
+  tratamiento_agua_cocina: 'Inox',              // R131
   bomba_agua: 'Negro mate',
   vaso_expansion_agua: 'Verde lacado',
   deposito_agua: 'Polietileno blanco',
@@ -67,6 +68,7 @@ const MATERIALES = {
 
 // El de un cuerpo con nombre propio, que manda sobre todo lo demas.
 const CUERPO_MATERIAL = {
+  uv8_filtro_carbon: 'Polietileno blanco',
   vitrifrigo_puerta: 'Gris lacado',
   // R101: la tapa del escalon es donde se pisa, asi que va en la madera del
   // suelo y no en el lacado del resto del mueble

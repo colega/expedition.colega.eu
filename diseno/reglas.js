@@ -337,6 +337,17 @@ export const FRIGORIFICO = { modelo: 'Vitrifrigo C130L CHR HP', volumen_l: 130,
     alto_compartimento: 400.0 },
   rejilla: { paso: 170.0, borde: 12.0, camisa: 3.0, grueso: 3.0, separacion_x: 130.0,
     centros_z: [100.0, 300.0], lamas: 7 } };
+// R131 Tratamiento del agua de la cocina bajo el fregadero: WM aquatec UV-8
+//      steel KLW, un filtro de carbon activo seguido de un reactor UV-C LED,
+//      solo en la derivacion fria de la cocina. Los dos van de pie contra la
+//      trasera del modulo, el reactor junto al costado del baño y el filtro a
+//      su lado, por debajo de la cuba. El reactor mide 192 x 142 x 105 (alto x
+//      ancho x fondo) segun su ficha. El filtro, de 64 x 280, es provisional
+//      hasta tener el plano del conjunto KLW.
+export const TRATAMIENTO_AGUA_COCINA = { modelo: 'WM aquatec UV-8 steel KLW',
+  reactor: { alto: 192.0, ancho: 142.0, fondo: 105.0 },
+  filtro: { diametro: 64.0, alto: 280.0 },
+  sobre_suelo: 250.0, margen_costado: 40.0, separacion: 40.0 };
 // Los altos de la cocina corren de la trasera al baño con 472.4 de fondo.
 export const ALTO_COCINA_FONDO = 472.4;
 

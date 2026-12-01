@@ -18,7 +18,7 @@ Este documento recoge decisiones y candidatos para el sistema eléctrico de la c
 
 | Función | Modelo | Unidades | Estado |
 | --- | --- | ---: | --- |
-| Solar | Trina Vertex S+ **TSM-455NEG9R.25**, 455 Wp | 4 | Previsto; **1.820 Wp** total |
+| Solar | LONGi Hi-MO X10 **LR7-54HVH-490M**, 490 Wp | 4 | Previsto; **1.960 Wp** total |
 | Batería de servicio | Victron **Lithium NG 25,6 V / 300 Ah** | 2 | Previsto; en paralelo, **600 Ah / 15,36 kWh nominales** |
 | Inversor/cargador | Victron **MultiPlus-II 24/5000/120-50** | 1 | Modelo preferido; 5.000 VA nominales, no 5.000 W continuos |
 | BMS | Victron **Lynx Smart BMS NG 500 A** | 1 | Propuesto |
@@ -37,7 +37,7 @@ Este documento recoge decisiones y candidatos para el sistema eléctrico de la c
 
 ```mermaid
 flowchart TD
-    PV["4 × Trina 455 Wp<br/>2 strings de 2 paneles en serie"] --> MPPT["2 × MPPT 150/35"]
+    PV["4 × LONGi 490 Wp<br/>2 strings de 2 paneles en serie"] --> MPPT["2 × MPPT 150/35"]
     ALT["Alternador 24 V / baterías de arranque"] --> ORION["1–2 × Orion XS 1400"]
     BAT["2 × Lithium NG 25,6 V / 300 Ah"] --> CLASS["Lynx Class-T Power In<br/>fusible por batería"]
     CLASS --> BMS["Lynx Smart BMS NG 500 A"]
@@ -54,7 +54,7 @@ El diagrama es **funcional**. Faltan conexiones de comunicación, seccionadores,
 
 ### Campo fotovoltaico
 
-Dos strings independientes de **2 paneles en serie**, cada uno de **910 Wp**, con un **SmartSolar MPPT 150/35** dedicado. Esta opción aporta redundancia y separa el comportamiento de las sombras sobre diferentes zonas del techo. Antes de cerrar el diseño, verificar **Voc máxima en frío**, corriente, tensión de trabajo, sombras y compatibilidad real según fichas técnicas.
+Dos strings independientes de **2 paneles en serie**, cada uno de **980 Wp**, con un **SmartSolar MPPT 150/35** dedicado. Esta opción aporta redundancia y separa el comportamiento de las sombras sobre diferentes zonas del techo. Antes de cerrar el diseño, verificar **Voc máxima en frío**, corriente, tensión de trabajo, sombras y compatibilidad real según fichas técnicas.
 
 ### Inversor y consumo
 
@@ -84,5 +84,6 @@ La carga desde el alternador del Atego se haría mediante uno o dos **Orion XS 1
 - **11 de noviembre de 2026:** se plantea la instalación con cuatro paneles Trina de 455 Wp, dos Victron Lithium NG 25,6 V / 300 Ah, FreshJet FJZ7 2600 y climatización/calefacción diésel, priorizando Victron.
 - **11 de noviembre de 2026:** preferencia por el **MultiPlus-II 24/5000** en lugar del Quattro 24/8000 debido al consumo en vacío; inducción de dos fuegos con limitador de potencia conjunta.
 - **27 de noviembre de 2026:** primeras especificaciones de la instalación recogidas en el repositorio.
+- **1 de diciembre de 2026:** las cuatro Trina de 455 Wp se cambian por cuatro LONGi Hi-MO X10 de 490 Wp, monofaciales, sobre seis travesaños Sunfer G1.
 
 Fuentes de contexto: decisiones expuestas en la conversación de diseño eléctrico del proyecto y [memoria de decisiones del camión](https://app.notion.com/p/415d8fb877fc81108e9df0fc4e07130f).

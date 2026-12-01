@@ -8,10 +8,16 @@
 {"ruta":"Caja/paredes/pared_frontal","nombre":"aisl_frontal","caja":[2285,2300,-1185,1185,0,2100],"litros":74.655,"area":10.0881,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/techo","nombre":"panel_techo","caja":[-2350,2350,-1250,1250,2115,2165],"litros":556.528,"area":23.1206,"material":"Verde militar","caras":26}
 {"ruta":"Caja/techo","nombre":"aisl_techo","caja":[-2285,2285,-1185,1185,2100,2115],"litros":154.814,"area":20.91,"material":"Blanco lacado","caras":14}
-{"ruta":"Caja/techo","nombre":"placa_solar_delante_izq","caja":[563,2325,15,1149,2165,2195],"litros":59.943,"area":4.17,"material":"Fotovoltaico","caras":6}
-{"ruta":"Caja/techo","nombre":"placa_solar_delante_der","caja":[563,2325,-1149,-15,2165,2195],"litros":59.943,"area":4.17,"material":"Fotovoltaico","caras":6}
-{"ruta":"Caja/techo","nombre":"placa_solar_detras_izq","caja":[-2325,-563,15,1149,2165,2195],"litros":59.943,"area":4.17,"material":"Fotovoltaico","caras":6}
-{"ruta":"Caja/techo","nombre":"placa_solar_detras_der","caja":[-2325,-563,-1149,-15,2165,2195],"litros":59.943,"area":4.17,"material":"Fotovoltaico","caras":6}
+{"ruta":"Caja/techo","nombre":"placa_solar_delante_izq","caja":[475,2275,15,1149,2205,2235],"litros":61.236,"area":4.2584,"material":"Fotovoltaico","caras":6}
+{"ruta":"Caja/techo","nombre":"placa_solar_delante_der","caja":[475,2275,-1149,-15,2205,2235],"litros":61.236,"area":4.2584,"material":"Fotovoltaico","caras":6}
+{"ruta":"Caja/techo","nombre":"travesano_solar_delante_1","caja":[755,795,-1175,1175,2165,2205],"litros":3.76,"area":0.3792,"material":"Aluminio","caras":6}
+{"ruta":"Caja/techo","nombre":"travesano_solar_delante_2","caja":[1355,1395,-1175,1175,2165,2205],"litros":3.76,"area":0.3792,"material":"Aluminio","caras":6}
+{"ruta":"Caja/techo","nombre":"travesano_solar_delante_3","caja":[1955,1995,-1175,1175,2165,2205],"litros":3.76,"area":0.3792,"material":"Aluminio","caras":6}
+{"ruta":"Caja/techo","nombre":"placa_solar_detras_izq","caja":[-2275,-475,15,1149,2205,2235],"litros":61.236,"area":4.2584,"material":"Fotovoltaico","caras":6}
+{"ruta":"Caja/techo","nombre":"placa_solar_detras_der","caja":[-2275,-475,-1149,-15,2205,2235],"litros":61.236,"area":4.2584,"material":"Fotovoltaico","caras":6}
+{"ruta":"Caja/techo","nombre":"travesano_solar_detras_1","caja":[-1995,-1955,-1175,1175,2165,2205],"litros":3.76,"area":0.3792,"material":"Aluminio","caras":6}
+{"ruta":"Caja/techo","nombre":"travesano_solar_detras_2","caja":[-1395,-1355,-1175,1175,2165,2205],"litros":3.76,"area":0.3792,"material":"Aluminio","caras":6}
+{"ruta":"Caja/techo","nombre":"travesano_solar_detras_3","caja":[-795,-755,-1175,1175,2165,2205],"litros":3.76,"area":0.3792,"material":"Aluminio","caras":6}
 {"ruta":"Caja/techo","nombre":"aire_base","caja":[-376,376,-351,351,2165,2210],"litros":23.756,"area":1.1867,"material":"Blanco mate","caras":6}
 {"ruta":"Caja/techo","nombre":"aire_carcasa","caja":[-346,346,-316,316,2210,2390],"litros":78.722,"area":1.3513,"material":"Blanco mate","caras":6}
 {"ruta":"Caja/techo","nombre":"aire_rejilla","caja":[-316,-286,-261,261,2235,2355],"litros":1.879,"area":0.1638,"material":"Blanco mate","caras":6}

@@ -100,8 +100,9 @@ elevado de 50 (R3). De la trasera a la cabina:
   1672 en el de la puerta (R90, R93, R96). Por fuera, los marcos de las
   ventanas y de la puerta van pintados del color de la caja, con una junta de
   silicona negra de 5 alrededor (R114).
-- **Techo**: cuatro placas solares y el aire acondicionado (R22, R23). A un
-  lado del aire, la claraboya del baño (R110).
+- **Techo**: cuatro placas solares LONGi de 490 W, 1960 Wp, sobre seis
+  travesaños de aluminio, y el aire acondicionado (R22, R23). A un lado del
+  aire, la claraboya del baño (R110).
 - **El camión**: un Mercedes Atego de cabina L, 4x2, medido de sus fotos. El
   suelo de la caja queda a 1360 del suelo firme, el eje delantero 970 por
   delante de la caja y el trasero bajo la esquina del sofá, con 4010 de batalla
@@ -113,91 +114,14 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Cambios pendientes
 
-- [ ] **Sustitución de las placas solares (R22).** Decisión del propietario
-  del 01/12/2026, pendiente de aplicar al modelo: sustituir las cuatro Trina
-  Vertex S+ TSM-455NEG9R.25 de 455 Wp por cuatro **LONGi Hi-MO X10
-  LR7-54HVH-490M**, monofaciales, de **1800 × 1134 × 30 mm** y 490 Wp
-  cada una (**1960 Wp** totales, +140 Wp). Mantener los dos strings
-  independientes de dos placas en serie (980 Wp por string) y los dos
-  Victron SmartSolar MPPT 150/35 previstos; verificar Voc en frío, Isc,
-  tensión de trabajo, secciones y protecciones con la ficha exacta antes
-  del montaje. Se descartan los paneles bifaciales y se prioriza la
-  disponibilidad minorista en España. El propietario confirma que no
-  se exige marcado R10 a las placas; no implica validación estructural
-  ni cobertura de garantía para uso en vehículos.
-  [Referencia comercial LONGi](https://energytec.es/placas-solares/1514-panel-longi-490w-black-frame-himo-x10-max-lr7-54hvh-490m.html).
-  Conservar la distribución de R22, con los lados largos en el sentido
-  de la marcha. En la cubierta de 4700 × 2500 mm, mantener los márgenes
-  delantero y trasero de 25 mm, los laterales de 101 mm y los 30 mm
-  entre placas de cada pareja. Resultan una banda central de 1050 mm,
-  149 mm longitudinales hasta el FreshJet (R23) y 174 mm hasta la
-  claraboya cerrada (R110). Las placas ocupan x = [525, 2325] y
-  [-2325, -525], y = [15, 1149] y [-1149, -15]. Revisar tolerancias,
-  apertura de la claraboya y las distancias exigidas por Dometic:
-  si la altura del montaje supera 60 mm, comprobar el mínimo de 150 mm
-  hasta el aire; los 149 mm nominales no bastan en ese caso. Actualizar
-  `PLACA` en `reglas.js`, la documentación eléctrica y el inventario
-  cuando se aplique el cambio; aún no constan compradas ni instaladas.
-
-- [ ] **Soportes de las placas solares: seis travesaños (R22).** Decisión
-  del propietario del 01/12/2026, pendiente de modelar y de validar
-  mecánicamente. Prever seis perfiles transversales de aluminio
-  **Sunfer G1 de 2350 mm** como candidato comercial, tres por pareja de
-  placas; cada perfil es común a las dos placas contiguas. Centrar los
-  perfiles en el ancho de la caja (y = -1175 a 1175) y situar sus ejes
-  a 300, 900 y 1500 mm de un extremo de cada placa: x = ±825, ±1425
-  y ±2025 mm. Así se obtienen dos vanos longitudinales de 600 mm por
-  placa y seis puntos de sujeción propuestos por módulo, con 12 grapas
-  exteriores y seis centrales compartidas en total. Las líneas exteriores
-  quedan a 300 mm de los extremos, dentro de la zona de 250–350 mm
-  indicada para el montaje de cuatro grapas; no se ha verificado que
-  LONGi autorice una tercera línea de apoyo y grapas en el centro.
-  [Perfil Sunfer G1](https://www.obramat.es/productos/perfil-g1-sunfer-2350mm-25043482.html).
-  Validar con LONGi la configuración de seis grapas, la compatibilidad
-  del perfil y de las grapas con marco de 30 mm, longitud mínima de
-  50 mm y solape de 10–12 mm según el manual aplicable; no dar por
-  válidas las grapas Sunfer sin comprobar su ala. Confirmar que los
-  perfiles no interfieren con cajas de conexiones ni cables, que los
-  apoyos son coplanares, que se permite la dilatación y que se mantiene
-  ventilación y acceso para desmontaje. Dimensionar los perfiles, sus
-  apoyos intermedios si proceden, anclajes y fijaciones a la estructura
-  resistente real de la cubierta sándwich para cargas de viento,
-  vibración, fatiga y torsión todoterreno; no confiar sólo en la piel
-  exterior ni en un adhesivo sin justificación. No se presupone que el
-  G1 pueda salvar 2350 mm sin apoyos. Definir altura final y comprobar
-  holguras de R23/R110; no fijar una cota Z definitiva sin resolverlo.
-  Incorporar los seis travesaños al componente `Caja/techo` en
-  `modelo/exterior.js` mediante reglas de diseño, sin modificar otros
-  equipos. Al aplicar la geometría, ejecutar `npm run construir`,
-  revisar comprobaciones y visor, y actualizar la referencia sólo
-  tras verificar los cambios previstos.
+- [x] **Placas solares LONGi y sus seis travesaños (R22).** Cuatro LONGi
+  Hi-MO X10 de 490 W sobre seis travesaños Sunfer G1 de 2350, con una sección
+  provisional de 40 x 40. Pendiente de validar con LONGi y Dometic (ver
+  «Pendiente»).
 
 - [x] **Redistribución del arcón de agua (R126, R128, R129).** Slim 20 y
   prefiltrado en paralelo hacia la trasera. Supreme vertical y Refix con
   su T en el extremo de cabina.
-
-- [ ] **Reactor UV-C de agua sanitaria.** Elegido el WM aquatec UV-100 OP/MB40
-  el 30/11/2026, con prefiltro y sensor de caudal integrados, LED UV-C a
-  24 V CC, 50 W y rango declarado 3–40 L/min. El usuario acepta el límite
-  inferior de 3 L/min: diseñar el uso y control para no dispensar agua sin
-  tratamiento fuera del rango validado; confirmar comportamiento de arranque
-  y caudales bajos con el fabricante. [Ficha OP/MB40](https://uv-c.tech/de/uv-100-op-mb40/).
-  Incorporarlo después de la Supreme y el Refix, con el filtrado fino previo
-  que exija el reactor, y antes de la bifurcación a los colectores de agua fría
-  y al Isotemp. Toda el agua sanitaria debe pasar por el reactor en servicio
-  normal. No instalarlo en la salida caliente del boiler. Buscar ubicación
-  accesible para mantenimiento, preferentemente cerca de la presurización.
-  Confirmar plano dimensional, cartucho (5 µm propuesto), racores,
-  caudal/dosis validados, pérdida de carga, rango de tensión (prever DC-DC
-  estabilizado si procede), monitorización y alarmas. Presupuesto y compra
-  pendientes.
-
-  El inventario deja un hueco bruto de **501,3 × 255,4 × 404 mm** junto al
-  costado exterior, entre el Atlas y el soporte del Refix, fuera de la zona
-  de servicio del Slim. El encaje del conjunto UV-C con racores y la
-  trayectoria del cartucho dependen del plano acotado del OP/MB40.
-  Reservar acceso desde el asiento para colectores y llaves, y un punto
-  bajo para el sensor de fugas y el corte de bomba.
 
 - [x] **Bomba de agua sanitaria (R129).** Shurflo Aqua King II Supreme 5.0
   (4158-163-E75) incorporada al modelo, junto al prefiltrado y al Refix.
@@ -270,9 +194,17 @@ elevado de 50 (R3). De la trasera a la cabina:
   Dimensionar un reductor si hace falta para respetar ese límite.
   [Manual de Pentair](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/manuals/911-1026-aqua-king-fresh-water-pumps-iom.pdf)
   · [Manual del Isotemp, §4.4](https://www.epixmarine.ro/upload/product_docs/Manual-utilizare-boiler-Isotemp-Indel-Webasto-Marine.pdf)
-- **Validación del tratamiento UV-C.** Confirmar funcionamiento del UV-100 OP/MB40, caudal
-  efectivo y dosis validada, calidad del agua de entrada, protección ante
-  fallo y necesidad de limitar el caudal. Ver «Cambios pendientes».
+- **Montaje de las placas solares (R22).** La sección del Sunfer G1 es
+  provisional, sin ficha. Con 40 de perfil el montaje queda a 70 del techo, y
+  Dometic pide entonces 150 hasta el FreshJet (R23): hay 99, y 124 hasta la
+  claraboya (R110). Validar con LONGi las tres líneas de grapas (el manual da
+  dos, a 250-350 de los extremos), las grapas para el marco de 30 y la luz
+  libre del G1 en 2350. Dimensionar los apoyos, los anclajes a la estructura
+  real de la cubierta sándwich y la dilatación. Comprobar que los perfiles no
+  pisan las cajas de conexiones ni los cables, y verificar Voc en frío, Isc,
+  secciones y protecciones con la ficha exacta.
+  [Panel LONGi](https://energytec.es/placas-solares/1514-panel-longi-490w-black-frame-himo-x10-max-lr7-54hvh-490m.html)
+  · [Perfil Sunfer G1](https://www.obramat.es/productos/perfil-g1-sunfer-2350mm-25043482.html)
 - **Uniones y anclaje del bastidor.** No están dibujadas las escuadras de
   esquina 4040 de Aluxprofile ni las piezas de fijación al suelo, ni las
   escuadras con las que va sujeta cada batería (R124). El anclaje tiene que

@@ -136,7 +136,7 @@ export function exterior(modelo) {
   // llevan las reglas.
   const PLACA = R.PLACA;
   // las placas se acercan al canto para dejar la banda central al aire
-  const BORDE_PLACA = 25.0;
+  const BORDE_PLACA = PLACA.borde;
   const HOLGURA_PLACA = 30.0;       // separacion entre placas
   const filaDelante = E.caja_x[1] - BORDE_PLACA;
   const filaDetras = E.caja_x[0] + BORDE_PLACA;
@@ -144,11 +144,17 @@ export function exterior(modelo) {
     detras: [filaDetras, filaDetras + PLACA.largo] };
   const columnas = { izq: [HOLGURA_PLACA / 2, HOLGURA_PLACA / 2 + PLACA.ancho],
     der: [-HOLGURA_PLACA / 2 - PLACA.ancho, -HOLGURA_PLACA / 2] };
-  const zPlaca = [E.techo, E.techo + PLACA.grueso];
+  // las placas apoyan en los travesaños, comunes a las dos placas de cada fila
+  const TS = R.TRAVESANO_SOLAR;
+  const zPlaca = [E.techo + TS.alto, E.techo + TS.alto + PLACA.grueso];
   for (const [fila, x] of Object.entries(filas)) {
     for (const [columna, y] of Object.entries(columnas)) {
       bloque(techo, `placa_solar_${fila}_${columna}`, x, y, zPlaca);
     }
+    TS.desde_extremo_placa.forEach((d, k) => {
+      bloque(techo, `travesano_solar_${fila}_${k + 1}`, [x[0] + d - TS.ancho / 2, x[0] + d + TS.ancho / 2],
+        [-TS.largo / 2, TS.largo / 2], [E.techo, E.techo + TS.alto]);
+    });
   }
 
   // R23: aire acondicionado en el medio de la banda, con su hueco en el techo

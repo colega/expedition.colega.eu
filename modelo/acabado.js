@@ -182,7 +182,7 @@ const POR_CONTIENE = [
   ['cojin', 'Tela gris'], ['respaldo', 'Tela gris'],
   // antes que 'colchon', que si no la colchoneta cae en esa
   ['colchoneta', 'Tela gris'], ['colchon', 'Tela clara'],
-  ['placa_solar', 'Fotovoltaico'], ['aire_', 'Blanco mate'],
+  ['placa_solar', 'Fotovoltaico'], ['travesano_solar', 'Aluminio'], ['aire_', 'Blanco mate'],
   ['_cajon_', 'Gris lacado'], ['_puerta_', 'Gris lacado'],
 ];
 

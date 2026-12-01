@@ -714,11 +714,22 @@ export function dintelVentanas(arranqueAltos) {
 }
 
 // --- techo ---------------------------------------------------------------
-// R22 Cuatro placas solares Trina Vertex S+ 455 W de 1762 x 1134 x 30 mm,
-//     montadas en horizontal sobre el techo, dos delante y dos detras, con el
-//     lado largo en el sentido de la marcha.
-export const PLACA = { modelo: 'Trina Vertex S+ 455 W', largo: 1762.0, ancho: 1134.0,
-  grueso: 30.0, potencia_w: 455.0, unidades: 4 };
+// R22 Cuatro placas solares LONGi Hi-MO X10 LR7-54HVH-490M de 490 W, de
+//     1800 x 1134 x 30 mm, monofaciales, montadas en horizontal sobre el
+//     techo, dos delante y dos detras, con el lado largo en el sentido de la
+//     marcha: 1960 Wp en dos strings de dos placas en serie. Van a 75 de los
+//     testeros y con 30 entre las dos placas de cada pareja.
+//     Las placas apoyan en seis travesaños de aluminio Sunfer G1 de 2350, tres
+//     por pareja y comunes a las dos placas de la pareja, centrados en el
+//     ancho de la caja y a 300, 900 y 1500 de un extremo de la placa. La
+//     seccion de 40 x 40 es provisional, sin ficha del G1: con ella el montaje
+//     queda a 70 del techo, mas de los 60 que admite Dometic sin pedir 150
+//     hasta el aire (R23), y aqui quedan 99. Falta validar con LONGi las
+//     tres lineas de grapas y dimensionar perfiles y anclajes.
+export const PLACA = { modelo: 'LONGi Hi-MO X10 LR7-54HVH-490M', largo: 1800.0, ancho: 1134.0,
+  grueso: 30.0, potencia_w: 490.0, unidades: 4, borde: 75.0 };
+export const TRAVESANO_SOLAR = { modelo: 'Sunfer G1 2350', largo: 2350.0, ancho: 40.0, alto: 40.0,
+  desde_extremo_placa: [300.0, 900.0, 1500.0] };
 // R23 En la banda central del techo, entre las placas, un aire acondicionado
 //     Dometic FreshJet FJZ7 2600, centrado en la caja.
 export const AIRE = { modelo: 'Dometic FreshJet FJZ7 2600', largo: 752.0, ancho: 702.0,

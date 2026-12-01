@@ -216,7 +216,7 @@ de cuerpos con nombre, y cada guion rehace los suyos de cero con
 Caja
   paredes            panel sándwich y aislamiento agrupados por pared:
                      pared_suelo, pared_frontal, pared_costado_izq y der (R34)
-  techo              tapa de arriba, 4 placas solares, aire acondicionado y,
+  techo              tapa de arriba, 4 placas solares y sus 6 travesaños, aire acondicionado y,
                      claraboya del baño
   Interior
     Dormitorio       cama (base_colchon, colchon, colchoneta_perros,
@@ -294,7 +294,7 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 705 cuerpos, 487 en el interior.
+Al día, el modelo da 0 fuera de sitio: 711 cuerpos, 487 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

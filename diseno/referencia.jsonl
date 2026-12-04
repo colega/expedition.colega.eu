@@ -249,26 +249,26 @@
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_estante1","caja":[152,833,1003,1167,380,398],"litros":2.01,"area":0.2538,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[135.5,491,985,1003,400,850],"litros":2.88,"area":0.3489,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_2","caja":[494,849.5,985,1003,400,850],"litros":2.88,"area":0.3489,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_esquina","caja":[-600,-426,401,1185,50,2100],"litros":60.726,"area":3.7708,"material":"Blanco lacado","caras":10}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_jamba","caja":[44,84,401,435,50,2100],"litros":2.788,"area":0.3061,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_esquina","caja":[-600,-426,335,1185,50,2100],"litros":65.327,"area":4.0459,"material":"Blanco lacado","caras":10}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_jamba","caja":[44,84,335,369,50,2100],"litros":2.788,"area":0.3061,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_der","caja":[84,885,420,435,50,2100],"litros":23.317,"area":3.2217,"material":"Gris lacado","caras":13}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_der_pasillo","caja":[84,885,335,350,50,2100],"litros":23.317,"area":3.2217,"material":"Gris lacado","caras":13}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_der_cierre1","caja":[84,99,350,420,50,2100],"litros":2.153,"area":0.3506,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_der_cierre2","caja":[870,885,350,420,50,2100],"litros":2.153,"area":0.3506,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_dintel","caja":[-426,44,401,435,2020,2100],"litros":1.278,"area":0.1126,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_dintel","caja":[-426,44,335,369,2020,2100],"litros":1.278,"area":0.1126,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_lado_cama","caja":[851,885,435,1185,50,2100],"litros":52.275,"area":3.2654,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_marco_x1","caja":[-466,-426,389,447,50,2060],"litros":4.663,"area":0.3986,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_marco_x2","caja":[44,84,389,447,50,2060],"litros":4.663,"area":0.3986,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_marco_dintel","caja":[-466,84,389,447,2020,2060],"litros":1.276,"area":0.1124,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_metacrilato","caja":[-390,8,409,427,86,1984],"litros":13.597,"area":1.5935,"material":"Metacrilato","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_x1","caja":[-420,-390,403,433,56,2014],"litros":1.762,"area":0.2368,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_x2","caja":[8,38,403,433,56,2014],"litros":1.762,"area":0.2368,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_z1","caja":[-390,8,403,433,56,86],"litros":0.358,"area":0.0496,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_z2","caja":[-390,8,403,433,1984,2014],"litros":0.358,"area":0.0496,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_tirador","caja":[-57,-2,356,403,790,950],"litros":0.414,"area":0.0378,"material":"Inox","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_bisagra_1","caja":[-450,-410,395,441,190,310],"litros":0.221,"area":0.0243,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_bisagra_2","caja":[-450,-410,395,441,1035,1155],"litros":0.221,"area":0.0243,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_bisagra_3","caja":[-450,-410,395,441,1880,2000],"litros":0.221,"area":0.0243,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_marco_x1","caja":[-466,-426,323,381,50,2060],"litros":4.663,"area":0.3986,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_marco_x2","caja":[44,84,323,381,50,2060],"litros":4.663,"area":0.3986,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_marco_dintel","caja":[-466,84,323,381,2020,2060],"litros":1.276,"area":0.1124,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_metacrilato","caja":[-390,8,343,361,86,1984],"litros":13.597,"area":1.5935,"material":"Metacrilato","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_x1","caja":[-420,-390,337,367,56,2014],"litros":1.762,"area":0.2368,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_x2","caja":[8,38,337,367,56,2014],"litros":1.762,"area":0.2368,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_z1","caja":[-390,8,337,367,56,86],"litros":0.358,"area":0.0496,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_canto_z2","caja":[-390,8,337,367,1984,2014],"litros":0.358,"area":0.0496,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_tirador","caja":[-57,-2,290,337,790,950],"litros":0.414,"area":0.0378,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_bisagra_1","caja":[-450,-410,329,375,190,310],"litros":0.221,"area":0.0243,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_bisagra_2","caja":[-450,-410,329,375,1035,1155],"litros":0.221,"area":0.0243,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"puerta_bisagra_3","caja":[-450,-410,329,375,1880,2000],"litros":0.221,"area":0.0243,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_izq_cierre","caja":[-566,-466,985,1003,90,2100],"litros":3.618,"area":0.478,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_izq_balda1","caja":[-566,-466,1003,1185,390,408],"litros":0.328,"area":0.0466,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_izq_balda2","caja":[-566,-466,1003,1185,690,708],"litros":0.328,"area":0.0466,"material":"Blanco lacado","caras":6}
@@ -281,7 +281,7 @@
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_balda2","caja":[152,202,985,1185,1468,1486],"litros":0.18,"area":0.029,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_balda3","caja":[152,202,985,1185,1768,1786],"litros":0.18,"area":0.029,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"bisagra_ducha","caja":[84,134,985,1035,90,2100],"litros":3.947,"area":0.3197,"material":"Aluminio","caras":3}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha","caja":[-566,134,451,1185,50,90],"litros":20.47,"area":1.1367,"material":"Esmalte blanco","caras":7}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha","caja":[-566,134,385,1185,50,90],"litros":22.186,"area":1.2278,"material":"Esmalte blanco","caras":9}
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"desague","caja":[-286,-196,765,855,82,91],"litros":0.057,"area":0.0153,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_zocalo","caja":[374,751,531,889,398,438],"litros":4.849,"area":0.2951,"material":"Esmalte blanco","caras":6}
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_cuerpo","caja":[354,851,511,909,438,818],"litros":68.447,"area":0.9625,"material":"Esmalte blanco","caras":8}

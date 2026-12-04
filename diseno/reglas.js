@@ -505,8 +505,9 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 // --- baño ----------------------------------------------------------------
 // R32 El baño va en el costado de la cocina, entre la encimera y la cama: de
 //     x -600 a 885 de fuera a fuera, con tabiques de 34. Por dentro mide 1417
-//     de largo y 750 de ancho, del costado a la cara de dentro del tabique de
-//     la puerta (R92), que va de y 401 a 435.
+//     de largo y 750 de ancho, del costado a la cara de dentro del tabique
+//     doble del pasillo (R92, R132), en y 435. En la ducha llega a 816: el
+//     tabique de la puerta y el de la esquina van de y 335 a 369 (R10).
 // R70 La esquina de fuera del lado de la cocina se corta a 45 grados en los
 //     ultimos 100: es la que se lleva los golpes al pasar a la cocina. El corte
 //     entra 71 en un tabique de 34, asi que se lleva tambien la esquina de
@@ -515,12 +516,16 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 // R10 La puerta de paso es una hoja de metacrilato traslucido con marco de 40,
 //     que llega hasta 80 del techo. Las bisagras van en el canto de la cocina
 //     y abre hacia el pasillo, que hacia dentro barreria la ducha (R62).
+//     Su tabique, de 34, y el de la esquina van enrasados con la cara del
+//     pasillo del tabique doble (R132). Lo que este crece hacia el pasillo
+//     lo gana la ducha por dentro, y el plato llega hasta el tabique de la
+//     puerta.
 // R105 El hueco mide 470 y arranca a 100 del marco de la esquina, que es lo que
-//      necesita el chaflan: de x -426 a 44. Asi el marco acaba justo donde se
-//      queda la puerta de la ducha abierta (R103), que apoya en el tabique y
-//      en el canto del marco en vez de en la hoja.
-// El marco vuela 12 por dentro del baño: lo que llega al tabique de la puerta
-// se queda 16 antes (R71).
+//      necesita el chaflan: de x -426 a 44. Asi la jamba acaba justo donde
+//      se queda la puerta de la ducha abierta (R103), que apoya en el tabique
+//      y no en la hoja.
+// El marco vuela 12 por las dos caras de la hoja. Lo que llega al tabique de
+// la puerta se queda 16 antes (R71).
 export const BANO = {
   x: [-600.0, 885.0],
   y_muro: 435.0,            // cara de dentro del tabique de la puerta
@@ -546,7 +551,7 @@ export const MARCO_PUERTA_BANO = 40.0;
 //      - El tabique del pasillo, de la puerta de paso al tabique de la cama,
 //        es doble: dos tableros de 15 con una camara de 70 entre ellos, y
 //        crece hacia el pasillo. Junto al marco de la puerta se queda el
-//        tabique de 34.
+//        tabique de 34, y el canto del doble da a la ducha (R10).
 //      - Desde el pasillo se llega a la rejilla por una trampilla en el
 //        tabique, del ancho del equipo y hasta debajo de los tubos.
 //      - Los tres tubos entran juntos en la camara, suben uno al lado del

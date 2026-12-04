@@ -37,8 +37,13 @@ const BANO_T = BANO.espesor;
 const BANO_DENTRO = { x: [BANO.x[0] + BANO_T, BANO.x[1] - BANO_T],
   y: ord(BANO.y_fondo, BANO.y_muro) };
 const HACIA = BANO.y_fondo > BANO.y_muro ? -1.0 : 1.0;
-const BANO_MURO = ord(BANO.y_muro, BANO.y_muro + HACIA * BANO_T);
 const BANO_ANCHO = Math.abs(BANO.y_muro - BANO.y_fondo);
+// R10: el tabique de la puerta y el de la esquina se enrasan con la cara del
+// pasillo del tabique doble (R132), y la ducha gana por dentro lo que crece
+const BANO_CARA_PASILLO = BANO.y_muro
+  + HACIA * (2 * R.AIRE_CONDUCTOS.tabique.tablero + R.AIRE_CONDUCTOS.tabique.camara);
+const BANO_MURO = ord(BANO_CARA_PASILLO, BANO_CARA_PASILLO - HACIA * BANO_T);
+const BANO_ANCHO_DUCHA = Math.abs(BANO_CARA_PASILLO - HACIA * BANO_T - BANO.y_fondo);
 // R70: el chaflan de la esquina, y lo que entra hacia dentro contando el
 // grueso del tabique: un corte a 45 grados de un tabique de t se mete
 // t * (raiz de 2 - 1) mas de lo que dice el chaflan
@@ -1000,7 +1005,7 @@ function tabiquesYPuerta(bano_) {
   // esquina y v hacia el fondo del baño, que asi el contorno se lee.
   const x0 = BANO.x[0];
   const haciaDentro = -HACIA;                    // del pasillo hacia el baño
-  const caraMuro = BANO.y_muro - haciaDentro * t; // cara de fuera del tabique
+  const caraMuro = BANO_CARA_PASILLO;             // cara de fuera del tabique
   const vFondo = haciaDentro * (BANO.y_fondo - caraMuro);
   const uPuerta = puerta[0] - x0;
   const uv = [[0.0, vFondo], [0.0, BANO_CHAFLAN], [BANO_CHAFLAN, 0.0],
@@ -1081,13 +1086,16 @@ function duchaGiratoria(fijo, equipo) {
   baldas('columna_ducha_der', [xd[0] + t, xd[1]], fondo, techoArmario);
   cilindro(fijo, 'bisagra_ducha', [xb, banoY(sb)], [platoZ, ALTO], g / 2.0);
 
-  // plato plano, con la esquina del chaflan cortada (R70)
-  let contorno = [[x0, 0.0], [DG_PLATO_X[1], 0.0], [DG_PLATO_X[1], DG_S_MAX]];
+  // plato plano, con la esquina del chaflan cortada (R70). Hasta el canto del
+  // tabique doble llega a su cara; de ahi a la esquina, al tabique de la puerta
+  const xCanto = BANO.puerta_x[1] + R.MARCO_PUERTA_BANO;
+  const sPuerta = BANO_ANCHO_DUCHA - BANO.retranqueo;
+  let contorno = [[x0, 0.0], [DG_PLATO_X[1], 0.0], [DG_PLATO_X[1], DG_S_MAX], [xCanto, DG_S_MAX], [xCanto, sPuerta]];
   const d = BANO_CHAFLAN_DENTRO - BANO_T;
   if (d > BANO.retranqueo) {
-    contorno = contorno.concat([[x0 + d - BANO.retranqueo, DG_S_MAX], [x0, BANO_ANCHO - d]]);
+    contorno = contorno.concat([[x0 + d - BANO.retranqueo, sPuerta], [x0, BANO_ANCHO_DUCHA - d]]);
   } else {
-    contorno.push([x0, DG_S_MAX]);
+    contorno.push([x0, sPuerta]);
   }
   placa(equipo, 'plato_ducha', contorno.map(([x, s]) => [x, banoY(s)]), [SUELO, platoZ]);
   cilindro(equipo, 'desague', [(x0 + xb - g / 2.0) / 2.0, banoY(BANO_ANCHO / 2.0)], [platoZ - 8, platoZ + 1], 45.0);

@@ -46,7 +46,10 @@ elevado de 50 (R3). De la trasera a la cabina:
     rejilla de retorno, a la que se llega por una trampilla en el tabique.
     Los tres tubos suben juntos por la cámara y salen a 2000, en tres bocas
     redondas que soplan al pasillo (R132). Puerta de paso
-    abatible, de metacrilato, con un hueco de 470 (R10, R105). La ventana va
+    abatible, de metacrilato, con un hueco de 470. Su tabique y el de la
+    esquina van enrasados con la cara del pasillo del tabique doble, y la
+    ducha gana por dentro ese fondo y mide 816 de ancho
+    (R10, R105). La ventana va
     contra el tabique de la cama (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
 - **Costado de la puerta**, el derecho, el de la acera:

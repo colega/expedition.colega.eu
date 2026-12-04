@@ -50,7 +50,6 @@ const MATERIALES = {
   deposito_agua: 'Polietileno blanco',
   mesa: 'Blanco lacado',
   altos_comedor: 'Blanco lacado',
-  escalon_cama: 'Blanco lacado',
   alto_almohadas: 'Blanco lacado',
   aparador: 'Blanco lacado',
   // R103: la ducha giratoria, la plataforma del inodoro y su armario
@@ -58,6 +57,7 @@ const MATERIALES = {
   ducha_abierta: 'Blanco lacado',
   plataforma_wc: 'Roble',
   armario_wc: 'Blanco lacado',
+  aire_conductos: 'Blanco mate',          // R132
   alto_bano: 'Blanco lacado',              // R107
   toallero: 'Esmalte blanco',          // R106
   tabiques_y_puerta: 'Blanco lacado',
@@ -70,9 +70,6 @@ const MATERIALES = {
 const CUERPO_MATERIAL = {
   uv8_filtro_carbon: 'Polietileno blanco',
   vitrifrigo_puerta: 'Gris lacado',
-  // R101: la tapa del escalon es donde se pisa, asi que va en la madera del
-  // suelo y no en el lacado del resto del mueble
-  escalon_cama_techo: 'Roble',
   parabrisas: 'Vidrio',
   calandra: 'Negro mate',
   parachoques: 'Negro mate',
@@ -112,6 +109,12 @@ const CUERPO_MATERIAL = {
 // Por el principio del nombre, que manda sobre el del componente.
 const POR_PREFIJO = [
   ['vidrio', 'Vidrio'],
+  // R132: el aislamiento del aire, sus tubos y sus bocas, y la trampilla del
+  // color del tabique
+  ['saphir_aislamiento', 'Negro mate'],
+  ['saphir_tubo', 'Gris lacado'],
+  ['saphir_boca', 'Blanco mate'],
+  ['saphir_trampilla', 'Gris lacado'],
   ['ventanilla', 'Vidrio'],
   // guardabarros y faldillas, delante y detras, en plastico negro
   ['guardabarros', 'Negro mate'],
@@ -184,7 +187,7 @@ const POR_CONTIENE = [
   ['cojin', 'Tela gris'], ['respaldo', 'Tela gris'],
   // antes que 'colchon', que si no la colchoneta cae en esa
   ['colchoneta', 'Tela gris'], ['colchon', 'Tela clara'],
-  ['placa_solar', 'Fotovoltaico'], ['travesano_solar', 'Aluminio'], ['aire_', 'Blanco mate'],
+  ['placa_solar', 'Fotovoltaico'], ['travesano_solar', 'Aluminio'],
   ['_cajon_', 'Gris lacado'], ['_puerta_', 'Gris lacado'],
 ];
 

@@ -176,12 +176,9 @@ export const ALMOHADA = { fondo: 400.0, alto: 120.0, margen: 60.0, junta: 40.0 }
 //         la de los pies hay escalon
 export const ALTO_FONDO_CAMA = 303.2;
 
-// R101 En la esquina de los pies de la cama con la pared del baño, un
-//      cajon-escalon en cubo de 300: contra la cama y contra el tabique,
-//      cerrado por delante con una tapa igual que la trasera. La puerta sera
-//      empotrada y se decide despues; por dentro quedan 264 de fondo. Del
-//      escalon al colchon quedan 720.
-export const ESCALON_CAMA = { ancho: 300.0, alto: 300.0, fondo: 300.0 };
+// R101 Por ahora no hay escalon a los pies de la cama: el tabique del baño
+//      crece hacia el pasillo por los tubos del aire (R132). Del suelo al
+//      colchon quedan 1020.
 
 // R116 La trampilla es la puerta del garaje (R7), en el costado de la puerta, el
 //      derecho. El hueco libre mide 810 de ancho y 850 de alto, arranca a 300 de
@@ -535,6 +532,36 @@ export const BANO = {
   retranqueo: 16.0,
 };
 export const MARCO_PUERTA_BANO = 40.0;
+// R132 El aire acondicionado es un Truma Saphir comfort RC de conductos, de
+//      628 x 400 x 290, bajo la plataforma del inodoro (R103):
+//      - Va atravesado, con los 628 a lo ancho del camion, contra el cerco de
+//        la plataforma del lado de la ducha, que del lado de la cama baja el
+//        tubo del inodoro. Del tabique del pasillo llega por debajo del
+//        armario, que lo de debajo de la plataforma no se ve.
+//      - Lo envuelve una caja de aislamiento acustico de 20 por los seis
+//        lados; la cara del pasillo es un registro que se quita.
+//      - Su cara corta da al tabique del pasillo: arriba, las tres bocas de
+//        65 en fila, y debajo la rejilla de retorno, como en las fotos de
+//        Truma. Las bocas van hacia el lado de la cama.
+//      - El tabique del pasillo, de la puerta de paso al tabique de la cama,
+//        es doble: dos tableros de 15 con una camara de 70 entre ellos, y
+//        crece hacia el pasillo. Junto al marco de la puerta se queda el
+//        tabique de 34.
+//      - Desde el pasillo se llega a la rejilla por una trampilla en el
+//        tabique, del ancho del equipo y hasta debajo de los tubos.
+//      - Los tres tubos entran juntos en la camara, suben uno al lado del
+//        otro hasta cerca del techo y salen los tres a la misma altura, por
+//        tres bocas redondas en la cara del pasillo. Las bocas son
+//        provisionales, hasta hacer un distribuidor.
+export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
+  largo: 628.0, ancho: 400.0, alto: 290.0, aislamiento: 20.0,
+  tabique: { tablero: 15.0, camara: 70.0 },
+  trampilla_holgura: 2.0, trampilla_bajo_tubos: 10.0,
+  // las bocas del equipo, medidas en su cara del pasillo: el centro de la
+  // primera desde el canto del lado de la cama, el paso entre ellas y su
+  // centro desde arriba
+  tubo: 65.0, tubos: { desde_lado: 60.0, paso: 75.0, desde_arriba: 55.0 },
+  boca: { z: 2000.0, radio: 37.0, grueso: 6.0 } };
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 
@@ -552,14 +579,16 @@ export const MARCO_PUERTA_BANO = 40.0;
 //      - El plato va de la columna de la cocina a la bisagra y de la pared al
 //        retranqueo del marco: 700 x 734, plano y sin reborde, que la puerta
 //        lo barre por encima. Abierta se queda de canto contra la plataforma.
-//      - Al otro lado, una plataforma de 200 sobre el suelo, de la bisagra al
-//        tabique de la cama y de la puerta al retranqueo del marco, con el
-//        inodoro encima, de espaldas a la cama.
+//      - Al otro lado, una plataforma de 348 sobre el suelo, con el aire
+//        debajo (R132), de la bisagra al tabique de la cama y de la puerta al
+//        tabique del pasillo, con el inodoro encima, de espaldas a la cama.
+//        Solo lleva cerco del lado de la ducha: los otros lados son los
+//        tabiques y el armario.
 //      - Entre la bisagra y el tabique de la cama, contra la pared, un armario
 //        que con sus puertas tiene el fondo de la linea de la puerta, 200, y
-//        que remata con la tapa del inodoro: 50 + 200 + 470 = 720. Sus puertas
+//        que remata con la tapa del inodoro: 50 + 348 + 470 = 868. Sus puertas
 //        arrancan en la plataforma, que tapa lo de abajo.
-//      - Sin alto: de la plataforma al techo quedan 1850.
+//      - Sin alto: de la plataforma al techo quedan 1702.
 //      La ducha cerrada y la abierta van en dos componentes, ducha_cerrada y
 //      ducha_abierta, para enseñar una u otra.
 // R103b Las dos columnas son de baldas, de la pared de la caja a la cara de la
@@ -568,7 +597,7 @@ export const MARCO_PUERTA_BANO = 40.0;
 //         da al baño, a ras de la puerta. Sus baldas abren hacia el hueco de
 //         detras de la puerta, que con la ducha abierta es ducha: son para los
 //         botes.
-//       - La de la derecha arranca en el armario, a 720, y llega al techo.
+//       - La de la derecha arranca en el armario, a 868, y llega al techo.
 //         Tiene 68 de ancho y se cierra del lado de la ducha, con el tablero
 //         pegado a la bisagra; sus baldas abren hacia el inodoro.
 //       - El armario se mete por debajo de ella hasta ese mismo tablero, asi
@@ -585,7 +614,8 @@ export const DUCHA_GIRATORIA = {
   columna_der: 68.0,       // la de encima del armario, con su cierre
   balda_paso: 300.0,
   plato: 40.0,
-  plataforma: 200.0,
+  // R132: el aire, su aislamiento y el tablero
+  plataforma: AIRE_CONDUCTOS.alto + 2 * AIRE_CONDUCTOS.aislamiento + ESPESOR,
   // en la puerta, contado desde el eje de la bisagra
   lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 860.0 },
   espejo: { ancho: 400.0, z: [1150.0, 1750.0], grueso: 5.0 },
@@ -734,20 +764,16 @@ export function dintelVentanas(arranqueAltos) {
 //     por pareja y comunes a las dos placas de la pareja, centrados en el
 //     ancho de la caja y a 300, 900 y 1500 de un extremo de la placa. La
 //     seccion de 40 x 40 es provisional, sin ficha del G1: con ella el montaje
-//     queda a 70 del techo, mas de los 60 que admite Dometic sin pedir 150
-//     hasta el aire (R23), y aqui quedan 99. Falta validar con LONGi las
-//     tres lineas de grapas y dimensionar perfiles y anclajes.
+//     queda a 70 del techo. Falta validar con LONGi las tres lineas de grapas y
+//     dimensionar perfiles y anclajes.
 export const PLACA = { modelo: 'LONGi Hi-MO X10 LR7-54HVH-490M', largo: 1800.0, ancho: 1134.0,
   grueso: 30.0, potencia_w: 490.0, unidades: 4, borde: 75.0 };
 export const TRAVESANO_SOLAR = { modelo: 'Sunfer G1 2350', largo: 2350.0, ancho: 40.0, alto: 40.0,
   desde_extremo_placa: [300.0, 900.0, 1500.0] };
-// R23 En la banda central del techo, entre las placas, un aire acondicionado
-//     Dometic FreshJet FJZ7 2600, centrado en la caja.
-export const AIRE = { modelo: 'Dometic FreshJet FJZ7 2600', largo: 752.0, ancho: 702.0,
-  alto: 225.0, hueco: 400.0, techo_admitido: [25.0, 60.0] };
-export const AIRE_X = 0.0;
+// R23 Sin aire en el techo: va por conductos, bajo el inodoro (R132). La
+//     banda central entre las placas queda libre, salvo la claraboya (R110).
 
-// R110 Al otro lado, sobre el baño, una claraboya Carbest Panorama 70x50:
+// R110 Sobre el baño, centrada en el largo de la caja, una claraboya Carbest Panorama 70x50:
 //      doble cristal de seguridad tintado, con oscurecedor y mosquitera, LED y
 //      apertura a 60 grados con muelles de gas. El corte en el techo es de
 //      700 x 500 y la unidad, casi todo ella vidrio, mide 702 x 502 de fuera
@@ -756,12 +782,14 @@ export const AIRE_X = 0.0;
 //      marco de la puerta; la ventilacion del baño sigue siendo la de su
 //      ventana (R102).
 export const CLARABOYA = { modelo: 'Carbest Panorama 70x50', corte: [700.0, 500.0],
-  fuera: [702.0, 502.0], alto: 98.0,
+  fuera: [702.0, 502.0], alto: 98.0, x_centro: 0.0,
   y_centro: (BANO.y_muro + BANO.retranqueo + COSTADO_COCINA) / 2.0 - 100.0 };
 
 // --- fuera del proyecto --------------------------------------------------
 // R21 Descartados, o para mas adelante.
 export const FUERA = {
+  aire_de_techo: 'sustituido por el de conductos bajo el inodoro (R132)',
+  escalon_cama: 'quitado por ahora: el tabique del baño crece hacia el pasillo (R132)',
   trampilla_elevadora: 'descartada',
   escalera_puerta_lateral: 'descartada',
   toldo_lateral: 'descartado',

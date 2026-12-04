@@ -1,7 +1,7 @@
 // Equipamiento exterior del camion de expedicion.
 //
-// Lo que va en la caja por fuera y bajo el chasis: rampa, placas solares, aire
-// acondicionado, depositos, cofre, rueda de repuesto, guardabarros traseros y
+// Lo que va en la caja por fuera y bajo el chasis: rampa, placas solares,
+// claraboya, depositos, cofre, rueda de repuesto, guardabarros traseros y
 // la proteccion lateral del camion de verdad (R108).
 //
 // Las cotas parten de la caja: exterior 4700 x 2500 x 2230, con la cara de abajo
@@ -53,7 +53,7 @@ export function exterior(modelo) {
   // R34: la envolvente vive en el arbol de 'paredes', agrupada por pared, y en
   // 'techo' la tapa de arriba. Hay que buscar el objetivo en los dos. Y solo
   // contra la envolvente: en 'techo' esta tambien el equipo que se monta encima,
-  // y un hueco no se come su propio aire acondicionado.
+  // y un hueco no se come su propia claraboya.
   const cortarMuro = (x, y, z) => {
     const herramienta = caja(x, y, z);
     if (!herramienta) return 0;
@@ -131,11 +131,11 @@ export function exterior(modelo) {
   // Sin escalera al techo (regla R21): descartada.
 
   // ---------------------------------------------------------------------- techo
-  // R22: en el techo van las placas y el aire (R23). Sin baca, sin ventilador
+  // R22: en el techo van las placas; el aire va por conductos (R23). Sin baca, sin ventilador
   // de techo, sin cupula ni antena (R21); la claraboya, en R110, solo si la
   // llevan las reglas.
   const PLACA = R.PLACA;
-  // las placas se acercan al canto para dejar la banda central al aire
+  // las placas se acercan al canto y dejan libre la banda central
   const BORDE_PLACA = PLACA.borde;
   const HOLGURA_PLACA = 30.0;       // separacion entre placas
   const filaDelante = E.caja_x[1] - BORDE_PLACA;
@@ -157,25 +157,12 @@ export function exterior(modelo) {
     });
   }
 
-  // R23: aire acondicionado en el medio de la banda, con su hueco en el techo
-  const AIRE = R.AIRE;
-  const AX = R.AIRE_X;
-  const enX = (a, b) => [AX + a, AX + b];
-  const mitad = AIRE.hueco / 2.0;
-  cortarMuro([AX - mitad, AX + mitad], [-mitad, mitad], [E.techo - 90, E.techo + 20]);
-  bloque(techo, 'aire_base', enX(-AIRE.largo / 2, AIRE.largo / 2),
-    [-AIRE.ancho / 2, AIRE.ancho / 2], [E.techo, E.techo + 45]);
-  bloque(techo, 'aire_carcasa', enX(-AIRE.largo / 2 + 30, AIRE.largo / 2 - 30),
-    [-AIRE.ancho / 2 + 35, AIRE.ancho / 2 - 35], [E.techo + 45, E.techo + AIRE.alto]);
-  bloque(techo, 'aire_rejilla', enX(-AIRE.largo / 2 + 60, -AIRE.largo / 2 + 90),
-    [-AIRE.ancho / 2 + 90, AIRE.ancho / 2 - 90], [E.techo + 70, E.techo + AIRE.alto - 35]);
-
-  // R110: claraboya sobre el baño, al lado del aire del costado de la cocina,
-  // con su corte en el techo. La unidad cubre el hueco desde arriba, como el
-  // aire acondicionado.
+  // R110: claraboya sobre el baño, con su corte en el techo. La unidad cubre
+  // el hueco desde arriba. R23: el aire ya no va en el techo.
   const CLARABOYA = R.CLARABOYA;
   if (CLARABOYA) {
     const CY = CLARABOYA.y_centro;
+    const AX = CLARABOYA.x_centro;
     cortarMuro([AX - CLARABOYA.corte[0] / 2, AX + CLARABOYA.corte[0] / 2],
       [CY - CLARABOYA.corte[1] / 2, CY + CLARABOYA.corte[1] / 2], [E.techo - 90, E.techo + 20]);
     bloque(techo, 'claraboya_bano', [AX - CLARABOYA.fuera[0] / 2, AX + CLARABOYA.fuera[0] / 2],

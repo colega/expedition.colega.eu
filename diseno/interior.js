@@ -17,6 +17,7 @@ import {
   caja as cajaForma, cilindro as cilindroForma, placa as placaForma,
   cilindroEntre, prisma as prismaForma, envolvente, muros, ord, redondear,
 } from '../modelo/geo.js';
+import { cable } from './electrico.js';
 
 const ALTO = R.ALTO_INTERIOR;
 const ESPESOR = R.ESPESOR;
@@ -65,6 +66,10 @@ const INODORO = R.INODORO;
 const S_WC = (DG_LINEA + BANO_ANCHO) / 2.0 - INODORO.ancho / 2.0;
 const BANO_INODORO = { x: [BANO_DENTRO.x[1] - INODORO.fondo, BANO_DENTRO.x[1]],
   y: banoYs(S_WC, S_WC + INODORO.ancho), z: [DG_PLATAFORMA_Z, DG_PLATAFORMA_Z + INODORO.alto] };
+
+// R132: la camara del tabique doble del pasillo, entre sus dos tableros
+const TABIQUE_CAMARA = ord(BANO.y_muro + HACIA * R.AIRE_CONDUCTOS.tabique.tablero,
+  BANO.y_muro + HACIA * (R.AIRE_CONDUCTOS.tabique.tablero + R.AIRE_CONDUCTOS.tabique.camara));
 
 // R93: las ventanas, cada una centrada en lo suyo y rematando con las de su
 // costado
@@ -936,7 +941,7 @@ function almohadas(comp, nombre, c, z0) {
   }
 }
 
-// Cama atravesada contra la cabina, sus altos en U y el escalon.
+// Cama atravesada contra la cabina y sus altos en U. Sin escalon (R101).
 function dormitorio() {
   const cama = R.CAMA;
   const somier = cama.somier;
@@ -968,13 +973,6 @@ function dormitorio() {
   mueble('alto_almohadas', DORMITORIO,
     { x: [CAMA_PIES, FRONTAL], y: yAlmohadas, z: [R.ALTOS_BAJO_CAMA, ALTO] },
     { trasera: ['y', 0], puertas: true });
-
-  // R101: el escalon de la esquina, contra la cama y el tabique del baño
-  const e = R.ESCALON_CAMA;
-  mueble('escalon_cama', DORMITORIO,
-    { x: [CAMA_PIES - e.fondo, CAMA_PIES], y: [BANO_MURO[0] - e.ancho, BANO_MURO[0]],
-      z: [SUELO, SUELO + e.alto] },
-    { trasera: ['x', 1], delantera: true });
 }
 
 // R3: de la trasera a los pies de la cama y de costado a costado.
@@ -1011,13 +1009,23 @@ function tabiquesYPuerta(bano_) {
   const desarrollo = (vFondo - BANO_CHAFLAN) + BANO_CHAFLAN * Math.SQRT2 + (uPuerta - BANO_CHAFLAN);
   placa(bano_, 'tabique_esquina', uv.map(([u, v]) => [x0 + u, caraMuro + haciaDentro * v]), z,
     [t, Math.round(desarrollo * 10) / 10, z[1] - z[0]]);
-  panel(bano_, 'tabique_puerta_der', [puerta[1], BANO.x[1]], muro, z);
+  // R132: junto al marco, el tabique de 34; de ahi a la cama, el doble
+  const marco = R.MARCO_PUERTA_BANO;
+  const doble = R.AIRE_CONDUCTOS.tabique;
+  const xDoble = [puerta[1] + marco, BANO.x[1]];
+  panel(bano_, 'tabique_puerta_jamba', [puerta[1], xDoble[0]], muro, z);
+  panel(bano_, 'tabique_puerta_der', xDoble, ord(BANO.y_muro, BANO.y_muro + HACIA * doble.tablero), z);
+  const camara = TABIQUE_CAMARA;
+  panel(bano_, 'tabique_puerta_der_pasillo', xDoble,
+    ord(camara[HACIA < 0 ? 0 : 1], camara[HACIA < 0 ? 0 : 1] + HACIA * doble.tablero), z);
+  [[xDoble[0], xDoble[0] + doble.tablero], [xDoble[1] - doble.tablero, xDoble[1]]].forEach((x, k) => {
+    panel(bano_, `tabique_puerta_der_cierre${k + 1}`, x, camara, z);
+  });
   panel(bano_, 'tabique_puerta_dintel', puerta, muro, [pz[1], z[1]]);
   panel(bano_, 'tabique_lado_cama', [BANO.x[1] - t, BANO.x[1]], dentro, z);
 
   // R10: marco, hoja de metacrilato con cantos, tirador y bisagras. Las
   // bisagras van en el canto de la cocina y el tirador del lado del pasillo.
-  const marco = R.MARCO_PUERTA_BANO;
   [puerta[0] - marco, puerta[1]].forEach((x, k) => {
     panel(bano_, `puerta_marco_x${k + 1}`, [x, x + marco], [muro[0] - 12, muro[1] + 12], [pz[0], pz[1] + marco]);
   });
@@ -1189,19 +1197,90 @@ function wcTiny(comp, c, pared, suelo, plataforma_) {
   restar(plataforma_, tablero, hueco);
 }
 
+// R132: el aire bajo la plataforma, con su aislamiento, la trampilla del
+// pasillo y los tubos que suben por la camara del tabique. Corta lo que
+// atraviesa en la plataforma, el armario y el tabique.
+function aireConductos(plat, armario, fijo) {
+  const comp = componente('aire_conductos', RUTA_BANO);
+  const a = R.AIRE_CONDUCTOS;
+  const t = a.aislamiento;
+  // del cerco de la ducha hacia la cama, y del tabique del pasillo hacia la pared
+  const x0 = DG_PLATO_X[1] + ESPESOR;
+  const caja = {
+    x: [x0, x0 + a.ancho + 2 * t],
+    y: banoYs(BANO_ANCHO, BANO_ANCHO - a.largo - 2 * t),
+    z: [SUELO, SUELO + a.alto + 2 * t],
+  };
+  if (Math.abs(caja.y[HACIA < 0 ? 1 : 0] - BANO.y_fondo) < ESPESOR) throw new Error('R132: el aire no cabe bajo el armario');
+  const equipo = { x: [caja.x[0] + t, caja.x[1] - t], y: [caja.y[0] + t, caja.y[1] - t], z: [caja.z[0] + t, caja.z[1] - t] };
+  bloque(comp, 'saphir_comfort_rc', equipo.x, equipo.y, equipo.z);
+  const frente = HACIA < 0 ? 0 : 1;           // la cara del pasillo
+  const caras = {
+    suelo: [caja.x, caja.y, [caja.z[0], equipo.z[0]]],
+    techo: [caja.x, caja.y, [equipo.z[1], caja.z[1]]],
+    trasera: [[caja.x[0], equipo.x[0]], equipo.y, equipo.z],
+    cama: [[equipo.x[1], caja.x[1]], equipo.y, equipo.z],
+    registro: [caja.x, frente ? [equipo.y[1], caja.y[1]] : [caja.y[0], equipo.y[0]], equipo.z],
+    pared: [caja.x, frente ? [caja.y[0], equipo.y[0]] : [equipo.y[1], caja.y[1]], equipo.z],
+  };
+  for (const [cara_, [x, y, z]] of Object.entries(caras)) bloque(comp, `saphir_aislamiento_${cara_}`, x, y, z);
+
+  // lo que la caja pisa: los travesaños de la plataforma y el suelo del armario
+  for (const cuerpo of [...plat.cuerpos]) {
+    if (cuerpo.nombre.endsWith('_tablero')) continue;
+    restar(plat, cuerpo, bloque(plat, 'corte_aire', caja.x, caja.y, caja.z));
+  }
+  restar(armario, armario.cuerpo('armario_wc_suelo'), bloque(armario, 'corte_aire', caja.x, caja.y, caja.z));
+
+  // los tubos: de las bocas de arriba de la cara del pasillo a la camara, y
+  // juntos hasta cerca del techo, donde salen al pasillo
+  const r = a.tubo / 2.0;
+  const pasillo = TABIQUE_CAMARA[HACIA < 0 ? 0 : 1] + HACIA * a.tabique.tablero;
+  const tableroPasillo = ord(pasillo, pasillo - HACIA * a.tabique.tablero);
+  const yCamara = (TABIQUE_CAMARA[0] + TABIQUE_CAMARA[1]) / 2.0;
+  const zTubos = equipo.z[1] - a.tubos.desde_arriba;
+  const atravesar = (c_, nombre, centro, tramo) => {
+    restar(c_, c_.cuerpo(nombre), c_.poner('corte_tubo', cilindroEntre('y', centro, ord(...tramo), r + 1)));
+  };
+  for (let k = 0; k < 3; k++) {
+    const x = equipo.x[1] - a.tubos.desde_lado - k * a.tubos.paso;
+    const zBoca = a.boca.z;
+    cable(comp, `saphir_tubo_${k + 1}`, [[x, equipo.y[frente], zTubos], [x, yCamara, zTubos],
+      [x, yCamara, zBoca], [x, pasillo, zBoca]], a.tubo);
+    atravesar(comp, 'saphir_aislamiento_registro', [x, zTubos], [caja.y[frente], equipo.y[frente]]);
+    atravesar(fijo, 'tabique_puerta_der', [x, zTubos], [BANO.y_muro, TABIQUE_CAMARA[1 - frente]]);
+    atravesar(fijo, 'tabique_puerta_der_pasillo', [x, zBoca], tableroPasillo);
+    const aro = cilindroEntre('y', [x, zBoca], ord(pasillo, pasillo + HACIA * a.boca.grueso), a.boca.radio)
+      .cut(cilindroEntre('y', [x, zBoca], ord(pasillo, pasillo + HACIA * a.boca.grueso), r));
+    comp.poner(`saphir_boca_${k + 1}`, aro);
+  }
+
+  // la trampilla: el hueco de la rejilla, del ancho del equipo y hasta debajo
+  // de los tubos, en los dos tableros
+  const hueco = { x: equipo.x, z: [equipo.z[0], zTubos - r - a.trampilla_bajo_tubos] };
+  for (const nombre of ['tabique_puerta_der', 'tabique_puerta_der_pasillo']) {
+    restar(fijo, fijo.cuerpo(nombre), bloque(fijo, 'corte_trampilla', hueco.x, ord(pasillo, BANO.y_muro), hueco.z));
+  }
+  const h = a.trampilla_holgura;
+  bloque(comp, 'saphir_trampilla', [hueco.x[0] + h, hueco.x[1] - h], tableroPasillo, [hueco.z[0] + h, hueco.z[1] - h]);
+  resumen.aire_conductos = comp.cuerpos.length;
+}
+
 // El baño: plataforma, armario, tabiques, puerta, ducha e inodoro.
 function bano() {
   // R103: la plataforma del inodoro, de la bisagra al tabique de la cama
   const plat = componente('plataforma_wc', RUTA_BANO);
   plataforma(plat, 'plataforma_wc',
-    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(DG_LINEA, DG_S_MAX), z: [SUELO, DG_PLATAFORMA_Z] });
+    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(DG_LINEA, BANO_ANCHO), z: [SUELO, DG_PLATAFORMA_Z] });
+  // solo el cerco de la ducha: los otros lados son los tabiques y el armario
+  for (const lado of ['x1', 'y0', 'y1']) plat.quitar(plat.cuerpo(`plataforma_wc_cerco_${lado}`));
   resumen.plataforma_wc = plat.cuerpos.length;
   // y el armario contra la pared, que remata con la tapa del inodoro. Con las
   // puertas tiene el fondo de la linea de la puerta, y lo de debajo de la
   // plataforma se cierra con un estante. R103b: se mete por debajo de la
   // columna, hasta la bisagra.
   const techoWc = BANO_INODORO.z[1];
-  mueble('armario_wc', RUTA_BANO,
+  const armario = mueble('armario_wc', RUTA_BANO,
     { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(0.0, DG_LINEA - ESPESOR), z: [SUELO, techoWc] },
     { trasera: ['y', HACIA < 0 ? 1 : 0], puertas: true, bahias: 2,
       estantes: [(DG.plataforma - ESPESOR) / (techoWc - SUELO)],
@@ -1211,6 +1290,7 @@ function bano() {
   tabiquesYPuerta(fijo);
   const equipo = componente('instalaciones_bano', RUTA_BANO);
   duchaGiratoria(fijo, equipo);
+  aireConductos(plat, armario, fijo);
   resumen.tabiques_y_puerta = fijo.cuerpos.length;
   // el tubo del inodoro baja por la plataforma hasta el suelo de la casa
   wcTiny(equipo, BANO_INODORO, ['x', 1], SUELO, plat);

@@ -27,7 +27,7 @@ function enPared(comp, nombre, e, y0, z0) {
 // Un cable por una lista de puntos [x, y, z], de tramos rectos por los ejes.
 // Cada tramo se alarga un radio en los codos para que no queden mellas; los
 // extremos no, que tocan justo el borne o la cara del equipo.
-function cable(comp, nombre, puntos, diametro) {
+export function cable(comp, nombre, puntos, diametro) {
   const r = diametro / 2.0;
   let forma = null;
   for (let i = 0; i + 1 < puntos.length; i++) {

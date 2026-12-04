@@ -11,7 +11,7 @@ Este documento recoge decisiones y candidatos para el sistema eléctrico de la c
 - Prioridad al ecosistema **Victron Energy** por compatibilidad y fiabilidad.
 - **MultiPlus-II 24/5000** en lugar de Quattro 24/8000 para reducir el consumo en vacío.
 - Cocina de **inducción de dos fuegos con limitador de potencia total** para evitar sobrecargar el inversor.
-- Aire acondicionado previsto: **Dometic FreshJet FJZ7 2600**.
+- Aire acondicionado previsto: **Truma Saphir comfort RC**, de conductos, bajo el inodoro.
 - Calefacción de la célula a **diésel**; agua caliente probablemente también a diésel.
 
 ## Componentes principales
@@ -31,7 +31,7 @@ Este documento recoge decisiones y candidatos para el sistema eléctrico de la c
 | Conversión a 12 V | Victron **Orion 24/12**, variante por definir | Según cargas | Opcional |
 | Cargas CC | Fusibles, distribución y posible Smart BatteryProtect | Por definir | Dimensionar por circuitos |
 | Cocina | Placa de inducción de dos fuegos con limitación de potencia conjunta | 1 | Modelo por seleccionar |
-| Aire acondicionado | Dometic **FreshJet FJZ7 2600** | 1 | Previsto |
+| Aire acondicionado | Truma **Saphir comfort RC**, de conductos | 1 | Previsto; consumo y arranque por confirmar |
 
 ## Diagrama funcional
 
@@ -47,7 +47,7 @@ flowchart TD
     BUS --> INV["MultiPlus-II 24/5000/120-50"]
     BUS --> DC["Cargas 24 V y conversión 24→12 V"]
     GRID["Entrada exterior 230 V"] --> INV
-    INV --> AC["Cuadro 230 V<br/>inducción, FreshJet y enchufes"]
+    INV --> AC["Cuadro 230 V<br/>inducción, Saphir y enchufes"]
 ```
 
 El diagrama es **funcional**. Faltan conexiones de comunicación, seccionadores, fusibles de ramales, magnetotérmicos, diferenciales, puesta a tierra y cableado.
@@ -74,7 +74,7 @@ La carga desde el alternador del Atego se haría mediante uno o dos **Orion XS 1
 2. Elegir placa de inducción y comprobar los **escalones de limitación de potencia total**.
 3. Completar inventario y potencias de las cargas a **24, 12 y 230 V**.
 4. Definir posiciones, distancias, ventilación, temperatura y sujeción de equipos y baterías.
-5. Comprobar disposición física y sombras de los cuatro paneles respecto al FreshJet.
+5. Comprobar disposición física y sombras de los cuatro paneles respecto a la claraboya.
 6. Diseñar **unifilar completo**, con secciones y longitudes de cables, fusibles CC de capacidad de corte adecuada, seccionadores FV, protecciones de CA, tierra y coordinación neutro-tierra con el MultiPlus.
 7. Definir configuración del **Lynx Smart BMS NG**, control de cargadores, comunicaciones, límites de carga y descarga y seguridad por baja temperatura.
 8. Validar manuales y normativa aplicable antes de comprar, instalar u homologar.
@@ -85,5 +85,6 @@ La carga desde el alternador del Atego se haría mediante uno o dos **Orion XS 1
 - **11 de noviembre de 2026:** preferencia por el **MultiPlus-II 24/5000** en lugar del Quattro 24/8000 debido al consumo en vacío; inducción de dos fuegos con limitador de potencia conjunta.
 - **27 de noviembre de 2026:** primeras especificaciones de la instalación recogidas en el repositorio.
 - **1 de diciembre de 2026:** las cuatro Trina de 455 Wp se cambian por cuatro LONGi Hi-MO X10 de 490 Wp, monofaciales, sobre seis travesaños Sunfer G1.
+- **4 de diciembre de 2026:** el FreshJet del techo se sustituye por un Truma Saphir comfort RC de conductos bajo el inodoro.
 
 Fuentes de contexto: decisiones expuestas en la conversación de diseño eléctrico del proyecto y [memoria de decisiones del camión](https://app.notion.com/p/415d8fb877fc81108e9df0fc4e07130f).

@@ -217,12 +217,12 @@ de cuerpos con nombre, y cada guion rehace los suyos de cero con
 Caja
   paredes            panel sándwich y aislamiento agrupados por pared:
                      pared_suelo, pared_frontal, pared_costado_izq y der (R34)
-  techo              tapa de arriba, 4 placas solares y sus 6 travesaños, aire acondicionado y,
+  techo              tapa de arriba, 4 placas solares y sus 6 travesaños y
                      claraboya del baño
   Interior
     Dormitorio       cama (base_colchon, colchon, colchoneta_perros,
                      almohadas), alto_pies, alto_almohadas, alto_cabina,
-                     escalon_cama, ventana_perros, ventana_almohadas
+                     ventana_perros, ventana_almohadas
     Garaje           garaje (fondo, frontal, trasera y costados), bajo la
                      base_colchon; mampara, electrico (los equipos de
                      Victron, su bastidor y el cuadro de 230) y cableado
@@ -235,7 +235,8 @@ Caja
                      bomba_agua, vaso_expansion_agua, mesa, aparador,
                      deposito_agua, altos_comedor, ventana_comedor
     Bano             tabiques_y_puerta, instalaciones_bano, ducha_cerrada,
-                     ducha_abierta, toallero, alto_bano, ventana_bano
+                     ducha_abierta, toallero, alto_bano, ventana_bano,
+                     aire_conductos (R132)
     suelo_elevado
   rampa              cerrada (oculta de serie), y su abierta de terraza;
                      cada una con la rueda de repuesto colgada (R113)
@@ -270,7 +271,7 @@ dos, y el segundo trozo se llama como el primero con `_1`: es lo que pasa con
 la trasera, que la rampa deja en dintel y antepecho.
 
 Las dos piezas de arriba no viven con las demás: van en el componente `techo`,
-con las placas y el aire (R37), para que ocultar el techo oculte todo el techo.
+con las placas y la claraboya (R37), para que ocultar el techo oculte todo el techo.
 Por eso los huecos de techo buscan a quién cortar en los dos componentes.
 
 Al final está la lista de lo descartado (R21): trampilla elevadora, escalera
@@ -296,7 +297,7 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 713 cuerpos, 489 en el interior.
+Al día, el modelo da 0 fuera de sitio: 717 cuerpos, 496 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.
@@ -326,16 +327,14 @@ mueble, comprobar por dónde se entra a él.
 
 Pendiente de decidir (lo propio del diseño, en `diseno/README.md`):
 
-- **Acceso a la cama.** Del cajón-escalón al colchón quedan 720 (R101).
+- **Acceso a la cama.** Sin escalón por ahora: del suelo al colchón quedan
+  1020 (R101).
 - **Peldaño de la puerta**: el umbral está a 1410 del suelo firme y ahora no
   hay nada (R15).
-- **Acceso al techo**: no hay escalera y arriba están las placas y el aire
-  (R21).
+- **Acceso al techo**: no hay escalera y arriba están las placas y la
+  claraboya (R21).
 - **La ventana de las almohadas no va centrada en la cama**: su centro está en
   x 1546.1 y el de la cama en 1585 (R93).
-- **Espesor de techo para el aire**: admite de 25 a 60 mm y el techo son 65
-  (panel 50 + aislamiento 15). Hará falta rebajar el aislamiento en el
-  perímetro del hueco o poner marco adaptador (R23).
 - **Las cotas del camión salen de fotos** (R108), con unos 50 mm de margen.
   La batalla de la ficha técnica las afina: si no es 4010, se corrigen
   `eje_delantero` y `eje_trasero` en `ATEGO`, y con ellos se mueven ruedas,

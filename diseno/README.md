@@ -34,8 +34,18 @@ elevado de 50 (R3). De la trasera a la cabina:
     50, a 150 de la pared y entre dos columnas de baldas: cerrada lleva el
     lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
     perpendicular a la pared (R103, R103b). Al otro lado, una plataforma de
-    200 con el Separett Tiny encima, de espaldas a la cama, y un armario contra
-    la pared que remata con su tapa (R103, R103c, R104). Puerta de paso
+    348 con el Separett Tiny encima, de espaldas a la cama, y un armario contra
+    la pared que remata con su tapa (R103, R103c, R104). La plataforma solo
+    lleva cerco del lado de la ducha: los otros lados son los tabiques y el
+    armario.
+  - Bajo la plataforma, el aire acondicionado de conductos, un **Truma Saphir
+    comfort RC** de 628 × 400 × 290, atravesado y hacia la trasera, metido
+    también bajo el armario, en una caja de aislamiento acústico de 20. Su
+    cara corta da al tabique del pasillo, que es doble (15 + 70 + 15) y crece
+    hacia el pasillo: arriba salen los tres tubos de 65, y debajo queda la
+    rejilla de retorno, a la que se llega por una trampilla en el tabique.
+    Los tres tubos suben juntos por la cámara y salen a 2000, en tres bocas
+    redondas que soplan al pasillo (R132). Puerta de paso
     abatible, de metacrilato, con un hueco de 470 (R10, R105). La ventana va
     contra el tabique de la cama (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
@@ -104,8 +114,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   ventanas y de la puerta van pintados del color de la caja, con una junta de
   silicona negra de 5 alrededor (R114).
 - **Techo**: cuatro placas solares LONGi de 490 W, 1960 Wp, sobre seis
-  travesaños de aluminio, y el aire acondicionado (R22, R23). A un lado del
-  aire, la claraboya del baño (R110).
+  travesaños de aluminio, y la claraboya del baño (R22, R110). El aire no va en
+  el techo (R23).
 - **El camión**: un Mercedes Atego de cabina L, 4x2, medido de sus fotos. El
   suelo de la caja queda a 1360 del suelo firme, el eje delantero 970 por
   delante de la caja y el trasero bajo la esquina del sofá, con 4010 de batalla
@@ -116,6 +126,11 @@ elevado de 50 (R3). De la trasera a la cabina:
   sin deflector en el techo.
 
 ## Cambios pendientes
+
+- [x] **Aire acondicionado de conductos bajo el inodoro (R132).** El Truma
+  Saphir comfort RC sustituye al FreshJet del techo. La plataforma sube a
+  348, el tabique del pasillo se hace doble y el escalón de la cama se quita
+  por ahora (R101). Lo que falta, en «Pendiente».
 
 - [x] **Tratamiento de agua de cocina bajo el fregadero (R131).** WM
   aquatec UV-8 steel KLW de pie contra la trasera del módulo, el reactor
@@ -221,10 +236,20 @@ elevado de 50 (R3). De la trasera a la cabina:
   separada o grifo de varias vías), la alimentación protegida, las llaves
   de aislamiento, la señalización y la protección ante fallo o caudal
   excesivo.
+- **Aire de conductos (R132).** Las cotas del Saphir comfort RC, 628 × 400 ×
+  290, son las del propietario: falta confirmar con la ficha de Truma la
+  posición y el diámetro de las bocas del equipo, la toma de aire, el
+  desagüe del condensado y su salida afuera, el filtro y el lado de
+  servicio. Los tubos de 65 y las tres bocas redondas son provisionales:
+  queda por rematar la salida del aire. Falta la alimentación de 230 V desde
+  el cuadro (R121) y el mando. Con la plataforma a 348, sobre ella quedan
+  1702 hasta el techo, y el escalón al plato de la ducha es de 348. Con la
+  ducha abierta, el lavabo queda a 362 sobre la plataforma.
+- **Escalón de la cama (R101).** Quitado por ahora: del suelo al colchón
+  quedan 1020. Hay que decidir cómo se sube a la cama.
 - **Montaje de las placas solares (R22).** La sección del Sunfer G1 es
-  provisional, sin ficha. Con 40 de perfil el montaje queda a 70 del techo, y
-  Dometic pide entonces 150 hasta el FreshJet (R23): hay 99, y 124 hasta la
-  claraboya (R110). Validar con LONGi las tres líneas de grapas (el manual da
+  provisional, sin ficha. Con 40 de perfil el montaje queda a 70 del techo,
+  y hay 124 hasta la claraboya (R110). Validar con LONGi las tres líneas de grapas (el manual da
   dos, a 250-350 de los extremos), las grapas para el marco de 30 y la luz
   libre del G1 en 2350. Dimensionar los apoyos, los anclajes a la estructura
   real de la cubierta sándwich y la dilatación. Comprobar que los perfiles no
@@ -242,6 +267,6 @@ elevado de 50 (R3). De la trasera a la cabina:
   BatteryProtect, y los cables de datos del Cerbo y del BMS (R123).
 - **Salida del tubo del Separett.** Baja por la plataforma hasta el suelo de la
   casa y de ahí tiene que salir afuera (R104).
-- **Baño**: sobre la plataforma quedan 1850 hasta el techo, y con la ducha
+- **Baño**: sobre la plataforma quedan 1702 hasta el techo, y con la ducha
   abierta la puerta de paso da directamente al plato (R103). Detrás de la
   columna de la derecha queda un hueco de 50 x 150 sin usar (R103b).

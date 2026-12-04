@@ -1054,7 +1054,7 @@ function tabiquesYPuerta(bano_) {
   const esquina = placa(bano_, 'tabique_esquina', uv.map(([u, v]) => esquinaXY(u, v)), z,
     [t, Math.round(desarrollo * 10) / 10, z[1] - z[0]]);
   // R10: el hueco de la persiana, de la encimera alrededor de la esquina
-  const vHueco = -HACIA * (BANO.y_fondo + HACIA * R.ENCIMERA.fondo - BANO_CARA_PASILLO);
+  const vHueco = -HACIA * (BANO.y_fondo + HACIA * (R.ENCIMERA.fondo + BANO.hueco_tras_encimera) - BANO_CARA_PASILLO);
   const uHueco = BANO.hueco - (vHueco - ch) - ch * Math.SQRT2 + ch;
   const corte = [[-1.0, vHueco], [-1.0, -1.0], [uHueco, -1.0], [uHueco, t + 1.0], [tc + 1.0, vHueco]];
   restar(bano_, esquina, bano_.poner('corte_persiana', placaForma(corte.map(([u, v]) => esquinaXY(u, v)), pz)));

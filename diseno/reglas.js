@@ -515,8 +515,9 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     dentro sigue la curva de la guia de la persiana (R133), y los dos
 //     tabiques de esa esquina son una pieza sola.
 // R10 La puerta de paso es una persiana horizontal (R133) en la esquina de la
-//     cocina. El hueco arranca en el tabique de la cocina donde acaba la
-//     encimera y da la vuelta a la esquina: mide 600 por la cara de fuera.
+//     cocina. El hueco arranca en el tabique de la cocina a 50 de donde
+//     acaba la encimera y da la vuelta a la esquina: mide 600 por la cara de
+//     fuera.
 //     Va de ras del plato de la ducha (R103), para que el agua no salga al
 //     pasillo, a 80 del techo. Debajo y encima, el tabique. El tabique del
 //     pasillo, de 34, y el de la esquina van enrasados con la cara del pasillo
@@ -529,7 +530,8 @@ export const BANO = {
   espesor: 34.0,
   espesor_cocina: 20.0,
   chaflan: 100.0,
-  hueco: 600.0,             // por la cara de fuera, desde la encimera
+  hueco: 600.0,             // por la cara de fuera
+  hueco_tras_encimera: 50.0,
   puerta_alto: ALTO_INTERIOR - PISO - 80.0,  // lo alto del hueco, desde el suelo
   retranqueo: 16.0,
 };

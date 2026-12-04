@@ -48,7 +48,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     Los tres tubos suben juntos por la cámara y salen a 2000, en tres bocas
     redondas que soplan al pasillo (R132). Se entra por una
     persiana horizontal, una Lulukabaraka PD200, en la esquina de la cocina:
-    el hueco arranca donde acaba la encimera, da la vuelta a la esquina y
+    el hueco arranca a 50 de donde acaba la encimera, da la vuelta a la esquina y
     mide 600 por fuera, del plato a 80 del techo. Sus guías van por dentro y
     abierta se esconde a lo largo del tabique de la cocina, que es de 20, por
     detrás de la columna de la ducha (R10, R133). El tabique del pasillo y el

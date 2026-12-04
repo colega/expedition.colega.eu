@@ -132,12 +132,12 @@ suelo_elevado,suelo_elevado_travesano3,18.0,2334.0,32.0,0.075
 suelo_elevado,suelo_elevado_travesano4,18.0,2334.0,32.0,0.075
 suelo_elevado,suelo_elevado_travesano5,18.0,2334.0,32.0,0.075
 tabiques_y_puerta,tabique_esquina,34.0,2050.0,1547.3,3.172
-tabiques_y_puerta,tabique_puerta_der,15.0,2050.0,751.0,1.540
-tabiques_y_puerta,tabique_puerta_der_pasillo,15.0,2050.0,751.0,1.540
+tabiques_y_puerta,tabique_pasillo_dentro,15.0,2050.0,751.0,1.540
+tabiques_y_puerta,tabique_pasillo_fuera,15.0,2050.0,751.0,1.540
 tabiques_y_puerta,tabique_lado_cama,34.0,2050.0,750.0,1.538
 tabiques_y_puerta,columna_ducha_der_cierre,18.0,1232.0,200.0,0.246
-tabiques_y_puerta,tabique_puerta_der_cierre1,15.0,2050.0,70.0,0.144
-tabiques_y_puerta,tabique_puerta_der_cierre2,15.0,2050.0,70.0,0.144
+tabiques_y_puerta,tabique_pasillo_cierre1,15.0,2050.0,70.0,0.144
+tabiques_y_puerta,tabique_pasillo_cierre2,15.0,2050.0,70.0,0.144
 tabiques_y_puerta,columna_ducha_izq_cierre,18.0,1900.0,20.0,0.038
 tabiques_y_puerta,columna_ducha_der_balda1,18.0,200.0,50.0,0.010
 tabiques_y_puerta,columna_ducha_der_balda2,18.0,200.0,50.0,0.010

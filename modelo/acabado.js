@@ -113,7 +113,7 @@ const POR_PREFIJO = [
   ['saphir_aislamiento', 'Negro mate'],
   ['saphir_tubo', 'Gris lacado'],
   ['saphir_boca', 'Blanco mate'],
-  ['saphir_trampilla', 'Gris lacado'],
+  ['saphir_trampilla', 'Blanco lacado'],
   // R133: la persiana del baño y sus guias
   ['persiana_bano_guia', 'Gris lacado'],
   ['persiana_bano', 'Aluminio'],

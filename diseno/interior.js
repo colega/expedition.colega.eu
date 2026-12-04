@@ -1059,12 +1059,12 @@ function tabiquesYPuerta(bano_) {
   // R132: de la plataforma a la cama, el tabique doble
   const doble = R.AIRE_CONDUCTOS.tabique;
   const xDoble = [DG_PLATO_X[1], BANO.x[1]];
-  panel(bano_, 'tabique_puerta_der', xDoble, ord(BANO.y_muro, BANO.y_muro + HACIA * doble.tablero), z);
+  panel(bano_, 'tabique_pasillo_dentro', xDoble, ord(BANO.y_muro, BANO.y_muro + HACIA * doble.tablero), z);
   const camara = TABIQUE_CAMARA;
-  panel(bano_, 'tabique_puerta_der_pasillo', xDoble,
+  panel(bano_, 'tabique_pasillo_fuera', xDoble,
     ord(camara[HACIA < 0 ? 0 : 1], camara[HACIA < 0 ? 0 : 1] + HACIA * doble.tablero), z);
   [[xDoble[0], xDoble[0] + doble.tablero], [xDoble[1] - doble.tablero, xDoble[1]]].forEach((x, k) => {
-    panel(bano_, `tabique_puerta_der_cierre${k + 1}`, x, camara, z);
+    panel(bano_, `tabique_pasillo_cierre${k + 1}`, x, camara, z);
   });
   panel(bano_, 'tabique_lado_cama', [BANO.x[1] - t, BANO.x[1]], dentro, z);
 
@@ -1284,8 +1284,8 @@ function aireConductos(plat, armario, fijo) {
     cable(comp, `saphir_tubo_${k + 1}`, [[x, equipo.y[frente], zTubos], [x, yCamara, zTubos],
       [x, yCamara, zBoca], [x, pasillo, zBoca]], a.tubo);
     atravesar(comp, 'saphir_aislamiento_registro', [x, zTubos], [caja.y[frente], equipo.y[frente]]);
-    atravesar(fijo, 'tabique_puerta_der', [x, zTubos], [BANO.y_muro, TABIQUE_CAMARA[1 - frente]]);
-    atravesar(fijo, 'tabique_puerta_der_pasillo', [x, zBoca], tableroPasillo);
+    atravesar(fijo, 'tabique_pasillo_dentro', [x, zTubos], [BANO.y_muro, TABIQUE_CAMARA[1 - frente]]);
+    atravesar(fijo, 'tabique_pasillo_fuera', [x, zBoca], tableroPasillo);
     const aro = cilindroEntre('y', [x, zBoca], ord(pasillo, pasillo + HACIA * a.boca.grueso), a.boca.radio)
       .cut(cilindroEntre('y', [x, zBoca], ord(pasillo, pasillo + HACIA * a.boca.grueso), r));
     comp.poner(`saphir_boca_${k + 1}`, aro);
@@ -1294,7 +1294,7 @@ function aireConductos(plat, armario, fijo) {
   // la trampilla: el hueco de la rejilla, del ancho del equipo y hasta debajo
   // de los tubos, en los dos tableros
   const hueco = { x: equipo.x, z: [equipo.z[0], zTubos - r - a.trampilla_bajo_tubos] };
-  for (const nombre of ['tabique_puerta_der', 'tabique_puerta_der_pasillo']) {
+  for (const nombre of ['tabique_pasillo_dentro', 'tabique_pasillo_fuera']) {
     restar(fijo, fijo.cuerpo(nombre), bloque(fijo, 'corte_trampilla', hueco.x, ord(pasillo, BANO.y_muro), hueco.z));
   }
   const h = a.trampilla_holgura;

@@ -235,7 +235,7 @@ Caja
                      bomba_agua, vaso_expansion_agua, mesa, aparador,
                      deposito_agua, altos_comedor, ventana_comedor
     Bano             tabiques_y_puerta, instalaciones_bano, ducha_cerrada,
-                     ducha_abierta, toallero, alto_bano, ventana_bano,
+                     ducha_abierta, persiana_bano, toallero, alto_bano, ventana_bano,
                      aire_conductos (R132)
     suelo_elevado
   rampa              cerrada (oculta de serie), y su abierta de terraza;
@@ -297,7 +297,7 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 718 cuerpos, 497 en el interior.
+Al día, el modelo da 0 fuera de sitio: 701 cuerpos, 480 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

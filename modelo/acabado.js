@@ -103,7 +103,6 @@ const CUERPO_MATERIAL = {
   base_colchon: 'Blanco lacado',
   colchon: 'Tela clara',
   parasol: 'Negro mate',
-  puerta_tirador: 'Inox',     // R10
 };
 
 // Por el principio del nombre, que manda sobre el del componente.
@@ -115,6 +114,9 @@ const POR_PREFIJO = [
   ['saphir_tubo', 'Gris lacado'],
   ['saphir_boca', 'Blanco mate'],
   ['saphir_trampilla', 'Gris lacado'],
+  // R133: la persiana del baño y sus guias
+  ['persiana_bano_guia', 'Gris lacado'],
+  ['persiana_bano', 'Aluminio'],
   ['ventanilla', 'Vidrio'],
   // guardabarros y faldillas, delante y detras, en plastico negro
   ['guardabarros', 'Negro mate'],
@@ -156,9 +158,6 @@ const POR_PREFIJO = [
   ['panel_', 'Verde militar'],
   // R10: los carriles de la corredera del baño
   ['carril_', 'Aluminio'],
-  // R10: las bisagras de la puerta abatible
-  ['puerta_bisagra', 'Aluminio'],
-  ['puerta_metacrilato', 'Metacrilato'],
   ['grifo', 'Cromo'], ['ducha_', 'Cromo'], ['desague', 'Cromo'],
   // R120 a R123: bornes de cobre, el cuadro blanco con sus automaticos grises, y
   // los cables rojos el positivo, negros el negativo y gris la manguera de 230

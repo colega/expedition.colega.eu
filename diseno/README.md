@@ -1,6 +1,6 @@
 # Diseño
 
-Inodoro en plataforma de espaldas a la cama, armario y puerta abatible.
+Inodoro en plataforma de espaldas a la cama, armario y persiana de paso.
 
 ## El diseño
 
@@ -31,10 +31,10 @@ elevado de 50 (R3). De la trasera a la cabina:
     trasera del módulo (R131).
   - Altos de 422 por el horno, desde 1678 (R86).
   - Baño de 1417 x 750 por dentro (R32). La ducha es una puerta giratoria de
-    50, a 150 de la pared y entre dos columnas de baldas: cerrada lleva el
+    50, a 150 de la pared y entre dos columnas: cerrada lleva el
     lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
-    150, a 190 del suelo, y la puerta de paso arranca a esa altura (R10). Al otro lado, una plataforma de
+    150, a 190 del suelo. Al otro lado, una plataforma de
     348 con el Separett Tiny encima, de espaldas a la cama, y un armario contra
     la pared que remata con su tapa (R103, R103c, R104). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
@@ -46,11 +46,14 @@ elevado de 50 (R3). De la trasera a la cabina:
     hacia el pasillo: arriba salen los tres tubos de 65, y debajo queda la
     rejilla de retorno, a la que se llega por una trampilla en el tabique.
     Los tres tubos suben juntos por la cámara y salen a 2000, en tres bocas
-    redondas que soplan al pasillo (R132). Puerta de paso
-    abatible, de metacrilato, con un hueco de 470. Su tabique y el de la
-    esquina van enrasados con la cara del pasillo del tabique doble, y la
-    ducha gana por dentro ese fondo y mide 816 de ancho
-    (R10, R105). La ventana va
+    redondas que soplan al pasillo (R132). Se entra por una
+    persiana horizontal, una Lulukabaraka PD200, en la esquina de la cocina:
+    el hueco arranca donde acaba la encimera, da la vuelta a la esquina y
+    mide 600 por fuera, del plato a 80 del techo. Sus guías van por dentro y
+    abierta se esconde a lo largo del tabique de la cocina, que es de 20, por
+    detrás de la columna de la ducha (R10, R133). El tabique del pasillo y el
+    de la esquina van enrasados con la cara del pasillo del tabique doble, y
+    la ducha mide 816 de ancho (R32). La ventana va
     contra el tabique de la cama (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
 - **Costado de la puerta**, el derecho, el de la acera:
@@ -272,5 +275,8 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Salida del tubo del Separett.** Baja por la plataforma hasta el suelo de la
   casa y de ahí tiene que salir afuera (R104).
 - **Baño**: sobre la plataforma quedan 1702 hasta el techo, y con la ducha
-  abierta la puerta de paso da directamente al plato (R103). Detrás de la
+  abierta la persiana da directamente al plato (R103).
+- **Persiana del baño (R133).** Sin ficha: el perfil de las guías (14 x 20)
+  es supuesto, y hay que medirlo en la PD200. La curva es de 80 de radio. Se dibuja solo cerrada, sin el tirador ni la cinta magnética.
+  Abierta queda dentro de la ducha y se moja. Detrás de la
   columna de la derecha queda un hueco de 50 x 150 sin usar (R103b).

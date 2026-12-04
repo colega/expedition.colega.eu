@@ -62,6 +62,7 @@ const DG_LARGO = BANO_ANCHO_DUCHA - DG_LINEA - DG.holgura;
 const DG_BISAGRA_X = BANO_DENTRO.x[0] + DG.columna_izq + DG.holgura + DG_LARGO + DG.grueso / 2.0;
 const DG_PLATO_X = [BANO_DENTRO.x[0], DG_BISAGRA_X + DG.grueso / 2.0];
 const DG_PLATAFORMA_Z = SUELO + DG.plataforma;
+const DG_PLATO_Z = SUELO + DG.plato_base + DG.plato;
 // el plato y la plataforma se quedan antes del marco de la puerta de paso
 const DG_S_MAX = BANO_ANCHO_DUCHA - BANO.retranqueo;
 const DG_TECHO_HOJA = ALTO - DG.holgura;
@@ -994,7 +995,7 @@ function sueloElevado(pasoDesague) {
 function tabiquesYPuerta(bano_) {
   const t = BANO_T;
   const z = [SUELO, ALTO];
-  const pz = [z[0], z[0] + BANO.puerta_alto];
+  const pz = [DG_PLATO_Z, z[0] + BANO.puerta_alto];  // R10: a ras del plato
   const muro = [...BANO_MURO];
   const dentro = [...BANO_DENTRO.y];
   const puerta = [...BANO.puerta_x];
@@ -1028,6 +1029,7 @@ function tabiquesYPuerta(bano_) {
     panel(bano_, `tabique_puerta_der_cierre${k + 1}`, x, camara, z);
   });
   panel(bano_, 'tabique_puerta_dintel', puerta, muro, [pz[1], z[1]]);
+  panel(bano_, 'tabique_puerta_umbral', puerta, muro, [z[0], pz[0]]);
   panel(bano_, 'tabique_lado_cama', [BANO.x[1] - t, BANO.x[1]], dentro, z);
 
   // R10: marco, hoja de metacrilato con cantos, tirador y bisagras. Las
@@ -1065,7 +1067,7 @@ function duchaGiratoria(fijo, equipo) {
   const g = DG.grueso, h = DG.holgura;
   const x0 = BANO_DENTRO.x[0];
   const xb = DG_BISAGRA_X, sb = DG_EJE_S;
-  const platoZ = SUELO + DG.plato;
+  const platoZ = DG_PLATO_Z;
 
   // R103b: columnas de baldas, de la pared a la cara de la puerta, cerradas
   // por un lado con un tablero
@@ -1095,7 +1097,9 @@ function duchaGiratoria(fijo, equipo) {
   } else {
     contorno.push([x0, DG_S_MAX]);
   }
-  placa(equipo, 'plato_ducha', contorno.map(([x, s]) => [x, banoY(s)]), [SUELO, platoZ]);
+  const planta = contorno.map(([x, s]) => [x, banoY(s)]);
+  placa(equipo, 'plato_ducha_base', planta, [SUELO, platoZ - DG.plato]);
+  placa(equipo, 'plato_ducha', planta, [platoZ - DG.plato, platoZ]);
   cilindro(equipo, 'desague', [(x0 + xb - g / 2.0) / 2.0, banoY(BANO_ANCHO / 2.0)], [platoZ - 8, platoZ + 1], 45.0);
 
   const lav = DG.lavabo, esp = DG.espejo, alc = DG.alcachofa;

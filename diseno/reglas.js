@@ -514,7 +514,8 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     dentro, y los dos tabiques de esa esquina son una pieza sola con sus
 //     dos ingletes.
 // R10 La puerta de paso es una hoja de metacrilato traslucido con marco de 40,
-//     que llega hasta 80 del techo. Las bisagras van en el canto de la cocina
+//     que llega hasta 80 del techo y arranca a ras del plato de la ducha
+//     (R103), para que el agua no salga al pasillo. Debajo, el tabique. Las bisagras van en el canto de la cocina
 //     y abre hacia el pasillo, que hacia dentro barreria la ducha (R62).
 //     Su tabique, de 34, y el de la esquina van enrasados con la cara del
 //     pasillo del tabique doble (R132). Lo que este crece hacia el pasillo
@@ -533,7 +534,7 @@ export const BANO = {
   espesor: 34.0,
   chaflan: 100.0,
   puerta_x: [-426.0, 44.0],
-  puerta_alto: ALTO_INTERIOR - PISO - 80.0,
+  puerta_alto: ALTO_INTERIOR - PISO - 80.0,  // lo alto del hueco, desde el suelo
   retranqueo: 16.0,
 };
 export const MARCO_PUERTA_BANO = 40.0;
@@ -583,7 +584,8 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //        = 611. Va de 5 por encima del plato a 5 del techo.
 //      - El plato va de la columna de la cocina a la bisagra y de la pared al
 //        retranqueo del marco: 700 x 800, plano y sin reborde, que la puerta
-//        lo barre por encima. Abierta se queda de canto contra la plataforma.
+//        lo barre por encima. Va sobre una base de 150, que deja sitio al
+//        sifon: su cara queda a 190 del suelo. Abierta se queda de canto contra la plataforma.
 //      - Al otro lado, una plataforma de 348 sobre el suelo, con el aire
 //        debajo (R132), de la bisagra al tabique de la cama y de la puerta al
 //        tabique del pasillo, con el inodoro encima, de espaldas a la cama.
@@ -619,12 +621,13 @@ export const DUCHA_GIRATORIA = {
   columna_der: 68.0,       // la de encima del armario, con su cierre
   balda_paso: 300.0,
   plato: 40.0,
+  plato_base: 150.0,
   // R132: el aire, su aislamiento y el tablero
   plataforma: AIRE_CONDUCTOS.alto + 2 * AIRE_CONDUCTOS.aislamiento + ESPESOR,
   // en la puerta, contado desde el eje de la bisagra
-  lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 860.0 },
-  espejo: { ancho: 400.0, z: [1150.0, 1750.0], grueso: 5.0 },
-  alcachofa: { centro: 340.0, vuelo: 95.0, diametro: 100.0, z: 1925.0 },
+  lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 1010.0 },  // 770 sobre el plato
+  espejo: { ancho: 400.0, z: [1300.0, 1900.0], grueso: 5.0 },
+  alcachofa: { centro: 340.0, vuelo: 95.0, diametro: 100.0, z: 2055.0 },  // su brazo, a ras de la hoja
 };
 
 // R88 El inodoro es un Separett Tiny 1270-03, separador de orina con bidon y

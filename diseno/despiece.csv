@@ -67,7 +67,7 @@ cajon_frigorifico,cajon_frigo_costado2,12.0,500.0,73.0,0.037
 cajon_frigorifico,cajon_frigo_frontal,12.0,493.0,73.0,0.036
 cajon_frigorifico,cajon_frigo_trasera,12.0,493.0,73.0,0.036
 cama,base_colchon,18.0,2370.0,1382.0,3.275
-ducha_cerrada,puerta_ducha,50.0,2000.0,611.0,1.222
+ducha_cerrada,puerta_ducha,50.0,1850.0,611.0,1.130
 encimera,encimera_tablero,38.0,1685.0,620.0,1.045
 encimera,encimera_frigo_trasera,18.0,900.0,594.0,0.535
 encimera,encimera_vitro_costado1,18.0,900.0,580.0,0.522
@@ -94,6 +94,7 @@ garaje,garaje_frontal,18.0,2370.0,934.0,2.214
 garaje,garaje_trasera,18.0,2370.0,834.0,1.977
 garaje,garaje_costado1,18.0,1364.0,834.0,1.138
 garaje,garaje_costado2,18.0,1364.0,834.0,1.138
+instalaciones_bano,plato_ducha_base,150.0,800.0,700.0,0.560
 instalaciones_bano,plato_ducha,40.0,800.0,700.0,0.560
 mesa,mesa_tablero,20.0,901.8,601.3,0.542
 plataforma_wc,plataforma_wc_tablero,18.0,717.0,550.0,0.394
@@ -138,9 +139,10 @@ tabiques_y_puerta,columna_ducha_der_cierre,18.0,1232.0,200.0,0.246
 tabiques_y_puerta,tabique_puerta_jamba,34.0,2050.0,90.0,0.185
 tabiques_y_puerta,tabique_puerta_der_cierre1,15.0,2050.0,70.0,0.144
 tabiques_y_puerta,tabique_puerta_der_cierre2,15.0,2050.0,70.0,0.144
-tabiques_y_puerta,puerta_marco_x1,40.0,2010.0,58.0,0.117
-tabiques_y_puerta,puerta_marco_x2,40.0,2010.0,58.0,0.117
-tabiques_y_puerta,columna_ducha_izq_cierre,18.0,2010.0,34.0,0.068
+tabiques_y_puerta,puerta_marco_x1,40.0,1820.0,58.0,0.106
+tabiques_y_puerta,puerta_marco_x2,40.0,1820.0,58.0,0.106
+tabiques_y_puerta,tabique_puerta_umbral,34.0,470.0,190.0,0.089
+tabiques_y_puerta,columna_ducha_izq_cierre,18.0,1860.0,34.0,0.063
 tabiques_y_puerta,tabique_puerta_dintel,34.0,470.0,80.0,0.038
 tabiques_y_puerta,puerta_marco_dintel,40.0,550.0,58.0,0.032
 tabiques_y_puerta,columna_ducha_der_balda1,18.0,200.0,50.0,0.010
@@ -151,4 +153,3 @@ tabiques_y_puerta,columna_ducha_izq_balda2,18.0,182.0,34.0,0.006
 tabiques_y_puerta,columna_ducha_izq_balda3,18.0,182.0,34.0,0.006
 tabiques_y_puerta,columna_ducha_izq_balda4,18.0,182.0,34.0,0.006
 tabiques_y_puerta,columna_ducha_izq_balda5,18.0,182.0,34.0,0.006
-tabiques_y_puerta,columna_ducha_izq_balda6,18.0,182.0,34.0,0.006

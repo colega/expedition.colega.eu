@@ -510,10 +510,11 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     a la cara de dentro del tabique doble del pasillo (R92, R132), en y 435.
 //     En la ducha llega a 816: el tabique del pasillo y el de la esquina van
 //     de y 335 a 369 (R10).
-// R70 La esquina de fuera del lado de la cocina se corta a 45 grados en los
-//     ultimos 100: es la que se lleva los golpes al pasar a la cocina. Por
-//     dentro sigue la curva de la guia de la persiana (R133), y los dos
-//     tabiques de esa esquina son una pieza sola.
+// R70 La esquina de fuera del lado de la cocina se corta a 45 grados: es la
+//     que se lleva los golpes al pasar a la cocina. Por dentro sigue la curva
+//     de la guia de la persiana (R133), y el corte deja hasta ella los mismos
+//     20 que el tabique de la cocina: unos 77 por cada lado. Los dos tabiques
+//     de esa esquina son una pieza sola.
 // R10 La puerta de paso es una persiana horizontal (R133) en la esquina de la
 //     cocina. El hueco arranca en el tabique de la cocina a 50 de donde
 //     acaba la encimera y da la vuelta a la esquina: mide 600 por la cara de
@@ -529,7 +530,6 @@ export const BANO = {
   y_fondo: COSTADO_COCINA,  // el muro de la caja
   espesor: 34.0,
   espesor_cocina: 20.0,
-  chaflan: 100.0,
   hueco: 600.0,             // por la cara de fuera
   hueco_tras_encimera: 50.0,
   puerta_alto: ALTO_INTERIOR - PISO - 80.0,  // lo alto del hueco, desde el suelo

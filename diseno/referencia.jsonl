@@ -249,7 +249,7 @@
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_estante1","caja":[152,833,1003,1167,380,398],"litros":2.01,"area":0.2538,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[135.5,491,985,1003,400,850],"litros":2.88,"area":0.3489,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_2","caja":[494,849.5,985,1003,400,850],"litros":2.88,"area":0.3489,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_esquina","caja":[-600,134,335,1185,50,2100],"litros":48.912,"area":4.3791,"material":"Blanco lacado","caras":62}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_esquina","caja":[-600,134,335,1185,50,2100],"litros":50.231,"area":4.4393,"material":"Blanco lacado","caras":62}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_der","caja":[134,885,420,435,50,2100],"litros":21.78,"area":3.0152,"material":"Gris lacado","caras":13}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_der_pasillo","caja":[134,885,335,350,50,2100],"litros":21.78,"area":3.0152,"material":"Gris lacado","caras":13}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_puerta_der_cierre1","caja":[134,149,350,420,50,2100],"litros":2.153,"area":0.3506,"material":"Gris lacado","caras":6}
@@ -261,9 +261,9 @@
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_balda2","caja":[152,202,985,1185,1468,1486],"litros":0.18,"area":0.029,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_balda3","caja":[152,202,985,1185,1768,1786],"litros":0.18,"area":0.029,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"bisagra_ducha","caja":[84,134,985,1035,200,2100],"litros":3.731,"area":0.3024,"material":"Aluminio","caras":3}
-{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_lamas","caja":[-578.1,-91.4,370.9,558.8,220,2000],"litros":11.437,"area":2.2919,"material":"Aluminio","caras":56}
-{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_guia_inferior","caja":[-580,-71.4,369,1185,50,220],"litros":3.037,"area":0.4744,"material":"Gris lacado","caras":56}
-{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_guia_superior","caja":[-580,-71.4,369,1185,2000,2100],"litros":1.787,"area":0.2938,"material":"Gris lacado","caras":56}
+{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_lamas","caja":[-578.1,-105.1,370.9,572.4,220,2000],"litros":11.437,"area":2.2919,"material":"Aluminio","caras":56}
+{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_guia_inferior","caja":[-580,-85.1,369,1185,50,220],"litros":3.005,"area":0.4694,"material":"Gris lacado","caras":56}
+{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_guia_superior","caja":[-580,-85.1,369,1185,2000,2100],"litros":1.767,"area":0.2907,"material":"Gris lacado","caras":56}
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha_base","caja":[-566,134,383,1185,50,160],"litros":61.627,"area":1.4475,"material":"Esmalte blanco","caras":18}
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha","caja":[-566,134,383,1185,160,200],"litros":22.41,"area":1.2394,"material":"Esmalte blanco","caras":18}
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"desague","caja":[-286,-196,765,855,192,201],"litros":0.057,"area":0.0153,"material":"Cromo","caras":3}

@@ -44,10 +44,6 @@ const BANO_ANCHO = Math.abs(BANO.y_muro - BANO.y_fondo);
 const BANO_CARA_PASILLO = BANO.y_muro
   + HACIA * (2 * R.AIRE_CONDUCTOS.tabique.tablero + R.AIRE_CONDUCTOS.tabique.camara);
 const BANO_ANCHO_DUCHA = Math.abs(BANO_CARA_PASILLO - HACIA * BANO_T - BANO.y_fondo);
-// R70: el chaflan de la esquina, y lo que entra hacia dentro contando el
-// grueso del tabique: un corte a 45 grados de un tabique de t se mete
-// t * (raiz de 2 - 1) mas de lo que dice el chaflan
-const BANO_CHAFLAN = BANO.chaflan;
 
 // R133: la guia de la persiana, en (u, v) como la esquina (R70): u desde la
 // cara de fuera del tabique de la cocina hacia el baño y v desde la del
@@ -1038,11 +1034,12 @@ function tabiquesYPuerta(bano_) {
   // Las cotas van en (u, v): u a lo largo del tabique del pasillo desde la
   // esquina y v hacia el fondo del baño, que asi el contorno se lee. Llega
   // hasta la plataforma, donde empieza el tabique doble (R132).
-  // Por dentro, la esquina sigue la curva de la guia de la persiana (R133).
-  const ch = BANO_CHAFLAN;
+  // Por dentro, la esquina sigue la curva de la guia de la persiana (R133), y
+  // el chaflan deja hasta ella el grueso del tabique de la cocina.
   const vFondo = PB_V_FONDO;
   const uFin = DG_PLATO_X[1] - BANO.x[0];
   const ro = PB.radio + PB.guia.ancho / 2;
+  const ch = PB_C[0] + PB_C[1] - Math.SQRT2 * (ro + tc);  // u + v del corte de fuera
   const curva = [];
   for (let k = 0; k <= 24; k++) {             // los mismos puntos que la guia
     const a = Math.PI / 2 * (1 - k / 24);

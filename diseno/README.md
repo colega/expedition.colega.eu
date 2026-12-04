@@ -34,7 +34,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     50, a 150 de la pared y entre dos columnas: cerrada lleva el
     lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
-    150, a 190 del suelo. Al otro lado, una plataforma de
+    110, a 150 del suelo. Al otro lado, una plataforma de
     348 con el Separett Tiny encima, de espaldas a la cama, y un armario contra
     la pared que remata con su tapa (R103, R103c, R104). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
@@ -250,8 +250,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   servicio. Los tubos de 65 y las tres bocas redondas son provisionales:
   queda por rematar la salida del aire. Falta la alimentación de 230 V desde
   el cuadro (R121) y el mando. Con la plataforma a 348, sobre ella quedan
-  1702 hasta el techo, y del plato de la ducha sube 158. Con la ducha
-  abierta, el lavabo queda a 612 sobre la plataforma.
+  1702 hasta el techo, y del plato de la ducha sube 198. Con la ducha
+  abierta, el lavabo queda a 572 sobre la plataforma.
 - **Escalón de la cama (R101).** Quitado por ahora: del suelo al colchón
   quedan 1020. Hay que decidir cómo se sube a la cama.
 - **Montaje de las placas solares (R22).** La sección del Sunfer G1 es

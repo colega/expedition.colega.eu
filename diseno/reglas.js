@@ -597,7 +597,7 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //      - El plato va de la guia de la persiana (R133) a la bisagra y de la
 //        pared a la guia: 700 x 802, con la esquina en curva como la guia,
 //        plano y sin reborde, que la puerta lo barre por encima. Va sobre una
-//        base de 150, que deja sitio al sifon: su cara queda a 190 del suelo.
+//        base de 110, que deja sitio al sifon: su cara queda a 150 del suelo.
 //        Abierta se queda de canto contra la plataforma.
 //      - Al otro lado, una plataforma de 348 sobre el suelo, con el aire
 //        debajo (R132), de la bisagra al tabique de la cama y de la puerta al
@@ -632,12 +632,12 @@ export const DUCHA_GIRATORIA = {
   columna_der: 68.0,       // la de encima del armario, con su cierre
   balda_paso: 300.0,
   plato: 40.0,
-  plato_base: 150.0,
+  plato_base: 110.0,
   // R132: el aire, su aislamiento y el tablero
   plataforma: AIRE_CONDUCTOS.alto + 2 * AIRE_CONDUCTOS.aislamiento + ESPESOR,
   // en la puerta, contado desde el eje de la bisagra
-  lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 1010.0 },  // 770 sobre el plato
-  espejo: { ancho: 400.0, z: [1300.0, 1900.0], grueso: 5.0 },
+  lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 770 sobre el plato
+  espejo: { ancho: 400.0, z: [1260.0, 1860.0], grueso: 5.0 },
   alcachofa: { centro: 340.0, vuelo: 95.0, diametro: 100.0, z: 2055.0 },  // su brazo, a ras de la hoja
 };
 

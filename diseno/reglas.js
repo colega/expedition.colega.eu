@@ -550,8 +550,8 @@ export const MARCO_PUERTA_BANO = 40.0;
 //        Truma. Las bocas van hacia el lado de la cama.
 //      - El tabique del pasillo, de la puerta de paso al tabique de la cama,
 //        es doble: dos tableros de 15 con una camara de 70 entre ellos, y
-//        crece hacia el pasillo. Junto al marco de la puerta se queda el
-//        tabique de 34, y el canto del doble da a la ducha (R10).
+//        crece hacia el pasillo. De la puerta a la plataforma sigue el
+//        tabique de 34 (R10), donde llega la ducha abierta (R103).
 //      - Desde el pasillo se llega a la rejilla por una trampilla en el
 //        tabique, del ancho del equipo y hasta debajo de los tubos.
 //      - Los tres tubos entran juntos en la camara, suben uno al lado del
@@ -578,11 +578,11 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //      - Gira 90 grados sobre una bisagra, un cilindro de 50 de suelo a techo,
 //        hasta quedar perpendicular a la pared. Asi es la ducha abierta: la
 //        alcachofa mira al plato y el lavabo a la zona del inodoro.
-//      - Su largo lo pone el ancho del baño: abierta llega hasta el tabique de
-//        la puerta con 5 de holgura, asi que son 750 - 150 - 50 - 5 = 545. Va
-//        de 5 por encima del plato a 5 del techo.
+//      - Su largo lo pone el ancho de la ducha (R32): abierta llega hasta el
+//        tabique de la puerta con 5 de holgura, asi que son 816 - 150 - 50 - 5
+//        = 611. Va de 5 por encima del plato a 5 del techo.
 //      - El plato va de la columna de la cocina a la bisagra y de la pared al
-//        retranqueo del marco: 700 x 734, plano y sin reborde, que la puerta
+//        retranqueo del marco: 700 x 800, plano y sin reborde, que la puerta
 //        lo barre por encima. Abierta se queda de canto contra la plataforma.
 //      - Al otro lado, una plataforma de 348 sobre el suelo, con el aire
 //        debajo (R132), de la bisagra al tabique de la cama y de la puerta al
@@ -598,7 +598,7 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //      ducha_abierta, para enseñar una u otra.
 // R103b Las dos columnas son de baldas, de la pared de la caja a la cara de la
 //       puerta, cerradas por un lado con un tablero:
-//       - La de la cocina, de 100 de ancho, se cierra por delante, la cara que
+//       - La de la cocina, de 34 de ancho, se cierra por delante, la cara que
 //         da al baño, a ras de la puerta. Sus baldas abren hacia el hueco de
 //         detras de la puerta, que con la ducha abierta es ducha: son para los
 //         botes.
@@ -615,7 +615,7 @@ export const DUCHA_GIRATORIA = {
   hueco_pared: 150.0,      // de la pared de la caja a la puerta
   grueso: 50.0,            // puerta, columnas y bisagra
   holgura: 5.0,            // de la puerta al plato, al techo y al tabique
-  columna_izq: 100.0,      // la del tabique de la cocina, a lo largo
+  columna_izq: 34.0,       // la del tabique de la cocina, a lo largo
   columna_der: 68.0,       // la de encima del armario, con su cierre
   balda_paso: 300.0,
   plato: 40.0,

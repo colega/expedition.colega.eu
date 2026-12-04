@@ -50,10 +50,11 @@ elevado de 50 (R3). De la trasera a la cabina:
     persiana horizontal, una Lulukabaraka PD200, en la esquina de la cocina:
     el hueco arranca a 50 de donde acaba la encimera, da la vuelta a la esquina y
     mide 600 por fuera, del plato a 80 del techo. Sus guías van por dentro y
-    abierta se esconde a lo largo del tabique de la cocina, que es de 20, por
+    abierta se esconde a lo largo del tabique de la cocina, por
     detrás de la columna de la ducha (R10, R133). El tabique del pasillo y el
     de la esquina van enrasados con la cara del pasillo del tabique doble, y
-    la ducha mide 816 de ancho (R32). La ventana va
+    la ducha mide 830 de ancho. Los dos tabiques de la esquina son de 20
+    (R32). La ventana va
     contra el tabique de la cama (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
 - **Costado de la puerta**, el derecho, el de la acera:

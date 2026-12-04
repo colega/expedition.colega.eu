@@ -35,7 +35,7 @@ const CAMA_PIES = R.CAMA_PIES;
 const BANO = R.BANO;
 const BANO_T = BANO.espesor;
 // R133: del lado de la cocina, el tabique y la guia de la persiana
-const BANO_DENTRO = { x: [BANO.x[0] + BANO.espesor_cocina + R.PERSIANA_BANO.guia.ancho, BANO.x[1] - BANO_T],
+const BANO_DENTRO = { x: [BANO.x[0] + BANO.espesor_esquina + R.PERSIANA_BANO.guia.ancho, BANO.x[1] - BANO_T],
   y: ord(BANO.y_fondo, BANO.y_muro) };
 const HACIA = BANO.y_fondo > BANO.y_muro ? -1.0 : 1.0;
 const BANO_ANCHO = Math.abs(BANO.y_muro - BANO.y_fondo);
@@ -43,7 +43,7 @@ const BANO_ANCHO = Math.abs(BANO.y_muro - BANO.y_fondo);
 // pasillo del tabique doble (R132), y la ducha gana por dentro lo que crece
 const BANO_CARA_PASILLO = BANO.y_muro
   + HACIA * (2 * R.AIRE_CONDUCTOS.tabique.tablero + R.AIRE_CONDUCTOS.tabique.camara);
-const BANO_ANCHO_DUCHA = Math.abs(BANO_CARA_PASILLO - HACIA * BANO_T - BANO.y_fondo);
+const BANO_ANCHO_DUCHA = Math.abs(BANO_CARA_PASILLO - HACIA * BANO.espesor_esquina - BANO.y_fondo);
 
 // R133: la guia de la persiana, en (u, v) como la esquina (R70): u desde la
 // cara de fuera del tabique de la cocina hacia el baño y v desde la del
@@ -51,7 +51,7 @@ const BANO_ANCHO_DUCHA = Math.abs(BANO_CARA_PASILLO - HACIA * BANO_T - BANO.y_fo
 // por el tabique de la cocina, un cuarto de circulo y recta por el del pasillo.
 const PB = R.PERSIANA_BANO;
 const PB_V_FONDO = -HACIA * (BANO.y_fondo - BANO_CARA_PASILLO);
-const PB_C = [BANO.espesor_cocina + PB.guia.ancho / 2 + PB.radio, BANO_T + PB.guia.ancho / 2 + PB.radio];
+const PB_C = [BANO.espesor_esquina + PB.guia.ancho / 2 + PB.radio, BANO.espesor_esquina + PB.guia.ancho / 2 + PB.radio];
 const PB_RECTA = PB_V_FONDO - PB_C[1];
 const PB_CURVA = Math.PI / 2 * PB.radio;
 const esquinaXY = (u, v) => [BANO.x[0] + u, BANO_CARA_PASILLO - HACIA * v];
@@ -1024,7 +1024,7 @@ function sueloElevado(pasoDesague) {
 // R32: tres tabiques y la persiana de paso; el fondo es la pared de la caja.
 function tabiquesYPuerta(bano_) {
   const t = BANO_T;
-  const tc = BANO.espesor_cocina;
+  const tc = BANO.espesor_esquina;
   const z = [SUELO, ALTO];
   const pz = [DG_PLATO_Z, z[0] + BANO.puerta_alto];  // R10: a ras del plato
   const dentro = [...BANO_DENTRO.y];
@@ -1045,7 +1045,7 @@ function tabiquesYPuerta(bano_) {
     const a = Math.PI / 2 * (1 - k / 24);
     curva.push([PB_C[0] - ro * Math.cos(a), PB_C[1] - ro * Math.sin(a)]);
   }
-  const uv = [[0.0, vFondo], [0.0, ch], [ch, 0.0], [uFin, 0.0], [uFin, t],
+  const uv = [[0.0, vFondo], [0.0, ch], [ch, 0.0], [uFin, 0.0], [uFin, tc],
     ...curva, [tc, vFondo]];
   const desarrollo = (vFondo - ch) + ch * Math.SQRT2 + (uFin - ch);
   const esquina = placa(bano_, 'tabique_esquina', uv.map(([u, v]) => esquinaXY(u, v)), z,
@@ -1053,7 +1053,7 @@ function tabiquesYPuerta(bano_) {
   // R10: el hueco de la persiana, de la encimera alrededor de la esquina
   const vHueco = -HACIA * (BANO.y_fondo + HACIA * (R.ENCIMERA.fondo + BANO.hueco_tras_encimera) - BANO_CARA_PASILLO);
   const uHueco = BANO.hueco - (vHueco - ch) - ch * Math.SQRT2 + ch;
-  const corte = [[-1.0, vHueco], [-1.0, -1.0], [uHueco, -1.0], [uHueco, t + 1.0], [tc + 1.0, vHueco]];
+  const corte = [[-1.0, vHueco], [-1.0, -1.0], [uHueco, -1.0], [uHueco, tc + 1.0], [tc + 1.0, vHueco]];
   restar(bano_, esquina, bano_.poner('corte_persiana', placaForma(corte.map(([u, v]) => esquinaXY(u, v)), pz)));
 
   // R132: de la plataforma a la cama, el tabique doble

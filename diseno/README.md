@@ -31,7 +31,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     trasera del módulo (R131).
   - Altos de 422 por el horno, desde 1678 (R86).
   - Baño de 1417 x 700 por dentro (R32). La ducha es una puerta giratoria de
-    50, a 150 de la pared y entre dos columnas: cerrada lleva el
+    50, a 100 de la pared y entre dos columnas: cerrada lleva el
     lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
     110, a 150 del suelo. Al otro lado, una plataforma de
@@ -280,4 +280,4 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Persiana del baño (R133).** Sin ficha: el perfil de las guías (14 x 20)
   es supuesto, y hay que medirlo en la PD200. La curva es de 80 de radio. Se dibuja solo cerrada, sin el tirador ni la cinta magnética.
   Abierta queda dentro de la ducha y se moja. Detrás de la
-  columna de la derecha queda un hueco de 50 x 150 sin usar (R103b).
+  columna de la derecha queda un hueco de 50 x 100 sin usar (R103b).

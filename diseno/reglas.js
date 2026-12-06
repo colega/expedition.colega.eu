@@ -589,7 +589,7 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //      de arriba llega por la claraboya del techo (R110).
 
 // R103 Dentro del baño, una puerta giratoria hace de ducha:
-//      - Una puerta de 50 de grueso, paralela a la pared de la caja y a 150 de
+//      - Una puerta de 50 de grueso, paralela a la pared de la caja y a 100 de
 //        ella, entre dos columnas. Por la cara del baño lleva el lavabo, con su
 //        grifo y un espejo encima, y por la de la pared la alcachofa. Asi es la
 //        ducha cerrada.
@@ -597,8 +597,8 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //        hasta quedar perpendicular a la pared. Asi es la ducha abierta: la
 //        alcachofa mira al plato y el lavabo a la zona del inodoro.
 //      - Su largo lo pone el ancho de la ducha (R32): abierta llega hasta el
-//        tabique de la puerta con 5 de holgura, asi que son 780 - 150 - 50 - 5
-//        = 575. Va de 5 por encima del plato a 5 del techo.
+//        tabique de la puerta con 5 de holgura, asi que son 780 - 100 - 50 - 5
+//        = 625. Va de 5 por encima del plato a 5 del techo.
 //      - El plato va de la guia de la persiana (R133) a la bisagra y de la
 //        pared a la guia: 700 x 766, con la esquina en curva como la guia,
 //        plano y sin reborde, que la puerta lo barre por encima. Va sobre una
@@ -610,14 +610,14 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //        Solo lleva cerco del lado de la ducha: los otros lados son los
 //        tabiques y el armario.
 //      - Entre la bisagra y el tabique de la cama, contra la pared, un armario
-//        que con sus puertas tiene el fondo de la linea de la puerta, 200, y
+//        que con sus puertas tiene el fondo de la linea de la puerta, 150, y
 //        que remata con la tapa del inodoro: 50 + 348 + 470 = 868. Sus puertas
 //        arrancan en la plataforma, que tapa lo de abajo.
 //      - Sin alto: de la plataforma al techo quedan 1702.
 //      La ducha cerrada y la abierta van en dos componentes, ducha_cerrada y
 //      ducha_abierta, para enseñar una u otra.
 // R103b Las dos columnas van de la pared de la caja a la cara de la puerta:
-//       - La de la cocina es solo un tablero de 70 de ancho y del grueso de
+//       - La de la cocina es solo un tablero de 20 de ancho y del grueso de
 //         la puerta, 50, en su misma linea, contra el que cierra la ducha
 //         (luego, con pomo y pestillo). Detras, sin baldas, se esconde la
 //         persiana (R133).
@@ -629,12 +629,12 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //         ducha abierta es la pared del hueco de detras de la puerta.
 //       Las baldas de la derecha van cada 300.
 // R103c El inodoro va centrado entre las puertas del armario y el tabique del
-//       pasillo: quedan 51 a cada lado.
+//       pasillo: quedan 76 a cada lado.
 export const DUCHA_GIRATORIA = {
-  hueco_pared: 150.0,      // de la pared de la caja a la puerta
+  hueco_pared: 100.0,      // de la pared de la caja a la puerta
   grueso: 50.0,            // puerta, columnas y bisagra
   holgura: 5.0,            // de la puerta al plato, al techo y al tabique
-  columna_izq: 70.0,       // la del tabique de la cocina, a lo largo
+  columna_izq: 20.0,       // la del tabique de la cocina, a lo largo
   columna_der: 68.0,       // la de encima del armario, con su cierre
   balda_paso: 300.0,
   plato: 40.0,
@@ -644,7 +644,9 @@ export const DUCHA_GIRATORIA = {
   // en la puerta, contado desde el eje de la bisagra
   lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 770 sobre el plato
   espejo: { ancho: 400.0, z: [1260.0, 1860.0], grueso: 5.0 },
-  alcachofa: { centro: 340.0, vuelo: 95.0, diametro: 100.0, z: 2055.0 },  // su brazo, a ras de la hoja
+  // la alcachofa cabe entre la hoja y la pared con 5 a cada lado; su brazo,
+  // a ras de lo alto de la hoja
+  alcachofa: { centro: 340.0, vuelo: 75.0, diametro: 90.0, z: 2055.0 },
 };
 
 // R88 El inodoro es un Separett Tiny 1270-03, separador de orina con bidon y

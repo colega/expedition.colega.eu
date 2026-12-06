@@ -1106,7 +1106,7 @@ function duchaGiratoria(fijo, equipo) {
   };
   // la de la cocina se cierra por delante y abre hacia detras de la puerta
   const xi = [x0, x0 + DG.columna_izq];
-  panel(fijo, 'columna_ducha_izq_cierre', xi, banoYs(fondo[1] - t, fondo[1]), [platoZ, ALTO]);
+  panel(fijo, 'columna_ducha_izq_cierre', xi, banoYs(DG.hueco_pared, DG_LINEA), [platoZ, ALTO]);  // del grueso de la puerta
   // la de la derecha arranca en el armario y se cierra del lado de la ducha
   const xd = [xb + g / 2.0, xb + g / 2.0 + DG.columna_der];
   const techoArmario = BANO_INODORO.z[1];

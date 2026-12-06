@@ -30,7 +30,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     UV-8 steel KLW, con filtro de carbón y reactor UV-C de pie contra la
     trasera del módulo (R131).
   - Altos de 422 por el horno, desde 1678 (R86).
-  - Baño de 1417 x 750 por dentro (R32). La ducha es una puerta giratoria de
+  - Baño de 1417 x 700 por dentro (R32). La ducha es una puerta giratoria de
     50, a 150 de la pared y entre dos columnas: cerrada lleva el
     lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
@@ -53,7 +53,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     abierta se esconde a lo largo del tabique de la cocina, por
     detrás de la columna de la ducha (R10, R133). El tabique del pasillo y el
     de la esquina van enrasados con la cara del pasillo del tabique doble, y
-    la ducha mide 830 de ancho. Los dos tabiques de la esquina son de 20
+    la ducha mide 780 de ancho. Los dos tabiques de la esquina son de 20
     (R32). La ventana va
     contra el tabique de la cama (R93).
   - Colchoneta de los perros, a ras del colchón (R53).

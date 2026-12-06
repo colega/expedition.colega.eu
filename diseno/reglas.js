@@ -507,10 +507,10 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     x -600 a 885 de fuera a fuera. Los dos tabiques de la esquina, el de la
 //     cocina y el del pasillo hasta la plataforma, son de 20: un
 //     contrachapado de 18 con 2 de recubrimiento impermeable por dentro. El
-//     de la cama es de 34. Por dentro mide 1417 de largo y 750 de ancho, del
+//     de la cama es de 34. Por dentro mide 1417 de largo y 700 de ancho, del
 //     costado a la cara de dentro del tabique doble del pasillo (R92, R132),
-//     en y 435. En la ducha llega a 830: el tabique del pasillo va de y 335 a
-//     355 (R10).
+//     en y 485: estrecho, para que el pasillo hasta el aparador sea ancho. En
+//     la ducha llega a 780: el tabique del pasillo va de y 385 a 405 (R10).
 // R70 La esquina de fuera del lado de la cocina se corta a 45 grados: es la
 //     que se lleva los golpes al pasar a la cocina. Por dentro sigue la curva
 //     de la guia de la persiana (R133), y el corte deja hasta ella los mismos
@@ -527,7 +527,7 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     la ducha por dentro.
 export const BANO = {
   x: [-600.0, 885.0],
-  y_muro: 435.0,            // cara de dentro del tabique de la puerta
+  y_muro: 485.0,            // cara de dentro del tabique de la puerta
   y_fondo: COSTADO_COCINA,  // el muro de la caja
   espesor: 34.0,
   espesor_esquina: 20.0,    // el de la cocina y el del pasillo hasta la plataforma
@@ -559,7 +559,8 @@ export const PERSIANA_BANO = { modelo: 'Lulukabaraka PD200',
 //      - Va atravesado, con los 628 a lo ancho del camion, contra el cerco de
 //        la plataforma del lado de la ducha, que del lado de la cama baja el
 //        tubo del inodoro. Del tabique del pasillo llega por debajo del
-//        armario, que lo de debajo de la plataforma no se ve.
+//        armario, que lo de debajo de la plataforma no se ve, hasta 14 de su
+//        trasera.
 //      - Lo envuelve una caja de aislamiento acustico de 20 por los seis
 //        lados; la cara del pasillo es un registro que se quita.
 //      - Su cara corta da al tabique del pasillo: arriba, las tres bocas de
@@ -596,10 +597,10 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //        hasta quedar perpendicular a la pared. Asi es la ducha abierta: la
 //        alcachofa mira al plato y el lavabo a la zona del inodoro.
 //      - Su largo lo pone el ancho de la ducha (R32): abierta llega hasta el
-//        tabique de la puerta con 5 de holgura, asi que son 830 - 150 - 50 - 5
-//        = 625. Va de 5 por encima del plato a 5 del techo.
+//        tabique de la puerta con 5 de holgura, asi que son 780 - 150 - 50 - 5
+//        = 575. Va de 5 por encima del plato a 5 del techo.
 //      - El plato va de la guia de la persiana (R133) a la bisagra y de la
-//        pared a la guia: 700 x 816, con la esquina en curva como la guia,
+//        pared a la guia: 700 x 766, con la esquina en curva como la guia,
 //        plano y sin reborde, que la puerta lo barre por encima. Va sobre una
 //        base de 110, que deja sitio al sifon: su cara queda a 150 del suelo.
 //        Abierta se queda de canto contra la plataforma.
@@ -616,9 +617,10 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //      La ducha cerrada y la abierta van en dos componentes, ducha_cerrada y
 //      ducha_abierta, para enseñar una u otra.
 // R103b Las dos columnas van de la pared de la caja a la cara de la puerta:
-//       - La de la cocina es solo un tablero de 20 de ancho, por delante, a
-//         ras de la puerta, contra el que cierra la ducha (luego, con pomo y
-//         pestillo). Detras, sin baldas, se esconde la persiana (R133).
+//       - La de la cocina es solo un tablero de 70 de ancho y del grueso de
+//         la puerta, 50, en su misma linea, contra el que cierra la ducha
+//         (luego, con pomo y pestillo). Detras, sin baldas, se esconde la
+//         persiana (R133).
 //       - La de la derecha arranca en el armario, a 868, y llega al techo.
 //         Tiene 68 de ancho y se cierra del lado de la ducha, con el tablero
 //         pegado a la bisagra; sus baldas abren hacia el inodoro.
@@ -627,12 +629,12 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //         ducha abierta es la pared del hueco de detras de la puerta.
 //       Las baldas de la derecha van cada 300.
 // R103c El inodoro va centrado entre las puertas del armario y el tabique del
-//       pasillo: quedan 76 a cada lado.
+//       pasillo: quedan 51 a cada lado.
 export const DUCHA_GIRATORIA = {
   hueco_pared: 150.0,      // de la pared de la caja a la puerta
   grueso: 50.0,            // puerta, columnas y bisagra
   holgura: 5.0,            // de la puerta al plato, al techo y al tabique
-  columna_izq: 20.0,       // la del tabique de la cocina, a lo largo
+  columna_izq: 70.0,       // la del tabique de la cocina, a lo largo
   columna_der: 68.0,       // la de encima del armario, con su cierre
   balda_paso: 300.0,
   plato: 40.0,

@@ -38,8 +38,9 @@ const VISTAS = {
   iso_alta: [[12500, -10000, 9650], [0, 0, -450], [0, 0, 1]],
   interior_trasera: [[-9000, 7000, 4850], [-400, -100, -400], [0, 0, 1]],
   dormitorio: [[600, 3300, 1650], [1650, -900, 1150], [0, 0, 1]],
-  bano: [[-250, -1450, 1950], [490, 500, 700], [0, 0, 1]],
+  bano: [[-300, -3200, 2175], [150, 500, 1080], [0, 0, 1]],
   bano_dentro: [[490, -200, 1650], [490, 900, 800], [0, 0, 1]],
+  bano_planta: [[142.5, 720, 6500], [142.5, 720, 0], [0, 1, 0]],
   cocina_frente: [[-1100, -5600, 1950], [-1100, 850, 0], [0, 0, 1]],
   cocina: [[-400, 6800, 2050], [-1400, 600, 300], [0, 0, 1]],
   // R121: los equipos del garaje, de frente, desde detras de la mampara
@@ -48,7 +49,10 @@ const VISTAS = {
 
 // lo que sale oculto la primera vez: la ducha se enseña cerrada, y la rampa
 // abierta (R111). La clave cambia con esta lista, para que se vea la nueva.
-const OCULTOS_DE_SERIE = ['Caja/Interior/Bano/ducha_abierta', 'Caja/rampa'];
+const PERSIANA_BANO = 'Caja/Interior/Bano/persiana_bano';
+const PERSIANA_BANO_ABIERTA = PERSIANA_BANO + '/abierta';
+const PERSIANA_BANO_CERRADA = PERSIANA_BANO + '/cerrada';
+const OCULTOS_DE_SERIE = ['Caja/Interior/Bano/ducha_abierta', PERSIANA_BANO_ABIERTA, 'Caja/rampa'];
 const CLAVE_OCULTOS = 'caja_atego.ocultos.2';
 
 const $ = (id) => document.getElementById(id);
@@ -170,6 +174,7 @@ const NOMBRES_VISTAS = {
     cocina_frente: 'Cocina de frente',
     bano: 'Baño',
     bano_dentro: 'Baño por dentro',
+    bano_planta: 'Planta del baño',
     electrico: 'Equipos eléctricos',
   },
 };
@@ -256,7 +261,9 @@ function leerOcultos() {
   if (SOLO) return new Set(OCULTOS_DE_SERIE);
   try {
     const guardado = localStorage.getItem(CLAVE_OCULTOS);
-    return new Set(guardado ? JSON.parse(guardado) : OCULTOS_DE_SERIE);
+    const lista = new Set(guardado ? JSON.parse(guardado) : OCULTOS_DE_SERIE);
+    if (!lista.has(PERSIANA_BANO_CERRADA)) lista.add(PERSIANA_BANO_ABIERTA);
+    return lista;
   } catch {
     return new Set(OCULTOS_DE_SERIE);
   }
@@ -406,11 +413,12 @@ for (const [id, zona] of [['soloDormitorio', 'Dormitorio'], ['soloGaraje', 'Gara
   $(id).onclick = () => { mostrarSolo([`Caja/Interior/${zona}`], OCULTOS_DE_SERIE); ponerPaisaje(false); };
 }
 
-// R111: la rampa y la ducha se ven cerradas o abiertas, nunca las dos. Si no se
-// ve ninguna, el boton vuelve a la cerrada. Cada boton dice como esta.
+// Cada elemento con movimiento se ve en una sola posicion. Si el arbol
+// oculta las dos, el boton vuelve a la cerrada.
 const PARES = {
   rampa: { abierta: 'Caja/rampa_abierta', cerrada: 'Caja/rampa' },
   ducha: { abierta: 'Caja/Interior/Bano/ducha_abierta', cerrada: 'Caja/Interior/Bano/ducha_cerrada' },
+  persianaBano: { abierta: PERSIANA_BANO_ABIERTA, cerrada: PERSIANA_BANO_CERRADA },
 };
 const seVeRama = (clave) => nodos.has(clave) && seVe(nodos.get(clave).grupo);
 function pintaPares() {

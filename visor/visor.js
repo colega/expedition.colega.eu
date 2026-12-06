@@ -269,9 +269,11 @@ function leerOcultos() {
   }
 }
 const ocultos = leerOcultos();
+function escribirOcultos(lista) {
+  try { localStorage.setItem(CLAVE_OCULTOS, JSON.stringify([...lista])); } catch { /* sin almacenamiento */ }
+}
 function guardarOcultos() {
-  if (SOLO) return;
-  try { localStorage.setItem(CLAVE_OCULTOS, JSON.stringify([...ocultos])); } catch { /* sin almacenamiento */ }
+  if (!SOLO) escribirOcultos(ocultos);
 }
 
 // -------------------------------------------------------------------- arbol
@@ -404,8 +406,20 @@ function mostrarSolo(claves, apagar = []) {
   pintaPares();
   guardarOcultos();
 }
-// Todo es la vista de serie: la rampa y la ducha abiertas o cerradas, no las dos
-$('mostrarTodo').onclick = () => { mostrarSolo(null, OCULTOS_DE_SERIE); ponerPaisaje(true); };
+// Desde un enlace filtrado, recarga para mallar todas las ramas y encuadrar
+// el camion entero. Con todas las mallas ya cargadas, basta con mostrarlas.
+$('mostrarTodo').onclick = () => {
+  if (SOLO) {
+    const url = new URL(location.href);
+    url.searchParams.delete('solo');
+    url.searchParams.delete('vista');
+    escribirOcultos(OCULTOS_DE_SERIE);
+    location.assign(url);
+    return;
+  }
+  mostrarSolo(null, OCULTOS_DE_SERIE);
+  ponerPaisaje(true);
+};
 $('soloInterior').onclick = () => mostrarSolo(['Caja/Interior', 'Caja/puerta_lateral', 'Caja/trampilla_garaje',
   'Caja/trampilla_garaje_izq'], OCULTOS_DE_SERIE);
 for (const [id, zona] of [['soloDormitorio', 'Dormitorio'], ['soloGaraje', 'Garaje'], ['soloBano', 'Bano'],

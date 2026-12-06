@@ -92,6 +92,7 @@ En el visor:
   (`visor/visor.js`). Por ejemplo
   `/visor/?solo=Camion/ruedas,Caja/Interior/Bano&vista=lateral`. El modelo se
   construye entero igual, que los cortes de unas piezas dependen de otras.
+  **Todo** sale de ese filtro y vuelve a cargar y encuadrar el camión completo.
 - En el móvil, el modelo va arriba y el panel debajo, con el árbol dentro;
   **Panel** lo pliega para ver el modelo a pantalla completa. Las vistas fijas
   no salen: con el dedo se gira mejor.

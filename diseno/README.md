@@ -55,7 +55,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     de la esquina van enrasados con la cara del pasillo del tabique doble, y
     la ducha mide 780 de ancho. Los dos tabiques de la esquina son de 20
     (R32). La ventana va
-    contra el tabique de la cama (R93).
+    junto al tabique de la cama, con su persiana a 65 de él (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
 - **Costado de la puerta**, el derecho, el de la acera:
   - Sofá en L con la mesa junto a la trasera (R20, R13).

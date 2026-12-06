@@ -740,7 +740,7 @@ export const PERSIANA_CH = {
 };
 export const PERSIANA_COMUN = { fondo: 48.0, cajon: 95.0, guia: 47.0 };
 export const HOLGURA_PERSIANA = 5.0;
-export const SEPARACION_VENTANA_BANO = 65.0;  // R93: de la persiana al tabique de la cama
+export const SEPARACION_VENTANA_BANO = 65.0;  // R93: de la persiana al tabique de la cocina
 
 // La persiana CH que va con una ventana RA, con nombre (R96).
 export function persianaCh(modeloVentana) {
@@ -763,8 +763,8 @@ export function sobraPersiana(modeloVentana) {
 //     centrada en lo suyo:
 //       cocina      RA-35, entre la trasera y el baño (R9). Su persiana queda
 //                   125.5 sobre la vitro (R96b)
-//       baño        RA-03, junto al tabique de la cama, con su persiana a 65
-//                   de el (R96). Remata con las de su pared (R98)
+//       baño        RA-03, en el lado del inodoro, con su persiana a 65
+//                   del tabique de la cocina (R96). Remata con las de su pared (R98)
 //       perros      RA-35, en el largo de la cama, sobre la colchoneta
 //       comedor     RA-42, en el largo del sofa (R60)
 //       almohadas   RA-35, centrada en x 1546.1, con el alfeizar 197 sobre el

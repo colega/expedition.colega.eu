@@ -113,8 +113,8 @@ const DINTEL = { 'ancho+': R.dintelVentanas(R.ALTOS_BAJO_COCINA),
   'ancho-': R.dintelVentanas(R.ALTOS_BAJO_COMEDOR) };
 const CENTRO_VENTANA = {
   ventana_cocina: (TRASERA + BANO.x[0]) / 2.0,
-  // R93: junto al tabique de la cama, con su persiana a 65 de el
-  ventana_bano: BANO_DENTRO.x[1] - R.SEPARACION_VENTANA_BANO - R.persianaCh('RA-03').fuera[1] / 2.0,
+  // R93: junto al inodoro, medida desde la cara interior del tabique de la cocina
+  ventana_bano: BANO.x[0] + BANO_T + R.SEPARACION_VENTANA_BANO + R.persianaCh('RA-03').fuera[1] / 2.0,
   ventana_perros: (CAMA_PIES + FRONTAL) / 2.0,
   ventana_comedor: (TRASERA + R.SOFA.fin_x) / 2.0,
   ventana_almohadas: R.VENTANA_ALMOHADAS_X,

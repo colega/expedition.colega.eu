@@ -21,6 +21,8 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    env:
+      ARTEFACTO_PAGES: github-pages-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.despliegue.outputs.page_url }}
@@ -37,17 +39,18 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ env.ARTEFACTO_PAGES }}
           path: dist
-      # deploy-pages pregunta por el artefacto nada mas arrancar, y el servicio
-      # de artefactos a veces tarda unos segundos en listarlo (nos ha pasado en
-      # tres de los ultimos cuatro pushes): se le da su tiempo, mirando cada 5
-      # segundos hasta dos minutos.
+      # Al reintentar siguen disponibles los artefactos anteriores. Espera
+      # a que la API liste el de este intento antes de desplegarlo.
       - name: Espera al artefacto
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 24); do
-            if curl -sf -H "Authorization: Bearer ${{ github.token }}" \
-                "https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" \
-                | jq -e '.total_count > 0'; then
+            if curl -sf -H "Authorization: Bearer $GH_TOKEN" \
+                "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTEFACTO_PAGES" \
+                | jq -e '.total_count == 1'; then
               echo "el artefacto esta a la vista (intento $i)"
               exit 0
             fi
@@ -58,3 +61,5 @@ jobs:
         timeout-minutes: 3
       - id: despliegue
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.ARTEFACTO_PAGES }}

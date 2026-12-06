@@ -111,12 +111,11 @@ const POR_PREFIJO = [
   // R132: el aislamiento del aire, sus tubos y sus bocas, y la trampilla del
   // color del tabique
   ['saphir_aislamiento', 'Negro mate'],
-  ['saphir_tubo', 'Gris lacado'],
-  ['saphir_boca', 'Blanco mate'],
+  ['saphir_conducto', 'Blanco mate'],
   ['saphir_trampilla', 'Blanco lacado'],
   // R133: la persiana del baño y sus guias
   ['persiana_bano_guia', 'Gris lacado'],
-  ['persiana_bano', 'Aluminio'],
+  ['persiana_bano', 'Blanco lacado'],
   ['ventanilla', 'Vidrio'],
   // guardabarros y faldillas, delante y detras, en plastico negro
   ['guardabarros', 'Negro mate'],

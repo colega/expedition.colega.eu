@@ -17,7 +17,6 @@ import {
   caja as cajaForma, cilindro as cilindroForma, placa as placaForma,
   cilindroEntre, prisma as prismaForma, envolvente, muros, ord, redondear,
 } from '../modelo/geo.js';
-import { cable } from './electrico.js';
 
 const ALTO = R.ALTO_INTERIOR;
 const ESPESOR = R.ESPESOR;
@@ -1268,32 +1267,54 @@ function aireConductos(plat, armario, fijo) {
   }
   restar(armario, armario.cuerpo('armario_wc_suelo'), bloque(armario, 'corte_aire', caja.x, caja.y, caja.z));
 
-  // los tubos: de las bocas de arriba de la cara del pasillo a la camara, y
-  // juntos hasta cerca del techo, donde salen al pasillo
-  const r = a.tubo / 2.0;
-  const pasillo = TABIQUE_CAMARA[HACIA < 0 ? 0 : 1] + HACIA * a.tabique.tablero;
+  // el conducto impreso: junta las tres bocas de arriba de la cara del pasillo
+  // en un tubo de tres canales, que entra en la camara, sube por ella y sale
+  // al pasillo cerca del techo. Los tramos que cruzan tienen el alto de las
+  // bocas mas su pared.
+  const c = a.conducto;
+  const cam = TABIQUE_CAMARA;
+  const pasillo = cam[HACIA < 0 ? 0 : 1] + HACIA * a.tabique.tablero;
   const tableroPasillo = ord(pasillo, pasillo - HACIA * a.tabique.tablero);
-  const yCamara = (TABIQUE_CAMARA[0] + TABIQUE_CAMARA[1]) / 2.0;
+  const yCamara = (cam[0] + cam[1]) / 2.0;
   const zTubos = equipo.z[1] - a.tubos.desde_arriba;
-  const atravesar = (c_, nombre, centro, tramo) => {
-    restar(c_, c_.cuerpo(nombre), c_.poner('corte_tubo', cilindroEntre('y', centro, ord(...tramo), r + 1)));
+  const zBoca = a.boca.z;
+  const hz = a.tubo / 2.0 + c.pared;
+  const xc = equipo.x[1] - a.tubos.desde_lado - a.tubos.paso;
+  // cada canal con la seccion de una boca, en el fondo que deja la camara
+  const canal = Math.PI * (a.tubo / 2.0) ** 2 / (a.tabique.camara - 2 * c.pared);
+  const anchoConducto = 3 * canal + 2 * c.tabique + 2 * c.pared;
+  // los tres tramos, metidos m hacia dentro; los huecos se abren 1 por los
+  // dos extremos y van hasta el centro de la camara
+  const tramos = (x, m) => {
+    const e = m ? 1.0 : 0.0;
+    return [
+      [x, [cam[0] + m, cam[1] - m], [zTubos - hz + m, zBoca + hz - m]],
+      [x, ord(m ? yCamara : cam[1 - frente], equipo.y[frente] - HACIA * e), [zTubos - hz + m, zTubos + hz - m]],
+      [x, ord(m ? yCamara : cam[frente], pasillo + HACIA * e), [zBoca - hz + m, zBoca + hz - m]],
+    ];
   };
-  for (let k = 0; k < 3; k++) {
-    const x = equipo.x[1] - a.tubos.desde_lado - k * a.tubos.paso;
-    const zBoca = a.boca.z;
-    cable(comp, `saphir_tubo_${k + 1}`, [[x, equipo.y[frente], zTubos], [x, yCamara, zTubos],
-      [x, yCamara, zBoca], [x, pasillo, zBoca]], a.tubo);
-    atravesar(comp, 'saphir_aislamiento_registro', [x, zTubos], [caja.y[frente], equipo.y[frente]]);
-    atravesar(fijo, 'tabique_pasillo_dentro', [x, zTubos], [BANO.y_muro, TABIQUE_CAMARA[1 - frente]]);
-    atravesar(fijo, 'tabique_pasillo_fuera', [x, zBoca], tableroPasillo);
-    const aro = cilindroEntre('y', [x, zBoca], ord(pasillo, pasillo + HACIA * a.boca.grueso), a.boca.radio)
-      .cut(cilindroEntre('y', [x, zBoca], ord(pasillo, pasillo + HACIA * a.boca.grueso), r));
-    comp.poner(`saphir_boca_${k + 1}`, aro);
+  const pieza_ = (c_, nombre, cajas) => {
+    const [primera, ...resto] = cajas.map((q) => bloque(c_, nombre, ...q));
+    for (const otra of resto) unir(c_, primera, otra);
+    return primera;
+  };
+  const xFuera = [xc - anchoConducto / 2.0, xc + anchoConducto / 2.0];
+  const conducto = pieza_(comp, 'saphir_conducto', tramos(xFuera, 0.0));
+  restar(comp, conducto, pieza_(comp, 'corte_conducto', tramos([xFuera[0] + c.pared, xFuera[1] - c.pared], c.pared)));
+  for (let k = 1; k <= 2; k++) {
+    const x0 = xFuera[0] + c.pared + k * canal + (k - 1) * c.tabique;
+    pieza_(comp, `saphir_conducto_tabique_${k}`, tramos([x0, x0 + c.tabique], c.pared).map(([x, y, z], j) =>
+      [x, j ? ord(yCamara, j === 1 ? equipo.y[frente] : pasillo) : y, z]));
   }
+  // los pasos del conducto por el aislamiento y por los tableros
+  const pasar = (c_, nombre, y, z) => restar(c_, c_.cuerpo(nombre), bloque(c_, 'corte_conducto', xFuera, y, z));
+  pasar(comp, 'saphir_aislamiento_registro', [caja.y[frente], equipo.y[frente]].sort((p, q) => p - q), [zTubos - hz, zTubos + hz]);
+  pasar(fijo, 'tabique_pasillo_dentro', ord(BANO.y_muro, cam[1 - frente]), [zTubos - hz, zTubos + hz]);
+  pasar(fijo, 'tabique_pasillo_fuera', tableroPasillo, [zBoca - hz, zBoca + hz]);
 
   // la trampilla: el hueco de la rejilla, del ancho del equipo y hasta debajo
-  // de los tubos, en los dos tableros
-  const hueco = { x: equipo.x, z: [equipo.z[0], zTubos - r - a.trampilla_bajo_tubos] };
+  // del conducto, en los dos tableros
+  const hueco = { x: equipo.x, z: [equipo.z[0], zTubos - hz - a.trampilla_bajo_tubos] };
   for (const nombre of ['tabique_pasillo_dentro', 'tabique_pasillo_fuera']) {
     restar(fijo, fijo.cuerpo(nombre), bloque(fijo, 'corte_trampilla', hueco.x, ord(pasillo, BANO.y_muro), hueco.z));
   }

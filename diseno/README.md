@@ -42,18 +42,18 @@ elevado de 50 (R3). De la trasera a la cabina:
   - Bajo la plataforma, el aire acondicionado de conductos, un **Truma Saphir
     comfort RC** de 628 × 400 × 290, atravesado y hacia la trasera, metido
     también bajo el armario, en una caja de aislamiento acústico de 20. Su
-    cara corta da al tabique del pasillo, que es doble (15 + 70 + 15) y crece
-    hacia el pasillo: arriba salen los tres tubos de 65, y debajo queda la
+    cara corta da al tabique del pasillo, que es doble (15 + 60 + 15) y crece
+    hacia el pasillo: arriba están las tres bocas de 65, y debajo queda la
     rejilla de retorno, a la que se llega por una trampilla en el tabique.
-    Los tres tubos suben juntos por la cámara y salen a 2000, en tres bocas
-    redondas que soplan al pasillo (R132). Se entra por una
+    Un conducto impreso en 3D junta las tres bocas en un tubo de 273 de ancho
+    con tres canales, cada uno con la sección de una boca, sube por la cámara y sale al pasillo a 2000 (R132). Se entra por una
     persiana horizontal, una Lulukabaraka PD200, en la esquina de la cocina:
     el hueco arranca a 50 de donde acaba la encimera, da la vuelta a la esquina y
     mide 600 por fuera, del plato a 80 del techo. Sus guías van por dentro y
     abierta se esconde a lo largo del tabique de la cocina, por
     detrás de la columna de la ducha (R10, R133). El tabique del pasillo y el
     de la esquina van enrasados con la cara del pasillo del tabique doble, y
-    la ducha mide 780 de ancho. Los dos tabiques de la esquina son de 20
+    la ducha mide 770 de ancho. Los dos tabiques de la esquina son de 20
     (R32). La ventana va
     junto al tabique de la cama, con su persiana a 65 de él (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
@@ -248,8 +248,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   290, son las del propietario: falta confirmar con la ficha de Truma la
   posición y el diámetro de las bocas del equipo, la toma de aire, el
   desagüe del condensado y su salida afuera, el filtro y el lado de
-  servicio. Los tubos de 65 y las tres bocas redondas son provisionales:
-  queda por rematar la salida del aire. Falta la alimentación de 230 V desde
+  servicio. Queda por rematar la salida del aire al pasillo. Falta la alimentación de 230 V desde
   el cuadro (R121) y el mando. Con la plataforma a 348, sobre ella quedan
   1702 hasta el techo, y del plato de la ducha sube 198. Con la ducha
   abierta, el lavabo queda a 572 sobre la plataforma.

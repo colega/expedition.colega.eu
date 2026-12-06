@@ -177,7 +177,7 @@ export const ALMOHADA = { fondo: 400.0, alto: 120.0, margen: 60.0, junta: 40.0 }
 export const ALTO_FONDO_CAMA = 303.2;
 
 // R101 Por ahora no hay escalon a los pies de la cama: el tabique del baño
-//      crece hacia el pasillo por los tubos del aire (R132). Del suelo al
+//      crece hacia el pasillo por el conducto del aire (R132). Del suelo al
 //      colchon quedan 1020.
 
 // R116 La trampilla es la puerta del garaje (R7), en el costado de la puerta, el
@@ -510,7 +510,7 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     de la cama es de 34. Por dentro mide 1417 de largo y 700 de ancho, del
 //     costado a la cara de dentro del tabique doble del pasillo (R92, R132),
 //     en y 485: estrecho, para que el pasillo hasta el aparador sea ancho. En
-//     la ducha llega a 780: el tabique del pasillo va de y 385 a 405 (R10).
+//     la ducha llega a 770: el tabique del pasillo va de y 395 a 415 (R10).
 // R70 La esquina de fuera del lado de la cocina se corta a 45 grados: es la
 //     que se lleva los golpes al pasar a la cocina. Por dentro sigue la curva
 //     de la guia de la persiana (R133), y el corte deja hasta ella los mismos
@@ -567,24 +567,31 @@ export const PERSIANA_BANO = { modelo: 'Lulukabaraka PD200',
 //        65 en fila, y debajo la rejilla de retorno, como en las fotos de
 //        Truma. Las bocas van hacia el lado de la cama.
 //      - El tabique del pasillo, de la plataforma al tabique de la cama,
-//        es doble: dos tableros de 15 con una camara de 70 entre ellos, y
+//        es doble: dos tableros de 15 con una camara de 60 entre ellos, y
 //        crece hacia el pasillo. De la esquina a la plataforma es de 20
 //        (R10), y ahi llega la ducha abierta (R103).
 //      - Desde el pasillo se llega a la rejilla por una trampilla en el
-//        tabique, del ancho del equipo y hasta debajo de los tubos.
-//      - Los tres tubos entran juntos en la camara, suben uno al lado del
-//        otro hasta cerca del techo y salen los tres a la misma altura, por
-//        tres bocas redondas en la cara del pasillo. Las bocas son
-//        provisionales, hasta hacer un distribuidor.
+//        tabique, del ancho del equipo y hasta debajo del conducto.
+//      - No lleva los tubos de Truma, que no caben en la camara. Un conducto
+//        impreso en 3D junta las tres bocas: un tubo que llena la camara, con
+//        la pared de fuera de 10, hueca para aislar, y dos tabiques de 2 que
+//        lo parten en tres canales, uno por boca. Cada canal tiene la seccion
+//        de una boca de 65, 83 x 40, asi que el tubo mide 273 de ancho. Sale
+//        de la cara del equipo, entra en la camara, sube por ella y sale al
+//        pasillo a 2000. Los tramos que cruzan tienen el alto de las bocas,
+//        65, mas su pared.
 export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
   largo: 628.0, ancho: 400.0, alto: 290.0, aislamiento: 20.0,
-  tabique: { tablero: 15.0, camara: 70.0 },
+  tabique: { tablero: 15.0, camara: 60.0 },
   trampilla_holgura: 2.0, trampilla_bajo_tubos: 10.0,
   // las bocas del equipo, medidas en su cara del pasillo: el centro de la
   // primera desde el canto del lado de la cama, el paso entre ellas y su
   // centro desde arriba
   tubo: 65.0, tubos: { desde_lado: 60.0, paso: 75.0, desde_arriba: 55.0 },
-  boca: { z: 2000.0, radio: 37.0, grueso: 6.0 } };
+  boca: { z: 2000.0 },
+  // el conducto impreso en 3D: la pared de fuera, hueca, y los tabiques
+  // entre canales. El ancho sale de la seccion de las bocas
+  conducto: { pared: 10.0, tabique: 2.0 } };
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 
@@ -597,10 +604,10 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //        hasta quedar perpendicular a la pared. Asi es la ducha abierta: la
 //        alcachofa mira al plato y el lavabo a la zona del inodoro.
 //      - Su largo lo pone el ancho de la ducha (R32): abierta llega hasta el
-//        tabique de la puerta con 5 de holgura, asi que son 780 - 100 - 50 - 5
-//        = 625. Va de 5 por encima del plato a 5 del techo.
+//        tabique de la puerta con 5 de holgura, asi que son 770 - 100 - 50 - 5
+//        = 615. Va de 5 por encima del plato a 5 del techo.
 //      - El plato va de la guia de la persiana (R133) a la bisagra y de la
-//        pared a la guia: 700 x 766, con la esquina en curva como la guia,
+//        pared a la guia: 700 x 756, con la esquina en curva como la guia,
 //        plano y sin reborde, que la puerta lo barre por encima. Va sobre una
 //        base de 110, que deja sitio al sifon: su cara queda a 150 del suelo.
 //        Abierta se queda de canto contra la plataforma.
@@ -617,7 +624,7 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //      La ducha cerrada y la abierta van en dos componentes, ducha_cerrada y
 //      ducha_abierta, para enseñar una u otra.
 // R103b Las dos columnas van de la pared de la caja a la cara de la puerta:
-//       - La de la cocina es solo un tablero de 20 de ancho y del grueso de
+//       - La de la cocina es solo un tablero de 30 de ancho y del grueso de
 //         la puerta, 50, en su misma linea, contra el que cierra la ducha
 //         (luego, con pomo y pestillo). Detras, sin baldas, se esconde la
 //         persiana (R133).
@@ -634,7 +641,7 @@ export const DUCHA_GIRATORIA = {
   hueco_pared: 100.0,      // de la pared de la caja a la puerta
   grueso: 50.0,            // puerta, columnas y bisagra
   holgura: 5.0,            // de la puerta al plato, al techo y al tabique
-  columna_izq: 20.0,       // la del tabique de la cocina, a lo largo
+  columna_izq: 30.0,       // la del tabique de la cocina, a lo largo
   columna_der: 68.0,       // la de encima del armario, con su cierre
   balda_paso: 300.0,
   plato: 40.0,

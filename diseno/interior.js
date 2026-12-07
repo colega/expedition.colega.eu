@@ -1083,6 +1083,32 @@ function plegables() {
   const sillas = componente('sillas_plegables', GARAJE);
   for (let k = 0; k < P.silla.cuantas; k++) poner(sillas, `silla_plegable_${k + 1}`, P.silla);
   resumen.plegables = mesa.cuerpos.length + sillas.cuerpos.length;
+  return x - P.separacion;
+}
+
+// R137: la bandeja de las bicis, centrada entre las sillas plegables (desde) y el
+// carril de la mampara. Las bicis van como el volumen que ocupan plegadas.
+function bandejaBicis(desde) {
+  const B = R.BANDEJA_BICIS;
+  const M = R.MAMPARA;
+  const hasta = FRONTAL - M.desde_frontal - M.grueso / 2 - M.carril / 2;
+  const xc = (desde + hasta) / 2;
+  const x = [xc - B.ancho / 2, xc + B.ancho / 2];
+  const y0 = COSTADO_PUERTA + ESPESOR;
+  const y = [y0, y0 + B.largo];
+  const zc = ESPESOR + B.carril.alto;
+  const zb = zc + B.grueso;
+  const comp = componente('bandeja_bicis', GARAJE);
+  bloque(comp, 'carril_bandeja_1', [x[0], x[0] + B.carril.ancho], y, [ESPESOR, zc]);
+  bloque(comp, 'carril_bandeja_2', [x[1] - B.carril.ancho, x[1]], y, [ESPESOR, zc]);
+  bloque(comp, 'bandeja_bicis', x, y, [zc, zb]);
+  const b = B.bici;
+  const bicis = componente('bicis', GARAJE);
+  for (let k = 0; k < b.cuantas; k++) {
+    const yb = y[0] + B.holgura + k * (b.largo + B.holgura);
+    bloque(bicis, `bici_plegada_${k + 1}`, [xc - b.ancho / 2, xc + b.ancho / 2], [yb, yb + b.largo], [zb, zb + b.alto]);
+  }
+  resumen.bandeja_bicis = comp.cuerpos.length + bicis.cuerpos.length;
 }
 
 // Cama atravesada contra la cabina y sus altos en U. Sin escalon (R101).
@@ -1096,7 +1122,7 @@ function dormitorio() {
   cajaGaraje(garaje, 'garaje', c, cama.pies);
   bajoCama(garaje, c.z[1] - ESPESOR, cama.pies);
   lavadora(c.z[1] - ESPESOR);
-  plegables();
+  bandejaBicis(plegables());
   resumen.garaje = garaje.cuerpos.length;
   const perros = [...R.CAMA_PERROS];                                // R53
   const colchonZ = [somier, somier + cama.colchon];

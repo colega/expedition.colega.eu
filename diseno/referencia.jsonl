@@ -71,6 +71,11 @@
 {"ruta":"Caja/Interior/Garaje/mesa_plegable","nombre":"mesa_plegable","caja":[1175,1213,-1117,-217,18,628],"litros":20.862,"area":1.2128,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_1","caja":[1223,1283,-1132,-217,18,678],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
 {"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_2","caja":[1293,1353,-1132,-217,18,678],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
+{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"carril_bandeja_1","caja":[1402.5,1442.5,-1167,833,18,28],"litros":0.8,"area":0.2008,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"carril_bandeja_2","caja":[1912.5,1952.5,-1167,833,18,28],"litros":0.8,"area":0.2008,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"bandeja_bicis","caja":[1402.5,1952.5,-1167,833,28,38],"litros":11,"area":2.251,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/bicis","nombre":"bici_plegada_1","caja":[1412.5,1942.5,-1147,-177,38,848],"litros":416.421,"area":3.4582,"material":"Verde lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/bicis","nombre":"bici_plegada_2","caja":[1412.5,1942.5,-157,813,38,848],"litros":416.421,"area":3.4582,"material":"Verde lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_trasera","caja":[885,2285,1167,1185,1678,2100],"litros":10.634,"area":1.2472,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado1","caja":[885,903,632,1167,1678,2100],"litros":4.064,"area":0.486,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado2","caja":[2267,2285,632,1167,1678,2100],"litros":4.064,"area":0.486,"material":"Blanco lacado","caras":6}

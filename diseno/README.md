@@ -114,7 +114,9 @@ elevado de 50 (R3). De la trasera a la cabina:
   x 352, con la puerta hacia la cabina y lo más alta que cabe, que no tiene
   bomba de desagüe (R135). Tras el zapatero y los armarios, de canto contra
   el armario de los abrigos, la mesa y las dos sillas plegables, que salen
-  por la trampilla grande (R136).
+  por la trampilla grande (R136). En el hueco central, una bandeja extraíble
+  de 550 x 2000 sobre carriles, que sale por la misma trampilla, con dos
+  bicicletas plegadas Engwe EP-2 3.0 Boost una detrás de otra (R137).
 - **Electricidad**, en el garaje, junto a la cabina, tras una mampara de
   metacrilato desmontable a 270 de la pared (R119). Equipos de Victron (R120,
   R121): las dos baterías Lithium NG de 25,6 V / 300 Ah en torre, centradas en

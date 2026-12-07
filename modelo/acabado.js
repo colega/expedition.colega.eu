@@ -34,6 +34,8 @@ const MATERIALES = {
   lavadora: 'Gris lacado',          // R135
   mesa_plegable: 'Negro mate',      // R136
   sillas_plegables: 'Tela gris',
+  bandeja_bicis: 'Aluminio',        // R137
+  bicis: 'Verde lacado',
   // R119 a R123: la mampara, los equipos de Victron y sus cables
   mampara: 'Metacrilato',
   electrico: 'Azul Victron',

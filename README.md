@@ -228,7 +228,8 @@ Caja
                      base_colchon; zapatero, armarios_ropa y
                      armario_abrigos tras el frontal (R134); lavadora
                      tras el baño (R135); mesa_plegable y
-                     sillas_plegables (R136); mampara,
+                     sillas_plegables (R136); bandeja_bicis y bicis
+                     (R137); mampara,
                      electrico (los equipos de
                      Victron, su bastidor y el cuadro de 230) y cableado
                      (R119 a R125)
@@ -302,7 +303,7 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 739 cuerpos, 518 en el interior.
+Al día, el modelo da 0 fuera de sitio: 744 cuerpos, 523 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

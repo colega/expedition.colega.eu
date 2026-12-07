@@ -246,6 +246,18 @@ export const PLEGABLES = { separacion: 10.0,
   silla: { modelo: 'Crespo AA/213 Air-Elite Compact', largo: 915.0, ancho: 660.0, grueso: 60.0, cuantas: 2 },
   mesa: { modelo: 'Crespo AP/248 negra 90 x 60', largo: 900.0, ancho: 610.0, grueso: 38.0 } };
 
+// R137 En el hueco central del garaje, entre las sillas plegables y el carril de
+//      la mampara (R119), una bandeja extraible de 550 de ancho y 2000 de
+//      largo, sobre dos carriles de aluminio en el fondo del garaje. Arranca en
+//      el costado de la puerta y sale por la trampilla grande (R116). Lleva dos
+//      bicicletas plegadas Engwe EP-2 3.0 Boost (es.engwe.com: 970 de largo,
+//      530 de ancho y 810 de alto plegada), una detras de otra a lo ancho de la
+//      caja, con 20 entre ellas y en los extremos. Con el carril de 10 y la
+//      bandeja de 10, la bici queda a 4 de la base del colchon.
+export const BANDEJA_BICIS = { ancho: 550.0, largo: 2000.0, carril: { alto: 10.0, ancho: 40.0 },
+  grueso: 10.0, holgura: 20.0,
+  bici: { modelo: 'Engwe EP-2 3.0 Boost', largo: 970.0, ancho: 530.0, alto: 810.0, cuantas: 2 } };
+
 // --- garaje: electricidad -------------------------------------------------
 // R119 A 270 de la pared frontal, la de la cabina, una mampara de metacrilato
 //      de 6 cierra el hueco de los equipos electricos, de costado a costado del

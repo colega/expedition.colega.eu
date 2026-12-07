@@ -109,9 +109,11 @@ elevado de 50 (R3). De la trasera a la cabina:
   con la barra a lo largo de la caja y las perchas atravesadas. El zapatero y
   los armarios llegan al canto de la trampilla grande: al abrirla se ve a la
   izquierda una pared lisa. Las puertas son trozos de la pared de los pies,
-  a ras de ella. Detrás del baño, colgada de esa misma pared por dentro del
-  garaje y centrada en el hueco, una lavadora secadora tinyWASH de 582 x 621
-  x 352, con la puerta hacia la cabina y lo más alta que cabe, que no tiene
+  a ras de ella, hasta 50 por debajo de la base del colchón: por encima la
+  pared queda fija y aguanta la base. Detrás del baño, colgada de esa misma
+  pared por dentro del garaje y centrada en el hueco, una lavadora secadora
+  tinyWASH de 582 x 621 x 352, con la puerta hacia la cabina y lo más alta
+  que cabe, que no tiene
   bomba de desagüe (R135). Tras el zapatero y los armarios, de canto contra
   el armario de los abrigos, la mesa y las dos sillas plegables, que salen
   por la trampilla grande (R136). En el hueco central, una bandeja extraíble

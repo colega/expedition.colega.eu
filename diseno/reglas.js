@@ -215,10 +215,12 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //      El zapatero y los armarios de 450 llegan hasta el canto de la trampilla
 //      grande (R116), en x 1175, como lo que queda del costado del garaje: al
 //      abrir la trampilla, a la izquierda se ve una pared lisa. Los tres van
-//      del fondo del garaje a la base del colchon. Las puertas son trozos del
-//      propio frontal, a ras de el y sin vuelo: se corta del suelo elevado a su
-//      canto de arriba, con la junta de R26 entre puerta y puerta.
-export const BAJO_CAMA = { zapatero: 500.0, armarios: 450.0, estantes_zapatero: 4,
+//      del fondo del garaje a 50 por debajo de la base del colchon. Las puertas
+//      son trozos del propio frontal, a ras de el y sin vuelo: se corta del
+//      suelo elevado a lo alto de los muebles, con la junta de R26 entre puerta
+//      y puerta. Por encima, el frontal se queda como panel fijo y aguanta la
+//      base del colchon.
+export const BAJO_CAMA = { zapatero: 500.0, armarios: 450.0, estantes_zapatero: 4, fijo: 50.0,
   fondo_abrigos: 500.0, barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };
 
 // R135 Detras del baño, dentro del garaje y centrada entre el armario de los

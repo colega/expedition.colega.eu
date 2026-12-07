@@ -978,21 +978,21 @@ function almohadas(comp, nombre, c, z0) {
 }
 
 // R134: zapatero, armarios de la ropa y armario extraible de los abrigos, detras
-// del frontal del garaje. base es la cara de abajo de la base del colchon y pies
-// el canto de arriba del frontal.
-function bajoCama(garaje, base, pies) {
+// del frontal del garaje. base es la cara de abajo de la base del colchon: sobre
+// los muebles el frontal se queda fijo, de 50 por debajo de ella hacia arriba.
+function bajoCama(garaje, base) {
   const B = R.BAJO_CAMA;
   const J = R.FRENTE.junta;
   const frontal = garaje.cuerpo('garaje_frontal');
   const detras = CAMA_PIES + ESPESOR;
   const y0 = COSTADO_PUERTA + ESPESOR;
   const ys = [y0, y0 + B.zapatero, y0 + B.zapatero + B.armarios, BANO_CARA_PASILLO];
-  const z = [ESPESOR, base];
+  const z = [ESPESOR, base - B.fijo];
   const dentroZ = [z[0] + ESPESOR, z[1] - ESPESOR];
-  const puertaZ = [SUELO + J, pies];
+  const puertaZ = [SUELO + J, z[1] - J];
   // las puertas son trozos del propio frontal: se le quita toda la zona de los
-  // muebles, del suelo elevado arriba, y cada puerta la ocupa con su junta
-  garaje.restar(frontal, cajaForma([CAMA_PIES - 1, detras + 1], [COSTADO_PUERTA - 1, ys[3]], [SUELO, pies + 1]));
+  // muebles, del suelo elevado al panel fijo, y cada puerta la ocupa con su junta
+  garaje.restar(frontal, cajaForma([CAMA_PIES - 1, detras + 1], [COSTADO_PUERTA - 1, ys[3]], [SUELO, z[1]]));
   const puerta = (comp, nombre, k, pz) => panel(comp, nombre, [CAMA_PIES, detras],
     [(k === 0 ? COSTADO_PUERTA : ys[k]) + J / 2, ys[k + 1] - J / 2], pz);
 
@@ -1120,7 +1120,7 @@ function dormitorio() {
   // R7, R118: del fondo a la base del colchon es el garaje
   const garaje = componente('garaje', GARAJE);
   cajaGaraje(garaje, 'garaje', c, cama.pies);
-  bajoCama(garaje, c.z[1] - ESPESOR, cama.pies);
+  bajoCama(garaje, c.z[1] - ESPESOR);
   lavadora(c.z[1] - ESPESOR);
   bandejaBicis(plegables());
   resumen.garaje = garaje.cuerpos.length;

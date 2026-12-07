@@ -32,6 +32,8 @@ const MATERIALES = {
   armarios_ropa: 'Blanco lacado',
   armario_abrigos: 'Blanco lacado',
   lavadora: 'Gris lacado',          // R135
+  mesa_plegable: 'Negro mate',      // R136
+  sillas_plegables: 'Tela gris',
   // R119 a R123: la mampara, los equipos de Victron y sus cables
   mampara: 'Metacrilato',
   electrico: 'Azul Victron',

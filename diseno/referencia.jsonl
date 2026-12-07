@@ -68,6 +68,9 @@
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_aro","caja":[1243,1259,546,1016,312,782],"litros":2.776,"area":0.3706,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_puerta","caja":[1259,1275,566,996,332,762],"litros":2.324,"area":0.3121,"material":"Vidrio oscuro","caras":3}
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_pantalla","caja":[1243,1248,661,901,257,307],"litros":0.06,"area":0.0269,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/mesa_plegable","nombre":"mesa_plegable","caja":[1175,1213,-1117,-217,18,628],"litros":20.862,"area":1.2128,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_1","caja":[1223,1283,-1132,-217,18,678],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
+{"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_2","caja":[1293,1353,-1132,-217,18,678],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_trasera","caja":[885,2285,1167,1185,1678,2100],"litros":10.634,"area":1.2472,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado1","caja":[885,903,632,1167,1678,2100],"litros":4.064,"area":0.486,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado2","caja":[2267,2285,632,1167,1678,2100],"litros":4.064,"area":0.486,"material":"Blanco lacado","caras":6}

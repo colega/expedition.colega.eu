@@ -14,7 +14,8 @@
 //       Interior        suelo elevado y las cinco estancias
 //         Dormitorio    cama (base, colchon, almohadas), altos, escalon, ventanas
 //         Garaje        fondo, frontal, trasera y costados, bajo la base del colchon;
-//                       zapatero, armarios y lavadora tras el frontal, electricidad
+//                       zapatero, armarios y lavadora tras el frontal, mesa y
+//                       sillas plegables, electricidad
 //         Cocina        encimera, altos, fregadero, vitro, ventana
 //         Bano          tabiques con puerta, ducha, plataforma, armario, ventana
 //         Comedor       sofa, mesa, aparador, altos, ventana

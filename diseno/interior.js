@@ -1067,6 +1067,24 @@ function lavadora(base) {
   resumen.lavadora = comp.cuerpos.length;
 }
 
+// R136: la mesa y las sillas plegadas, de canto tras el zapatero y los armarios,
+// contra el costado del armario de los abrigos.
+function plegables() {
+  const P = R.PLEGABLES;
+  const B = R.BAJO_CAMA;
+  const yFin = COSTADO_PUERTA + ESPESOR + B.zapatero + B.armarios;
+  let x = R.TRAMPILLA_GARAJE.x[0];
+  const poner = (comp, nombre, p) => {
+    bloque(comp, nombre, [x, x + p.grueso], [yFin - p.largo, yFin], [ESPESOR, ESPESOR + p.ancho]);
+    x += p.grueso + P.separacion;
+  };
+  const mesa = componente('mesa_plegable', GARAJE);
+  poner(mesa, 'mesa_plegable', P.mesa);
+  const sillas = componente('sillas_plegables', GARAJE);
+  for (let k = 0; k < P.silla.cuantas; k++) poner(sillas, `silla_plegable_${k + 1}`, P.silla);
+  resumen.plegables = mesa.cuerpos.length + sillas.cuerpos.length;
+}
+
 // Cama atravesada contra la cabina y sus altos en U. Sin escalon (R101).
 function dormitorio() {
   const cama = R.CAMA;
@@ -1078,6 +1096,7 @@ function dormitorio() {
   cajaGaraje(garaje, 'garaje', c, cama.pies);
   bajoCama(garaje, c.z[1] - ESPESOR, cama.pies);
   lavadora(c.z[1] - ESPESOR);
+  plegables();
   resumen.garaje = garaje.cuerpos.length;
   const perros = [...R.CAMA_PERROS];                                // R53
   const colchonZ = [somier, somier + cama.colchon];

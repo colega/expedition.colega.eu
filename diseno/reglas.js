@@ -234,6 +234,18 @@ export const LAVADORA = { modelo: 'tinyWASH WT-1-EU', ancho: 582.0, alto: 621.0,
   peso: 17.0, placa: { lado: 500.0, grueso: 20.0 }, bajo_base: 10.0,
   puerta: { diametro: 470.0, vuelo: 32.0 } };
 
+// R136 Detras del zapatero y de los armarios de 450, contra el costado del
+//      armario de los abrigos, la mesa y las dos sillas plegables, de canto y
+//      con el lado largo a lo ancho de la caja: primero la mesa, que es la
+//      mas plana, pegada a los muebles, y luego las sillas, con 10 entre una
+//      pieza y otra. Posan en el fondo del garaje y salen por la trampilla
+//      grande (R116). Plegadas, segun crespocomfort.com:
+//        - silla Crespo AA/213 Air-Elite Compact: 915 x 660 x 60
+//        - mesa Crespo AP/248 negra de 90 x 60: 900 x 610 x 38
+export const PLEGABLES = { separacion: 10.0,
+  silla: { modelo: 'Crespo AA/213 Air-Elite Compact', largo: 915.0, ancho: 660.0, grueso: 60.0, cuantas: 2 },
+  mesa: { modelo: 'Crespo AP/248 negra 90 x 60', largo: 900.0, ancho: 610.0, grueso: 38.0 } };
+
 // --- garaje: electricidad -------------------------------------------------
 // R119 A 270 de la pared frontal, la de la cabina, una mampara de metacrilato
 //      de 6 cierra el hueco de los equipos electricos, de costado a costado del

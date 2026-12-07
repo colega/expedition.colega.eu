@@ -13,7 +13,8 @@
 //       techo           la tapa de arriba mas el equipo que va sobre ella (R37)
 //       Interior        suelo elevado y las cinco estancias
 //         Dormitorio    cama (base, colchon, almohadas), altos, escalon, ventanas
-//         Garaje        fondo, frontal, trasera y costados, bajo la base del colchon
+//         Garaje        fondo, frontal, trasera y costados, bajo la base del colchon;
+//                       zapatero, armarios y lavadora tras el frontal, electricidad
 //         Cocina        encimera, altos, fregadero, vitro, ventana
 //         Bano          tabiques con puerta, ducha, plataforma, armario, ventana
 //         Comedor       sofa, mesa, aparador, altos, ventana

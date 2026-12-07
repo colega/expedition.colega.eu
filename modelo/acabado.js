@@ -27,6 +27,11 @@ const MATERIALES = {
   // R27: la carpinteria es de plastico blanco lacado
   cama: 'Blanco lacado',
   garaje: 'Blanco lacado',
+  // R134: los muebles bajo la cama
+  zapatero: 'Blanco lacado',
+  armarios_ropa: 'Blanco lacado',
+  armario_abrigos: 'Blanco lacado',
+  lavadora: 'Gris lacado',          // R135
   // R119 a R123: la mampara, los equipos de Victron y sus cables
   mampara: 'Metacrilato',
   electrico: 'Azul Victron',
@@ -157,6 +162,11 @@ const POR_PREFIJO = [
   ['panel_', 'Verde militar'],
   // R10: los carriles de la corredera del baño
   ['carril_', 'Aluminio'],
+  // R134: la barra, la corredera y las perchas del armario de los abrigos
+  ['armario_abrigos_barra', 'Cromo'], ['armario_abrigos_corredera', 'Aluminio'], ['percha_', 'Roble'],
+  // R135: la lavadora, con su placa de multiplex, el aro cromado y la puerta de cristal
+  ['lavadora_placa', 'Roble'], ['lavadora_aro', 'Cromo'], ['lavadora_puerta', 'Vidrio oscuro'],
+  ['lavadora_pantalla', 'Negro mate'],
   ['grifo', 'Cromo'], ['ducha_', 'Cromo'], ['desague', 'Cromo'],
   // R120 a R123: bornes de cobre, el cuadro blanco con sus automaticos grises, y
   // los cables rojos el positivo, negros el negativo y gris la manguera de 230

@@ -201,6 +201,39 @@ const trampillaGaraje = (desde_frontal, ancho, alto) => ({ desde_frontal, ancho,
 export const TRAMPILLA_GARAJE = trampillaGaraje(300.0, 810.0, 850.0);      // R116, la derecha
 export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R117, la izquierda
 
+// --- garaje: muebles bajo la cama ------------------------------------------
+// R134 Bajo la cama, detras del frontal del garaje (R118), tres muebles que se
+//      abren al pasillo. Del costado de la puerta al tabique del baño:
+//        - un zapatero de 500 de ancho, con 4 estantes
+//        - dos armarios de 450, uno encima del otro: el de abajo para la ropa
+//          sucia y el de arriba para usos varios
+//        - el armario de los abrigos, en lo que queda hasta el baño. Es
+//          extraible, de 500 de fondo desde la cara del frontal: la puerta, un
+//          larguero arriba que corre en una corredera bajo el techo del mueble
+//          y un montante al fondo. La barra va a lo largo de la caja, entre la
+//          puerta y el montante, y las perchas, atravesadas
+//      El zapatero y los armarios de 450 llegan hasta el canto de la trampilla
+//      grande (R116), en x 1175, como lo que queda del costado del garaje: al
+//      abrir la trampilla, a la izquierda se ve una pared lisa. Los tres van
+//      del fondo del garaje a la base del colchon. Las puertas son trozos del
+//      propio frontal, a ras de el y sin vuelo: se corta del suelo elevado a su
+//      canto de arriba, con la junta de R26 entre puerta y puerta.
+export const BAJO_CAMA = { zapatero: 500.0, armarios: 450.0, estantes_zapatero: 4,
+  fondo_abrigos: 500.0, barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };
+
+// R135 Detras del baño, dentro del garaje y centrada entre el armario de los
+//      abrigos y el costado del garaje, una lavadora secadora tinyWASH WT-1-EU
+//      (hoja de tinywash.de de 2024): 582 de ancho, 621 de alto y 352 de fondo,
+//      17 kg, 230 V y 1500 W.
+//      Solo se monta colgada y en vertical: va atornillada con 4 M10 a una placa
+//      de multiplex de 500 x 500 y 20, que va en la cara de dentro del frontal
+//      del garaje. La puerta mira a la cabina. No tiene bomba de desague, asi
+//      que va lo mas alta que cabe, a 10 de la base del colchon, para desaguar
+//      por gravedad. El agua le llega del baño, al otro lado del frontal.
+export const LAVADORA = { modelo: 'tinyWASH WT-1-EU', ancho: 582.0, alto: 621.0, fondo: 352.0,
+  peso: 17.0, placa: { lado: 500.0, grueso: 20.0 }, bajo_base: 10.0,
+  puerta: { diametro: 470.0, vuelo: 32.0 } };
+
 // --- garaje: electricidad -------------------------------------------------
 // R119 A 270 de la pared frontal, la de la cabina, una mampara de metacrilato
 //      de 6 cierra el hueco de los equipos electricos, de costado a costado del

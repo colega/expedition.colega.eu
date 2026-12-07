@@ -977,6 +977,96 @@ function almohadas(comp, nombre, c, z0) {
   }
 }
 
+// R134: zapatero, armarios de la ropa y armario extraible de los abrigos, detras
+// del frontal del garaje. base es la cara de abajo de la base del colchon y pies
+// el canto de arriba del frontal.
+function bajoCama(garaje, base, pies) {
+  const B = R.BAJO_CAMA;
+  const J = R.FRENTE.junta;
+  const frontal = garaje.cuerpo('garaje_frontal');
+  const detras = CAMA_PIES + ESPESOR;
+  const y0 = COSTADO_PUERTA + ESPESOR;
+  const ys = [y0, y0 + B.zapatero, y0 + B.zapatero + B.armarios, BANO_CARA_PASILLO];
+  const z = [ESPESOR, base];
+  const dentroZ = [z[0] + ESPESOR, z[1] - ESPESOR];
+  const puertaZ = [SUELO + J, pies];
+  // las puertas son trozos del propio frontal: se le quita toda la zona de los
+  // muebles, del suelo elevado arriba, y cada puerta la ocupa con su junta
+  garaje.restar(frontal, cajaForma([CAMA_PIES - 1, detras + 1], [COSTADO_PUERTA - 1, ys[3]], [SUELO, pies + 1]));
+  const puerta = (comp, nombre, k, pz) => panel(comp, nombre, [CAMA_PIES, detras],
+    [(k === 0 ? COSTADO_PUERTA : ys[k]) + J / 2, ys[k + 1] - J / 2], pz);
+
+  // el zapatero, de alto entero
+  let comp = componente('zapatero', GARAJE);
+  let c = { x: [detras, R.TRAMPILLA_GARAJE.x[0]], y: [ys[0], ys[1]], z };
+  carcasa(comp, 'zapatero', c, { trasera: ['x', 1] });
+  const paso = (dentroZ[1] - dentroZ[0] - B.estantes_zapatero * ESPESOR) / (B.estantes_zapatero + 1);
+  estante(comp, 'zapatero', c, Array.from({ length: B.estantes_zapatero },
+    (_, k) => dentroZ[0] + (k + 1) * paso + k * ESPESOR), ['x', 1]);
+  puerta(comp, 'zapatero_puerta_1', 0, puertaZ);
+  resumen.zapatero = comp.cuerpos.length;
+
+  // los dos de 450: abajo la ropa sucia (puerta 1) y arriba usos varios (puerta 2)
+  comp = componente('armarios_ropa', GARAJE);
+  c = { x: [detras, R.TRAMPILLA_GARAJE.x[0]], y: [ys[1], ys[2]], z };
+  carcasa(comp, 'armarios_ropa', c, { trasera: ['x', 1] });
+  const medio = (puertaZ[0] + puertaZ[1]) / 2.0;
+  estante(comp, 'armarios_ropa', c, [medio - ESPESOR / 2], ['x', 1]);
+  puerta(comp, 'armarios_ropa_puerta_1', 1, [puertaZ[0], medio - J / 2]);
+  puerta(comp, 'armarios_ropa_puerta_2', 1, [medio + J / 2, puertaZ[1]]);
+  resumen.armarios_ropa = comp.cuerpos.length;
+
+  // el de los abrigos: carcasa fija y, dentro, lo que sale con la puerta
+  comp = componente('armario_abrigos', GARAJE);
+  c = { x: [detras, CAMA_PIES + B.fondo_abrigos], y: [ys[2], ys[3]], z };
+  carcasa(comp, 'armario_abrigos', c, { trasera: ['x', 1] });
+  puerta(comp, 'armario_abrigos_puerta_1', 2, puertaZ);
+  const yc = (c.y[0] + c.y[1]) / 2.0;
+  const fondo = c.x[1] - ESPESOR;
+  bloque(comp, 'armario_abrigos_corredera', [detras, fondo], [yc - 25, yc + 25], [dentroZ[1] - 20, dentroZ[1]]);
+  const larguero = [dentroZ[1] - 20 - ESPESOR, dentroZ[1] - 20];
+  const montante = [fondo - 2 * ESPESOR, fondo - ESPESOR];
+  panel(comp, 'armario_abrigos_larguero', [detras, montante[0]], [yc - 40, yc + 40], larguero);
+  panel(comp, 'armario_abrigos_montante', montante, [yc - 50, yc + 50], [dentroZ[0] + 20, larguero[0]]);
+  const barraZ = larguero[0] - 40;
+  const barraX = [detras, montante[0]];
+  comp.poner('armario_abrigos_barra', cilindroEntre('x', [yc, barraZ], barraX, B.barra / 2));
+  // las perchas, atravesadas bajo la barra
+  const p = B.percha;
+  const pz = barraZ - B.barra / 2 - 5;
+  for (let k = 0; k < B.perchas; k++) {
+    const px = barraX[0] + (barraX[1] - barraX[0]) * (k + 0.5) / B.perchas;
+    prisma(comp, `percha_${k + 1}`, 'x', px, p.grueso,
+      [[yc - p.ancho / 2, pz - p.alto], [yc + p.ancho / 2, pz - p.alto], [yc, pz]]);
+  }
+  resumen.armario_abrigos = comp.cuerpos.length;
+}
+
+// R135: la lavadora, colgada de la cara de dentro del frontal, tras el baño. El
+// cuerpo es un tambor de 582 con la base del panel debajo, hasta los 621.
+function lavadora(base) {
+  const L = R.LAVADORA;
+  const comp = componente('lavadora', GARAJE);
+  const yc = (BANO_CARA_PASILLO + COSTADO_COCINA - ESPESOR) / 2;   // en medio del hueco hasta el costado del garaje
+  const z0 = base - L.bajo_base - L.alto;
+  const x0 = CAMA_PIES + ESPESOR;
+  const xp = x0 + L.placa.grueso;
+  const xf = xp + L.fondo - L.puerta.vuelo;                // la cara de delante del cuerpo
+  const zp = z0 + L.alto / 2;
+  panel(comp, 'lavadora_placa', [x0, xp], [yc - L.placa.lado / 2, yc + L.placa.lado / 2],
+    [zp - L.placa.lado / 2, zp + L.placa.lado / 2]);
+  const r = L.ancho / 2;
+  const zc = z0 + L.alto - r;
+  const cuerpo = comp.poner('lavadora_cuerpo', cilindroEntre('x', [yc, zc], [xp, xf], r));
+  unir(comp, cuerpo, bloque(comp, 'lavadora_pie', [xp, xf], [yc - 0.75 * r, yc + 0.75 * r], [z0, zc]));
+  const rp = L.puerta.diametro / 2;
+  const zd = z0 + L.alto - 60 - rp;
+  comp.poner('lavadora_aro', cilindroEntre('x', [yc, zd], [xf, xf + L.puerta.vuelo / 2], rp));
+  comp.poner('lavadora_puerta', cilindroEntre('x', [yc, zd], [xf + L.puerta.vuelo / 2, xf + L.puerta.vuelo], rp - 20));
+  bloque(comp, 'lavadora_pantalla', [xf, xf + 5], [yc - 120, yc + 120], [zd - rp - 55, zd - rp - 5]);
+  resumen.lavadora = comp.cuerpos.length;
+}
+
 // Cama atravesada contra la cabina y sus altos en U. Sin escalon (R101).
 function dormitorio() {
   const cama = R.CAMA;
@@ -986,6 +1076,8 @@ function dormitorio() {
   // R7, R118: del fondo a la base del colchon es el garaje
   const garaje = componente('garaje', GARAJE);
   cajaGaraje(garaje, 'garaje', c, cama.pies);
+  bajoCama(garaje, c.z[1] - ESPESOR, cama.pies);
+  lavadora(c.z[1] - ESPESOR);
   resumen.garaje = garaje.cuerpos.length;
   const perros = [...R.CAMA_PERROS];                                // R53
   const colchonZ = [somier, somier + cama.colchon];

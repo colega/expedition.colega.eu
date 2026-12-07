@@ -102,6 +102,17 @@ elevado de 50 (R3). De la trasera a la cabina:
   El colchón es de 200 y apoya en la base del colchón, a 870, junto a la pared
   de los pies del garaje, que sube hasta 952 (R4, R6, R118). De la base hacia
   arriba todo es dormitorio, y hacia abajo, garaje.
+- **Bajo la cama**, detrás de la pared de los pies del garaje y abiertos al
+  pasillo, del costado de la puerta al baño (R134): un zapatero de 500 con 4
+  estantes, dos armarios de 450 uno encima del otro (abajo la ropa sucia y
+  arriba usos varios) y el armario extraíble de los abrigos, de 500 de fondo,
+  con la barra a lo largo de la caja y las perchas atravesadas. El zapatero y
+  los armarios llegan al canto de la trampilla grande: al abrirla se ve a la
+  izquierda una pared lisa. Las puertas son trozos de la pared de los pies,
+  a ras de ella. Detrás del baño, colgada de esa misma pared por dentro del
+  garaje y centrada en el hueco, una lavadora secadora tinyWASH de 582 x 621
+  x 352, con la puerta hacia la cabina y lo más alta que cabe, que no tiene
+  bomba de desagüe (R135).
 - **Electricidad**, en el garaje, junto a la cabina, tras una mampara de
   metacrilato desmontable a 270 de la pared (R119). Equipos de Victron (R120,
   R121): las dos baterías Lithium NG de 25,6 V / 300 Ah en torre, centradas en

@@ -79,7 +79,9 @@ export function huecos(modelo) {
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
         || ['tratamiento_agua_cocina', 'aire_conductos'].includes(comp.nombre)
         // R119 a R123: lo electrico va dentro del garaje, contra sus tableros
-        || ['mampara', 'electrico', 'cableado'].includes(comp.nombre)) continue;
+        || ['mampara', 'electrico', 'cableado'].includes(comp.nombre)
+        // R134: y los muebles bajo la cama, contra los tableros del garaje
+        || ['zapatero', 'armarios_ropa', 'armario_abrigos', 'lavadora'].includes(comp.nombre)) continue;
     const cajas = comp.cuerpos.map((c) => envolvente(c.forma));
     const min = (e) => Math.min(...cajas.map((b) => b[e][0]));
     const max = (e) => Math.max(...cajas.map((b) => b[e][1]));

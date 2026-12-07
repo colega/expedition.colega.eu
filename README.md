@@ -225,7 +225,10 @@ Caja
                      almohadas), alto_pies, alto_almohadas, alto_cabina,
                      ventana_perros, ventana_almohadas
     Garaje           garaje (fondo, frontal, trasera y costados), bajo la
-                     base_colchon; mampara, electrico (los equipos de
+                     base_colchon; zapatero, armarios_ropa y
+                     armario_abrigos tras el frontal (R134); lavadora
+                     tras el baño (R135); mampara,
+                     electrico (los equipos de
                      Victron, su bastidor y el cuadro de 230) y cableado
                      (R119 a R125)
     Cocina           encimera, altos_cocina, fregadero, vitroceramica,
@@ -298,7 +301,7 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 698 cuerpos, 477 en el interior.
+Al día, el modelo da 0 fuera de sitio: 736 cuerpos, 515 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

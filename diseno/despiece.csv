@@ -54,12 +54,12 @@ aparador,aparador_puerta_1,18.0,902.0,308.2,0.278
 aparador,aparador_puerta_2,18.0,902.0,308.2,0.278
 armario_abrigos,armario_abrigos_trasera,18.0,784.0,612.0,0.480
 armario_abrigos,armario_abrigos_puerta_1,18.0,746.0,609.0,0.454
-armario_abrigos,armario_abrigos_costado1,18.0,784.0,464.0,0.364
-armario_abrigos,armario_abrigos_costado2,18.0,784.0,464.0,0.364
-armario_abrigos,armario_abrigos_suelo,18.0,576.0,464.0,0.267
-armario_abrigos,armario_abrigos_techo,18.0,576.0,464.0,0.267
+armario_abrigos,armario_abrigos_costado1,18.0,784.0,254.0,0.199
+armario_abrigos,armario_abrigos_costado2,18.0,784.0,254.0,0.199
+armario_abrigos,armario_abrigos_suelo,18.0,576.0,254.0,0.146
+armario_abrigos,armario_abrigos_techo,18.0,576.0,254.0,0.146
 armario_abrigos,armario_abrigos_montante,18.0,690.0,100.0,0.069
-armario_abrigos,armario_abrigos_larguero,18.0,428.0,80.0,0.034
+armario_abrigos,armario_abrigos_larguero,18.0,218.0,80.0,0.017
 armario_wc,armario_wc_trasera,18.0,818.0,717.0,0.587
 armario_wc,armario_wc_puerta_1,18.0,450.0,355.5,0.160
 armario_wc,armario_wc_puerta_2,18.0,450.0,355.5,0.160

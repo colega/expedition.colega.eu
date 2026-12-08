@@ -104,19 +104,19 @@ elevado de 50 (R3). De la trasera a la cabina:
   arriba todo es dormitorio, y hacia abajo, garaje.
 - **Bajo la cama**, detrás de la pared de los pies del garaje y abiertos al
   pasillo, del costado de la puerta al baño (R134): un zapatero de 500 con 4
-  estantes, dos armarios de 450 uno encima del otro (abajo la ropa sucia y
-  arriba usos varios) y el armario extraíble de los abrigos, de 500 de fondo,
-  con la barra a lo largo de la caja y las perchas atravesadas. El zapatero y
-  los armarios llegan al canto de la trampilla grande: al abrirla se ve a la
-  izquierda una pared lisa. Las puertas son trozos de la pared de los pies,
+  estantes, el armario extraíble de los abrigos, con la barra a lo largo de la
+  caja y las perchas atravesadas, y dos armarios de 450 uno encima del otro
+  (abajo la ropa sucia y arriba usos varios). Todos tienen 290 de fondo desde
+  la cara del frontal y llegan al canto de la trampilla grande: al abrirla se
+  ve a la izquierda una pared lisa. Las puertas son trozos de la pared de los pies,
   a ras de ella, hasta 50 por debajo de la base del colchón: por encima la
   pared queda fija y aguanta la base. Detrás del baño, colgada de esa misma
   pared por dentro del garaje y centrada en el hueco, una lavadora secadora
   tinyWASH de 582 x 621 x 352, con la puerta hacia la cabina y lo más alta
   que cabe, que no tiene
-  bomba de desagüe (R135). Tras el zapatero y los armarios, de canto contra
-  el armario de los abrigos, la mesa y las dos sillas plegables, que salen
-  por la trampilla grande (R136). En el hueco central, una bandeja extraíble
+  bomba de desagüe (R135). La mesa y las dos sillas plegables se guardan de
+  canto tras los muebles bajo la cama y salen por la trampilla grande (R136).
+  En el hueco central, una bandeja extraíble
   de 550 x 2000 sobre carriles, que sale por la misma trampilla, con dos
   bicicletas plegadas Engwe EP-2 3.0 Boost una detrás de otra (R137).
 - **Electricidad**, en el garaje, junto a la cabina, tras una mampara de

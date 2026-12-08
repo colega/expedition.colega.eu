@@ -977,7 +977,7 @@ function almohadas(comp, nombre, c, z0) {
   }
 }
 
-// R134: zapatero, armarios de la ropa y armario extraible de los abrigos, detras
+// R134: zapatero, armario extraible de los abrigos y armarios de la ropa, detras
 // del frontal del garaje. base es la cara de abajo de la base del colchon: sobre
 // los muebles el frontal se queda fijo, de 50 por debajo de ella hacia arriba.
 function bajoCama(garaje, base) {
@@ -985,8 +985,9 @@ function bajoCama(garaje, base) {
   const J = R.FRENTE.junta;
   const frontal = garaje.cuerpo('garaje_frontal');
   const detras = CAMA_PIES + ESPESOR;
+  const x = [detras, R.TRAMPILLA_GARAJE.x[0]];
   const y0 = COSTADO_PUERTA + ESPESOR;
-  const ys = [y0, y0 + B.zapatero, y0 + B.zapatero + B.armarios, BANO_CARA_PASILLO];
+  const ys = [y0, y0 + B.zapatero, BANO_CARA_PASILLO - B.armarios, BANO_CARA_PASILLO];
   const z = [ESPESOR, base - B.fijo];
   const dentroZ = [z[0] + ESPESOR, z[1] - ESPESOR];
   const puertaZ = [SUELO + J, z[1] - J];
@@ -998,7 +999,7 @@ function bajoCama(garaje, base) {
 
   // el zapatero, de alto entero
   let comp = componente('zapatero', GARAJE);
-  let c = { x: [detras, R.TRAMPILLA_GARAJE.x[0]], y: [ys[0], ys[1]], z };
+  let c = { x, y: [ys[0], ys[1]], z };
   carcasa(comp, 'zapatero', c, { trasera: ['x', 1] });
   const paso = (dentroZ[1] - dentroZ[0] - B.estantes_zapatero * ESPESOR) / (B.estantes_zapatero + 1);
   estante(comp, 'zapatero', c, Array.from({ length: B.estantes_zapatero },
@@ -1006,21 +1007,11 @@ function bajoCama(garaje, base) {
   puerta(comp, 'zapatero_puerta_1', 0, puertaZ);
   resumen.zapatero = comp.cuerpos.length;
 
-  // los dos de 450: abajo la ropa sucia (puerta 1) y arriba usos varios (puerta 2)
-  comp = componente('armarios_ropa', GARAJE);
-  c = { x: [detras, R.TRAMPILLA_GARAJE.x[0]], y: [ys[1], ys[2]], z };
-  carcasa(comp, 'armarios_ropa', c, { trasera: ['x', 1] });
-  const medio = (puertaZ[0] + puertaZ[1]) / 2.0;
-  estante(comp, 'armarios_ropa', c, [medio - ESPESOR / 2], ['x', 1]);
-  puerta(comp, 'armarios_ropa_puerta_1', 1, [puertaZ[0], medio - J / 2]);
-  puerta(comp, 'armarios_ropa_puerta_2', 1, [medio + J / 2, puertaZ[1]]);
-  resumen.armarios_ropa = comp.cuerpos.length;
-
   // el de los abrigos: carcasa fija y, dentro, lo que sale con la puerta
   comp = componente('armario_abrigos', GARAJE);
-  c = { x: [detras, CAMA_PIES + B.fondo_abrigos], y: [ys[2], ys[3]], z };
+  c = { x, y: [ys[1], ys[2]], z };
   carcasa(comp, 'armario_abrigos', c, { trasera: ['x', 1] });
-  puerta(comp, 'armario_abrigos_puerta_1', 2, puertaZ);
+  puerta(comp, 'armario_abrigos_puerta_1', 1, puertaZ);
   const yc = (c.y[0] + c.y[1]) / 2.0;
   const fondo = c.x[1] - ESPESOR;
   bloque(comp, 'armario_abrigos_corredera', [detras, fondo], [yc - 25, yc + 25], [dentroZ[1] - 20, dentroZ[1]]);
@@ -1040,6 +1031,16 @@ function bajoCama(garaje, base) {
       [[yc - p.ancho / 2, pz - p.alto], [yc + p.ancho / 2, pz - p.alto], [yc, pz]]);
   }
   resumen.armario_abrigos = comp.cuerpos.length;
+
+  // los dos de 450: abajo la ropa sucia (puerta 1) y arriba usos varios (puerta 2)
+  comp = componente('armarios_ropa', GARAJE);
+  c = { x, y: [ys[2], ys[3]], z };
+  carcasa(comp, 'armarios_ropa', c, { trasera: ['x', 1] });
+  const medio = (puertaZ[0] + puertaZ[1]) / 2.0;
+  estante(comp, 'armarios_ropa', c, [medio - ESPESOR / 2], ['x', 1]);
+  puerta(comp, 'armarios_ropa_puerta_1', 2, [puertaZ[0], medio - J / 2]);
+  puerta(comp, 'armarios_ropa_puerta_2', 2, [medio + J / 2, puertaZ[1]]);
+  resumen.armarios_ropa = comp.cuerpos.length;
 }
 
 // R135: la lavadora, colgada de la cara de dentro del frontal, tras el baño. El
@@ -1067,12 +1068,11 @@ function lavadora(base) {
   resumen.lavadora = comp.cuerpos.length;
 }
 
-// R136: la mesa y las sillas plegadas, de canto tras el zapatero y los armarios,
-// contra el costado del armario de los abrigos.
+// R136: la mesa y las sillas plegadas, de canto detras de los muebles bajo
+// la cama y cerca de la trampilla grande.
 function plegables() {
   const P = R.PLEGABLES;
-  const B = R.BAJO_CAMA;
-  const yFin = COSTADO_PUERTA + ESPESOR + B.zapatero + B.armarios;
+  const yFin = COSTADO_PUERTA + ESPESOR + P.holgura_costado + P.silla.largo;
   let x = R.TRAMPILLA_GARAJE.x[0];
   const poner = (comp, nombre, p) => {
     bloque(comp, nombre, [x, x + p.grueso], [yFin - p.largo, yFin], [ESPESOR, ESPESOR + p.ancho]);

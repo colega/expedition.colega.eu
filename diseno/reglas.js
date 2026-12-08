@@ -205,15 +205,14 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 // R134 Bajo la cama, detras del frontal del garaje (R118), tres muebles que se
 //      abren al pasillo. Del costado de la puerta al tabique del baño:
 //        - un zapatero de 500 de ancho, con 4 estantes
+//        - el armario extraible de los abrigos, entre el zapatero y los de ropa:
+//          la puerta, un larguero arriba que corre en una corredera bajo el
+//          techo del mueble y un montante al fondo. La barra va a lo largo
+//          de la caja, entre la puerta y el montante, y las perchas, atravesadas
 //        - dos armarios de 450, uno encima del otro: el de abajo para la ropa
 //          sucia y el de arriba para usos varios
-//        - el armario de los abrigos, en lo que queda hasta el baño. Es
-//          extraible, de 500 de fondo desde la cara del frontal: la puerta, un
-//          larguero arriba que corre en una corredera bajo el techo del mueble
-//          y un montante al fondo. La barra va a lo largo de la caja, entre la
-//          puerta y el montante, y las perchas, atravesadas
-//      El zapatero y los armarios de 450 llegan hasta el canto de la trampilla
-//      grande (R116), en x 1175, como lo que queda del costado del garaje: al
+//      Todos tienen 290 de fondo desde la cara del frontal y llegan al canto
+//      de la trampilla grande (R116), en x 1175, como el costado del garaje: al
 //      abrir la trampilla, a la izquierda se ve una pared lisa. Los tres van
 //      del fondo del garaje a 50 por debajo de la base del colchon. Las puertas
 //      son trozos del propio frontal, a ras de el y sin vuelo: se corta del
@@ -221,10 +220,10 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //      y puerta. Por encima, el frontal se queda como panel fijo y aguanta la
 //      base del colchon.
 export const BAJO_CAMA = { zapatero: 500.0, armarios: 450.0, estantes_zapatero: 4, fijo: 50.0,
-  fondo_abrigos: 500.0, barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };
+  barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };
 
-// R135 Detras del baño, dentro del garaje y centrada entre el armario de los
-//      abrigos y el costado del garaje, una lavadora secadora tinyWASH WT-1-EU
+// R135 Detras del baño, dentro del garaje y centrada entre los armarios de
+//      ropa y el costado del garaje, una lavadora secadora tinyWASH WT-1-EU
 //      (hoja de tinywash.de de 2024): 582 de ancho, 621 de alto y 352 de fondo,
 //      17 kg, 230 V y 1500 W.
 //      Solo se monta colgada y en vertical: va atornillada con 4 M10 a una placa
@@ -236,15 +235,15 @@ export const LAVADORA = { modelo: 'tinyWASH WT-1-EU', ancho: 582.0, alto: 621.0,
   peso: 17.0, placa: { lado: 500.0, grueso: 20.0 }, bajo_base: 10.0,
   puerta: { diametro: 470.0, vuelo: 32.0 } };
 
-// R136 Detras del zapatero y de los armarios de 450, contra el costado del
-//      armario de los abrigos, la mesa y las dos sillas plegables, de canto y
+// R136 Detras de los muebles bajo la cama, a 35 del costado de la trampilla
+//      grande, la mesa y las dos sillas plegables, de canto y
 //      con el lado largo a lo ancho de la caja: primero la mesa, que es la
 //      mas plana, pegada a los muebles, y luego las sillas, con 10 entre una
 //      pieza y otra. Posan en el fondo del garaje y salen por la trampilla
 //      grande (R116). Plegadas, segun crespocomfort.com:
 //        - silla Crespo AA/213 Air-Elite Compact: 915 x 660 x 60
 //        - mesa Crespo AP/248 negra de 90 x 60: 900 x 610 x 38
-export const PLEGABLES = { separacion: 10.0,
+export const PLEGABLES = { separacion: 10.0, holgura_costado: 35.0,
   silla: { modelo: 'Crespo AA/213 Air-Elite Compact', largo: 915.0, ancho: 660.0, grueso: 60.0, cuantas: 2 },
   mesa: { modelo: 'Crespo AP/248 negra 90 x 60', largo: 900.0, ancho: 610.0, grueso: 38.0 } };
 

@@ -225,8 +225,8 @@ Caja
                      almohadas), alto_pies, alto_almohadas, alto_cabina,
                      ventana_perros, ventana_almohadas
     Garaje           garaje (fondo, frontal, trasera y costados), bajo la
-                     base_colchon; zapatero, armarios_ropa y
-                     armario_abrigos tras el frontal (R134); lavadora
+                     base_colchon; zapatero, armario_abrigos y
+                     armarios_ropa tras el frontal (R134); lavadora
                      tras el baño (R135); mesa_plegable y
                      sillas_plegables (R136); bandeja_bicis y bicis
                      (R137); mampara,

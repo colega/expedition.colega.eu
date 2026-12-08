@@ -514,9 +514,9 @@ function fregaderoDeCocina(comp, compEncimera, x, yPared, hacia, cota, tablero) 
   const conf = R.FREGADERO;
   const y = ord(yPared + hacia * conf.pared, yPared + hacia * (conf.pared + conf.fondo));
   huecoEnTablero(compEncimera, tablero, [x[0] + 25, x[1] - 25], [y[0] + 25, y[1] - 25], [cota - 40, cota]);
-  bloque(comp, 'fregadero_aro', x, y, [cota - 8, cota]);
+  bloque(comp, 'fregadero_aro', x, y, [cota, cota + conf.aro]);
   bloque(comp, 'fregadero_cuba', [x[0] + 40, x[1] - 40], [y[0] + 40, y[1] - 40],
-    [cota - conf.cuba, cota - 8]);
+    [cota - conf.cuba, cota]);
   const centroX = (x[0] + x[1]) / 2.0;
   // el grifo, del lado de la pared, y el caño hacia el pasillo
   const grifoY = hacia < 0 ? y[1] - 30 : y[0] + 30;

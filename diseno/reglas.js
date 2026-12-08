@@ -374,9 +374,10 @@ export const ENCIMERA = { fondo: 620.0, vuelo: 22.0, hueco: 900.0, tablero: 38.0
 //     la encimera y los fuegos quedan uno detras del otro vista desde el
 //     pasillo. Las dos son medidas genericas; los modelos estan por elegir.
 //     La placa sera de induccion.
-// R73 El fregadero es de 400 x 450, 80 separado de la pared.
+// R73 El fregadero es de 400 x 450, 80 separado de la pared. Su aro de 8 se
+//     apoya sobre la encimera y la cuba cuelga de el dentro del hueco.
 export const FREGADERO = { ancho: 400.0, fondo: 450.0, cuba: 150.0, margen: 30.0,
-  pared: 80.0 };
+  pared: 80.0, aro: 8.0 };
 export const VITRO = { largo: 520.0, ancho: 300.0, grueso: 8.0, holgura_hueco: 30.0,
   fuegos: 2, margen: 40.0, retranqueo: 40.0 };
 // R130 Vitrifrigo C130L CHR HP gris de 130 L, centrado entre los extremos de

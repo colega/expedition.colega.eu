@@ -126,8 +126,8 @@
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_vitro","caja":[-2283.5,-1741,569,587,487.5,709],"litros":2.163,"area":0.2678,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_cajon_fregadero","caja":[-1144,-601.5,569,587,712,932],"litros":2.148,"area":0.2662,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_fregadero","caja":[-1144,-601.5,569,587,68,709],"litros":6.259,"area":0.7381,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_aro","caja":[-1030,-630,655,1105,980,988],"litros":1.44,"area":0.3736,"material":"Inox","caras":6}
-{"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_cuba","caja":[-990,-670,695,1065,838,980],"litros":16.813,"area":0.4328,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_aro","caja":[-1030,-630,655,1105,988,996],"litros":1.44,"area":0.3736,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_cuba","caja":[-990,-670,695,1065,838,988],"litros":17.76,"area":0.4438,"material":"Inox","caras":6}
 {"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_grifo","caja":[-848,-812,1057,1093,988,1248],"litros":0.265,"area":0.0314,"material":"Inox","caras":3}
 {"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_cano","caja":[-846,-814,905,1075,1213,1248],"litros":0.19,"area":0.025,"material":"Inox","caras":6}
 {"ruta":"Caja/Interior/Cocina/vitroceramica","nombre":"vitro_cristal","caja":[-2245,-1945,625,1145,988,996],"litros":1.248,"area":0.3251,"material":"Esmalte negro","caras":6}

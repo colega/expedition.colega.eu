@@ -78,6 +78,9 @@ export function huecos(modelo) {
         || ['calefactor_agua', 'deposito_agua', 'prefiltrado_agua', 'bomba_agua', 'vaso_expansion_agua'].includes(comp.nombre)
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
         || ['tratamiento_agua_cocina', 'aire_conductos'].includes(comp.nombre)
+        // R28, R73: el fregadero y la vitro van embutidos en la encimera, y su
+        // separacion de la pared es la de la regla
+        || ['fregadero', 'vitroceramica'].includes(comp.nombre)
         // R119 a R123: lo electrico va dentro del garaje, contra sus tableros
         || ['mampara', 'electrico', 'cableado'].includes(comp.nombre)
         // R134: y los muebles bajo la cama, contra los tableros del garaje
@@ -111,10 +114,8 @@ export function huecos(modelo) {
 // el camion se quedan fuera: los huecos de ventana y de puerta se cortan de los
 // paneles, asi que ahi el solape es el corte.
 export function choques(modelo) {
-  const FUERA = new Set(['paredes', 'pared_suelo', 'pared_techo', 'pared_frontal',
-    'pared_trasera', 'pared_costado_izq', 'pared_costado_der', 'techo', 'remates',
-    'chasis', 'ruedas', 'cabina', 'bajos', 'trampilla_garaje',
-    'trampilla_garaje_izq', 'rampa', 'rampa_abierta']);
+  // todo lo del vehiculo menos la puerta lateral, que si se compara
+  const FUERA = new Set([...VEHICULO].filter((n) => n !== 'puerta_lateral'));
   const MINIMO_MM3 = 1.0;
   const cuerpos = [];
   for (const comp of conCuerpos(modelo)) {

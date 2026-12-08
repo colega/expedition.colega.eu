@@ -22,21 +22,29 @@ Uso diario:
 npm run dev          # el visor, en http://localhost:5173
 npm run construir    # construye en Node, escribe el despiece y comprueba
 npm run visor        # deja el visor en dist/, como página estática
-npm run prueba       # las pruebas del visor
+npm run prueba       # las pruebas del visor y del paquete de mallas
 ```
 
-`dist/` se sirve tal cual desde cualquier servidor de ficheros: el modelo se
-construye en el navegador. Lo que más pesa es OpenCascade, 23 MB (7 MB
-comprimido), que el navegador guarda tras la primera vez.
+`dist/` se sirve tal cual desde cualquier servidor de ficheros.
 
 Cada push a `main` lo publica en GitHub Pages
-(`.github/workflows/pages.yml`): construye el modelo, y si deja algo
-fuera de sitio no publica nada.
+(`.github/workflows/pages.yml`). Antes pasa las pruebas y construye el modelo
+con `--estricto`: si algo queda fuera de sitio, si el informe da algún aviso o
+si la geometría no coincide con `diseno/referencia.jsonl`, no publica nada.
+Tampoco publica si el `despiece.csv` o el `ventanas.json` que escribe la
+construcción no son los que hay en git.
 
-El visor construye el modelo él mismo, en un hilo aparte, con el mismo código
-que `npm run construir`: lo que se ve es lo que se comprueba. Tarda un par de
-segundos. Al guardar un cambio en `modelo/` o en `diseno/` la página se recarga
-sola y el camión se vuelve a levantar.
+Con `npm run dev`, el visor construye el modelo él mismo, en un hilo aparte,
+con el mismo código que `npm run construir`: lo que se ve es lo que se
+comprueba. Tarda unos cinco segundos, más OpenCascade, que pesa 23 MB (7 MB
+comprimido). Al guardar un cambio en `modelo/` o en `diseno/` la página se
+recarga sola y el camión se vuelve a levantar.
+
+La página publicada no construye nada: CI deja las mallas hechas en
+`dist/modelo.malla`, de 1,1 MB (`construir.js --mallas dist`,
+`modelo/mallas.js`), y el visor solo las descarga y las pinta. Si no las
+encuentra, como en un `npm run visor` sin `--mallas`, construye
+el modelo en el navegador como en `npm run dev`.
 
 En el visor:
 
@@ -104,6 +112,7 @@ Hay un solo diseño, en `diseno/`. Lleva lo que es suyo:
 ```
 diseno/
   README.md         su diseño y lo que tiene pendiente
+  electricidad.md   la instalación eléctrica: equipos, cargas y pendientes
   reglas.js         sus reglas, R1 en adelante
   interior.js       sus muebles, su baño y sus ventanas
   electrico.js      la mampara, los equipos y el cableado del garaje
@@ -122,7 +131,7 @@ comprobaciones y el visor, está en `modelo/` y `visor/` y lee las reglas de
 npm run construir
 ```
 
-Levanta el camión en un segundo largo. Sale en este orden: caja,
+Levanta el camión en unos cinco segundos. Sale en este orden: caja,
 interior, chasis, cabina, exterior, puerta lateral, trampillas, electricidad y
 acabado
 (`modelo/camion.js`). El orden importa: el interior corta las ventanas en las
@@ -137,18 +146,27 @@ algo:
 
 - **verificar**: nada fuera de su zona. Debe dar 0 fuera de sitio; si no, el
   guion sale con error.
-- **huecos**: holguras raras contra las paredes. Solo debería avisar del
-  fregadero y de la vitro, que van embutidos en la encimera. Salta la puerta de
-  la ducha, que se mueve, y el toallero, que cuelga del tabique.
+- **huecos**: holguras raras contra las paredes. Debe salir vacío. Salta lo
+  que se separa de la pared a propósito, con su regla al lado en
+  `comprobaciones.js`: la puerta de la ducha, que se mueve, el fregadero y la
+  vitro, embutidos en la encimera, los equipos que van dentro de los muebles y
+  lo del garaje.
 - **choques**: interferencias entre muebles, midiendo el volumen común de
-  verdad de los sólidos. El aro del fregadero se apoya sobre el borde del
-  hueco del tablero (0,3 l de solape). La caja envolvente de una ele, como
+  verdad de los sólidos. Debe salir vacío. La caja envolvente de una ele, como
   la esquina del baño (R70), incluye también el hueco.
 - **sin_color**: cuerpos sin material o con uno que el visor no conoce. Debe
   salir vacío.
 - **deposito_agua**: medidas exteriores e interiores del depósito y su
   capacidad en litros (R127).
 - **contra_referencia**: lo que cambia respecto a su `referencia.jsonl`.
+
+Sin más, el guion solo sale con error si algo queda fuera de sitio, que al
+trabajar la referencia cambia a propósito. Con `--estricto`, como en CI, sale
+con error ante cualquier aviso o diferencia:
+
+```bash
+npm run construir -- --estricto
+```
 
 ### La referencia
 
@@ -172,7 +190,7 @@ node modelo/construir.js --referencia
 modelo/
   geo.js              árbol de componentes y primitivas: cajas, cilindros,
                       prismas, placas, cortes, uniones y redondeos
-  caja.js             la envolvente, en doce cuerpos (R34)
+  caja.js             la envolvente, en diez cuerpos (R34)
   chasis.js           bastidor, falso chasis, ejes y ruedas
   cabina.js           la cabina
   exterior.js         rampa, techo, bajos y accesorios
@@ -183,14 +201,19 @@ modelo/
   camion.js           el camión entero, en orden
   comprobaciones.js   verificar, huecos y choques
   inventario.js       el inventario y la comparación con la referencia
+  mallas.js           las mallas para el visor y su paquete, con su prueba
+                      en mallas.test.js
   construir.js        lo que corre npm run construir
   oc_node.js          arranca OpenCascade en Node
 diseno/               reglas e interior del diseño (ver «El diseño»)
 visor/
   index.html, visor.js   el visor: dibuja solo cuando algo cambia
   medir.js               medir entre aristas, con su prueba en medir.test.js
+  paisaje.js             el prado, los árboles, las colinas y el cielo
   trabajador.js          construye el modelo en un hilo aparte
 vite.config.js        el visor, para npm run dev y npm run visor
+AGENTS.md             las instrucciones para los agentes
+.github/workflows/    la publicación en GitHub Pages
 ```
 
 ## Marco de coordenadas
@@ -240,12 +263,14 @@ Caja
     Comedor          sofa (3 módulos), calefactor_agua, prefiltrado_agua,
                      bomba_agua, vaso_expansion_agua, mesa, aparador,
                      deposito_agua, altos_comedor, ventana_comedor
-    Bano             tabiques_y_puerta, instalaciones_bano, ducha_cerrada,
-                     ducha_abierta, persiana_bano, toallero, alto_bano, ventana_bano,
+    Bano             tabiques_y_puerta, instalaciones_bano, armario_wc,
+                     plataforma_wc, ducha_cerrada, ducha_abierta,
+                     persiana_bano (abierta y cerrada), ventana_bano,
                      aire_conductos (R132)
     suelo_elevado
-  rampa              cerrada (oculta de serie), y su abierta de terraza;
-                     cada una con la rueda de repuesto colgada (R113)
+  rampa              cerrada, oculta de serie (R111)
+  rampa_abierta      la misma, de terraza; cada una con la rueda de repuesto
+                     colgada (R113)
   puerta_lateral
   trampilla_garaje   hoja, brida, junta, bisagra y cerradura (R116)
   trampilla_garaje_izq  la misma, en el costado de la cocina (R117)
@@ -269,21 +294,19 @@ Las cotas de catálogo van con la letra que usa el fabricante en su hoja de
 medidas: las ventanas, las persianas y la puerta de Outbound (R90, R96, R99) y
 el Separett Tiny (R104).
 
-Las paredes de la caja salen en doce cuerpos, seis por capa (R34): `panel_*`
+Las paredes de la caja salen en diez cuerpos, cinco por capa (R34): `panel_*`
 por fuera y `aisl_*` por dentro, cada uno con su cara (`costado_izq`,
-`costado_der`, `frontal`, `trasera`, `suelo`, `techo`). Se ocultan de uno en
-uno desde el árbol. Un hueco que cruza una pared de lado a lado la parte en
-dos, y el segundo trozo se llama como el primero con `_1`: es lo que pasa con
-la trasera, que la rampa deja en dintel y antepecho.
+`costado_der`, `frontal`, `suelo`, `techo`). No hay trasera: ese plano lo
+cubren la rampa y su tapa ciega (`pared_trasera` en `FUERA`). Se ocultan de
+uno en uno desde el árbol. Un hueco que cruza una pared de lado a lado la parte
+en dos, y el segundo trozo se llama como el primero con `_1`.
 
 Las dos piezas de arriba no viven con las demás: van en el componente `techo`,
 con las placas y la claraboya (R37), para que ocultar el techo oculte todo el techo.
 Por eso los huecos de techo buscan a quién cortar en los dos componentes.
 
-Al final está la lista de lo descartado (R21): trampilla elevadora, escalera
-bajo la puerta, toldo, cofre de gas, ducha exterior, escalera al techo, boca de
-agua, toma de 220, portezuela de servicio, baca, claraboyas, climatizador,
-ventilador, cúpula de satélite, antena, focos y luces de gabarito.
+Al final está la lista de lo descartado o sustituido (R21), en `FUERA`, cada
+cosa con su motivo. Es la única lista: no se copia aquí.
 
 ## Trampas de la geometría
 
@@ -303,7 +326,8 @@ ventilador, cúpula de satélite, antena, focos y luces de gabarito.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio: 744 cuerpos, 523 en el interior.
+Al día, el modelo da 0 fuera de sitio y el informe sale limpio: 748 cuerpos,
+527 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.
@@ -331,17 +355,4 @@ Un mueble puede quedarse sin manera de abrirse y nada avisa: ninguna
 comprobación mira si la cara abierta de una carcasa da a algo. Al añadir un
 mueble, comprobar por dónde se entra a él.
 
-Pendiente de decidir (lo propio del diseño, en `diseno/README.md`):
-
-- **Acceso a la cama.** Sin escalón por ahora: del suelo al colchón quedan
-  1020 (R101).
-- **Peldaño de la puerta**: el umbral está a 1410 del suelo firme y ahora no
-  hay nada (R15).
-- **Acceso al techo**: no hay escalera y arriba están las placas y la
-  claraboya (R21).
-- **La ventana de las almohadas no va centrada en la cama**: su centro está en
-  x 1546.1 y el de la cama en 1585 (R93).
-- **Las cotas del camión salen de fotos** (R108), con unos 50 mm de margen.
-  La batalla de la ficha técnica las afina: si no es 4010, se corrigen
-  `eje_delantero` y `eje_trasero` en `ATEGO`, y con ellos se mueven ruedas,
-  ballestas, guardabarros y paso de rueda.
+Lo pendiente del diseño está en `diseno/README.md`, en «Pendiente».

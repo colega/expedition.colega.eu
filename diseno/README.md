@@ -151,30 +151,6 @@ elevado de 50 (R3). De la trasera a la cabina:
   antiniebla en el parachoques negro y retrovisores de tubo con gran angular,
   sin deflector en el techo.
 
-## Cambios pendientes
-
-- [x] **Aire acondicionado de conductos bajo el inodoro (R132).** El Truma
-  Saphir comfort RC sustituye al FreshJet del techo. La plataforma sube a
-  348, el tabique del pasillo se hace doble y el escalón de la cama se quita
-  por ahora (R101). Lo que falta, en «Pendiente».
-
-- [x] **Tratamiento de agua de cocina bajo el fregadero (R131).** WM
-  aquatec UV-8 steel KLW de pie contra la trasera del módulo, el reactor
-  junto al costado del baño y el filtro de carbón a su lado. El filtro es
-  provisional (ver «Pendiente»).
-
-- [x] **Placas solares LONGi y sus seis travesaños (R22).** Cuatro LONGi
-  Hi-MO X10 de 490 W sobre seis travesaños Sunfer G1 de 2350, con una sección
-  provisional de 40 x 40. Pendiente de validar con LONGi y Dometic (ver
-  «Pendiente»).
-
-- [x] **Redistribución del arcón de agua (R126, R128, R129).** Slim 20 y
-  prefiltrado en paralelo hacia la trasera. Supreme vertical y Refix con
-  su T en el extremo de cabina.
-
-- [x] **Bomba de agua sanitaria (R129).** Shurflo Aqua King II Supreme 5.0
-  (4158-163-E75) incorporada al modelo, junto al prefiltrado y al Refix.
-
 ## Pendiente
 
 - **Distribución de agua sanitaria.** Criterio del propietario (30/11/2026):
@@ -272,6 +248,25 @@ elevado de 50 (R3). De la trasera a la cabina:
   abierta, el lavabo queda a 572 sobre la plataforma.
 - **Escalón de la cama (R101).** Quitado por ahora: del suelo al colchón
   quedan 1020. Hay que decidir cómo se sube a la cama.
+- **Peldaño de la puerta (R15).** El umbral está a 1410 del suelo firme y no
+  hay nada para subir.
+- **Acceso al techo (R21).** No hay escalera, y arriba están las placas y la
+  claraboya.
+- **Desagües.** No hay depósito de aguas grises (R21) ni salida dibujada para
+  el fregadero, el plato de la ducha, la lavadora, el vaciado de seguridad del
+  Isotemp y el condensado del Saphir. El vaciado del depósito de agua acaba
+  dentro del falso suelo (R127). Hay que decidir adónde va cada agua.
+- **Lavadora (R135).** Falta dibujar su toma de agua desde el baño, su desagüe
+  por gravedad y su enchufe de 230 en el cuadro (1500 W). Dimensionar la placa
+  de 20 y sus 4 M10 para los 17 kg colgados y la vibración del centrifugado.
+- **Holguras bajo la base del colchón (R135, R137).** Entre las bicis y la
+  base quedan 4, y entre la lavadora y la base 10. Unos carriles reales de
+  bandeja serán más altos que los 10 dibujados, y la base es un tablero de 18
+  que flecta con peso encima. Comprobar la flecha y elegir los carriles antes
+  de dar las holguras por buenas.
+- **Sujeción para viajar en el garaje (R136, R137).** La bandeja de las bicis
+  necesita un bloqueo de viaje y correas para las bicis, y la mesa y las sillas
+  plegables, algo que las sujete de pie.
 - **Montaje de las placas solares (R22).** La sección del Sunfer G1 es
   provisional, sin ficha. Con 40 de perfil el montaje queda a 70 del techo,
   y hay 124 hasta la claraboya (R110). Validar con LONGi las tres líneas de grapas (el manual da
@@ -287,8 +282,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   escuadras con las que va sujeta cada batería (R124). El anclaje tiene que
   bajar al falso chasis, no quedarse en el tablero del garaje.
 - **Lo que entra y sale del hueco eléctrico** no está dibujado: los cables de
-  las placas a los MPPT, el del alternador al Orion XS, la toma de 230 de
-  fuera, las salidas del cuadro, la de 12 del Orion-Tr y la del
+  las placas a los MPPT, el del alternador al Orion XS, la entrada de 230 del
+  MultiPlus (ver `electricidad.md`), las salidas del cuadro, la de 12 del Orion-Tr y la del
   BatteryProtect, y los cables de datos del Cerbo y del BMS (R123).
 - **Salida del tubo del Separett.** Baja por la plataforma hasta el suelo de la
   casa y de ahí tiene que salir afuera (R104).
@@ -300,3 +295,9 @@ elevado de 50 (R3). De la trasera a la cabina:
   cinta magnética.
   Abierta queda dentro de la ducha y se moja. Detrás de la
   columna de la derecha queda un hueco de 50 x 100 sin usar (R103b).
+- **La ventana de las almohadas no va centrada en la cama (R93).** Su centro
+  está en x 1546.1 y el de la cama en 1585.
+- **Las cotas del camión salen de fotos (R108)**, con unos 50 mm de margen.
+  La batalla de la ficha técnica las afina: si no es 4010, se corrigen
+  `eje_delantero` y `eje_trasero` en `ATEGO`, y con ellos se mueven ruedas,
+  ballestas, guardabarros y paso de rueda.

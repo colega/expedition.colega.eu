@@ -6,7 +6,7 @@
     "dev": "vite",
     "visor": "vite build",
     "construir": "node modelo/construir.js",
-    "prueba": "node --test \"visor/*.test.js\""
+    "prueba": "node --test \"visor/*.test.js\" \"modelo/*.test.js\""
   },
   "dependencies": {
     "replicad": "1.1.0",

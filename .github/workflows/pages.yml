@@ -1,6 +1,7 @@
 # Publica el visor en GitHub Pages en cada push a main: pasa las pruebas,
 # construye el modelo, para no publicar un modelo que no pasa las
-# comprobaciones, y deja el visor en dist/ como pagina estatica.
+# comprobaciones o que no coincide con diseno/referencia.jsonl, y deja el
+# visor en dist/ como pagina estatica, con las mallas ya hechas.
 name: Visor en GitHub Pages
 
 on:
@@ -34,8 +35,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run prueba
-      - run: npm run construir
+      # el visor primero, que vacia dist/; luego construir deja ahi las mallas
       - run: npm run visor
+      - run: npm run construir -- --estricto --mallas dist
+      # lo que escribe construir (despiece, ventanas) tiene que estar en git
+      - run: git diff --exit-code diseno/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

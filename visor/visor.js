@@ -1,5 +1,5 @@
-// Visor del camion: el modelo se construye en trabajador.js y aqui se pinta con
-// three.js. A la izquierda va el arbol de componentes: cada casilla muestra u
+// Visor del camion: el modelo se construye en trabajador.js, o llega ya mallado
+// en modelo.malla en la pagina publicada, y aqui se pinta con three.js. A la izquierda va el arbol de componentes: cada casilla muestra u
 // oculta un componente con todo lo que lleva dentro, o un cuerpo suelto. Un clic
 // en el modelo elige un cuerpo y da su ruta, su material y sus cotas; con el
 // modo de medir, mide entre aristas (medir.js).
@@ -7,12 +7,12 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { SIN_MATERIAL } from '../modelo/materiales.js';
+import { dentro, desempaquetar } from '../modelo/mallas.js';
 import { crearMedir } from './medir.js';
 import { crearPaisaje, DIRECCION_SOL } from './paisaje.js';
 
-// El modelo se empieza a construir lo primero, mientras se monta la escena.
+// El modelo se empieza a pedir lo primero, mientras se monta la escena.
 const inicio = performance.now();
-const trabajador = new Worker(new URL('./trabajador.js', import.meta.url), { type: 'module' });
 
 // Para trabajar en una parte: ?solo=Camion/ruedas,Caja/Interior/Bano malla y
 // pinta solo esas ramas, sin paisaje y sin tocar lo guardado en el navegador;
@@ -20,7 +20,24 @@ const trabajador = new Worker(new URL('./trabajador.js', import.meta.url), { typ
 // cortes de unas piezas dependen de otras.
 const PARAMETROS = new URLSearchParams(location.search);
 const SOLO = PARAMETROS.get('solo')?.split(',').map((r) => r.trim().replace(/^\/+|\/+$/g, '')).filter(Boolean) || null;
-trabajador.postMessage({ solo: SOLO });
+
+// La pagina publicada descarga las mallas que hizo CI (construir.js --mallas).
+// Con npm run dev, o si no estan, el camion se construye en el navegador.
+function construirEnHilo() {
+  const trabajador = new Worker(new URL('./trabajador.js', import.meta.url), { type: 'module' });
+  trabajador.onmessage = ({ data }) => recibir(data);
+  trabajador.postMessage({ solo: SOLO });
+}
+async function descargar() {
+  const r = await fetch('modelo.malla');
+  if (!r.ok) throw new Error(`modelo.malla: ${r.status}`);
+  const datos = desempaquetar(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  datos.componentes = datos.componentes.filter((c) => dentro(c.ruta.join('/'), SOLO));
+  return datos;
+}
+if (import.meta.env.PROD) {
+  descargar().then(recibir, (err) => { console.warn('Sin mallas hechas, se construye aqui:', err); construirEnHilo(); });
+} else construirEnHilo();
 
 // Encuadres fijos, para comparar de una pasada a otra: ojo, objetivo y
 // vertical, en mm y en el marco del modelo.
@@ -548,7 +565,7 @@ function encuadrar() {
 }
 
 // ---------------------------------------------------------------- trabajo
-trabajador.onmessage = ({ data }) => {
+function recibir(data) {
   if (data.tipo === 'paso') {
     estado.textContent = `Construyendo: ${data.nombre}…`;
   } else if (data.tipo === 'modelo') {
@@ -564,12 +581,12 @@ trabajador.onmessage = ({ data }) => {
     const avisos = data.notas.redondeos_fallidos?.length ? ` · ${data.notas.redondeos_fallidos.length} redondeo sin hacer` : '';
     estado.textContent = `${mallas.length} cuerpos en ${s} s${avisos}${SOLO ? ` · solo ${SOLO.join(', ')}` : ''}`;
     const t = data.tiempos;
-    estado.title = `arrancar ${Math.round(t.arrancar)} ms, construir ${Math.round(t.construir)} ms, mallar ${Math.round(t.mallar)} ms,`
-      + ` llega a los ${Math.round(llegada - inicio)} ms y se monta en ${Math.round(performance.now() - llegada)} ms`;
+    estado.title = (t ? `arrancar ${Math.round(t.arrancar)} ms, construir ${Math.round(t.construir)} ms, mallar ${Math.round(t.mallar)} ms,`
+      : 'mallado en CI,') + ` llega a los ${Math.round(llegada - inicio)} ms y se monta en ${Math.round(performance.now() - llegada)} ms`;
     pedirDibujo();
   } else if (data.tipo === 'error') {
     estado.textContent = 'Fallo al construir';
     $('error').style.display = 'block';
     $('error').textContent = data.mensaje;
   }
-};
+}

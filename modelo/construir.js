@@ -4,18 +4,29 @@
 //   node modelo/construir.js                  construye y comprueba
 //   node modelo/construir.js --referencia     ademas guarda su inventario como
 //                                             referencia.jsonl
+//   node modelo/construir.js --estricto       sale con error ante cualquier
+//                                             aviso o diferencia con la
+//                                             referencia, como en CI
+//   node modelo/construir.js --mallas dist    ademas guarda las mallas del
+//                                             visor en dist/modelo.malla
 //
 // Lo que se escribe va a diseno/. Sale con error si algo queda fuera de sitio.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { iniciar } from './oc_node.js';
 import { construir } from './camion.js';
 import { verificar, huecos, choques } from './comprobaciones.js';
 import { inventario, leerReferencia, escribirReferencia, comparar } from './inventario.js';
 import { materiales } from './materiales.js';
+import { mallar, empaquetar } from './mallas.js';
 
 const carpeta = new URL('../diseno/', import.meta.url);
 const aqui = (fichero) => new URL(fichero, carpeta);
 const guardarReferencia = process.argv.includes('--referencia');
+const estricto = process.argv.includes('--estricto');
+const carpetaMallas = process.argv.includes('--mallas') ? process.argv[process.argv.indexOf('--mallas') + 1] : null;
+if (process.argv.includes('--mallas') && !carpetaMallas) throw new Error('--mallas necesita una carpeta');
 
 await iniciar();
 const inicio = Date.now();
@@ -40,7 +51,19 @@ if (guardarReferencia) {
   writeFileSync(aqui('referencia.jsonl'), escribirReferencia(filas));
 }
 
+// el mismo mensaje que manda trabajador.js, sin tiempos: se hizo en CI
+let mallas = null;
+if (carpetaMallas) {
+  const paquete = gzipSync(empaquetar({ tipo: 'modelo', componentes: mallar(modelo, null), notas: modelo.notas,
+    colores, altura_piso: modelo.reglas.ALTURA_PISO }), { level: 9 });
+  const fichero = join(carpetaMallas, 'modelo.malla');
+  writeFileSync(fichero, paquete);
+  mallas = { fichero, mb: Math.round(paquete.length / 1e5) / 10 };
+}
+
 const area = piezas.reduce((s, p) => s + p.area_m2, 0);
+// cuerpos sin material o con uno que el visor no sabe pintar
+const sinColor = filas.filter((f) => !colores[f.material]).map((f) => `${f.ruta}/${f.nombre}`);
 console.log(JSON.stringify({
   segundos,
   cuerpos: filas.length,
@@ -53,8 +76,10 @@ console.log(JSON.stringify({
   huecos: h.avisos,
   choques: c.interferencias,
   redondeos_fallidos: modelo.notas.redondeos_fallidos,
-  // cuerpos sin material o con uno que el visor no sabe pintar
-  sin_color: filas.filter((f) => !colores[f.material]).map((f) => `${f.ruta}/${f.nombre}`),
+  sin_color: sinColor,
   contra_referencia: { cambios, renombrados },
+  ...(mallas && { mallas }),
 }, null, 1));
-process.exit(v.fuera_de_sitio.length ? 1 : 0);
+const avisos = [h.avisos, c.interferencias, modelo.notas.redondeos_fallidos, sinColor, cambios, renombrados];
+const falla = v.fuera_de_sitio.length || (estricto && avisos.some((a) => a.length));
+process.exit(falla ? 1 : 0);

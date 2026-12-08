@@ -209,8 +209,9 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //          la puerta, un larguero arriba que corre en una corredera bajo el
 //          techo del mueble y un montante al fondo. La barra va a lo largo
 //          de la caja, entre la puerta y el montante, y las perchas, atravesadas
-//        - dos armarios de 450, uno encima del otro: el de abajo para la ropa
-//          sucia y el de arriba para usos varios
+//        - un modulo de 450 con tres compartimentos superpuestos: abajo la
+//          ropa sucia, con una puerta de 300 de alto, y arriba dos puertas
+//          iguales para los compartimentos de usos varios
 //      Todos tienen 290 de fondo desde la cara del frontal y llegan al canto
 //      de la trampilla grande (R116), en x 1175, como el costado del garaje: al
 //      abrir la trampilla, a la izquierda se ve una pared lisa. Los tres van
@@ -220,6 +221,7 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //      y puerta. Por encima, el frontal se queda como panel fijo y aguanta la
 //      base del colchon.
 export const BAJO_CAMA = { zapatero: 500.0, armarios: 450.0, estantes_zapatero: 4, fijo: 50.0,
+  alto_puerta_ropa_inferior: 300.0,
   barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };
 
 // R135 Detras del baño, dentro del garaje y centrada entre los armarios de

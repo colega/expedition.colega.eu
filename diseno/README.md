@@ -105,9 +105,10 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Bajo la cama**, detrás de la pared de los pies del garaje y abiertos al
   pasillo, del costado de la puerta al baño (R134): un zapatero de 500 con 4
   estantes, el armario extraíble de los abrigos, con la barra a lo largo de la
-  caja y las perchas atravesadas, y dos armarios de 450 uno encima del otro
-  (abajo la ropa sucia y arriba usos varios). Todos tienen 290 de fondo desde
-  la cara del frontal y llegan al canto de la trampilla grande: al abrirla se
+  caja y las perchas atravesadas, y un módulo de ropa de 450 con tres
+  compartimentos superpuestos. La puerta inferior, para la ropa sucia, mide
+  300 de alto. Las dos puertas de arriba son iguales. Todos tienen 290 de fondo
+  desde la cara del frontal y llegan al canto de la trampilla grande: al abrirla se
   ve a la izquierda una pared lisa. Las puertas son trozos de la pared de los pies,
   a ras de ella, hasta 50 por debajo de la base del colchón: por encima la
   pared queda fija y aguanta la base. Detrás del baño, colgada de esa misma

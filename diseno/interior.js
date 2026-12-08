@@ -1032,14 +1032,16 @@ function bajoCama(garaje, base) {
   }
   resumen.armario_abrigos = comp.cuerpos.length;
 
-  // los dos de 450: abajo la ropa sucia (puerta 1) y arriba usos varios (puerta 2)
+  // El modulo de 450: ropa sucia abajo y dos compartimentos encima.
   comp = componente('armarios_ropa', GARAJE);
   c = { x, y: [ys[2], ys[3]], z };
   carcasa(comp, 'armarios_ropa', c, { trasera: ['x', 1] });
-  const medio = (puertaZ[0] + puertaZ[1]) / 2.0;
-  estante(comp, 'armarios_ropa', c, [medio - ESPESOR / 2], ['x', 1]);
-  puerta(comp, 'armarios_ropa_puerta_1', 2, [puertaZ[0], medio - J / 2]);
-  puerta(comp, 'armarios_ropa_puerta_2', 2, [medio + J / 2, puertaZ[1]]);
+  const juntaInferior = puertaZ[0] + B.alto_puerta_ropa_inferior + J / 2;
+  const juntaSuperior = (juntaInferior + J / 2 + puertaZ[1]) / 2;
+  estante(comp, 'armarios_ropa', c, [juntaInferior - ESPESOR / 2, juntaSuperior - ESPESOR / 2], ['x', 1]);
+  puerta(comp, 'armarios_ropa_puerta_1', 2, [puertaZ[0], juntaInferior - J / 2]);
+  puerta(comp, 'armarios_ropa_puerta_2', 2, [juntaInferior + J / 2, juntaSuperior - J / 2]);
+  puerta(comp, 'armarios_ropa_puerta_3', 2, [juntaSuperior + J / 2, puertaZ[1]]);
   resumen.armarios_ropa = comp.cuerpos.length;
 }
 

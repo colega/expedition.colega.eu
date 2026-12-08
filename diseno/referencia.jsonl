@@ -60,9 +60,11 @@
 {"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_costado2","caja":[903,1157,377,395,18,802],"litros":3.584,"area":0.4356,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_suelo","caja":[903,1157,-37,377,18,36],"litros":1.893,"area":0.2344,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_techo","caja":[903,1157,-37,377,784,802],"litros":1.893,"area":0.2344,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_estante1","caja":[903,1157,-37,377,417,435],"litros":1.893,"area":0.2344,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_puerta_1","caja":[885,903,-53.5,393.5,53,424.5],"litros":2.989,"area":0.3616,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_puerta_2","caja":[885,903,-53.5,393.5,427.5,799],"litros":2.989,"area":0.3616,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_estante1","caja":[903,1157,-37,377,345.5,363.5],"litros":1.893,"area":0.2344,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_estante2","caja":[903,1157,-37,377,568.5,586.5],"litros":1.893,"area":0.2344,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_puerta_1","caja":[885,903,-53.5,393.5,53,353],"litros":2.414,"area":0.2951,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_puerta_2","caja":[885,903,-53.5,393.5,356,576],"litros":1.77,"area":0.2207,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_puerta_3","caja":[885,903,-53.5,393.5,579,799],"litros":1.77,"area":0.2207,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_placa","caja":[903,923,531,1031,281.5,781.5],"litros":5,"area":0.54,"material":"Roble","caras":6}
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_cuerpo","caja":[923,1243,490,1072,221,842],"litros":94.802,"area":1.2474,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_aro","caja":[1243,1259,546,1016,312,782],"litros":2.776,"area":0.3706,"material":"Cromo","caras":3}

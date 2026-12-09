@@ -144,6 +144,8 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 //     arriba queda a 1070.
 // R6  La base del colchon, o sea el somier, queda a 870. Sobre el colchon quedan
 //     1030 hasta el techo, mas de los 900 que pide R5.
+//     Mantener la cara superior del colchon a 1070. Si se sube, las almohadas
+//     taparian la ventana del dormitorio (R49, R93).
 // R118 La pared del garaje del lado de los pies, la frontal, sube hasta 952, 82
 //      por encima de la base del colchon, y la base y el colchon no apoyan
 //      encima de ella: empiezan en su cara de dentro, en x 903, y miden 1382 en

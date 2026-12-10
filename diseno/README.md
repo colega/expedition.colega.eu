@@ -101,9 +101,12 @@ elevado de 50 (R3). De la trasera a la cabina:
   costado de la puerta mide 810 x 804 (R116) y la de la cocina 600 x 600 (R117).
   El colchón es de 200 y apoya en la base del colchón, a 870, junto a la pared
   de los pies del garaje, que sube hasta 952 (R4, R6, R118). De la base hacia
-  arriba todo es dormitorio, y hacia abajo, garaje. La base apoya en cuatro
-  perfiles de aluminio de 30 x 30 que recorren todo su perímetro, en el
-  garaje. El perfil del lado de la entrada queda a ras del borde superior
+  arriba todo es dormitorio, y hacia abajo, garaje. La base apoya en perfiles de aluminio de 30 x 30 que recorren su perímetro
+  y en dos perfiles transversales sobre las traseras de los muebles y la
+  mampara, en el garaje. Tres perfiles longitudinales unen los perfiles de
+  los pies y de la cabina sobre los montantes, y dividen los transversales en
+  cuatro tramos. Tres montantes bajo cada travesaño y bajo el perfil de los pies se alinean
+  con las uniones y el extremo de los muebles (R139). El perfil del lado de la entrada queda a ras del borde superior
   del hueco de la trampilla (R138).
 - **Bajo la cama**, detrás de la pared de los pies del garaje y abiertos al
   pasillo, del costado de la puerta al baño (R134): un zapatero de 500 con 4
@@ -122,7 +125,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   En el hueco central, una bandeja extraíble
   de 550 x 2000 sobre carriles, orientada hacia la misma trampilla (R137).
 - **Electricidad**, en el garaje, junto a la cabina, tras una mampara de
-  metacrilato desmontable a 270 de la pared (R119). Equipos de Victron (R120,
+  metacrilato en cuatro piezas a 270 de la pared (R119). Equipos de Victron (R120,
   R121): las dos baterías Lithium NG de 25,6 V / 300 Ah en torre, centradas en
   el ancho, en un bastidor de perfil 4040 de Aluxprofile anclado al suelo, la
   de arriba en una balda de aluminio (R124), y encima la cadena Lynx

@@ -23,6 +23,7 @@ npm run dev          # el visor, en http://localhost:5173
 npm run construir    # construye en Node, escribe el despiece y comprueba
 npm run visor        # deja el visor en dist/, como página estática
 npm run prueba       # las pruebas del visor y del paquete de mallas
+npm run captura -- '/visor/?solo=Caja/Interior/Garaje/estructura_cama' # captura con Chrome headless
 ```
 
 `dist/` se sirve tal cual desde cualquier servidor de ficheros.
@@ -104,6 +105,11 @@ En el visor:
 - En el móvil, el modelo va arriba y el panel debajo, con el árbol dentro;
   **Panel** lo pliega para ver el modelo a pantalla completa. Las vistas fijas
   no salen: con el dedo se gira mejor.
+
+La captura necesita el servidor `npm run dev` en marcha y Chrome instalado.
+Espera a que termine la construcción y guarda `tmp/ai/visor.png`. Acepta una
+ruta de salida como segundo argumento. En macOS usa Google Chrome de
+`/Applications`; en otra ubicación, indica el ejecutable con `CHROME_PATH`.
 
 ## El diseño
 
@@ -326,8 +332,8 @@ cosa con su motivo. Es la única lista: no se copia aquí.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio y el informe sale limpio: 750 cuerpos,
-529 en el interior.
+Al día, el modelo da 0 fuera de sitio y el informe sale limpio: 775 cuerpos,
+554 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

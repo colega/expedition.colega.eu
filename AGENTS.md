@@ -24,3 +24,14 @@ informe: verificar, huecos, choques, sin_color y la comparación con
 solo lo que se ha tocado, abre `/visor/?solo=<rama>,<rama>` (por ejemplo
 `?solo=Camion/cabina`), con `&vista=<clave>` si hace falta un encuadre fijo:
 carga antes y sin paisaje.
+
+Para comprobar el visor con Chrome headless, arranca `npm run dev` y ejecuta
+`npm run captura -- '/visor/?solo=Caja/Interior/Garaje/estructura_cama'`.
+El guion espera a que termine el modelo y guarda `tmp/ai/visor.png`. Se puede
+pasar una segunda ruta para la captura y usar `CHROME_PATH` para elegir Chrome.
+Abre la imagen y examina la geometría. Si Chrome requiere permisos para ejecutarse,
+solicítalos. La captura complementa las comprobaciones del informe.
+
+## Confirmacion de cambios
+
+Despues de hacer cambios, antes de hacer commit dejame que lo revise, por si quisiera hacer cambios.

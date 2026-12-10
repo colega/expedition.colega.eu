@@ -49,14 +49,15 @@ function mampara(M) {
   const comp = M.nuevo(GARAJE, 'mampara');
   const m = R.MAMPARA;
   const x = [XM - m.grueso, XM];
-  const interiorPerfil = [R.COSTADO_PUERTA + R.PERFIL_CAMA, R.COSTADO_COCINA - R.PERFIL_CAMA];
-  const hoja = poner(comp, 'mampara_metacrilato', x, Y, Z);
-  const recorteZ = [R.BAJO_ESTRUCTURA_CAMA, Z[1]];
-  comp.restar(hoja, caja(x, [Y[0], interiorPerfil[0]], recorteZ));
-  comp.restar(hoja, caja(x, [interiorPerfil[1], Y[1]], recorteZ));
+  const cortes = R.montantesCamaY();
+  const limites = [Y[0], ...cortes.flatMap(y => [y - R.PERFIL_CAMA / 2, y + R.PERFIL_CAMA / 2]), Y[1]];
+  for (let k = 0; k < limites.length; k += 2) {
+    poner(comp, `mampara_metacrilato_${k / 2 + 1}`, x, [limites[k], limites[k + 1]], [Z[0], R.BAJO_ESTRUCTURA_CAMA]);
+  }
   const ancho = [x[0] - (m.carril - m.grueso) / 2, x[1] + (m.carril - m.grueso) / 2];
-  poner(comp, 'carril_mampara_abajo', ancho, Y, [Z[0], Z[0] + m.carril]);
-  poner(comp, 'carril_mampara_arriba', ancho, interiorPerfil, [Z[1] - m.carril, Z[1]]);
+  for (let k = 0; k < limites.length; k += 2) {
+    poner(comp, `carril_mampara_abajo_${k / 2 + 1}`, ancho, [limites[k], limites[k + 1]], [Z[0], Z[0] + m.carril]);
+  }
   const medio = (Z[0] + Z[1]) / 2.0;
   [-600.0, 600.0].forEach((y, k) => poner(comp, `tirador_mampara_${k + 1}`,
     [x[0] - 25, x[0]], [y - 15, y + 15], [medio - 60, medio + 60]));
@@ -256,7 +257,7 @@ function cableado(M, q) {
   ].map((c, k) => [...c, k < 8 ? d1.y[0] + 14.95 + 30.0 * k : d2.y[0] + 27.65]);
   lista.sort((a, b) => b[5] - a[5]).forEach(([nombre, d, eq, xEq, frac, y], k) => {
     dentro(nombre, d, y);
-    const xc = XM + 10.0 + 10.0 * k;
+    const xc = XM + R.PERFIL_CAMA / 2 + 10.0 + 10.0 * k;
     const grosor = nombre.endsWith('orion_tr') ? C.orion_tr : C.cargador;
     const inicio = [[2240.0, y, zL], [2240.0, y, zCorre], [xc, y, zCorre]];
     if (!eq) {

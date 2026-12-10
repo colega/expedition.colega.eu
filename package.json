@@ -6,7 +6,8 @@
     "dev": "vite",
     "visor": "vite build",
     "construir": "node modelo/construir.js",
-    "prueba": "node --test \"visor/*.test.js\" \"modelo/*.test.js\""
+    "prueba": "node --test \"visor/*.test.js\" \"modelo/*.test.js\"",
+    "captura": "node visor/captura.js"
   },
   "dependencies": {
     "replicad": "1.1.0",
@@ -14,6 +15,7 @@
     "three": "0.180.0"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.2",
     "vite": "7.3.7"
   }
 }

@@ -231,7 +231,7 @@ const ejes = (eje, a, otro, b, z) => ({ [eje]: a, [otro]: b, z });
 // delantera el frente se cierra con una tapa como la trasera (R101).
 // inicioCostados da la cota inferior de los costados que se acortan (R127).
 function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde = 0.0,
-  delantera = false, inicioCostados = [], conTecho = true } = {}) {
+  delantera = false, inicioCostados = [], conTecho = true, recorteTrasera = [0, 0] } = {}) {
   const [eje, lado] = caraTrasera(c, trasera);
   const otro = otroEje(eje);
   let tras, dentro;
@@ -240,7 +240,7 @@ function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde = 0.0,
   } else {
     tras = [c[eje][1] - t, c[eje][1]]; dentro = [c[eje][0], c[eje][1] - t];
   }
-  let e = ejes(eje, tras, otro, c[otro], c.z);
+  let e = ejes(eje, tras, otro, [c[otro][0] + recorteTrasera[0], c[otro][1] - recorteTrasera[1]], c.z);
   panel(comp, nombre + '_trasera', e.x, e.y, e.z);
   if (delantera) {
     const delante = lado === 0 ? [dentro[1] - t, dentro[1]] : [dentro[0], dentro[0] + t];
@@ -249,7 +249,8 @@ function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde = 0.0,
     panel(comp, nombre + '_delantera', e.x, e.y, e.z);
   }
   [c[otro][0], c[otro][1] - t].forEach((extremo, k) => {
-    e = ejes(eje, dentro, otro, [extremo, extremo + t], [inicioCostados[k] ?? c.z[0], c.z[1] + reborde]);
+    const fondoCostado = recorteTrasera[k] ? [dentro[0] + R.PERFIL_CAMA, dentro[1] - (R.PERFIL_CAMA - t)] : dentro;
+    e = ejes(eje, fondoCostado, otro, [extremo, extremo + t], [inicioCostados[k] ?? c.z[0], c.z[1] + reborde]);
     panel(comp, `${nombre}_costado${k + 1}`, e.x, e.y, e.z);
   });
   const entre = [c[otro][0] + t, c[otro][1] - t];
@@ -999,7 +1000,7 @@ function bajoCama(garaje, base) {
   // el zapatero, de alto entero
   let comp = componente('zapatero', GARAJE);
   let c = { x, y: [ys[0], ys[1]], z };
-  carcasa(comp, 'zapatero', c, { trasera: ['x', 1] });
+  carcasa(comp, 'zapatero', c, { trasera: ['x', 1], recorteTrasera: [0, R.PERFIL_CAMA / 2] });
   const paso = (dentroZ[1] - dentroZ[0] - B.estantes_zapatero * ESPESOR) / (B.estantes_zapatero + 1);
   estante(comp, 'zapatero', c, Array.from({ length: B.estantes_zapatero },
     (_, k) => dentroZ[0] + (k + 1) * paso + k * ESPESOR), ['x', 1]);
@@ -1009,7 +1010,7 @@ function bajoCama(garaje, base) {
   // el de los abrigos: carcasa fija y, dentro, lo que sale con la puerta
   comp = componente('armario_abrigos', GARAJE);
   c = { x, y: [ys[1], ys[2]], z };
-  carcasa(comp, 'armario_abrigos', c, { trasera: ['x', 1] });
+  carcasa(comp, 'armario_abrigos', c, { trasera: ['x', 1], recorteTrasera: [R.PERFIL_CAMA / 2, R.PERFIL_CAMA / 2] });
   puerta(comp, 'armario_abrigos_puerta_1', 1, puertaZ);
   const yc = (c.y[0] + c.y[1]) / 2.0;
   const fondo = c.x[1] - ESPESOR;
@@ -1034,7 +1035,7 @@ function bajoCama(garaje, base) {
   // El modulo de 450: ropa sucia abajo y dos compartimentos encima.
   comp = componente('armarios_ropa', GARAJE);
   c = { x, y: [ys[2], ys[3]], z };
-  carcasa(comp, 'armarios_ropa', c, { trasera: ['x', 1] });
+  carcasa(comp, 'armarios_ropa', c, { trasera: ['x', 1], recorteTrasera: [R.PERFIL_CAMA / 2, R.PERFIL_CAMA / 2] });
   const juntaInferior = puertaZ[0] + B.alto_puerta_ropa_inferior + J / 2;
   const juntaSuperior = (juntaInferior + J / 2 + puertaZ[1]) / 2;
   estante(comp, 'armarios_ropa', c, [juntaInferior - ESPESOR / 2, juntaSuperior - ESPESOR / 2], ['x', 1]);
@@ -1131,6 +1132,23 @@ function dormitorio() {
   bloque(estructura, 'perfil_entrada', lecho, [y0, y0 + perfil], z);
   bloque(estructura, 'perfil_cocina', lecho, [y1 - perfil, y1], z);
   bloque(estructura, 'perfil_pies', [x0, x0 + perfil], [y0 + perfil, y1 - perfil], z);
+  const xTraseras = R.TRAMPILLA_GARAJE.x[0];
+  const xMampara = FRONTAL - R.MAMPARA.desde_frontal - R.MAMPARA.grueso / 2;
+  const montantes = R.montantesCamaY();
+  const limites = [y0 + perfil, ...montantes.flatMap(y => [y - perfil / 2, y + perfil / 2]), y1 - perfil];
+  for (let k = 0; k < limites.length; k += 2) {
+    const y = [limites[k], limites[k + 1]];
+    bloque(estructura, `perfil_muebles_${k / 2 + 1}`, [xTraseras - perfil, xTraseras], y, z);
+    bloque(estructura, `perfil_mampara_${k / 2 + 1}`, [xMampara - perfil / 2, xMampara + perfil / 2], y, z);
+  }
+  montantes.forEach((yc, k) => {
+    const y = [yc - perfil / 2, yc + perfil / 2];
+    const alto = [ESPESOR, R.BAJO_ESTRUCTURA_CAMA];
+    bloque(estructura, `perfil_longitudinal_${k + 1}`, [x0 + perfil, x1 - perfil], y, z);
+    bloque(estructura, `montante_pies_${k + 1}`, [x0, x0 + perfil], y, alto);
+    bloque(estructura, `montante_muebles_${k + 1}`, [xTraseras - perfil, xTraseras], y, alto);
+    bloque(estructura, `montante_mampara_${k + 1}`, [xMampara - perfil / 2, xMampara + perfil / 2], y, alto);
+  });
   bloque(estructura, 'perfil_cabina', [x1 - perfil, x1], [y0 + perfil, y1 - perfil], z);
   bloque(comp, 'colchon', lecho, [c.y[0], perros[0]], colchonZ);
   bloque(comp, 'colchoneta_perros', lecho, perros, colchonZ);

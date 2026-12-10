@@ -155,8 +155,11 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 export const CAMA = { ancho: 1400.0, somier: 870.0, colchon: 200.0, pies: 952.0 };
 export const CAMA_PIES = FRONTAL - CAMA.ancho;                            // 885
 export const CAMA_LECHO_X = [CAMA_PIES + ESPESOR, FRONTAL];               // R118: tapa y colchon
-// R138 La base del colchon apoya en cuatro perfiles de aluminio de 30 x 30
-//      bajo su perimetro. La estructura pertenece al garaje.
+// R138 La base del colchon apoya en perfiles de aluminio de 30 x 30
+//      bajo su perimetro y dos transversales sobre las traseras de los muebles
+//      y la mampara. Tres perfiles longitudinales unen los perfiles de los
+//      pies y la cabina sobre los montantes, y dividen los transversales en
+//      cuatro tramos. La estructura pertenece al garaje.
 export const PERFIL_CAMA = 30.0;
 export const BAJO_ESTRUCTURA_CAMA = CAMA.somier - ESPESOR - PERFIL_CAMA;
 export const HOLGURA_CAMA_TECHO = 900.0;                                  // R5
@@ -265,11 +268,9 @@ export const BANDEJA_BICIS = { ancho: 550.0, largo: 2000.0, carril: { alto: 10.0
 // --- garaje: electricidad -------------------------------------------------
 // R119 A 270 de la pared frontal, la de la cabina, una mampara de metacrilato
 //      de 6 cierra el hueco de los equipos electricos, de costado a costado del
-//      garaje y del fondo a la base del colchon. Va metida en dos carriles de
-//      aluminio, abajo y arriba, y se saca tirando de sus dos tiradores. Del
-//      tablero del garaje a la mampara quedan 252 de fondo. El carril superior
-//      queda entre los perfiles laterales de la cama y la mampara se recorta
-//      en las esquinas para encajar bajo ellos (R138).
+//      garaje y del fondo hasta el perfil transversal de la cama (R138). Va
+//      metida en un carril inferior de aluminio. Del tablero del garaje a la
+//      mampara quedan 252 de fondo.
 export const MAMPARA = { desde_frontal: 270.0, grueso: 6.0, carril: 20.0 };
 
 // R120 Los equipos son de Victron, con las cotas de sus hojas de datos y de sus
@@ -331,7 +332,7 @@ export const ELECTRICO = { lado_multiplus: 'puerta', holgura_bateria: 20.0, huec
 //      Se ancla al suelo de la caja por los travesaños de abajo, y cada bateria
 //      va sujeta con las escuadras que trae.
 export const BASTIDOR = { modelo: 'Aluxprofile perfil ranurado 4040', perfil: 40.0, kg_m: 1.395,
-  holgura_mampara: 8.0, alto_sobre_torre: 40.0 };
+  holgura_mampara: 15.0, alto_sobre_torre: 40.0 };
 
 // R125 Cada bateria tiene su desconectador manual en el positivo, entre ella y
 //      el Class-T Power In, para aislarla al guardar el camion o al trabajar en
@@ -909,3 +910,10 @@ export const FUERA = {
   luces_de_gabarito: 'descartadas',
   asidero_de_la_puerta: 'descartado',
 };
+
+// R139 Montantes de 30 x 30 bajo los perfiles de los pies y los travesaños, alineados con las uniones
+//      de los muebles y el extremo del armario de ropa.
+export function montantesCamaY() {
+  const cara = BANO.y_muro - (2 * AIRE_CONDUCTOS.tabique.tablero + AIRE_CONDUCTOS.tabique.camara);
+  return [COSTADO_PUERTA + ESPESOR + BAJO_CAMA.zapatero, cara - BAJO_CAMA.armarios, cara];
+}

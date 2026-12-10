@@ -131,18 +131,22 @@ function roderas() {
     g.fillRect(0, py(y - 230), 2048, py(y + 230) - py(y - 230));
   }
   // la mancha bajo el camion
-  const mancha = g.createRadialGradient(px(500), 64, 4, px(500), 64, 120);
+  g.save();
+  g.scale(120 / 64, 1);
+  const mancha = g.createRadialGradient(px(500) * 64 / 120, 64, 4, px(500) * 64 / 120, 64, 64);
   mancha.addColorStop(0, 'rgba(110, 92, 64, 0.45)');
   mancha.addColorStop(1, 'rgba(110, 92, 64, 0)');
   g.filter = 'none';
   g.fillStyle = mancha;
-  g.fillRect(px(-4500), 0, px(5200) - px(-4500), 128);
+  g.fillRect(0, 0, 2048 * 64 / 120, 128);
+  g.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const lamina = new THREE.Mesh(new THREE.PlaneGeometry(largo, RODERAS.y * 2),
     new THREE.MeshLambertMaterial({ map: t, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   lamina.position.set((RODERAS.x[0] + RODERAS.x[1]) / 2, 0, 1);
+  lamina.userData.xFinal = lamina.position.x;
   lamina.receiveShadow = true;
   return lamina;
 }
@@ -353,10 +357,12 @@ export function crearPaisaje() {
   const grupo = new THREE.Group();
   grupo.visible = false;
   const azar = dado(2026);
-  grupo.add(cielo(), nubes(azar), colinas(), prado(azar), roderas(), matas(azar), flores(azar));
+  const huellas = roderas();
+  huellas.visible = false;
+  grupo.add(cielo(), nubes(azar), colinas(), prado(azar), huellas, matas(azar), flores(azar));
   for (const arbol of arboles(azar)) grupo.add(arbol);
 
   // la niebla funde el prado con las colinas y el horizonte; sin paisaje, sin niebla
   const niebla = new THREE.Fog(AZUL_HORIZONTE.getHex(), 22000, 78000);
-  return { grupo, niebla };
+  return { grupo, niebla, huellas };
 }

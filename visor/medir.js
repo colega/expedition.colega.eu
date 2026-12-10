@@ -201,11 +201,15 @@ export function crearMedir({ escena, camara, lienzo, capa, lista, pista, boton, 
       localStorage.setItem(clave, JSON.stringify(medidas.map((m) => [m.p.toArray(), m.q.toArray()])));
     } catch { /* sin almacenamiento */ }
   }
-  try {
-    for (const [p, q] of JSON.parse(localStorage.getItem(clave) || '[]')) {
-      anadir(new THREE.Vector3(...p), new THREE.Vector3(...q));
-    }
-  } catch { /* sin almacenamiento */ }
+  function restaurar() {
+    try {
+      for (const [p, q] of JSON.parse(localStorage.getItem(clave) || '[]')) {
+        anadir(new THREE.Vector3(...p), new THREE.Vector3(...q));
+      }
+    } catch { /* sin almacenamiento */ }
+    decir();
+    pedirDibujo();
+  }
 
   // Coloca las etiquetas sobre el centro de su medida. Se llama tras dibujar.
   function colocar() {
@@ -245,5 +249,5 @@ export function crearMedir({ escena, camara, lienzo, capa, lista, pista, boton, 
   });
 
   decir();
-  return { get activo() { return activo; }, alternar, clic, mover, colocar, borrarTodas };
+  return { get activo() { return activo; }, alternar, clic, mover, colocar, borrarTodas, restaurar };
 }

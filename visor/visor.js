@@ -115,11 +115,13 @@ escena.add(suelo);
 // R112: el prado, con su cielo, sus flores y sus arboles. Se monta la primera
 // vez que se enciende y se baja al suelo firme, igual que la rejilla.
 let paisaje = null;
+let modeloDibujado = false, inicioRoderas = null;
 // Con paisaje se apagan las aristas y la rejilla del suelo, que el prado la
 // sustituye; sin paisaje se encienden, para mirar el modelo de cerca.
 function ponerPaisaje(on) {
   if (on && !paisaje) {
     paisaje = crearPaisaje();
+    paisaje.huellas.visible = modeloDibujado;
     paisaje.grupo.position.z = suelo.position.z;
     escena.add(paisaje.grupo);
   }
@@ -242,11 +244,25 @@ for (const evento of ['change', 'click', 'pointerup']) document.addEventListener
   guardarEstado();
 });
 renderer.setAnimationLoop(() => {
+  if (inicioRoderas !== null && paisaje) {
+    const avance = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : Math.min((performance.now() - inicioRoderas) / 250, 1);
+    paisaje.huellas.scale.x = avance;
+    paisaje.huellas.position.x = paisaje.huellas.userData.xFinal + paisaje.huellas.geometry.parameters.width * (avance - 1) / 2;
+    if (avance === 1) { inicioRoderas = null; raiz.visible = true; }
+    sucio = true;
+  }
   // con la inercia, update() sigue moviendo la camara un rato tras soltar
   if (controles.update() || sucio) {
     sucio = false;
     renderer.render(escena, camara);
     medir.colocar();
+    if (listoParaGuardar && raiz.visible && !modeloDibujado) {
+      modeloDibujado = true;
+      pintaPares();
+      medir.restaurar();
+      medir.colocar();
+      if (paisaje) paisaje.huellas.visible = true;
+    }
   }
 });
 
@@ -328,6 +344,7 @@ function guardarOcultos() {
 
 // -------------------------------------------------------------------- arbol
 const raiz = new THREE.Group();
+raiz.visible = false;
 escena.add(raiz);
 const nodos = new Map();       // clave -> { grupo, casilla, detalles }
 const mallas = [];
@@ -619,6 +636,12 @@ function recibir(data) {
     estado.title = (t ? `arrancar ${Math.round(t.arrancar)} ms, construir ${Math.round(t.construir)} ms, mallar ${Math.round(t.mallar)} ms,`
       : 'mallado en CI,') + ` llega a los ${Math.round(llegada - inicio)} ms y se monta en ${Math.round(performance.now() - llegada)} ms`;
     listoParaGuardar = true;
+    if (paisaje?.grupo.visible) {
+      paisaje.huellas.scale.x = 0;
+      paisaje.huellas.position.x = paisaje.huellas.userData.xFinal - paisaje.huellas.geometry.parameters.width / 2;
+      paisaje.huellas.visible = true;
+      inicioRoderas = performance.now();
+    } else raiz.visible = true;
     guardarEstado();
     pedirDibujo();
   } else if (data.tipo === 'error') {

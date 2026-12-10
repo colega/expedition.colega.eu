@@ -743,8 +743,9 @@ export const INODORO = { modelo: 'Separett Tiny 1270-03',
   regleta: 30.0, salida_ventilacion: 50.0, adelanto: 100.0,
   orina_litros: 7.5, solidos_litros: 14.5 };
 
-// Referencia de secatoallas detras del inodoro, en mm desde el suelo.
-export const SECATOALLAS = { ancho: 385.0, alto: 630.0, fondo: 55.0, z: 1050.0 };
+// Secatoallas de referencia detras del inodoro, en mm desde el suelo.
+export const SECATOALLAS = { ancho: 385.0, alto: 630.0, fondo: 55.0, z: 1050.0,
+  montante_diametro: 24.0, tubo_diametro: 20.0, tubos: 4, soporte_diametro: 16.0 };
 
 // Mueble detras del inodoro, desde la plataforma hasta la tapa del WC.
 // La profundidad ocupa el retranqueo del inodoro adelantado. Comparte una

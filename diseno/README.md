@@ -48,7 +48,8 @@ elevado de 50 (R3). De la trasera a la cabina:
     representado bajo la hoja abierta es provisional: quedan pendientes su
     mecanismo, los anclajes, la retencion para circular y el refuerzo del
     cerco. Hay que validar el apoyo con el herraje real antes de usarlo.
-    El secatoallas es una envolvente de referencia sin modelo elegido.
+    El secatoallas de referencia tiene cuatro tubos horizontales y dos
+    montantes. Su envolvente es de 385 × 630 × 55 mm, sin modelo elegido.
   - Bajo la plataforma, el aire acondicionado de conductos, un **Truma Saphir
     comfort RC** de 628 × 400 × 290, atravesado y hacia la trasera, metido
     también bajo el armario, en una caja de aislamiento acústico de 20. Su

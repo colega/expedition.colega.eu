@@ -376,7 +376,16 @@
 {"ruta":"Caja/Interior/Bano/aire_conductos","nombre":"saphir_conducto_tabique_1","caja":[-110.5,-108.5,395,505,272.5,2032.5],"litros":0.15,"area":0.1574,"material":"Blanco mate","caras":10}
 {"ruta":"Caja/Interior/Bano/aire_conductos","nombre":"saphir_conducto_tabique_2","caja":[-195.5,-193.5,395,505,272.5,2032.5],"litros":0.15,"area":0.1574,"material":"Blanco mate","caras":10}
 {"ruta":"Caja/Interior/Bano/aire_conductos","nombre":"saphir_trampilla","caja":[-285,111,395,410,72,250.5],"litros":1.06,"area":0.1586,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_referencia","caja":[-566,-511,567.5,952.5,1050,1680],"litros":13.34,"area":0.5968,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_montante_1","caja":[-535,-511,567.5,591.5,1050,1680],"litros":0.285,"area":0.0484,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_soporte_1_1","caja":[-566,-523,571.5,587.5,1054,1070],"litros":0.009,"area":0.0026,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_soporte_1_2","caja":[-566,-523,571.5,587.5,1660,1676],"litros":0.009,"area":0.0026,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_montante_2","caja":[-535,-511,928.5,952.5,1050,1680],"litros":0.285,"area":0.0484,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_soporte_2_1","caja":[-566,-523,932.5,948.5,1054,1070],"litros":0.009,"area":0.0026,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_soporte_2_2","caja":[-566,-523,932.5,948.5,1660,1676],"litros":0.009,"area":0.0026,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_tubo_1","caja":[-533,-513,579.5,940.5,1052,1072],"litros":0.113,"area":0.0233,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_tubo_2","caja":[-533,-513,579.5,940.5,1254,1274],"litros":0.113,"area":0.0233,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_tubo_3","caja":[-533,-513,579.5,940.5,1456,1476],"litros":0.113,"area":0.0233,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"secatoallas_tubo_4","caja":[-533,-513,579.5,940.5,1658,1678],"litros":0.113,"area":0.0233,"material":"Esmalte blanco","caras":3}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_abajo","caja":[-1999,-886,1250,1254,1135,1179],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_arriba","caja":[-1999,-886,1250,1254,1616,1660],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_izq","caja":[-1999,-1956,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}

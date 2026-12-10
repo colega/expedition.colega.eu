@@ -1571,10 +1571,26 @@ function bano() {
   wcTiny(equipo, BANO_INODORO, ['x', 1], SUELO, plat);
   const secatoallas = R.SECATOALLAS;
   const centroWcY = (BANO_INODORO.y[0] + BANO_INODORO.y[1]) / 2;
-  bloque(componente('toallero', RUTA_BANO), 'secatoallas_referencia',
-    [BANO_DENTRO.x[1] - secatoallas.fondo, BANO_DENTRO.x[1]],
-    [centroWcY - secatoallas.ancho / 2, centroWcY + secatoallas.ancho / 2],
-    [secatoallas.z, secatoallas.z + secatoallas.alto]);
+  const toallero = componente('toallero', RUTA_BANO);
+  const radioMontante = secatoallas.montante_diametro / 2;
+  const ejeToalleroX = BANO_DENTRO.x[1] - secatoallas.fondo + radioMontante;
+  const ysToallero = [centroWcY - secatoallas.ancho / 2 + radioMontante,
+    centroWcY + secatoallas.ancho / 2 - radioMontante];
+  for (const [k, y] of ysToallero.entries()) {
+    cilindro(toallero, `secatoallas_montante_${k + 1}`, [ejeToalleroX, y],
+      [secatoallas.z, secatoallas.z + secatoallas.alto], radioMontante);
+    for (const [j, z] of [secatoallas.z + radioMontante,
+      secatoallas.z + secatoallas.alto - radioMontante].entries()) {
+      toallero.poner(`secatoallas_soporte_${k + 1}_${j + 1}`,
+        cilindroEntre('x', [y, z], [ejeToalleroX, BANO_DENTRO.x[1]], secatoallas.soporte_diametro / 2));
+    }
+  }
+  for (let k = 0; k < secatoallas.tubos; k++) {
+    const z = secatoallas.z + radioMontante
+      + (secatoallas.alto - secatoallas.montante_diametro) * k / (secatoallas.tubos - 1);
+    toallero.poner(`secatoallas_tubo_${k + 1}`,
+      cilindroEntre('y', [ejeToalleroX, z], ysToallero, secatoallas.tubo_diametro / 2));
+  }
   resumen.instalaciones_bano = equipo.cuerpos.length;
 
   const centroX = (BANO.x[0] + BANO.x[1]) / 2;

@@ -100,7 +100,7 @@ const DG_TECHO_HOJA = ALTO - DG.holgura;
 // tabique del pasillo
 const INODORO = R.INODORO;
 const S_WC = (DG_LINEA + BANO_ANCHO) / 2.0 - INODORO.ancho / 2.0;
-const BANO_INODORO = { x: [BANO_DENTRO.x[1] - INODORO.fondo - INODORO.adelanto, BANO_DENTRO.x[1] - INODORO.adelanto],
+const BANO_INODORO = { x: [BANO_DENTRO.x[1] - INODORO.fondo, BANO_DENTRO.x[1]],
   y: banoYs(S_WC, S_WC + INODORO.ancho), z: [DG_PLATAFORMA_Z, DG_PLATAFORMA_Z + INODORO.alto] };
 
 // R132: la camara del tabique doble del pasillo, entre sus dos tableros
@@ -348,9 +348,9 @@ function frentes(comp, nombre, c, { bahias = 1, bandas = null, t = ESPESOR, tras
 
 // Un mueble de una pieza: carcasa, estantes y puertas.
 function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahias = null,
-  estantes = [], bandas = null, reborde = null, delantera = false, inicioCostados = [], conTecho = true } = {}) {
+  estantes = [], bandas = null, reborde = null, delantera = false, inicioCostados = [] } = {}) {
   const comp = componente(nombre, ruta);
-  carcasa(comp, nombre, c, { trasera, reborde: reborde ? reborde.alto : 0.0, delantera, inicioCostados, conTecho });
+  carcasa(comp, nombre, c, { trasera, reborde: reborde ? reborde.alto : 0.0, delantera, inicioCostados });
   if (reborde) redondearPunta(comp, nombre, reborde.radio);
   const alto = c.z[1] - c.z[0];
   const cotas = estantes.map((f) => c.z[0] + alto * f);
@@ -1503,64 +1503,17 @@ function bano() {
     { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(DG_LINEA, BANO_ANCHO), z: [SUELO, DG_PLATAFORMA_Z] });
   // solo el cerco de la ducha: los otros lados son los tabiques y el armario
   for (const lado of ['x1', 'y0', 'y1']) plat.quitar(plat.cuerpo(`plataforma_wc_cerco_${lado}`));
-  const extension = R.EXTENSION_WC;
-  const ejeX = DG_PLATO_X[1] + extension.eje_retranqueo;
-  const ejeZ = DG_PLATAFORMA_Z - extension.espesor;
-  const centroY = (BANO_INODORO.y[0] + BANO_INODORO.y[1]) / 2;
-  const tramoY = [centroY - extension.ancho / 2, centroY + extension.ancho / 2];
-  const cajeraY = [tramoY[0] - extension.holgura_lateral, tramoY[1] + extension.holgura_lateral];
-  // La parte superior llega hasta el eje de la hoja. Debajo se deja sitio
-  // para el eje y el movimiento de la hoja plegada.
-  const tablero = plat.cuerpo('plataforma_wc_tablero');
-  restar(plat, tablero, bloque(plat, 'corte_extension_superior',
-    [DG_PLATO_X[1] - 1, ejeX], cajeraY,
-    [ejeZ + extension.radio_eje, DG_PLATAFORMA_Z + 1]));
-  for (const nombre of ['plataforma_wc_tablero', 'plataforma_wc_cerco_x0']) {
-    const pieza = plat.cuerpo(nombre);
-    restar(plat, pieza, bloque(plat, 'corte_extension_inferior',
-      [DG_PLATO_X[1] - 1, ejeX + extension.radio_eje + 1], cajeraY,
-      [ejeZ - extension.fondo - 1, ejeZ + extension.radio_eje]));
-  }
-  const eje = componente('extension_wc_bisagra', RUTA_BANO);
-  eje.poner('extension_wc_eje', cilindroEntre('y', [ejeX, ejeZ], tramoY, extension.radio_eje));
-  for (const estado of ['horizontal', 'plegada']) {
-    const comp = componente('extension_wc_' + estado, RUTA_BANO);
-    const hoja = bloque(comp, 'extension_wc_hoja', [ejeX - extension.fondo, ejeX],
-      tramoY, [ejeZ, DG_PLATAFORMA_Z]);
-    comp.restar(hoja, cilindroEntre('y', [ejeX, ejeZ], tramoY, extension.radio_eje));
-    if (estado === 'plegada') hoja.forma = hoja.forma.rotate(-90, [ejeX, 0, ejeZ], [0, 1, 0]);
-    // Cierre y apoyo provisional: se coloca bajo la hoja cuando esta abierta.
-    // Su montaje movil y sus anclajes estan pendientes de definir.
-    if (estado === 'horizontal') {
-      bloque(comp, 'extension_wc_apoyo_provisional',
-        [DG_PLATO_X[1], ejeX - extension.espesor], cajeraY,
-        [ejeZ - extension.fondo - 1, ejeZ]);
-    }
-  }
   resumen.plataforma_wc = plat.cuerpos.length;
-  // El armario de la ventana y el frente tras el WC comparten una tapa en L.
+  // y el armario contra la pared, que remata con la tapa del inodoro. Con las
+  // puertas tiene el fondo de la linea de la puerta, y lo de debajo de la
+  // plataforma se cierra con un estante. R103b: se mete por debajo de la
+  // columna, hasta la bisagra.
   const techoWc = BANO_INODORO.z[1];
-  const bajoTapa = techoWc - ESPESOR;
   const armario = mueble('armario_wc', RUTA_BANO,
-    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(0.0, DG_LINEA - ESPESOR), z: [SUELO, bajoTapa] },
-    { trasera: ['y', HACIA < 0 ? 1 : 0], puertas: true, bahias: 2, conTecho: false,
-      estantes: [(DG.plataforma - ESPESOR) / (bajoTapa - SUELO)],
-      bandas: [[DG_PLATAFORMA_Z + 2.0, bajoTapa]] });
-
-  // Detras del WC, el frente y el suelo apoyan en los tabiques y el armario.
-  const muebleTrasWc = componente('mueble_tras_wc', RUTA_BANO);
-  const fondoTrasWc = BANO_DENTRO.x[1] - R.MUEBLE_TRAS_WC.profundidad;
-  const yTrasWc = banoYs(DG_LINEA, BANO_ANCHO);
-  panel(muebleTrasWc, 'mueble_tras_wc_delantera',
-    [fondoTrasWc, fondoTrasWc + ESPESOR], yTrasWc, [DG_PLATAFORMA_Z, bajoTapa]);
-  panel(muebleTrasWc, 'mueble_tras_wc_suelo',
-    [fondoTrasWc + ESPESOR, BANO_DENTRO.x[1]], yTrasWc, [DG_PLATAFORMA_Z, DG_PLATAFORMA_Z + ESPESOR]);
-  placa(armario, 'armario_wc_tapa_continua', [
-    [DG_PLATO_X[1], banoY(DG_LINEA)], [fondoTrasWc, banoY(DG_LINEA)],
-    [fondoTrasWc, banoY(BANO_ANCHO)], [BANO_DENTRO.x[1], banoY(BANO_ANCHO)],
-    [BANO_DENTRO.x[1], banoY(0)], [DG_PLATO_X[1], banoY(0)],
-  ], [bajoTapa, techoWc]);
-  resumen.mueble_tras_wc = muebleTrasWc.cuerpos.length;
+    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(0.0, DG_LINEA - ESPESOR), z: [SUELO, techoWc] },
+    { trasera: ['y', HACIA < 0 ? 1 : 0], puertas: true, bahias: 2,
+      estantes: [(DG.plataforma - ESPESOR) / (techoWc - SUELO)],
+      bandas: [[DG_PLATAFORMA_Z + 2.0, techoWc - ESPESOR]] });
 
   const fijo = componente('tabiques_y_puerta', RUTA_BANO);
   tabiquesYPuerta(fijo);
@@ -1569,28 +1522,6 @@ function bano() {
   aireConductos(plat, armario, fijo);
   // el tubo del inodoro baja por la plataforma hasta el suelo de la casa
   wcTiny(equipo, BANO_INODORO, ['x', 1], SUELO, plat);
-  const secatoallas = R.SECATOALLAS;
-  const centroWcY = (BANO_INODORO.y[0] + BANO_INODORO.y[1]) / 2;
-  const toallero = componente('toallero', RUTA_BANO);
-  const radioMontante = secatoallas.montante_diametro / 2;
-  const ejeToalleroX = BANO_DENTRO.x[1] - secatoallas.fondo + radioMontante;
-  const ysToallero = [centroWcY - secatoallas.ancho / 2 + radioMontante,
-    centroWcY + secatoallas.ancho / 2 - radioMontante];
-  for (const [k, y] of ysToallero.entries()) {
-    cilindro(toallero, `secatoallas_montante_${k + 1}`, [ejeToalleroX, y],
-      [secatoallas.z, secatoallas.z + secatoallas.alto], radioMontante);
-    for (const [j, z] of [secatoallas.z + radioMontante,
-      secatoallas.z + secatoallas.alto - radioMontante].entries()) {
-      toallero.poner(`secatoallas_soporte_${k + 1}_${j + 1}`,
-        cilindroEntre('x', [y, z], [ejeToalleroX, BANO_DENTRO.x[1]], secatoallas.soporte_diametro / 2));
-    }
-  }
-  for (let k = 0; k < secatoallas.tubos; k++) {
-    const z = secatoallas.z + radioMontante
-      + (secatoallas.alto - secatoallas.montante_diametro) * k / (secatoallas.tubos - 1);
-    toallero.poner(`secatoallas_tubo_${k + 1}`,
-      cilindroEntre('y', [ejeToalleroX, z], ysToallero, secatoallas.tubo_diametro / 2));
-  }
   resumen.instalaciones_bano = equipo.cuerpos.length;
 
   const centroX = (BANO.x[0] + BANO.x[1]) / 2;

@@ -66,13 +66,9 @@ const MATERIALES = {
   ducha_abierta: 'Blanco lacado',
   plataforma_wc: 'Roble',
   armario_wc: 'Blanco lacado',
-  mueble_tras_wc: 'Blanco lacado',
   aire_conductos: 'Blanco mate',          // R132
   alto_bano: 'Blanco lacado',              // R107
   toallero: 'Esmalte blanco',          // R106
-  extension_wc_bisagra: 'Aluminio',
-  extension_wc_horizontal: 'Roble',
-  extension_wc_plegada: 'Roble',
   tabiques_y_puerta: 'Blanco lacado',
   fregadero: 'Inox',
   vitroceramica: 'Esmalte negro',

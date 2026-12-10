@@ -74,8 +74,7 @@ export function huecos(modelo) {
     // R129, R131, R132).
     if (VEHICULO.has(comp.nombre) || vaEnElMuro(comp.nombre)
         || comp.nombre.startsWith('ducha_') || comp.nombre === 'toallero'
-        || ['plataforma_wc', 'mueble_tras_wc', 'extension_wc_bisagra',
-          'extension_wc_horizontal', 'extension_wc_plegada'].includes(comp.nombre)
+        || comp.nombre === 'plataforma_wc'
         || ['calefactor_agua', 'deposito_agua', 'prefiltrado_agua', 'bomba_agua', 'vaso_expansion_agua'].includes(comp.nombre)
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
         || ['tratamiento_agua_cocina', 'aire_conductos'].includes(comp.nombre)
@@ -129,9 +128,6 @@ export function choques(modelo) {
     for (let j = i + 1; j < cuerpos.length; j++) {
       const a = cuerpos[i], b = cuerpos[j];
       if (a.comp === b.comp || !solapan(a.b, b.b)) continue;
-      // La extension horizontal se recoge antes de desplegar la ducha.
-      if ((a.comp.nombre === 'extension_wc_horizontal' && b.comp.nombre === 'ducha_abierta')
-          || (b.comp.nombre === 'extension_wc_horizontal' && a.comp.nombre === 'ducha_abierta')) continue;
       const volumen = measureVolume(a.cuerpo.forma.intersect(b.cuerpo.forma));
       if (volumen > MINIMO_MM3) {
         lista.push({ uno: `${a.comp.nombre}/${a.cuerpo.nombre}`, otro: `${b.comp.nombre}/${b.cuerpo.nombre}`,

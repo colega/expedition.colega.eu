@@ -102,6 +102,10 @@ En el visor:
   `/visor/?solo=Camion/ruedas,Caja/Interior/Bano&vista=lateral`. El modelo se
   construye entero igual, que los cortes de unas piezas dependen de otras.
   **Todo** sale de ese filtro y vuelve a cargar y encuadrar el camión completo.
+- La URL guarda la posición de la cámara, la visibilidad de los componentes,
+  el paisaje, las aristas y el suelo. Se actualiza al cambiar la vista y permite
+  recuperarla al recargar o compartir el enlace. Las piezas que ya no existen
+  se ignoran.
 - En el móvil, el modelo va arriba y el panel debajo, con el árbol dentro;
   **Panel** lo pliega para ver el modelo a pantalla completa. Las vistas fijas
   no salen: con el dedo se gira mejor.

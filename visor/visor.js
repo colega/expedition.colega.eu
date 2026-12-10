@@ -10,6 +10,7 @@ import { SIN_MATERIAL } from '../modelo/materiales.js';
 import { dentro, desempaquetar } from '../modelo/mallas.js';
 import { crearMedir } from './medir.js';
 import { crearPaisaje, DIRECCION_SOL } from './paisaje.js';
+import { codificarEstado, leerEstado } from './estado.js';
 
 // El modelo se empieza a pedir lo primero, mientras se monta la escena.
 const inicio = performance.now();
@@ -19,6 +20,7 @@ const inicio = performance.now();
 // ?vista=frontal elige el encuadre. El modelo se construye entero, que los
 // cortes de unas piezas dependen de otras.
 const PARAMETROS = new URLSearchParams(location.search);
+const ESTADO_INICIAL = await leerEstado(PARAMETROS.get('e'));
 const SOLO = PARAMETROS.get('solo')?.split(',').map((r) => r.trim().replace(/^\/+|\/+$/g, '')).filter(Boolean) || null;
 
 // La pagina publicada descarga las mallas que hizo CI (construir.js --mallas).
@@ -205,11 +207,40 @@ for (const [grupo, vistas] of Object.entries(NOMBRES_VISTAS)) {
 }
 selectorVistas.onchange = () => vista(selectorVistas.value);
 vista(VISTA_INICIAL);
+if (ESTADO_INICIAL) {
+  camara.position.fromArray(ESTADO_INICIAL.c, 0);
+  controles.target.fromArray(ESTADO_INICIAL.c, 3);
+  camara.up.fromArray(ESTADO_INICIAL.c, 6);
+  controles.update();
+  if (VISTAS[ESTADO_INICIAL.v]) selectorVistas.value = ESTADO_INICIAL.v;
+}
+
+let listoParaGuardar = false;
+let temporizadorEstado;
+let versionEstado = 0;
+function guardarEstado() {
+  if (!listoParaGuardar) return;
+  const version = ++versionEstado;
+  clearTimeout(temporizadorEstado);
+  temporizadorEstado = setTimeout(async () => {
+    const c = [...camara.position.toArray(), ...controles.target.toArray(), ...camara.up.toArray()]
+      .map((n) => Math.round(n * 100) / 100);
+    const e = await codificarEstado({ c, o: [...ocultos], p: ['paisaje', 'aristas', 'suelo'].map((id) => $(id).checked),
+      v: selectorVistas.value });
+    if (version !== versionEstado) return;
+    const url = new URL(location.href);
+    url.searchParams.set('e', e);
+    history.replaceState(null, '', url);
+  }, 100);
+}
 
 // Se dibuja solo cuando algo cambia: la camara, el tamaño o cualquier cosa del
 // panel. Quieto, el visor no gasta.
-controles.addEventListener('change', pedirDibujo);
-for (const evento of ['change', 'click', 'pointerup']) document.addEventListener(evento, pedirDibujo, true);
+controles.addEventListener('change', () => { pedirDibujo(); guardarEstado(); });
+for (const evento of ['change', 'click', 'pointerup']) document.addEventListener(evento, () => {
+  pedirDibujo();
+  guardarEstado();
+});
 renderer.setAnimationLoop(() => {
   // con la inercia, update() sigue moviendo la camara un rato tras soltar
   if (controles.update() || sucio) {
@@ -275,6 +306,7 @@ const materialElegido = new THREE.MeshStandardMaterial({ color: 0xff9a1f, emissi
 // Lo que se oculta se recuerda entre recargas, que al cambiar una regla la
 // pagina se recarga sola. Si el navegador no deja guardar, se empieza de cero.
 function leerOcultos() {
+  if (ESTADO_INICIAL) return new Set(ESTADO_INICIAL.o);
   if (SOLO) return new Set(OCULTOS_DE_SERIE);
   try {
     const guardado = localStorage.getItem(CLAVE_OCULTOS);
@@ -291,6 +323,7 @@ function escribirOcultos(lista) {
 }
 function guardarOcultos() {
   if (!SOLO) escribirOcultos(ocultos);
+  guardarEstado();
 }
 
 // -------------------------------------------------------------------- arbol
@@ -405,7 +438,8 @@ function ponerAristas(on) {
   for (const a of aristas) a.visible = on;
 }
 $('aristas').onchange = (e) => ponerAristas(e.target.checked);
-ponerPaisaje(!SOLO);   // arranca con paisaje, sin aristas ni rejilla; con ?solo, al reves
+ponerPaisaje(ESTADO_INICIAL ? ESTADO_INICIAL.p[0] : !SOLO);
+if (ESTADO_INICIAL) { ponerAristas(ESTADO_INICIAL.p[1]); ponerSuelo(ESTADO_INICIAL.p[2]); }
 // Deja a la vista solo esas ramas, con todo lo que llevan dentro. Las ramas de
 // encima siguen encendidas, pero sin sus otros hijos. Lo de apagar se apaga
 // aunque caiga dentro.
@@ -430,6 +464,7 @@ $('mostrarTodo').onclick = () => {
     const url = new URL(location.href);
     url.searchParams.delete('solo');
     url.searchParams.delete('vista');
+    url.searchParams.delete('e');
     escribirOcultos(OCULTOS_DE_SERIE);
     location.assign(url);
     return;
@@ -576,13 +611,15 @@ function recibir(data) {
     suelo.position.z = -data.altura_piso;
     if (paisaje) paisaje.grupo.position.z = -data.altura_piso;
     cargar(data.componentes);
-    if (SOLO && !PARAMETROS.has('vista')) encuadrar();
+    if (SOLO && !PARAMETROS.has('vista') && !ESTADO_INICIAL) encuadrar();
     const s = ((performance.now() - inicio) / 1000).toFixed(1);
     const avisos = data.notas.redondeos_fallidos?.length ? ` · ${data.notas.redondeos_fallidos.length} redondeo sin hacer` : '';
     estado.textContent = `${mallas.length} cuerpos en ${s} s${avisos}${SOLO ? ` · solo ${SOLO.join(', ')}` : ''}`;
     const t = data.tiempos;
     estado.title = (t ? `arrancar ${Math.round(t.arrancar)} ms, construir ${Math.round(t.construir)} ms, mallar ${Math.round(t.mallar)} ms,`
       : 'mallado en CI,') + ` llega a los ${Math.round(llegada - inicio)} ms y se monta en ${Math.round(performance.now() - llegada)} ms`;
+    listoParaGuardar = true;
+    guardarEstado();
     pedirDibujo();
   } else if (data.tipo === 'error') {
     estado.textContent = 'Fallo al construir';

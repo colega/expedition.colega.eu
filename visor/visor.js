@@ -489,8 +489,14 @@ $('mostrarTodo').onclick = () => {
   mostrarSolo(null, OCULTOS_DE_SERIE);
   ponerPaisaje(true);
 };
-$('soloInterior').onclick = () => mostrarSolo(['Caja/Interior', 'Caja/puerta_lateral', 'Caja/trampilla_garaje',
-  'Caja/trampilla_garaje_izq'], OCULTOS_DE_SERIE);
+$('soloInterior').onclick = () => {
+  mostrarSolo(null, [...OCULTOS_DE_SERIE, 'Caja/paredes', 'Caja/techo']);
+  for (const m of mallas.filter((m) => m.userData.nombre === 'panel_ciego' && ['Caja/rampa', 'Caja/rampa_abierta'].includes(m.userData.ruta))) {
+    m.userData.casilla.checked = false;
+    m.userData.casilla.onchange();
+  }
+  ponerPaisaje(true);
+};
 for (const [id, zona] of [['soloDormitorio', 'Dormitorio'], ['soloGaraje', 'Garaje'], ['soloBano', 'Bano'],
   ['soloCocina', 'Cocina'], ['soloComedor', 'Comedor']]) {
   $(id).onclick = () => { mostrarSolo([`Caja/Interior/${zona}`], OCULTOS_DE_SERIE); ponerPaisaje(false); };

@@ -150,11 +150,15 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 //      por encima de la base del colchon, y la base y el colchon no apoyan
 //      encima de ella: empiezan en su cara de dentro, en x 903, y miden 1382 en
 //      vez de 1400. La trasera y los dos costados del garaje llegan solo hasta
-//      la base, que va de pared a pared de la caja. De la base hacia arriba todo
+//      la estructura de la cama. La base va de pared a pared de la caja. De la base hacia arriba todo
 //      es dormitorio, y de la base hacia abajo, garaje.
 export const CAMA = { ancho: 1400.0, somier: 870.0, colchon: 200.0, pies: 952.0 };
 export const CAMA_PIES = FRONTAL - CAMA.ancho;                            // 885
 export const CAMA_LECHO_X = [CAMA_PIES + ESPESOR, FRONTAL];               // R118: tapa y colchon
+// R138 La base del colchon apoya en cuatro perfiles de aluminio de 30 x 30
+//      bajo su perimetro. La estructura pertenece al garaje.
+export const PERFIL_CAMA = 30.0;
+export const BAJO_ESTRUCTURA_CAMA = CAMA.somier - ESPESOR - PERFIL_CAMA;
 export const HOLGURA_CAMA_TECHO = 900.0;                                  // R5
 // R53 En el costado de la cocina, la colchoneta de los perros: 553 de ancho,
 //     del costado a y 632, a ras del colchon y distinta de color. El colchon se
@@ -183,9 +187,9 @@ export const ALTO_FONDO_CAMA = 303.2;
 //      colchon quedan 1020.
 
 // R116 La trampilla es la puerta del garaje (R7), en el costado de la puerta, el
-//      derecho. El hueco libre mide 810 de ancho y 850 de alto, arranca a 300 de
+//      derecho. El hueco libre mide 810 de ancho y 804 de alto, arranca a 300 de
 //      la pared frontal y baja hasta el tablero del fondo del garaje, sin escalon
-//      al sacar las cosas: de x 1175 a 1985 y de z 18 a 868. Atraviesa el muro de
+//      al sacar las cosas: de x 1175 a 1985 y de z 18 a 822. Atraviesa el muro de
 //      la caja y el costado del garaje. La hoja llena el hueco de fuera a dentro
 //      del muro y lleva alrededor una brida de 30 y la junta de silicona de R114,
 //      del color de la caja. Las bisagras van en el canto de la cabina, como las
@@ -200,7 +204,7 @@ export const ALTO_FONDO_CAMA = 303.2;
 const trampillaGaraje = (desde_frontal, ancho, alto) => ({ desde_frontal, ancho, alto,
   brida: 30.0, x: [FRONTAL - desde_frontal - ancho, FRONTAL - desde_frontal],
   z: [ESPESOR, ESPESOR + alto] });
-export const TRAMPILLA_GARAJE = trampillaGaraje(300.0, 810.0, 850.0);      // R116, la derecha
+export const TRAMPILLA_GARAJE = trampillaGaraje(300.0, 810.0, BAJO_ESTRUCTURA_CAMA - ESPESOR);      // R116, la derecha
 export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R117, la izquierda
 
 // --- garaje: muebles bajo la cama ------------------------------------------
@@ -233,10 +237,10 @@ export const BAJO_CAMA = { zapatero: 500.0, armarios: 450.0, estantes_zapatero: 
 //      Solo se monta colgada y en vertical: va atornillada con 4 M10 a una placa
 //      de multiplex de 500 x 500 y 20, que va en la cara de dentro del frontal
 //      del garaje. La puerta mira a la cabina. No tiene bomba de desague, asi
-//      que va lo mas alta que cabe, a 10 de la base del colchon, para desaguar
+//      que va lo mas alta que cabe, a 10 del perfil de los pies, para desaguar
 //      por gravedad. El agua le llega del baño, al otro lado del frontal.
 export const LAVADORA = { modelo: 'tinyWASH WT-1-EU', ancho: 582.0, alto: 621.0, fondo: 352.0,
-  peso: 17.0, placa: { lado: 500.0, grueso: 20.0 }, bajo_base: 10.0,
+  peso: 17.0, placa: { lado: 500.0, grueso: 20.0 }, bajo_estructura: 10.0,
   puerta: { diametro: 470.0, vuelo: 32.0 } };
 
 // R136 Detras de los muebles bajo la cama, a 35 del costado de la trampilla
@@ -254,11 +258,12 @@ export const PLEGABLES = { separacion: 10.0, holgura_costado: 35.0,
 // R137 En el hueco central del garaje, entre las sillas plegables y el carril de
 //      la mampara (R119), una bandeja extraible de 550 de ancho y 2000 de
 //      largo, sobre dos carriles de aluminio en el fondo del garaje. Arranca en
-//      el costado de la puerta y sale por la trampilla grande (R116). Lleva dos
+//      el costado de la puerta y se orienta hacia la trampilla grande (R116). Lleva dos
 //      bicicletas plegadas Engwe EP-2 3.0 Boost (es.engwe.com: 970 de largo,
 //      530 de ancho y 810 de alto plegada), una detras de otra a lo ancho de la
 //      caja, con 20 entre ellas y en los extremos. Con el carril de 10 y la
-//      bandeja de 10, la bici queda a 4 de la base del colchon.
+//      bandeja de 10, la bici queda a 4 de la base del colchon. La bandeja
+//      cargada necesita 830 de altura para salir por el hueco de 804 (R116).
 export const BANDEJA_BICIS = { ancho: 550.0, largo: 2000.0, carril: { alto: 10.0, ancho: 40.0 },
   grueso: 10.0, holgura: 20.0,
   bici: { modelo: 'Engwe EP-2 3.0 Boost', largo: 970.0, ancho: 530.0, alto: 810.0, cuantas: 2 } };
@@ -268,7 +273,9 @@ export const BANDEJA_BICIS = { ancho: 550.0, largo: 2000.0, carril: { alto: 10.0
 //      de 6 cierra el hueco de los equipos electricos, de costado a costado del
 //      garaje y del fondo a la base del colchon. Va metida en dos carriles de
 //      aluminio, abajo y arriba, y se saca tirando de sus dos tiradores. Del
-//      tablero del garaje a la mampara quedan 252 de fondo.
+//      tablero del garaje a la mampara quedan 252 de fondo. El carril superior
+//      queda entre los perfiles laterales de la cama y la mampara se recorta
+//      en las esquinas para encajar bajo ellos (R138).
 export const MAMPARA = { desde_frontal: 270.0, grueso: 6.0, carril: 20.0 };
 
 // R120 Los equipos son de Victron, con las cotas de sus hojas de datos y de sus

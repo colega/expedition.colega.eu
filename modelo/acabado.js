@@ -27,6 +27,7 @@ const MATERIALES = {
   // R27: la carpinteria es de plastico blanco lacado
   cama: 'Blanco lacado',
   garaje: 'Blanco lacado',
+  estructura_cama: 'Aluminio',       // R138
   // R134: los muebles bajo la cama
   zapatero: 'Blanco lacado',
   armarios_ropa: 'Blanco lacado',

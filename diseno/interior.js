@@ -306,11 +306,10 @@ function estante(comp, nombre, c, cotas, trasera = null) {
 // colchon, que es del dormitorio (R118).
 //
 // La pared de los pies, la frontal, sube hasta `pies`. c.z[1] es la cara de
-// arriba de la base del colchon, y las otras tres paredes llegan hasta debajo de
-// ella.
+// arriba de la base del colchon. Las otras tres paredes llegan hasta la estructura.
 function cajaGaraje(comp, nombre, c, pies, t = ESPESOR) {
   panel(comp, nombre + '_fondo', c.x, c.y, [c.z[0], c.z[0] + t]);
-  const dentroZ = [c.z[0] + t, c.z[1] - t];
+  const dentroZ = [c.z[0] + t, R.BAJO_ESTRUCTURA_CAMA];
   panel(comp, nombre + '_frontal', [c.x[0], c.x[0] + t], c.y, [dentroZ[0], pies]);
   panel(comp, nombre + '_trasera', [c.x[1] - t, c.x[1]], c.y, dentroZ);
   const dentroX = [c.x[0] + t, c.x[1] - t];
@@ -1047,11 +1046,11 @@ function bajoCama(garaje, base) {
 
 // R135: la lavadora, colgada de la cara de dentro del frontal, tras el baño. El
 // cuerpo es un tambor de 582 con la base del panel debajo, hasta los 621.
-function lavadora(base) {
+function lavadora() {
   const L = R.LAVADORA;
   const comp = componente('lavadora', GARAJE);
   const yc = (BANO_CARA_PASILLO + COSTADO_COCINA - ESPESOR) / 2;   // en medio del hueco hasta el costado del garaje
-  const z0 = base - L.bajo_base - L.alto;
+  const z0 = R.BAJO_ESTRUCTURA_CAMA - L.bajo_estructura - L.alto;
   const x0 = CAMA_PIES + ESPESOR;
   const xp = x0 + L.placa.grueso;
   const xf = xp + L.fondo - L.puerta.vuelo;                // la cara de delante del cuerpo
@@ -1123,13 +1122,22 @@ function dormitorio() {
   const garaje = componente('garaje', GARAJE);
   cajaGaraje(garaje, 'garaje', c, cama.pies);
   bajoCama(garaje, c.z[1] - ESPESOR);
-  lavadora(c.z[1] - ESPESOR);
+  lavadora();
   bandejaBicis(plegables());
   resumen.garaje = garaje.cuerpos.length;
   const perros = [...R.CAMA_PERROS];                                // R53
   const colchonZ = [somier, somier + cama.colchon];
   const lecho = R.CAMA_LECHO_X;                                     // R118
   panel(comp, 'base_colchon', lecho, c.y, [somier - ESPESOR, somier]);
+  const estructura = componente('estructura_cama', GARAJE);
+  const perfil = R.PERFIL_CAMA;
+  const z = [R.BAJO_ESTRUCTURA_CAMA, somier - ESPESOR];
+  const [x0, x1] = lecho;
+  const [y0, y1] = c.y;
+  bloque(estructura, 'perfil_entrada', lecho, [y0, y0 + perfil], z);
+  bloque(estructura, 'perfil_cocina', lecho, [y1 - perfil, y1], z);
+  bloque(estructura, 'perfil_pies', [x0, x0 + perfil], [y0 + perfil, y1 - perfil], z);
+  bloque(estructura, 'perfil_cabina', [x1 - perfil, x1], [y0 + perfil, y1 - perfil], z);
   bloque(comp, 'colchon', lecho, [c.y[0], perros[0]], colchonZ);
   bloque(comp, 'colchoneta_perros', lecho, perros, colchonZ);
   almohadas(comp, 'almohada', c, colchonZ[1]);

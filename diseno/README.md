@@ -98,10 +98,13 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Contra la cabina**, la cama atravesada, de 1400, sobre un garaje (R71, R7)
   que se abre por dos trampillas, una en cada costado, a 300 de la pared de la
   cabina y a ras del suelo del garaje, con las bisagras hacia ella: la del
-  costado de la puerta mide 810 x 850 (R116) y la de la cocina 600 x 600 (R117).
+  costado de la puerta mide 810 x 804 (R116) y la de la cocina 600 x 600 (R117).
   El colchón es de 200 y apoya en la base del colchón, a 870, junto a la pared
   de los pies del garaje, que sube hasta 952 (R4, R6, R118). De la base hacia
-  arriba todo es dormitorio, y hacia abajo, garaje.
+  arriba todo es dormitorio, y hacia abajo, garaje. La base apoya en cuatro
+  perfiles de aluminio de 30 x 30 que recorren todo su perímetro, en el
+  garaje. El perfil del lado de la entrada queda a ras del borde superior
+  del hueco de la trampilla (R138).
 - **Bajo la cama**, detrás de la pared de los pies del garaje y abiertos al
   pasillo, del costado de la puerta al baño (R134): un zapatero de 500 con 4
   estantes, el armario extraíble de los abrigos, con la barra a lo largo de la
@@ -113,12 +116,11 @@ elevado de 50 (R3). De la trasera a la cabina:
   a ras de ella, hasta 50 por debajo de la base del colchón: por encima la
   pared queda fija y aguanta la base. Detrás del baño, colgada de esa misma
   pared por dentro del garaje y centrada en el hueco, una lavadora secadora
-  tinyWASH de 582 x 621 x 352, con la puerta hacia la cabina y lo más alta
-  que cabe, que no tiene
-  bomba de desagüe (R135). La mesa y las dos sillas plegables se guardan de
+  tinyWASH de 582 x 621 x 352, con la puerta hacia la cabina y a 10 por
+  debajo del perfil de los pies. No tiene bomba de desagüe (R135). La mesa y las dos sillas plegables se guardan de
   canto tras los muebles bajo la cama y salen por la trampilla grande (R136).
   En el hueco central, una bandeja extraíble
-  de 550 x 2000 sobre carriles, que sale por la misma trampilla, con dos
+  de 550 x 2000 sobre carriles, orientada hacia la misma trampilla, con dos
   bicicletas plegadas Engwe EP-2 3.0 Boost una detrás de otra (R137).
 - **Electricidad**, en el garaje, junto a la cabina, tras una mampara de
   metacrilato desmontable a 270 de la pared (R119). Equipos de Victron (R120,
@@ -260,10 +262,11 @@ elevado de 50 (R3). De la trasera a la cabina:
   por gravedad y su enchufe de 230 en el cuadro (1500 W). Dimensionar la placa
   de 20 y sus 4 M10 para los 17 kg colgados y la vibración del centrifugado.
 - **Holguras bajo la base del colchón (R135, R137).** Entre las bicis y la
-  base quedan 4, y entre la lavadora y la base 10. Unos carriles reales de
-  bandeja serán más altos que los 10 dibujados, y la base es un tablero de 18
-  que flecta con peso encima. Comprobar la flecha y elegir los carriles antes
-  de dar las holguras por buenas.
+  base quedan 4, y entre la lavadora y el perfil de los pies quedan 10.
+  La bandeja cargada necesita 830 de altura desde el suelo del garaje y el
+  hueco de la trampilla mide 804. Queda por resolver cómo sacar las bicis.
+  Comprobar la flecha de la base y elegir los carriles antes de dar las
+  holguras por buenas.
 - **Sujeción para viajar en el garaje (R136, R137).** La bandeja de las bicis
   necesita un bloqueo de viaje y correas para las bicis, y la mesa y las sillas
   plegables, algo que las sujete de pie.

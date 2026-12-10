@@ -109,9 +109,9 @@ encimera,encimera_cajon_vitro,18.0,542.5,220.0,0.119
 encimera,encimera_cajon_fregadero,18.0,542.5,220.0,0.119
 garaje,garaje_fondo,18.0,2370.0,1400.0,3.318
 garaje,garaje_frontal,18.0,2370.0,934.0,2.214
-garaje,garaje_trasera,18.0,2370.0,834.0,1.977
-garaje,garaje_costado1,18.0,1364.0,834.0,1.138
-garaje,garaje_costado2,18.0,1364.0,834.0,1.138
+garaje,garaje_trasera,18.0,2370.0,804.0,1.905
+garaje,garaje_costado1,18.0,1364.0,804.0,1.097
+garaje,garaje_costado2,18.0,1364.0,804.0,1.097
 instalaciones_bano,plato_ducha_base,110.0,756.0,700.0,0.529
 instalaciones_bano,plato_ducha,40.0,756.0,700.0,0.529
 lavadora,lavadora_placa,20.0,500.0,500.0,0.250

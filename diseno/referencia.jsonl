@@ -315,20 +315,16 @@
 {"ruta":"Caja/Interior/Bano/extension_wc_horizontal","nombre":"extension_wc_hoja","caja":[137,307,535,985,390,398],"litros":0.609,"area":0.1623,"material":"Roble","caras":7}
 {"ruta":"Caja/Interior/Bano/extension_wc_horizontal","nombre":"extension_wc_apoyo_provisional","caja":[145,151,533,987,219,390],"litros":0.466,"area":0.1628,"material":"Roble","caras":6}
 {"ruta":"Caja/Interior/Bano/extension_wc_plegada","nombre":"extension_wc_hoja","caja":[137,145,535,985,220,390],"litros":0.609,"area":0.1623,"material":"Roble","caras":7}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_trasera","caja":[-566,151,1167,1185,50,868],"litros":10.557,"area":1.2283,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_costado1","caja":[133,151,1053,1167,50,868],"litros":1.679,"area":0.2201,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_costado2","caja":[-566,-548,1053,1167,50,868],"litros":1.679,"area":0.2201,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_trasera","caja":[-566,151,1167,1185,50,850],"litros":10.325,"area":1.2018,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_costado1","caja":[133,151,1053,1167,50,850],"litros":1.642,"area":0.2153,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_costado2","caja":[-566,-548,1053,1167,50,850],"litros":1.642,"area":0.2153,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_suelo","caja":[-548,133,1053,1167,50,68],"litros":0.605,"area":0.0959,"material":"Blanco lacado","caras":8}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_techo","caja":[-548,133,1053,1167,850,868],"litros":1.397,"area":0.1839,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_estante1","caja":[-548,133,1053,1167,380,398],"litros":1.397,"area":0.1839,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[-206,149.5,1035,1053,400,850],"litros":2.88,"area":0.3489,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_2","caja":[-564.5,-209,1035,1053,400,850],"litros":2.88,"area":0.3489,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_trasera","caja":[-566,-548,485,1035,398,868],"litros":4.653,"area":0.5537,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_delantera","caja":[-484,-466,485,1035,398,868],"litros":4.653,"area":0.5537,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_costado1","caja":[-548,-484,485,503,398,868],"litros":0.541,"area":0.0794,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_costado2","caja":[-548,-484,1017,1035,398,868],"litros":0.541,"area":0.0794,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_suelo","caja":[-548,-484,503,1017,398,416],"litros":0.592,"area":0.0866,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_techo","caja":[-548,-484,503,1017,850,868],"litros":0.592,"area":0.0866,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_tapa_continua","caja":[-566,151,485,1185,850,868],"litros":2.926,"area":0.3761,"material":"Blanco lacado","caras":8}
+{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_delantera","caja":[-484,-466,485,1035,398,850],"litros":4.475,"area":0.5333,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/mueble_tras_wc","nombre":"mueble_tras_wc_suelo","caja":[-566,-484,485,1035,398,416],"litros":0.812,"area":0.113,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_entrada","caja":[151,885,395,1185,50,2100],"litros":43.163,"area":4.148,"material":"Blanco lacado","caras":36}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_pasillo_dentro","caja":[-566,151,470,485,50,2100],"litros":20.605,"area":2.8585,"material":"Blanco lacado","caras":14}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_pasillo_fuera","caja":[-552.3,151,395,410,50,2100],"litros":19.954,"area":2.7838,"material":"Blanco lacado","caras":14}

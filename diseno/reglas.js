@@ -747,8 +747,8 @@ export const INODORO = { modelo: 'Separett Tiny 1270-03',
 export const SECATOALLAS = { ancho: 385.0, alto: 630.0, fondo: 55.0, z: 1050.0 };
 
 // Mueble detras del inodoro, desde la plataforma hasta la tapa del WC.
-// La profundidad ocupa el retranqueo del inodoro adelantado. Se accede
-// desde arriba mediante la tapa desmontable.
+// La profundidad ocupa el retranqueo del inodoro adelantado. Comparte una
+// tapa continua con el mueble bajo la ventana y apoya en los tabiques.
 export const MUEBLE_TRAS_WC = { profundidad: INODORO.adelanto };
 
 // Hoja abatible de la plataforma, con eje retranqueado hacia el Truma.

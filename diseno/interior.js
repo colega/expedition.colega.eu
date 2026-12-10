@@ -348,9 +348,9 @@ function frentes(comp, nombre, c, { bahias = 1, bandas = null, t = ESPESOR, tras
 
 // Un mueble de una pieza: carcasa, estantes y puertas.
 function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahias = null,
-  estantes = [], bandas = null, reborde = null, delantera = false, inicioCostados = [] } = {}) {
+  estantes = [], bandas = null, reborde = null, delantera = false, inicioCostados = [], conTecho = true } = {}) {
   const comp = componente(nombre, ruta);
-  carcasa(comp, nombre, c, { trasera, reborde: reborde ? reborde.alto : 0.0, delantera, inicioCostados });
+  carcasa(comp, nombre, c, { trasera, reborde: reborde ? reborde.alto : 0.0, delantera, inicioCostados, conTecho });
   if (reborde) redondearPunta(comp, nombre, reborde.radio);
   const alto = c.z[1] - c.z[0];
   const cotas = estantes.map((f) => c.z[0] + alto * f);
@@ -1538,24 +1538,28 @@ function bano() {
     }
   }
   resumen.plataforma_wc = plat.cuerpos.length;
-  // y el armario contra la pared, que remata con la tapa del inodoro. Con las
-  // puertas tiene el fondo de la linea de la puerta, y lo de debajo de la
-  // plataforma se cierra con un estante. R103b: se mete por debajo de la
-  // columna, hasta la bisagra.
+  // El armario de la ventana y el frente tras el WC comparten una tapa en L.
   const techoWc = BANO_INODORO.z[1];
+  const bajoTapa = techoWc - ESPESOR;
   const armario = mueble('armario_wc', RUTA_BANO,
-    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(0.0, DG_LINEA - ESPESOR), z: [SUELO, techoWc] },
-    { trasera: ['y', HACIA < 0 ? 1 : 0], puertas: true, bahias: 2,
-      estantes: [(DG.plataforma - ESPESOR) / (techoWc - SUELO)],
-      bandas: [[DG_PLATAFORMA_Z + 2.0, techoWc - ESPESOR]] });
+    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(0.0, DG_LINEA - ESPESOR), z: [SUELO, bajoTapa] },
+    { trasera: ['y', HACIA < 0 ? 1 : 0], puertas: true, bahias: 2, conTecho: false,
+      estantes: [(DG.plataforma - ESPESOR) / (bajoTapa - SUELO)],
+      bandas: [[DG_PLATAFORMA_Z + 2.0, bajoTapa]] });
 
-  // El mueble del tabique completa el rincon hasta el armario de la ventana.
-  // Su tapa se desmonta desde arriba, sin abrir puertas contra el inodoro.
+  // Detras del WC, el frente y el suelo apoyan en los tabiques y el armario.
   const muebleTrasWc = componente('mueble_tras_wc', RUTA_BANO);
-  carcasa(muebleTrasWc, 'mueble_tras_wc',
-    { x: [BANO_DENTRO.x[1] - R.MUEBLE_TRAS_WC.profundidad, BANO_DENTRO.x[1]],
-      y: banoYs(DG_LINEA, BANO_ANCHO), z: [DG_PLATAFORMA_Z, techoWc] },
-    { trasera: ['x', 1], delantera: true });
+  const fondoTrasWc = BANO_DENTRO.x[1] - R.MUEBLE_TRAS_WC.profundidad;
+  const yTrasWc = banoYs(DG_LINEA, BANO_ANCHO);
+  panel(muebleTrasWc, 'mueble_tras_wc_delantera',
+    [fondoTrasWc, fondoTrasWc + ESPESOR], yTrasWc, [DG_PLATAFORMA_Z, bajoTapa]);
+  panel(muebleTrasWc, 'mueble_tras_wc_suelo',
+    [fondoTrasWc + ESPESOR, BANO_DENTRO.x[1]], yTrasWc, [DG_PLATAFORMA_Z, DG_PLATAFORMA_Z + ESPESOR]);
+  placa(armario, 'armario_wc_tapa_continua', [
+    [DG_PLATO_X[1], banoY(DG_LINEA)], [fondoTrasWc, banoY(DG_LINEA)],
+    [fondoTrasWc, banoY(BANO_ANCHO)], [BANO_DENTRO.x[1], banoY(BANO_ANCHO)],
+    [BANO_DENTRO.x[1], banoY(0)], [DG_PLATO_X[1], banoY(0)],
+  ], [bajoTapa, techoWc]);
   resumen.mueble_tras_wc = muebleTrasWc.cuerpos.length;
 
   const fijo = componente('tabiques_y_puerta', RUTA_BANO);

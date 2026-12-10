@@ -41,8 +41,8 @@ elevado de 50 (R3). De la trasera a la cabina:
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
     armario. Detrás del inodoro, contra el tabique de la cocina, hay un
     mueble de 100 mm de fondo desde la plataforma hasta la altura de la tapa
-    del WC. Su tapa desmontable da acceso desde arriba y enlaza con el mueble
-    bajo la ventana.
+    del WC. El frente y el suelo apoyan en los tabiques y el mueble bajo la
+    ventana. Una tapa continua en L cubre ambos muebles y sus cantos.
     El WC esta adelantado 100 mm y la extension de la plataforma, de
     450 x 170 x 8 mm, se dibuja horizontal o plegada. El cierre y apoyo
     representado bajo la hoja abierta es provisional: quedan pendientes su

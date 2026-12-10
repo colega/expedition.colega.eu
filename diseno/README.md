@@ -120,8 +120,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   debajo del perfil de los pies. No tiene bomba de desagüe (R135). La mesa y las dos sillas plegables se guardan de
   canto tras los muebles bajo la cama y salen por la trampilla grande (R136).
   En el hueco central, una bandeja extraíble
-  de 550 x 2000 sobre carriles, orientada hacia la misma trampilla, con dos
-  bicicletas plegadas Engwe EP-2 3.0 Boost una detrás de otra (R137).
+  de 550 x 2000 sobre carriles, orientada hacia la misma trampilla (R137).
 - **Electricidad**, en el garaje, junto a la cabina, tras una mampara de
   metacrilato desmontable a 270 de la pared (R119). Equipos de Victron (R120,
   R121): las dos baterías Lithium NG de 25,6 V / 300 Ah en torre, centradas en
@@ -261,15 +260,12 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Lavadora (R135).** Falta dibujar su toma de agua desde el baño, su desagüe
   por gravedad y su enchufe de 230 en el cuadro (1500 W). Dimensionar la placa
   de 20 y sus 4 M10 para los 17 kg colgados y la vibración del centrifugado.
-- **Holguras bajo la base del colchón (R135, R137).** Entre las bicis y la
-  base quedan 4, y entre la lavadora y el perfil de los pies quedan 10.
-  La bandeja cargada necesita 830 de altura desde el suelo del garaje y el
-  hueco de la trampilla mide 804. Queda por resolver cómo sacar las bicis.
-  Comprobar la flecha de la base y elegir los carriles antes de dar las
-  holguras por buenas.
+- **Holgura bajo la base del colchón (R135).** Entre la lavadora y el perfil
+  de los pies quedan 10. Comprobar la flecha de la base.
 - **Sujeción para viajar en el garaje (R136, R137).** La bandeja de las bicis
-  necesita un bloqueo de viaje y correas para las bicis, y la mesa y las sillas
-  plegables, algo que las sujete de pie.
+  necesita un bloqueo de viaje. Falta elegir los carriles y el modelo de bici
+  para comprobar el paso por la trampilla y definir las correas. La mesa y las
+  sillas plegables necesitan una sujeción para viajar de pie.
 - **Montaje de las placas solares (R22).** La sección del Sunfer G1 es
   provisional, sin ficha. Con 40 de perfil el montaje queda a 70 del techo,
   y hay 124 hasta la claraboya (R110). Validar con LONGi las tres líneas de grapas (el manual da

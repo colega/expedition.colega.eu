@@ -1088,7 +1088,7 @@ function plegables() {
 }
 
 // R137: la bandeja de las bicis, centrada entre las sillas plegables (desde) y el
-// carril de la mampara. Las bicis van como el volumen que ocupan plegadas.
+// carril de la mampara.
 function bandejaBicis(desde) {
   const B = R.BANDEJA_BICIS;
   const M = R.MAMPARA;
@@ -1103,13 +1103,7 @@ function bandejaBicis(desde) {
   bloque(comp, 'carril_bandeja_1', [x[0], x[0] + B.carril.ancho], y, [ESPESOR, zc]);
   bloque(comp, 'carril_bandeja_2', [x[1] - B.carril.ancho, x[1]], y, [ESPESOR, zc]);
   bloque(comp, 'bandeja_bicis', x, y, [zc, zb]);
-  const b = B.bici;
-  const bicis = componente('bicis', GARAJE);
-  for (let k = 0; k < b.cuantas; k++) {
-    const yb = y[0] + B.holgura + k * (b.largo + B.holgura);
-    bloque(bicis, `bici_plegada_${k + 1}`, [xc - b.ancho / 2, xc + b.ancho / 2], [yb, yb + b.largo], [zb, zb + b.alto]);
-  }
-  resumen.bandeja_bicis = comp.cuerpos.length + bicis.cuerpos.length;
+  resumen.bandeja_bicis = comp.cuerpos.length;
 }
 
 // Cama atravesada contra la cabina y sus altos en U. Sin escalon (R101).

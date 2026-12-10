@@ -85,7 +85,7 @@ export function huecos(modelo) {
         || ['mampara', 'electrico', 'cableado'].includes(comp.nombre)
         // R134: y los muebles bajo la cama, contra los tableros del garaje
         || ['zapatero', 'armarios_ropa', 'armario_abrigos', 'lavadora',
-          'mesa_plegable', 'sillas_plegables', 'bandeja_bicis', 'bicis'].includes(comp.nombre)) continue;
+          'mesa_plegable', 'sillas_plegables', 'bandeja_bicis'].includes(comp.nombre)) continue;
     const cajas = comp.cuerpos.map((c) => envolvente(c.forma));
     const min = (e) => Math.min(...cajas.map((b) => b[e][0]));
     const max = (e) => Math.max(...cajas.map((b) => b[e][1]));

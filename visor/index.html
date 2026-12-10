@@ -177,9 +177,12 @@
       box-shadow: var(--sombra); padding: 10px 12px; display: none; font-size: 12px;
     }
     #info .nombre { font-weight: 600; }
+    #info .cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    #info .acciones { display: flex; gap: 4px; flex: none; }
+    #info .acciones button { display: grid; place-items: center; width: 32px; height: 32px; padding: 4px; }
     #info .ruta { color: var(--suave); }
     #info .medidas { font-variant-numeric: tabular-nums; margin-top: 3px; }
-    #info button { margin-top: 8px; }
+    #info .coordenadas { color: var(--suave); font-variant-numeric: tabular-nums; }
     #error { white-space: pre-wrap; color: #b3261e; font: 12px ui-monospace, monospace; padding: 8px 16px; display: none; }
     #plegar { display: none; }
 
@@ -286,10 +289,18 @@
     <canvas id="lienzo"></canvas>
     <div id="etiquetas"></div>
     <div id="info">
-      <div class="nombre"></div>
+      <div class="cabecera">
+        <div class="nombre"></div>
+        <div class="acciones">
+          <button id="ocultarElegido" title="Ocultar (tecla de borrar)" aria-label="Ocultar pieza">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button id="cerrarInfo" title="Cerrar" aria-label="Cerrar detalles">×</button>
+        </div>
+      </div>
       <div class="ruta"></div>
       <div class="medidas"></div>
-      <button id="ocultarElegido" title="Ocultar (tecla de borrar)">Ocultar</button>
+      <div class="coordenadas"></div>
     </div>
   </main>
   <script type="module" src="./visor.js"></script>

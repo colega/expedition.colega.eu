@@ -550,11 +550,12 @@ function elegir(malla) {
   const b = malla.geometry.boundingBox;
   info.querySelector('.nombre').textContent = `${malla.userData.nombre} · ${malla.userData.material || 'sin material'}`;
   info.querySelector('.ruta').textContent = malla.userData.ruta;
-  info.querySelector('.medidas').textContent = `x ${r1(b.min.x)} a ${r1(b.max.x)} · y ${r1(b.min.y)} a ${r1(b.max.y)}`
-    + ` · z ${r1(b.min.z)} a ${r1(b.max.z)} · ${r1(b.max.x - b.min.x)} x ${r1(b.max.y - b.min.y)} x ${r1(b.max.z - b.min.z)} mm`;
+  info.querySelector('.medidas').textContent = `${r1(b.max.x - b.min.x)} x ${r1(b.max.y - b.min.y)} x ${r1(b.max.z - b.min.z)} mm`;
+  info.querySelector('.coordenadas').textContent = `x ${r1(b.min.x)} a ${r1(b.max.x)} · y ${r1(b.min.y)} a ${r1(b.max.y)} · z ${r1(b.min.z)} a ${r1(b.max.z)}`;
   info.style.display = 'block';
 }
 
+$('cerrarInfo').onclick = () => { elegir(null); pedirDibujo(); };
 $('ocultarElegido').onclick = () => {
   if (!elegido) return;
   const m = elegido;
@@ -582,7 +583,7 @@ lienzo.addEventListener('pointerup', (e) => {
   raycaster.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1,
     -((e.clientY - r.top) / r.height) * 2 + 1), camara);
   const golpe = raycaster.intersectObjects(mallas.filter(seVe), false)[0];
-  elegir(golpe ? golpe.object : null);
+  elegir(golpe && golpe.object !== elegido ? golpe.object : null);
 });
 
 // ------------------------------------------------------------------ medir

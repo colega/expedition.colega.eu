@@ -116,6 +116,12 @@ instalaciones_bano,plato_ducha_base,110.0,756.0,700.0,0.529
 instalaciones_bano,plato_ducha,40.0,756.0,700.0,0.529
 lavadora,lavadora_placa,20.0,500.0,500.0,0.250
 mesa,mesa_tablero,20.0,901.8,601.3,0.542
+mueble_tras_wc,mueble_tras_wc_trasera,18.0,550.0,470.0,0.259
+mueble_tras_wc,mueble_tras_wc_delantera,18.0,550.0,470.0,0.259
+mueble_tras_wc,mueble_tras_wc_suelo,18.0,514.0,64.0,0.033
+mueble_tras_wc,mueble_tras_wc_techo,18.0,514.0,64.0,0.033
+mueble_tras_wc,mueble_tras_wc_costado1,18.0,470.0,64.0,0.030
+mueble_tras_wc,mueble_tras_wc_costado2,18.0,470.0,64.0,0.030
 plataforma_wc,plataforma_wc_tablero,18.0,717.0,550.0,0.394
 plataforma_wc,plataforma_wc_cerco_y0,18.0,681.0,330.0,0.225
 plataforma_wc,plataforma_wc_cerco_y1,18.0,681.0,330.0,0.225

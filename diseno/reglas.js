@@ -740,8 +740,20 @@ export const INODORO = { modelo: 'Separett Tiny 1270-03',
   asiento_alto: 443.0, tapa: 27.0, ventilacion: 50.0,
   radio_espalda: 40.0, zocalo: 40.0, zocalo_dentro: 20.0,
   hueco_ventilador: 100.0, aro: 23.0, aro_vuelo: 4.0,
-  regleta: 30.0, salida_ventilacion: 50.0,
+  regleta: 30.0, salida_ventilacion: 50.0, adelanto: 100.0,
   orina_litros: 7.5, solidos_litros: 14.5 };
+
+// Referencia de secatoallas detras del inodoro, en mm desde el suelo.
+export const SECATOALLAS = { ancho: 385.0, alto: 630.0, fondo: 55.0, z: 1050.0 };
+
+// Mueble detras del inodoro, desde la plataforma hasta la tapa del WC.
+// La profundidad ocupa el retranqueo del inodoro adelantado. Se accede
+// desde arriba mediante la tapa desmontable.
+export const MUEBLE_TRAS_WC = { profundidad: INODORO.adelanto };
+
+// Hoja abatible de la plataforma, con eje retranqueado hacia el Truma.
+export const EXTENSION_WC = { ancho: 450.0, fondo: 170.0, espesor: 8.0,
+  eje_retranqueo: 14.0, radio_eje: 3.0, holgura_lateral: 2.0 };
 
 // --- ventanas ------------------------------------------------------------
 // R90 Las ventanas son de Outbound, serie RA: abatibles, con el marco pintado

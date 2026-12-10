@@ -69,8 +69,10 @@ const VISTAS = {
 const PERSIANA_BANO = 'Caja/Interior/Bano/persiana_bano';
 const PERSIANA_BANO_ABIERTA = PERSIANA_BANO + '/abierta';
 const PERSIANA_BANO_CERRADA = PERSIANA_BANO + '/cerrada';
-const OCULTOS_DE_SERIE = ['Caja/Interior/Bano/ducha_abierta', PERSIANA_BANO_ABIERTA, 'Caja/rampa'];
-const CLAVE_OCULTOS = 'caja_atego.ocultos.2';
+const EXTENSION_HORIZONTAL = 'Caja/Interior/Bano/extension_wc_horizontal';
+const EXTENSION_PLEGADA = 'Caja/Interior/Bano/extension_wc_plegada';
+const OCULTOS_DE_SERIE = ['Caja/Interior/Bano/ducha_abierta', PERSIANA_BANO_ABIERTA, EXTENSION_HORIZONTAL, 'Caja/rampa'];
+const CLAVE_OCULTOS = 'caja_atego.ocultos.3';
 
 const $ = (id) => document.getElementById(id);
 const estado = $('estado');
@@ -449,19 +451,29 @@ for (const [id, zona] of [['soloDormitorio', 'Dormitorio'], ['soloGaraje', 'Gara
 const PARES = {
   rampa: { abierta: 'Caja/rampa_abierta', cerrada: 'Caja/rampa' },
   ducha: { abierta: 'Caja/Interior/Bano/ducha_abierta', cerrada: 'Caja/Interior/Bano/ducha_cerrada' },
+  extensionWc: { abierta: EXTENSION_HORIZONTAL, cerrada: EXTENSION_PLEGADA },
   persianaBano: { abierta: PERSIANA_BANO_ABIERTA, cerrada: PERSIANA_BANO_CERRADA },
 };
 const seVeRama = (clave) => nodos.has(clave) && seVe(nodos.get(clave).grupo);
 function pintaPares() {
   for (const [id, { abierta, cerrada }] of Object.entries(PARES)) {
-    const estado = seVeRama(abierta) ? 'abierta' : seVeRama(cerrada) ? 'cerrada' : 'oculta';
-    $(id).setAttribute('aria-pressed', String(estado === 'abierta'));
+    const estado = seVeRama(abierta) ? (id === 'extensionWc' ? 'horizontal' : 'abierta')
+      : seVeRama(cerrada) ? (id === 'extensionWc' ? 'plegada' : 'cerrada') : 'oculta';
+    $(id).setAttribute('aria-pressed', String(seVeRama(abierta)));
     $(id).querySelector('.par-estado').textContent = estado;
   }
 }
 for (const [id, { abierta, cerrada }] of Object.entries(PARES)) {
   $(id).onclick = () => {
     if (!nodos.has(abierta)) return;
+    if (id === 'ducha' && seVeRama(cerrada) && nodos.has(EXTENSION_PLEGADA)) {
+      alternar(EXTENSION_HORIZONTAL, false);
+      alternar(EXTENSION_PLEGADA, true);
+    }
+    if (id === 'extensionWc' && seVeRama(cerrada) && nodos.has(PARES.ducha.cerrada)) {
+      alternar(PARES.ducha.abierta, false);
+      alternar(PARES.ducha.cerrada, true);
+    }
     if (seVeRama(abierta)) {                         // abierta a la vista: cerrada
       alternar(abierta, false);
       alternar(cerrada, true);

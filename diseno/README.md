@@ -39,7 +39,16 @@ elevado de 50 (R3). De la trasera a la cabina:
     348 con el Separett Tiny encima, de espaldas a la cocina, y un armario contra
     la pared que remata con su tapa (R103, R103c, R104). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
-    armario.
+    armario. Detrás del inodoro, contra el tabique de la cocina, hay un
+    mueble de 100 mm de fondo desde la plataforma hasta la altura de la tapa
+    del WC. Su tapa desmontable da acceso desde arriba y enlaza con el mueble
+    bajo la ventana.
+    El WC esta adelantado 100 mm y la extension de la plataforma, de
+    450 x 170 x 8 mm, se dibuja horizontal o plegada. El cierre y apoyo
+    representado bajo la hoja abierta es provisional: quedan pendientes su
+    mecanismo, los anclajes, la retencion para circular y el refuerzo del
+    cerco. Hay que validar el apoyo con el herraje real antes de usarlo.
+    El secatoallas es una envolvente de referencia sin modelo elegido.
   - Bajo la plataforma, el aire acondicionado de conductos, un **Truma Saphir
     comfort RC** de 628 × 400 × 290, atravesado y hacia la trasera, metido
     también bajo el armario, en una caja de aislamiento acústico de 20. Su

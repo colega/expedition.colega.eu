@@ -100,7 +100,7 @@ const DG_TECHO_HOJA = ALTO - DG.holgura;
 // tabique del pasillo
 const INODORO = R.INODORO;
 const S_WC = (DG_LINEA + BANO_ANCHO) / 2.0 - INODORO.ancho / 2.0;
-const BANO_INODORO = { x: [BANO_DENTRO.x[1] - INODORO.fondo, BANO_DENTRO.x[1]],
+const BANO_INODORO = { x: [BANO_DENTRO.x[1] - INODORO.fondo - INODORO.adelanto, BANO_DENTRO.x[1] - INODORO.adelanto],
   y: banoYs(S_WC, S_WC + INODORO.ancho), z: [DG_PLATAFORMA_Z, DG_PLATAFORMA_Z + INODORO.alto] };
 
 // R132: la camara del tabique doble del pasillo, entre sus dos tableros
@@ -1503,6 +1503,40 @@ function bano() {
     { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(DG_LINEA, BANO_ANCHO), z: [SUELO, DG_PLATAFORMA_Z] });
   // solo el cerco de la ducha: los otros lados son los tabiques y el armario
   for (const lado of ['x1', 'y0', 'y1']) plat.quitar(plat.cuerpo(`plataforma_wc_cerco_${lado}`));
+  const extension = R.EXTENSION_WC;
+  const ejeX = DG_PLATO_X[1] + extension.eje_retranqueo;
+  const ejeZ = DG_PLATAFORMA_Z - extension.espesor;
+  const centroY = (BANO_INODORO.y[0] + BANO_INODORO.y[1]) / 2;
+  const tramoY = [centroY - extension.ancho / 2, centroY + extension.ancho / 2];
+  const cajeraY = [tramoY[0] - extension.holgura_lateral, tramoY[1] + extension.holgura_lateral];
+  // La parte superior llega hasta el eje de la hoja. Debajo se deja sitio
+  // para el eje y el movimiento de la hoja plegada.
+  const tablero = plat.cuerpo('plataforma_wc_tablero');
+  restar(plat, tablero, bloque(plat, 'corte_extension_superior',
+    [DG_PLATO_X[1] - 1, ejeX], cajeraY,
+    [ejeZ + extension.radio_eje, DG_PLATAFORMA_Z + 1]));
+  for (const nombre of ['plataforma_wc_tablero', 'plataforma_wc_cerco_x0']) {
+    const pieza = plat.cuerpo(nombre);
+    restar(plat, pieza, bloque(plat, 'corte_extension_inferior',
+      [DG_PLATO_X[1] - 1, ejeX + extension.radio_eje + 1], cajeraY,
+      [ejeZ - extension.fondo - 1, ejeZ + extension.radio_eje]));
+  }
+  const eje = componente('extension_wc_bisagra', RUTA_BANO);
+  eje.poner('extension_wc_eje', cilindroEntre('y', [ejeX, ejeZ], tramoY, extension.radio_eje));
+  for (const estado of ['horizontal', 'plegada']) {
+    const comp = componente('extension_wc_' + estado, RUTA_BANO);
+    const hoja = bloque(comp, 'extension_wc_hoja', [ejeX - extension.fondo, ejeX],
+      tramoY, [ejeZ, DG_PLATAFORMA_Z]);
+    comp.restar(hoja, cilindroEntre('y', [ejeX, ejeZ], tramoY, extension.radio_eje));
+    if (estado === 'plegada') hoja.forma = hoja.forma.rotate(-90, [ejeX, 0, ejeZ], [0, 1, 0]);
+    // Cierre y apoyo provisional: se coloca bajo la hoja cuando esta abierta.
+    // Su montaje movil y sus anclajes estan pendientes de definir.
+    if (estado === 'horizontal') {
+      bloque(comp, 'extension_wc_apoyo_provisional',
+        [DG_PLATO_X[1], ejeX - extension.espesor], cajeraY,
+        [ejeZ - extension.fondo - 1, ejeZ]);
+    }
+  }
   resumen.plataforma_wc = plat.cuerpos.length;
   // y el armario contra la pared, que remata con la tapa del inodoro. Con las
   // puertas tiene el fondo de la linea de la puerta, y lo de debajo de la
@@ -1515,6 +1549,15 @@ function bano() {
       estantes: [(DG.plataforma - ESPESOR) / (techoWc - SUELO)],
       bandas: [[DG_PLATAFORMA_Z + 2.0, techoWc - ESPESOR]] });
 
+  // El mueble del tabique completa el rincon hasta el armario de la ventana.
+  // Su tapa se desmonta desde arriba, sin abrir puertas contra el inodoro.
+  const muebleTrasWc = componente('mueble_tras_wc', RUTA_BANO);
+  carcasa(muebleTrasWc, 'mueble_tras_wc',
+    { x: [BANO_DENTRO.x[1] - R.MUEBLE_TRAS_WC.profundidad, BANO_DENTRO.x[1]],
+      y: banoYs(DG_LINEA, BANO_ANCHO), z: [DG_PLATAFORMA_Z, techoWc] },
+    { trasera: ['x', 1], delantera: true });
+  resumen.mueble_tras_wc = muebleTrasWc.cuerpos.length;
+
   const fijo = componente('tabiques_y_puerta', RUTA_BANO);
   tabiquesYPuerta(fijo);
   const equipo = componente('instalaciones_bano', RUTA_BANO);
@@ -1522,6 +1565,12 @@ function bano() {
   aireConductos(plat, armario, fijo);
   // el tubo del inodoro baja por la plataforma hasta el suelo de la casa
   wcTiny(equipo, BANO_INODORO, ['x', 1], SUELO, plat);
+  const secatoallas = R.SECATOALLAS;
+  const centroWcY = (BANO_INODORO.y[0] + BANO_INODORO.y[1]) / 2;
+  bloque(componente('toallero', RUTA_BANO), 'secatoallas_referencia',
+    [BANO_DENTRO.x[1] - secatoallas.fondo, BANO_DENTRO.x[1]],
+    [centroWcY - secatoallas.ancho / 2, centroWcY + secatoallas.ancho / 2],
+    [secatoallas.z, secatoallas.z + secatoallas.alto]);
   resumen.instalaciones_bano = equipo.cuerpos.length;
 
   const centroX = (BANO.x[0] + BANO.x[1]) / 2;

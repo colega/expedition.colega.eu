@@ -68,7 +68,7 @@ En el visor:
   árbol y sus cotas en el marco del modelo. Desde ahí, o con la tecla de
   borrar, se puede ocultar.
 - **Medir entre aristas**: con el botón **Entre aristas** encendido (que
-  enciende las aristas si estaban apagadas), la arista bajo el ratón se
+  intensifica las aristas si estaban atenuadas), la arista bajo el ratón se
   resalta; un clic elige la primera y otro la segunda. La medida es la
   distancia mínima entre las dos, con su Δx, Δy y Δz, y se queda dibujada con
   una etiqueta hasta que se borra con su ×. Caben las que se quiera, salen
@@ -92,8 +92,9 @@ En el visor:
   echa la sombra del camión en el prado. Todo se pinta en `visor/paisaje.js`,
   sin ficheros de textura. Sale encendido, con la niebla fundiendo el prado con
   las colinas, y
-  con las aristas y la rejilla del suelo apagadas, que el prado la sustituye.
-  El interruptor **Paisaje** lo apaga y entonces enciende aristas y suelo; los
+  con las aristas atenuadas al 10 % y la rejilla del suelo apagada, que el prado
+  la sustituye. El interruptor **Paisaje** lo apaga y entonces intensifica las
+  aristas y enciende el suelo; los
   otros dos se pueden mover aparte.
 - **Una parte sola**: `?solo=` con ramas del árbol separadas por comas malla y
   pinta solo esas, sin paisaje, encuadradas y sin tocar lo oculto que guarda

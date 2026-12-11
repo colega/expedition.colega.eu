@@ -116,8 +116,8 @@ escena.add(suelo);
 // vez que se enciende y se baja al suelo firme, igual que la rejilla.
 let paisaje = null;
 let modeloDibujado = false, inicioRoderas = null;
-// Con paisaje se apagan las aristas y la rejilla del suelo, que el prado la
-// sustituye; sin paisaje se encienden, para mirar el modelo de cerca.
+// Con paisaje se atenúan las aristas y se apaga la rejilla del suelo, que el
+// prado sustituye; sin paisaje se encienden para mirar el modelo de cerca.
 function ponerPaisaje(on) {
   if (on && !paisaje) {
     paisaje = crearPaisaje();
@@ -423,7 +423,6 @@ function cargar(componentes) {
       lineas.setAttribute('position', new THREE.BufferAttribute(c.aristas, 3));
       const borde = new THREE.LineSegments(lineas, materialAristas);
       borde.userData.grupos = c.grupos;
-      borde.visible = $('aristas').checked;
       malla.add(borde);
       aristas.push(borde);
       n.grupo.add(malla);
@@ -452,7 +451,7 @@ $('verArbol').onclick = (e) => {
 };
 function ponerAristas(on) {
   $('aristas').checked = on;
-  for (const a of aristas) a.visible = on;
+  materialAristas.opacity = on ? 0.45 : 0.1;
 }
 $('aristas').onchange = (e) => ponerAristas(e.target.checked);
 ponerPaisaje(ESTADO_INICIAL ? ESTADO_INICIAL.p[0] : !SOLO);

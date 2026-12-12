@@ -40,6 +40,7 @@ jobs:
       - run: npm run construir -- --estricto --mallas dist
       # lo que escribe construir (despiece, ventanas) tiene que estar en git
       - run: git diff --exit-code diseno/
+      - run: cp docs/climatizacion-split.html dist/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

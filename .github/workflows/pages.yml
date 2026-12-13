@@ -64,8 +64,27 @@ jobs:
           echo "el artefacto no aparece en la API"
           exit 1
         timeout-minutes: 3
+      # deploy-pages@v4 limita internamente el timeout a 10 minutos. Se usa
+      # una copia fijada de la accion con ese limite ampliado a 20 minutos.
+      - name: Descarga la accion de despliegue
+        uses: actions/checkout@v4
+        with:
+          repository: actions/deploy-pages
+          ref: d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+          path: .github/actions/deploy-pages
+          persist-credentials: false
+      - name: Amplia el limite de despliegue
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const fichero = '.github/actions/deploy-pages/dist/index.js';
+          const original = 'const MAX_TIMEOUT = 600000';
+          const codigo = fs.readFileSync(fichero, 'utf8');
+          if (codigo.split(original).length !== 2) throw new Error('No se encuentra el limite de deploy-pages');
+          fs.writeFileSync(fichero, codigo.replace(original, 'const MAX_TIMEOUT = 1200000'));
+          NODE
       - id: despliegue
-        uses: actions/deploy-pages@v4
+        uses: ./.github/actions/deploy-pages
         with:
           artifact_name: ${{ env.ARTEFACTO_PAGES }}
           timeout: 1200000

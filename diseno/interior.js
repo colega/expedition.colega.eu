@@ -94,10 +94,9 @@ const DG_PLATO_Z = SUELO + DG.plato_base + DG.plato;
 // el plato llega a las guias de la persiana (R133)
 const DG_S_MAX = BANO_ANCHO_DUCHA - R.PERSIANA_BANO.guia.ancho;
 const DG_TECHO_HOJA = ALTO - DG.holgura;
-// R103c: el inodoro, de espaldas a la cocina y centrado entre el armario y el
-// tabique del pasillo
+// R103c: el inodoro, de espaldas a la cocina, desplazado hacia la ventana
 const INODORO = R.INODORO;
-const S_WC = (DG_LINEA + BANO_ANCHO) / 2.0 - INODORO.ancho / 2.0;
+const S_WC = (DG_LINEA + BANO_ANCHO) / 2.0 - INODORO.ancho / 2.0 - INODORO.hacia_ventana;
 const BANO_INODORO = { x: [BANO_DENTRO.x[1] - INODORO.fondo, BANO_DENTRO.x[1]],
   y: banoYs(S_WC, S_WC + INODORO.ancho), z: [DG_PLATAFORMA_Z, DG_PLATAFORMA_Z + INODORO.alto] };
 
@@ -1261,24 +1260,6 @@ function tabiquesYPuerta(bano_) {
   resumen.persiana_bano = persiana.cuerpos.length;
 }
 
-// R70: el chaflan se corta en coordenadas del camion, en el lado de la cocina.
-function chaflanBano(fijo) {
-  const z = [SUELO, ALTO];
-  const ch = BANO.chaflan_exterior;
-  const t = BANO_T;
-  const g = R.TABIQUE_PASILLO.tablero;
-  const tc = BANO.espesor_esquina;
-  const d = ch + tc * Math.SQRT2;
-  const cuna = placaForma([[0, 0], [ch, 0], [0, ch]].map(([u, v]) => esquinaXY(u, v)), z);
-  for (const nombre of ['tabique_lado_cocina', 'tabique_pasillo_fuera']) {
-    fijo.restar(fijo.cuerpo(nombre), cuna);
-  }
-  // Cierra la camara entre el tabique de la cocina y el tablero del pasillo.
-  const uv = [[t, ch - t], [ch - g, g], [d - g, g], [t, d - t]];
-  placa(fijo, 'tabique_chaflan', uv.map(([u, v]) => esquinaXY(u, v)), z,
-    [tc, (d - g - t) * Math.SQRT2, z[1] - z[0]]);
-}
-
 // La puerta giratoria de la ducha, cerrada y abierta (R103).
 //
 // En fijo van las columnas y la bisagra, en equipo el plato. La puerta, con el
@@ -1451,6 +1432,25 @@ function bano() {
 
   const fijo = componente('tabiques_y_puerta', RUTA_BANO);
   tabiquesYPuerta(fijo);
+  const toallero = componente('toallero', RUTA_BANO);
+  const t = R.TOALLERO;
+  const centro = (DG_PLATO_X[1] + BANO_DENTRO.x[1]) / 2;
+  const x = [centro - t.ancho / 2, centro + t.ancho / 2];
+  const y = banoYs(BANO_ANCHO - t.separacion - t.grueso, BANO_ANCHO - t.separacion);
+  const z = [SUELO + t.base, SUELO + t.base + t.alto];
+  for (const extremo of [x[0], x[1] - t.montante])
+    bloque(toallero, `toallero_montante_${extremo === x[0] ? 1 : 2}`, [extremo, extremo + t.montante], y, z);
+  for (let k = 0; k < t.barras; k++) {
+    const altura = z[0] + (k + 1) * t.alto / (t.barras + 1);
+    bloque(toallero, `toallero_barra_${k + 1}`, [x[0] + t.montante, x[1] - t.montante], y,
+      [altura - t.grueso / 2, altura + t.grueso / 2]);
+  }
+  for (const [i, extremo] of [x[0], x[1] - t.montante].entries()) {
+    for (const [j, altura] of [z[0] + t.alto / 5, z[1] - t.alto / 5].entries()) {
+      bloque(toallero, `toallero_soporte_${i + 1}_${j + 1}`, [extremo, extremo + t.montante],
+        banoYs(BANO_ANCHO - t.separacion, BANO_ANCHO), [altura - t.grueso / 2, altura + t.grueso / 2]);
+    }
+  }
   const equipo = componente('instalaciones_bano', RUTA_BANO);
   duchaGiratoria(fijo, equipo);
   // el tubo del inodoro baja por la plataforma hasta el suelo de la casa
@@ -1461,16 +1461,13 @@ function bano() {
   for (const comp of M.dentroDe(RUTA_BANO)) {
     for (const cuerpo of comp.cuerpos) cuerpo.forma = cuerpo.forma.mirror('YZ', [centroX, 0, 0]);
   }
-  chaflanBano(fijo);
-  plat.restar(plat.cuerpo('plataforma_wc_tablero'), fijo.cuerpo('tabique_chaflan').forma);
   // La guia y las lamas necesitan paso en el canto de la plataforma.
   for (const [ruta, nombre] of [['persiana_bano', 'persiana_bano_guia_inferior'],
     ['persiana_bano/cerrada', 'persiana_bano_lamas'], ['persiana_bano/abierta', 'persiana_bano_lamas']]) {
     const herramienta = M.componentes.get(`${RUTA_BANO.join('/')}/${ruta}`).cuerpo(nombre).forma;
     for (const cuerpo of [...plat.cuerpos]) plat.restar(cuerpo, herramienta);
   }
-  // El chaflan y la guia separan dos fragmentos que no tienen apoyo.
-  plat.quitar(plat.cuerpo('plataforma_wc_tablero_1'));
+  // La guia separa un fragmento del cerco que no tiene apoyo.
   const cerco = plat.cuerpo('plataforma_wc_cerco_x0_1');
   if (cerco) {
     plat.quitar(plat.cuerpo('plataforma_wc_cerco_x0'));

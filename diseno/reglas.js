@@ -583,9 +583,7 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     de 15. Por dentro mide 1436 de largo y 775 de ancho junto al inodoro,
 //     hasta la cara interior del tabique del pasillo (R132), en y 410. En la ducha
 //     llega a 770: el tabique del pasillo va de y 395 a 415 (R10).
-// R70 La esquina de fuera del lado de la cocina se corta a 45 grados: es la
-//     que se lleva los golpes al pasar a la cocina. El corte quita unos 63
-//     por cada lado y un tablero en diagonal cierra la camara del pasillo.
+// R70 La esquina exterior del lado de la cocina es recta.
 // R10 La puerta de paso es una persiana horizontal (R133) frente a la puerta
 //     de entrada. El hueco mide 600 en el tabique del pasillo, junto a la
 //     cama. La guia gira por dentro del baño.
@@ -599,7 +597,6 @@ export const BANO = {
   y_fondo: COSTADO_COCINA,  // el muro de la caja
   espesor: 15.0,
   espesor_esquina: 20.0,    // el de la cama y el del pasillo hasta la plataforma
-  chaflan_exterior: 214.0 - 107.0 * Math.SQRT2,  // R70: corte sobre cada lado
   hueco: 600.0,
   hueco_desde_cama: 128.0,  // desde la cara del tabique que da a la cama
   puerta_alto: ALTO_INTERIOR - PISO - 80.0,  // lo alto del hueco, desde el suelo
@@ -668,8 +665,8 @@ export const TABIQUE_PASILLO = { exterior: 395.0, tablero: 15.0 };
 //         que de la bisagra al tabique de la cocina hay una sola pared: con la
 //         ducha abierta es la pared del hueco de detras de la puerta.
 //       Las baldas van cada 300.
-// R103c El inodoro va centrado entre las puertas del armario y el tabique del
-//       pasillo: quedan 113,5 a cada lado.
+// R103c El inodoro va desplazado 70 hacia la ventana desde el centro entre
+//       las puertas del armario y el tabique del pasillo.
 export const DUCHA_GIRATORIA = {
   hueco_pared: 100.0,      // de la pared de la caja a la puerta
   grueso: 50.0,            // puerta, columnas y bisagra
@@ -712,7 +709,12 @@ export const INODORO = { modelo: 'Separett Tiny 1270-03',
   radio_espalda: 40.0, zocalo: 40.0, zocalo_dentro: 20.0,
   hueco_ventilador: 100.0, aro: 23.0, aro_vuelo: 4.0,
   regleta: 30.0, salida_ventilacion: 50.0,
-  orina_litros: 7.5, solidos_litros: 14.5 };
+  orina_litros: 7.5, solidos_litros: 14.5, hacia_ventana: 70.0 };
+
+// R106 Toallero electrico blanco en el tabique del pasillo, por dentro.
+//      Su borde inferior queda a 1000 sobre el suelo.
+export const TOALLERO = { alto: 800.0, ancho: 500.0, grueso: 30.0, separacion: 50.0,
+  base: 1000.0, montante: 40.0, barras: 6 };
 
 // --- ventanas ------------------------------------------------------------
 // R90 Las ventanas son de Outbound, serie RA: abatibles, con el marco pintado

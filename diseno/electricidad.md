@@ -55,6 +55,7 @@ Lo que se sabe de cada consumo. Lo que no tiene cifra está por confirmar con su
 | Lavadora secadora tinyWASH WT-1-EU | 230 V | 1.500 W | R135 | |
 | Resistencia del Isotemp Slim 20 | 230 V | 750 W | R126 | |
 | Horno encastrable compacto | 230 V | por elegir | R86 | |
+| Toallero eléctrico | por confirmar | por confirmar | R106 | Modelo y alimentación pendientes |
 | Enchufes | 230 V | | | |
 | Frigorífico Vitrifrigo C130L CHR HP | 24 V | por confirmar | R130 | |
 | Bomba Shurflo Aqua King II Supreme 5.0 | 24 V | fusible de 7,5 A | R129 | |

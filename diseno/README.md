@@ -56,7 +56,9 @@ elevado de 50 (R3). De la trasera a la cabina:
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
     110, a 150 del suelo. Al otro lado, una plataforma de
     250, a 100 sobre el plato, con el Separett Tiny encima, de espaldas a la cocina, y un armario contra
-    la pared que remata con su tapa (R103, R103c, R104). La plataforma solo
+    la pared que remata con su tapa (R103, R103c, R104). El inodoro queda
+    desplazado 70 hacia la ventana. En el tabique del pasillo hay un
+    toallero eléctrico de 800 x 500, separado 50 de la pared (R106). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
     armario.
   - El tabique del pasillo junto al inodoro lleva un tablero de 15 (R132).
@@ -64,8 +66,8 @@ elevado de 50 (R3). De la trasera a la cabina:
     de entrada, a ras del plato y hasta 80 del techo. Las guías de la persiana
     horizontal Lulukabaraka PD200 giran dentro del baño. Al abrirla, las
     lamas se recogen junto al tabique de la cama, detrás de la columna de la
-    ducha (R10, R133). La esquina exterior del lado de la cocina lleva un
-    chaflán a 45° que corta unos 63 en cada lado (R70). La ventana va en
+    ducha (R10, R133). La esquina exterior del lado de la cocina es recta
+    (R70). La ventana va en
     el lado del inodoro, con su persiana a 65 del tabique de la cocina (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
 - **Costado de la puerta**, el derecho, el de la acera:

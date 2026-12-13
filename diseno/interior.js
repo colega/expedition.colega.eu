@@ -563,6 +563,42 @@ function tratamientoAguaCocina(m) {
     [base, base + filtro.alto], radio);
 }
 
+// R140: bandeja HÅLLBAR en el suelo, con dos cubos con tapa en la direccion
+// de extraccion. El montaje de IKEA apoya los cubos dentro de la bandeja.
+function residuosCocina(m) {
+  const h = R.HALLBAR, c = h.cubo;
+  const comp = componente('residuos_hallbar', COCINA);
+  const x = [m.x[0] + ESPESOR + h.separacion_costado,
+    m.x[0] + ESPESOR + h.separacion_costado + h.ancho];
+  const y = [m.y[0] + h.separacion_frente, m.y[0] + h.separacion_frente + h.fondo];
+  const z = m.z[0] + ESPESOR;
+  const p = h.perfil;
+  bloque(comp, 'hallbar_bandeja', x, y, [z, z + h.base]);
+  for (const [k, lado] of [[1, x[0]], [2, x[1] - p]]) {
+    bloque(comp, `hallbar_lateral_${k}`, [lado, lado + p], y, [z + h.alto - 25, z + h.alto]);
+    for (const [j, extremo] of [[1, y[0]], [2, y[1] - p]]) {
+      bloque(comp, `hallbar_montante_${k}_${j}`, [lado, lado + p], [extremo, extremo + p], [z + h.base, z + h.alto]);
+    }
+    bloque(comp, `hallbar_guia_${k}`, [lado, lado + p], y, [z, z + 10]);
+  }
+  const cx = (x[0] + x[1]) / 2;
+  const espacio = (h.fondo - 2 * c.boca[1]) / 3;
+  const zb = z + h.base, zt = zb + c.alto - c.tapa;
+  for (let k = 0; k < 2; k++) {
+    const cy = y[0] + espacio * (k + 1) + c.boca[1] * (k + 0.5);
+    const seccion = (centro, abajo, arriba) => [
+      [centro - abajo / 2, zb], [centro + abajo / 2, zb],
+      [centro + arriba / 2, zt], [centro - arriba / 2, zt],
+    ];
+    const ancho = prismaForma('y', cy, c.boca[1], seccion(cx, c.base[0], c.boca[0]));
+    const fondo = prismaForma('x', cx, c.boca[0], seccion(cy, c.base[1], c.boca[1]));
+    comp.poner(`hallbar_cubo_${k + 1}`, ancho.intersect(fondo));
+    bloque(comp, `hallbar_tapa_${k + 1}`, [cx - c.boca[0] / 2, cx + c.boca[0] / 2],
+      [cy - c.boca[1] / 2, cy + c.boca[1] / 2], [zt, zb + c.alto]);
+  }
+  resumen.residuos_hallbar = comp.cuerpos.length;
+}
+
 // Encimera de la trasera al baño, con el frigorífico entre la vitro y el fregadero.
 //
 // R79, R95 y R84: la carcasa va del suelo al tablero, con el fondo de la
@@ -596,6 +632,7 @@ function cocina() {
   frentesDeEncimera(comp, 'vitro', mVitro, basePuertaVitro);
   frentesDeEncimera(comp, 'fregadero', mFregadero, SUELO + ESPESOR);
   tratamientoAguaCocina(mFregadero);
+  residuosCocina(mFregadero);
   resumen.encimera = comp.cuerpos.length;
 
   // R86: los altos, de la trasera al baño, de tablero de 20 por el horno

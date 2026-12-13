@@ -27,9 +27,28 @@ elevado de 50 (R3). De la trasera a la cabina:
     útiles. La unidad refrigerante remota queda bajo la vitro, con registro
     desde el pasillo y dos pasos de 170 × 170 mm al exterior por el costado
     izquierdo. [Ficha de Vitrifrigo](https://www.vitrifrigo.com/es_es/frigorifico-congelador-c130l-chr-hp-gris)
-  - Bajo el fregadero, el tratamiento del agua de la cocina: un WM aquatec
-    UV-8 steel KLW, con filtro de carbón y reactor UV-C de pie contra la
-    trasera del módulo (R131).
+  - Bajo el fregadero, un **IKEA HÅLLBAR 204.228.53** con dos cubos de 10 L
+    **803.980.58** en fila, con extracción hacia el pasillo y guías fijadas a
+    la base (R140). La estructura mide 265 × 450 × 315 mm. La altura del
+    conjunto dibujado es 346 mm, estimando 20 mm para la base bajo los cubos
+    de 326 mm. El montaje de IKEA muestra los cubos apoyados dentro de la
+    estructura; hay que medir la base, la tapa y el asa en el conjunto real.
+    Quedan 20 mm entre el bastidor y el costado del frigorífico y 10 mm hasta
+    el frente interior del mueble. Las bisagras no están dibujadas, por lo que
+    se debe comprobar su vuelo y la apertura completa de la puerta.
+    Con una extracción hipotética de 450 mm, el cubo trasero todavía entra
+    1,3 mm en el plano interior del mueble y 19,3 mm en el plano exterior
+    de la puerta. Para sacarlo verticalmente por completo se necesitarían
+    al menos 469,3 mm de recorrido desde la posición dibujada,
+    más holgura. Hay que medir la carrera real de las guías y el asa. El
+    borde superior dibujado queda 424 mm bajo la cuba; el sifón, el grifo y
+    sus conexiones inferiores no están modelados.
+    [Montaje de IKEA](https://www.ikea.com/es/es/assembly_instructions/hallbar-estructura-extraible-residuos-gris-claro__AA-2160542-4-2.pdf)
+  - El filtro de carbón y el reactor UV-C WM aquatec UV-8 steel KLW se
+    dibujan provisionalmente contra la trasera del fregadero (R131). Su
+    posición definitiva se decidirá cuando esté resuelta la distribución de
+    los demás componentes. En el modelo, la bandeja recogida queda a 56 mm
+    del filtro y a 15 mm del reactor, medidos en la dirección del fondo.
   - Altos de 422 por el horno, desde 1678 (R86).
   - Baño de 1417 x 700 por dentro (R32). La ducha queda junto a la cama. Su
     puerta giratoria de 50, a 100 de la pared y entre dos columnas, lleva el
@@ -231,6 +250,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   posible. Sustituye al UV-100 para toda la vivienda; baño, ducha y boiler
   no pasan por UV-C, así que hay que mantener la higiene del depósito y de
   la red y tratar las fuentes no potables antes del llenado.
+  La ubicación dibujada del filtro de carbón y del reactor UV-C es
+  provisional y se decidirá con la distribución final bajo el fregadero.
   [Producto](https://wm-aquatec.de/en/product/uv-8-series-complete-solution-for-water-hygiene) · [Ficha del reactor steel](https://wm-aquatec.de/wp-content/uploads/2025/07/160625_Technisches_Datenblatt_UV-8_steel_11JS.pdf).
   Precio de referencia: 599,00 € IVA incluido, 01/12/2026; compra pendiente.
   El reactor declara 11–30 V CC, 5 W máximos, 6,9 bar, 8 L/min máximos,

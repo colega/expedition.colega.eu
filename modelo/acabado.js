@@ -54,6 +54,7 @@ const MATERIALES = {
   calefactor_agua: 'Inox',
   prefiltrado_agua: 'Negro mate',
   tratamiento_agua_cocina: 'Inox',              // R131
+  residuos_hallbar: 'Gris lacado',
   bomba_agua: 'Negro mate',
   vaso_expansion_agua: 'Verde lacado',
   deposito_agua: 'Polietileno blanco',

@@ -77,7 +77,7 @@ export function huecos(modelo) {
         || comp.nombre === 'plataforma_wc'
         || ['calefactor_agua', 'deposito_agua', 'prefiltrado_agua', 'bomba_agua', 'vaso_expansion_agua'].includes(comp.nombre)
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
-        || ['tratamiento_agua_cocina', 'aire_conductos'].includes(comp.nombre)
+        || ['tratamiento_agua_cocina', 'residuos_hallbar', 'aire_conductos'].includes(comp.nombre)
         // R28, R73: el fregadero y la vitro van embutidos en la encimera, y su
         // separacion de la pared es la de la regla
         || ['fregadero', 'vitroceramica'].includes(comp.nombre)

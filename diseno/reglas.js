@@ -401,15 +401,23 @@ export const FRIGORIFICO = { modelo: 'Vitrifrigo C130L CHR HP', volumen_l: 130,
     centros_z: [100.0, 300.0], lamas: 7 } };
 // R131 Tratamiento del agua de la cocina bajo el fregadero: WM aquatec UV-8
 //      steel KLW, un filtro de carbon activo seguido de un reactor UV-C LED,
-//      solo en la derivacion fria de la cocina. Los dos van de pie contra la
-//      trasera del modulo, el reactor junto al costado del baño y el filtro a
-//      su lado, por debajo de la cuba. El reactor mide 192 x 142 x 105 (alto x
+//      solo en la derivacion fria de la cocina. Se dibujan provisionalmente
+//      de pie contra la trasera del modulo, el reactor junto al costado del
+//      baño y el filtro a su lado. Su posicion definitiva se decidira cuando
+//      este resuelta la distribucion bajo el fregadero. El reactor mide 192 x 142 x 105 (alto x
 //      ancho x fondo) segun su ficha. El filtro, de 64 x 280, es provisional
 //      hasta tener el plano del conjunto KLW.
 export const TRATAMIENTO_AGUA_COCINA = { modelo: 'WM aquatec UV-8 steel KLW',
   reactor: { alto: 192.0, ancho: 142.0, fondo: 105.0 },
   filtro: { diametro: 64.0, alto: 280.0 },
   sobre_suelo: 250.0, margen_costado: 40.0, separacion: 40.0 };
+// R140 HÅLLBAR 204.228.53 con dos cubos 803.980.58 de 10 litros, en fila,
+// sobre guias en el suelo del modulo del fregadero, hacia el pasillo. El
+// montaje muestra los cubos apoyados dentro de la bandeja. La base de 20 y
+// la altura total resultante de 346 son una estimacion a medir en el producto.
+export const HALLBAR = { ancho: 265.0, fondo: 450.0, alto: 315.0,
+  separacion_costado: 20.0, separacion_frente: 10.0, base: 20.0, perfil: 3.0,
+  cubo: { boca: [263.0, 212.0], base: [201.0, 147.0], alto: 326.0, tapa: 8.0 } };
 // Los altos de la cocina corren de la trasera al baño con 472.4 de fondo.
 export const ALTO_COCINA_FONDO = 472.4;
 

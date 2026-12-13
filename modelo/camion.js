@@ -40,5 +40,6 @@ export function construir(aviso = () => {}) {
     aviso(nombre, descripcion);
     paso(modelo);
   }
+  modelo.despiece = modelo.despiece.filter((p) => modelo.componentes.get(p.ruta)?.cuerpo(p.pieza));
   return modelo;
 }

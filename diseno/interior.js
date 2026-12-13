@@ -157,7 +157,7 @@ function prisma(comp, nombre, eje, centro, longitud, seccion) {
 
 function apuntar(comp, nombre, espesor, ancho, largo) {
   const r1 = (v) => Math.round(v * 10) / 10;
-  M.despiece.push({ mueble: comp.nombre, pieza: nombre, espesor: r1(espesor),
+  M.despiece.push({ ruta: comp.clave, mueble: comp.nombre, pieza: nombre, espesor: r1(espesor),
     largo: r1(largo), ancho: r1(ancho), area_m2: Math.round(largo * ancho / 1e3) / 1e3 });
 }
 
@@ -1332,8 +1332,8 @@ function duchaGiratoria(fijo, equipo) {
     contorno.push([x, (y - BANO.y_fondo) / HACIA]);
   }
   const planta = contorno.map(([x, s]) => [x, banoY(s)]);
-  placa(equipo, 'plato_ducha_base', planta, [SUELO, platoZ - DG.plato]);
-  placa(equipo, 'plato_ducha', planta, [platoZ - DG.plato, platoZ]);
+  equipo.poner('plato_ducha_base', placaForma(planta, [SUELO, platoZ - DG.plato]));
+  equipo.poner('plato_ducha', placaForma(planta, [platoZ - DG.plato, platoZ]));
   cilindro(equipo, 'desague', [(x0 + xb - g / 2.0) / 2.0, banoY(BANO_ANCHO / 2.0)], [platoZ - 8, platoZ + 1], 45.0);
 
   const lav = DG.lavabo, esp = DG.espejo, alc = DG.alcachofa;

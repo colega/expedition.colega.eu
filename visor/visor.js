@@ -535,6 +535,63 @@ $('plegar').onclick = () => {
   $('plegar').setAttribute('aria-expanded', String(!plegado));
 };
 
+// El despiece da las medidas de corte; las rutas enlazan cada tablero con su cuerpo.
+function inventario(despiece) {
+  const destino = $('inventario');
+  const tableros = despiece.flatMap((p) => {
+    const malla = mallas.find((m) => m.userData.ruta === p.ruta && m.userData.nombre === p.pieza);
+    return malla ? [{ malla, medidas: `${p.largo} x ${p.ancho} x ${p.espesor} mm`, grosor: p.espesor }] : [];
+  });
+  const perfiles = mallas.filter((m) => m.userData.material?.startsWith('Aluminio') &&
+    /^(perfil_|montante_|bastidor_(montante|travesano)_|travesano_solar_)/.test(m.userData.nombre))
+    .map((malla) => {
+      const b = malla.geometry.boundingBox;
+      const medidas = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z].sort((a, b) => b - a).map(r1).join(' x ') + ' mm';
+      return { malla, medidas };
+    });
+  function pintar() {
+    destino.replaceChildren();
+    for (const [titulo, piezas] of [['Tableros', tableros], ['Perfiles', perfiles]]) {
+      const seccion = document.createElement('details');
+      const resumen = document.createElement('summary');
+      resumen.textContent = `${titulo} (${piezas.length})`;
+      seccion.append(resumen);
+      const grupos = new Map();
+      for (const pieza of piezas) {
+        const ruta = pieza.malla.userData.ruta.split('/');
+        const clave = titulo === 'Tableros' && $('agruparInventario').value === 'grosor'
+          ? `${pieza.grosor} mm` : (ruta[1] === 'Interior' ? ruta[2] : ruta[1]) || ruta[0];
+        if (!grupos.has(clave)) grupos.set(clave, []);
+        grupos.get(clave).push(pieza);
+      }
+      for (const [clave, grupo] of [...grupos].sort(([a], [b]) => a.localeCompare(b, 'es', { numeric: true }))) {
+        const detalles = document.createElement('details');
+        const cabecera = document.createElement('summary');
+        cabecera.textContent = `${clave} (${grupo.length})`;
+        detalles.append(cabecera);
+        for (const pieza of grupo) {
+          const boton = document.createElement('button');
+          boton.textContent = `${pieza.malla.userData.nombre}: ${pieza.medidas}`;
+          boton.style.display = 'block';
+          boton.onclick = () => {
+            const m = pieza.malla;
+            const ruta = m.userData.ruta.split('/');
+            for (let i = 1; i <= ruta.length; i++) alternar(ruta.slice(0, i).join('/'), true);
+            if (!m.visible) { m.userData.casilla.checked = true; m.userData.casilla.onchange(); }
+            elegir(m);
+            pedirDibujo();
+          };
+          detalles.append(boton);
+        }
+        seccion.append(detalles);
+      }
+      destino.append(seccion);
+    }
+  }
+  $('agruparInventario').onchange = pintar;
+  pintar();
+}
+
 // ------------------------------------------------------------------ elegir
 let elegido = null;
 const info = $('info');
@@ -637,6 +694,7 @@ function recibir(data) {
     suelo.position.z = -data.altura_piso;
     if (paisaje) paisaje.grupo.position.z = -data.altura_piso;
     cargar(data.componentes);
+    inventario(data.despiece || []);
     if (SOLO && !PARAMETROS.has('vista') && !ESTADO_INICIAL) encuadrar();
     const s = ((performance.now() - inicio) / 1000).toFixed(1);
     const avisos = data.notas.redondeos_fallidos?.length ? ` · ${data.notas.redondeos_fallidos.length} redondeo sin hacer` : '';

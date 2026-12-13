@@ -24,7 +24,7 @@ async function trabajar() {
   const modelo = construir((paso) => postMessage({ tipo: 'paso', nombre: paso }));
   const construido = performance.now();
   const componentes = mallar(modelo, await pedido);
-  postMessage({ tipo: 'modelo', componentes, notas: modelo.notas,
+  postMessage({ tipo: 'modelo', componentes, despiece: modelo.despiece, notas: modelo.notas,
     colores: materiales(modelo.reglas), altura_piso: modelo.reglas.ALTURA_PISO,
     tiempos: { arrancar: arrancado - inicio, construir: construido - arrancado, mallar: performance.now() - construido } },
   buffers(componentes));

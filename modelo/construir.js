@@ -54,7 +54,7 @@ if (guardarReferencia) {
 // el mismo mensaje que manda trabajador.js, sin tiempos: se hizo en CI
 let mallas = null;
 if (carpetaMallas) {
-  const paquete = gzipSync(empaquetar({ tipo: 'modelo', componentes: mallar(modelo, null), notas: modelo.notas,
+  const paquete = gzipSync(empaquetar({ tipo: 'modelo', componentes: mallar(modelo, null), despiece: modelo.despiece, notas: modelo.notas,
     colores, altura_piso: modelo.reglas.ALTURA_PISO }), { level: 9 });
   const fichero = join(carpetaMallas, 'modelo.malla');
   writeFileSync(fichero, paquete);

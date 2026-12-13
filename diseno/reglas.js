@@ -580,7 +580,8 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     x -600 a 885 de fuera a fuera. Los tabiques junto a la cama y en el
 //     pasillo hasta la plataforma son de 20: un contrachapado de 18 con 2 de
 //     recubrimiento impermeable por dentro. El tabique junto a la cocina es
-//     de 15. Por dentro mide 1436 de largo y 775 de ancho junto al inodoro,
+//     de 15, con un segundo tablero de 15 y una cámara de 30 (R141). Por
+//     dentro mide 1391 de largo y 775 de ancho junto al inodoro,
 //     hasta la cara interior del tabique del pasillo (R132), en y 410. En la ducha
 //     llega a 770: el tabique del pasillo va de y 395 a 415 (R10).
 // R70 La esquina exterior del lado de la cocina es recta.
@@ -623,6 +624,9 @@ export const PERSIANA_BANO = { modelo: 'Lulukabaraka PD200',
 // R132 El tabique del pasillo junto al inodoro lleva un tablero de 15.
 //      Su cara exterior queda en y 395.
 export const TABIQUE_PASILLO = { exterior: 395.0, tablero: 15.0 };
+// R141 El tabique entre la cocina y el baño lleva un segundo tablero de 15,
+//      con una camara de 30 y un perfil de 30 x 30 en la esquina del pasillo.
+export const DOBLE_TABIQUE_BANO = { perfil: 30.0, tablero: 15.0 };
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 

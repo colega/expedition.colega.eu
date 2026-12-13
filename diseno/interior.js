@@ -35,7 +35,7 @@ const CAMA_PIES = R.CAMA_PIES;
 const BANO = R.BANO;
 const BANO_T = BANO.espesor;
 // R133: del lado de la cama, el tabique y la guia de la persiana
-const BANO_DENTRO = { x: [BANO.x[0] + BANO.espesor_esquina + R.PERSIANA_BANO.guia.ancho, BANO.x[1] - BANO_T],
+const BANO_DENTRO = { x: [BANO.x[0] + BANO.espesor_esquina + R.PERSIANA_BANO.guia.ancho, BANO.x[1] - BANO_T - R.DOBLE_TABIQUE_BANO.perfil - R.DOBLE_TABIQUE_BANO.tablero],
   y: ord(BANO.y_fondo, BANO.y_muro) };
 const HACIA = BANO.y_fondo > BANO.y_muro ? -1.0 : 1.0;
 const BANO_ANCHO = Math.abs(R.TABIQUE_PASILLO.exterior - HACIA * R.TABIQUE_PASILLO.tablero - BANO.y_fondo);
@@ -1434,7 +1434,7 @@ function bano() {
   tabiquesYPuerta(fijo);
   const toallero = componente('toallero', RUTA_BANO);
   const t = R.TOALLERO;
-  const centro = (DG_PLATO_X[1] + BANO_DENTRO.x[1]) / 2;
+  const centro = (DG_PLATO_X[1] + BANO.x[1] - BANO_T) / 2;
   const x = [centro - t.ancho / 2, centro + t.ancho / 2];
   const y = banoYs(BANO_ANCHO - t.separacion - t.grueso, BANO_ANCHO - t.separacion);
   const z = [SUELO + t.base, SUELO + t.base + t.alto];
@@ -1456,6 +1456,14 @@ function bano() {
   // el tubo del inodoro baja por la plataforma hasta el suelo de la casa
   wcTiny(equipo, BANO_INODORO, ['x', 1], SUELO, plat);
   resumen.instalaciones_bano = equipo.cuerpos.length;
+
+  const doble = componente('doble_tabique_bano', RUTA_BANO);
+  const c = R.DOBLE_TABIQUE_BANO;
+  const xc = BANO.x[1] - BANO_T;
+  bloque(doble, 'perfil_doble_tabique', [xc - c.perfil, xc],
+    banoYs(BANO_ANCHO - c.perfil, BANO_ANCHO), [SUELO, ALTO]);
+  panel(doble, 'tabique_cocina_interior', [xc - c.perfil - c.tablero, xc - c.perfil],
+    banoYs(0, BANO_ANCHO), [SUELO, ALTO]);
 
   const centroX = (BANO.x[0] + BANO.x[1]) / 2;
   for (const comp of M.dentroDe(RUTA_BANO)) {

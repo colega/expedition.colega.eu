@@ -69,6 +69,7 @@ const MATERIALES = {
   armario_wc: 'Blanco lacado',
   alto_bano: 'Blanco lacado',              // R107
   toallero: 'Esmalte blanco',          // R106
+  doble_tabique_bano: 'Blanco lacado',       // R141
   tabiques_y_puerta: 'Blanco lacado',
   fregadero: 'Inox',
   vitroceramica: 'Esmalte negro',
@@ -117,6 +118,7 @@ const CUERPO_MATERIAL = {
 // Por el principio del nombre, que manda sobre el del componente.
 const POR_PREFIJO = [
   ['vidrio', 'Vidrio'],
+  ['perfil_doble_tabique', 'Aluminio'],
   // R133: la persiana del baño y sus guias
   ['persiana_bano_guia', 'Gris lacado'],
   ['persiana_bano', 'Blanco lacado'],

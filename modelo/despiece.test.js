@@ -17,6 +17,8 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const cocina = cuerpo('tabiques_y_puerta', 'tabique_lado_cocina');
   const wc = cuerpo('instalaciones_bano', 'wc_cuerpo');
   const toallero = cuerpo('toallero', 'toallero_montante_1');
+  const perfil = cuerpo('doble_tabique_bano', 'perfil_doble_tabique');
+  const lateral = cuerpo('doble_tabique_bano', 'tabique_cocina_interior');
   assert.ok(Math.abs(plataforma.z[1] - plato.z[1] - 100) < 0.01);
   assert.ok(Math.abs(plataforma.y[0] - fuera.y[1]) < 0.01);
   assert.equal(modelo.componentes.get('Caja/Interior/Bano/tabiques_y_puerta').cuerpo('tabique_pasillo_dentro'), null);
@@ -26,6 +28,13 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.ok(Math.abs(toallero.z[1] - toallero.z[0] - 800) < 0.01);
   assert.ok(Math.abs(toallero.y[0] - fuera.y[1] - 50) < 0.01);
   assert.ok(Math.abs(toallero.y[1] - toallero.y[0] - 30) < 0.01);
+  assert.ok(Math.abs(perfil.x[1] - perfil.x[0] - 30) < 0.01);
+  assert.ok(Math.abs(perfil.y[1] - perfil.y[0] - 30) < 0.01);
+  assert.ok(Math.abs(lateral.x[0] - cocina.x[1] - 30) < 0.01);
+  assert.ok(Math.abs(wc.x[0] - lateral.x[1]) < 0.01);
+  assert.ok(Math.abs(wc.x[0] + 540) < 0.01);
+  assert.ok(Math.abs(lateral.y[0] - fuera.y[1]) < 0.01);
+  assert.ok(Math.abs(lateral.y[1] - 1185) < 0.01);
   assert.ok(Math.abs(cocina.x[0] + 600) < 0.01);
   assert.ok(Math.abs(cocina.x[1] - fuera.x[0]) < 0.01);
   assert.ok(Math.abs(cocina.y[0] - fuera.y[0]) < 0.01);

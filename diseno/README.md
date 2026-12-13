@@ -50,7 +50,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     los demás componentes. En el modelo, la bandeja recogida queda a 56 mm
     del filtro y a 15 mm del reactor, medidos en la dirección del fondo.
   - Altos de 422 por el horno, desde 1678 (R86).
-  - Baño de 1436 x 775 por dentro junto al inodoro (R32). La ducha queda junto a la cama. Su
+  - Baño de 1391 x 775 por dentro junto al inodoro (R32). La ducha queda junto a la cama. Su
     puerta giratoria de 50, a 100 de la pared y entre dos columnas, lleva el
     lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
@@ -58,7 +58,8 @@ elevado de 50 (R3). De la trasera a la cabina:
     250, a 100 sobre el plato, con el Separett Tiny encima, de espaldas a la cocina, y un armario contra
     la pared que remata con su tapa (R103, R103c, R104). El inodoro queda
     desplazado 70 hacia la ventana. En el tabique del pasillo hay un
-    toallero eléctrico de 800 x 500, separado 50 de la pared (R106). La plataforma solo
+    toallero eléctrico de 800 x 500, separado 50 de la pared (R106). El tabique de la cocina lleva un segundo tablero, con una cámara
+    de 30 y un perfil de 30 x 30 en la esquina (R141). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
     armario.
   - El tabique del pasillo junto al inodoro lleva un tablero de 15 (R132).

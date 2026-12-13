@@ -24,6 +24,7 @@ export const materiales = (R) => ({
   'Tela gris': { color: [120, 120, 118], rugosidad: 0.95 },
   'Tela clara': { color: [181, 150, 116], rugosidad: 0.95 },
   'Roble': { color: [190, 150, 105], rugosidad: 0.6 },
+  'Terracota': { color: [180, 95, 70], rugosidad: 0.8 },
   'Goma': { color: [39, 39, 39], rugosidad: 0.85 },
   'Aluminio': { color: [245, 245, 246], rugosidad: 0.35, metal: true },
   'Aluminio anodizado': { color: [137, 137, 137], rugosidad: 0.55, metal: true },

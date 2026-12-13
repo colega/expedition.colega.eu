@@ -72,6 +72,7 @@ const MATERIALES = {
   doble_tabique_bano: 'Blanco lacado',       // R141
   planta_bano: 'Verde garrafa',              // R142
   portarrollos_wc: 'Roble',                  // R143
+  cuadro_bano: 'Negro mate',                  // R144
   tabiques_y_puerta: 'Blanco lacado',
   fregadero: 'Inox',
   vitroceramica: 'Esmalte negro',
@@ -83,6 +84,11 @@ const CUERPO_MATERIAL = {
   armario_wc_frente_fijo: 'Gris lacado',
   maceta_bano: 'Gris lacado',
   rollo_papel: 'Blanco mate',
+  cuadro_marco: 'Negro mate',
+  cuadro_lienzo: 'Blanco mate',
+  cuadro_figura_verde: 'Verde garrafa',
+  cuadro_figura_azul: 'Azul Victron',
+  cuadro_figura_tierra: 'Terracota',
   tierra_maceta: 'Roble',
   uv8_filtro_carbon: 'Polietileno blanco',
   vitrifrigo_puerta: 'Gris lacado',

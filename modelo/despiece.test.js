@@ -16,6 +16,11 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const fuera = cuerpo('tabiques_y_puerta', 'tabique_pasillo_fuera');
   const cocina = cuerpo('tabiques_y_puerta', 'tabique_lado_cocina');
   const wc = cuerpo('instalaciones_bano', 'wc_cuerpo');
+  const cuadro = cuerpo('cuadro_bano', 'cuadro_marco');
+  assert.equal(modelo.componentes.get('Caja/Interior/Bano/cuadro_bano').cuerpo('cuadro_marco').material, 'Negro mate');
+  assert.ok(Math.abs(cuadro.y[1] - cuadro.y[0] - 300) < 0.01);
+  assert.ok(Math.abs(cuadro.z[1] - cuadro.z[0] - 400) < 0.01);
+  assert.ok(Math.abs((cuadro.y[0] + cuadro.y[1] - wc.y[0] - wc.y[1]) / 2) < 0.01);
   const toallero = cuerpo('toallero', 'toallero_montante_1');
   const armario = modelo.componentes.get('Caja/Interior/Bano/armario_wc');
   const techo = cuerpo('armario_wc', 'armario_wc_techo');

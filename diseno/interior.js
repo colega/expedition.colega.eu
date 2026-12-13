@@ -1488,6 +1488,21 @@ function bano() {
   wcTiny(equipo, BANO_INODORO, ['x', 1], SUELO, plat);
   resumen.instalaciones_bano = equipo.cuerpos.length;
 
+  const cuadro = componente('cuadro_bano', RUTA_BANO);
+  const q = R.CUADRO_BANO;
+  const pared = BANO_DENTRO.x[1];
+  const centroCuadro = (BANO_INODORO.y[0] + BANO_INODORO.y[1]) / 2;
+  const yCuadro = [centroCuadro - q.ancho / 2, centroCuadro + q.ancho / 2];
+  const zCuadro = [SUELO + q.base, SUELO + q.base + q.alto];
+  bloque(cuadro, 'cuadro_marco', [pared - q.fondo, pared], yCuadro, zCuadro);
+  bloque(cuadro, 'cuadro_lienzo', [pared - q.fondo - 2, pared - q.fondo],
+    [yCuadro[0] + q.marco, yCuadro[1] - q.marco], [zCuadro[0] + q.marco, zCuadro[1] - q.marco]);
+  const figura = (nombre, puntos) => prisma(cuadro, nombre, 'x', pared - q.fondo - 2.5, 1,
+    puntos.map(([y, z]) => [yCuadro[0] + q.ancho * y, zCuadro[0] + q.alto * z]));
+  figura('cuadro_figura_verde', [[0.12, 0.12], [0.48, 0.12], [0.26, 0.65]]);
+  figura('cuadro_figura_azul', [[0.55, 0.15], [0.85, 0.15], [0.85, 0.52], [0.55, 0.52]]);
+  figura('cuadro_figura_tierra', [[0.32, 0.74], [0.50, 0.57], [0.72, 0.74], [0.54, 0.90]]);
+
   const doble = componente('doble_tabique_bano', RUTA_BANO);
   const c = R.DOBLE_TABIQUE_BANO;
   const xc = BANO.x[1] - BANO_T;

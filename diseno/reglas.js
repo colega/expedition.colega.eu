@@ -636,6 +636,9 @@ export const PLANTA_BANO = { diametro: 90.0, maceta_alto: 100.0, hojas_alto: 260
 //      El rollo mide 110 de diametro y 100 de alto, con un hueco de 22.
 export const PORTARROLLO_WC = { diametro: 20.0, alto: 150.0, espacio: 110.0,
   rollo_diametro: 110.0, rollo_alto: 100.0, rollo_hueco: 22.0 };
+// R144 Cuadro abstracto vertical de 300 x 400 con marco negro, centrado sobre el inodoro
+//      en el tabique de la cocina, con el borde inferior a 1100 del suelo.
+export const CUADRO_BANO = { ancho: 300.0, alto: 400.0, base: 1100.0, marco: 15.0, fondo: 12.0 };
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 

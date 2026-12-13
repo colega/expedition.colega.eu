@@ -38,11 +38,9 @@ const BANO_T = BANO.espesor;
 const BANO_DENTRO = { x: [BANO.x[0] + BANO.espesor_esquina + R.PERSIANA_BANO.guia.ancho, BANO.x[1] - BANO_T],
   y: ord(BANO.y_fondo, BANO.y_muro) };
 const HACIA = BANO.y_fondo > BANO.y_muro ? -1.0 : 1.0;
-const BANO_ANCHO = Math.abs(BANO.y_muro - BANO.y_fondo);
-// R10: el tabique de la puerta se enrasa con la cara del
-// pasillo del tabique doble (R132), y la ducha gana por dentro lo que crece
-const BANO_CARA_PASILLO = BANO.y_muro
-  + HACIA * (2 * R.AIRE_CONDUCTOS.tabique.tablero + R.AIRE_CONDUCTOS.tabique.camara);
+const BANO_ANCHO = Math.abs(R.TABIQUE_PASILLO.exterior - HACIA * R.TABIQUE_PASILLO.tablero - BANO.y_fondo);
+// R10: el tabique de la puerta se enrasa con el del pasillo (R132).
+const BANO_CARA_PASILLO = R.TABIQUE_PASILLO.exterior;
 const BANO_ANCHO_DUCHA = Math.abs(BANO_CARA_PASILLO - HACIA * BANO.espesor_esquina - BANO.y_fondo);
 
 // R133: la guia de la persiana, en (u, v): u desde la
@@ -91,7 +89,7 @@ const DG_LINEA = DG.hueco_pared + DG.grueso;                     // su cara del 
 const DG_LARGO = BANO_ANCHO_DUCHA - PB.guia.ancho - DG_LINEA - DG.holgura;
 const DG_BISAGRA_X = BANO_DENTRO.x[0] + DG.columna_izq + DG.holgura + DG_LARGO + DG.grueso / 2.0;
 const DG_PLATO_X = [BANO_DENTRO.x[0], DG_BISAGRA_X + DG.grueso / 2.0];
-const DG_PLATAFORMA_Z = SUELO + DG.plataforma;
+const DG_PLATAFORMA_Z = SUELO + DG.plato_base + DG.plato + DG.plataforma_sobre_plato;
 const DG_PLATO_Z = SUELO + DG.plato_base + DG.plato;
 // el plato llega a las guias de la persiana (R133)
 const DG_S_MAX = BANO_ANCHO_DUCHA - R.PERSIANA_BANO.guia.ancho;
@@ -102,10 +100,6 @@ const INODORO = R.INODORO;
 const S_WC = (DG_LINEA + BANO_ANCHO) / 2.0 - INODORO.ancho / 2.0;
 const BANO_INODORO = { x: [BANO_DENTRO.x[1] - INODORO.fondo, BANO_DENTRO.x[1]],
   y: banoYs(S_WC, S_WC + INODORO.ancho), z: [DG_PLATAFORMA_Z, DG_PLATAFORMA_Z + INODORO.alto] };
-
-// R132: la camara del tabique doble del pasillo, entre sus dos tableros
-const TABIQUE_CAMARA = ord(BANO.y_muro + HACIA * R.AIRE_CONDUCTOS.tabique.tablero,
-  BANO.y_muro + HACIA * (R.AIRE_CONDUCTOS.tabique.tablero + R.AIRE_CONDUCTOS.tabique.camara));
 
 // R93: las ventanas, cada una centrada en lo suyo y rematando con las de su
 // costado
@@ -1243,14 +1237,10 @@ function tabiquesYPuerta(bano_) {
   restar(bano_, entrada, bloque(bano_, 'corte_persiana', [xHueco, xHueco + BANO.hueco],
     ord(BANO_CARA_PASILLO + HACIA, BANO_CARA_PASILLO - HACIA * (tc + 1.0)), pz));
 
-  // R132: de la plataforma a la cocina, el tabique doble.
-  const doble = R.AIRE_CONDUCTOS.tabique;
+  // R132: el tablero del pasillo, de la plataforma a la cocina.
   const xDoble = [DG_PLATO_X[1], BANO.x[1] - t];
-  panel(bano_, 'tabique_pasillo_dentro', xDoble, ord(BANO.y_muro, BANO.y_muro + HACIA * doble.tablero), z);
-  const camara = TABIQUE_CAMARA;
   panel(bano_, 'tabique_pasillo_fuera', xDoble,
-    ord(camara[HACIA < 0 ? 0 : 1], camara[HACIA < 0 ? 0 : 1] + HACIA * doble.tablero), z);
-  const cierre = panel(bano_, 'tabique_pasillo_cierre', [xDoble[0], xDoble[0] + doble.tablero], camara, z);
+    ord(BANO_CARA_PASILLO, BANO_CARA_PASILLO - HACIA * R.TABIQUE_PASILLO.tablero), z);
   panel(bano_, 'tabique_lado_cocina', [xDoble[1], BANO.x[1]], ord(BANO_CARA_PASILLO, BANO.y_fondo), z);
 
   // R133: las guias llegan desde la pared de la caja hasta pasado el hueco.
@@ -1266,8 +1256,6 @@ function tabiquesYPuerta(bano_) {
     lamas.poner('persiana_bano_lamas', placaForma(bandaPersiana(extremo - largo, extremo, PB.lama.grueso / 2), zLamas));
   }
   const guia = bandaPersiana(0.0, sFin + PB.solape + g.alto, g.ancho / 2);
-  // El solape y las guias entran en la camara del tabique doble.
-  bano_.restar(cierre, placaForma(guia, z));
   persiana.poner('persiana_bano_guia_inferior', placaForma(guia, [SUELO, pz[0] + g.alto]));
   persiana.poner('persiana_bano_guia_superior', placaForma(guia, [pz[1] - g.alto, ALTO]));
   resumen.persiana_bano = persiana.cuerpos.length;
@@ -1278,7 +1266,7 @@ function chaflanBano(fijo) {
   const z = [SUELO, ALTO];
   const ch = BANO.chaflan_exterior;
   const t = BANO_T;
-  const g = R.AIRE_CONDUCTOS.tabique.tablero;
+  const g = R.TABIQUE_PASILLO.tablero;
   const tc = BANO.espesor_esquina;
   const d = ch + tc * Math.SQRT2;
   const cuna = placaForma([[0, 0], [ch, 0], [0, ch]].map(([u, v]) => esquinaXY(u, v)), z);
@@ -1334,7 +1322,7 @@ function duchaGiratoria(fijo, equipo) {
   const planta = contorno.map(([x, s]) => [x, banoY(s)]);
   equipo.poner('plato_ducha_base', placaForma(planta, [SUELO, platoZ - DG.plato]));
   equipo.poner('plato_ducha', placaForma(planta, [platoZ - DG.plato, platoZ]));
-  cilindro(equipo, 'desague', [(x0 + xb - g / 2.0) / 2.0, banoY(BANO_ANCHO / 2.0)], [platoZ - 8, platoZ + 1], 45.0);
+  cilindro(equipo, 'desague', [(x0 + xb - g / 2.0) / 2.0, banoY(Math.abs(BANO.y_muro - BANO.y_fondo) / 2.0)], [platoZ - 8, platoZ + 1], 45.0);
 
   const lav = DG.lavabo, esp = DG.espejo, alc = DG.alcachofa;
   for (const estado of ['cerrada', 'abierta']) {
@@ -1441,97 +1429,6 @@ function wcTiny(comp, c, pared, suelo, plataforma_) {
   restar(plataforma_, tablero, hueco);
 }
 
-// R132: el aire bajo la plataforma, con su aislamiento, la trampilla del
-// pasillo y los tubos que suben por la camara del tabique. Corta lo que
-// atraviesa en la plataforma, el armario y el tabique.
-function aireConductos(plat, armario, fijo) {
-  const comp = componente('aire_conductos', RUTA_BANO);
-  const a = R.AIRE_CONDUCTOS;
-  const t = a.aislamiento;
-  // del cerco de la ducha hacia la cama, y del tabique del pasillo hacia la pared
-  const x0 = DG_PLATO_X[1] + ESPESOR;
-  const caja = {
-    x: [x0, x0 + a.ancho + 2 * t],
-    y: banoYs(BANO_ANCHO, BANO_ANCHO - a.largo - 2 * t),
-    z: [SUELO, SUELO + a.alto + 2 * t],
-  };
-  if (Math.abs(caja.y[HACIA < 0 ? 1 : 0] - BANO.y_fondo) < ESPESOR) throw new Error('R132: el aire no cabe bajo el armario');
-  const equipo = { x: [caja.x[0] + t, caja.x[1] - t], y: [caja.y[0] + t, caja.y[1] - t], z: [caja.z[0] + t, caja.z[1] - t] };
-  bloque(comp, 'saphir_comfort_rc', equipo.x, equipo.y, equipo.z);
-  const frente = HACIA < 0 ? 0 : 1;           // la cara del pasillo
-  const caras = {
-    suelo: [caja.x, caja.y, [caja.z[0], equipo.z[0]]],
-    techo: [caja.x, caja.y, [equipo.z[1], caja.z[1]]],
-    trasera: [[caja.x[0], equipo.x[0]], equipo.y, equipo.z],
-    cama: [[equipo.x[1], caja.x[1]], equipo.y, equipo.z],
-    registro: [caja.x, frente ? [equipo.y[1], caja.y[1]] : [caja.y[0], equipo.y[0]], equipo.z],
-    pared: [caja.x, frente ? [caja.y[0], equipo.y[0]] : [equipo.y[1], caja.y[1]], equipo.z],
-  };
-  for (const [cara_, [x, y, z]] of Object.entries(caras)) bloque(comp, `saphir_aislamiento_${cara_}`, x, y, z);
-
-  // lo que la caja pisa: los travesaños de la plataforma y el suelo del armario
-  for (const cuerpo of [...plat.cuerpos]) {
-    if (cuerpo.nombre.endsWith('_tablero')) continue;
-    restar(plat, cuerpo, bloque(plat, 'corte_aire', caja.x, caja.y, caja.z));
-  }
-  restar(armario, armario.cuerpo('armario_wc_suelo'), bloque(armario, 'corte_aire', caja.x, caja.y, caja.z));
-
-  // el conducto impreso: junta las tres bocas de arriba de la cara del pasillo
-  // en un tubo de tres canales, que entra en la camara, sube por ella y sale
-  // al pasillo cerca del techo. Los tramos que cruzan tienen el alto de las
-  // bocas mas su pared.
-  const c = a.conducto;
-  const cam = TABIQUE_CAMARA;
-  const pasillo = cam[HACIA < 0 ? 0 : 1] + HACIA * a.tabique.tablero;
-  const tableroPasillo = ord(pasillo, pasillo - HACIA * a.tabique.tablero);
-  const yCamara = (cam[0] + cam[1]) / 2.0;
-  const zTubos = equipo.z[1] - a.tubos.desde_arriba;
-  const zBoca = a.boca.z;
-  const hz = a.tubo / 2.0 + c.pared;
-  const xc = equipo.x[1] - a.tubos.desde_lado - a.tubos.paso;
-  // cada canal con la seccion de una boca, en el fondo que deja la camara
-  const canal = Math.PI * (a.tubo / 2.0) ** 2 / (a.tabique.camara - 2 * c.pared);
-  const anchoConducto = 3 * canal + 2 * c.tabique + 2 * c.pared;
-  // los tres tramos, metidos m hacia dentro; los huecos se abren 1 por los
-  // dos extremos y van hasta el centro de la camara
-  const tramos = (x, m) => {
-    const e = m ? 1.0 : 0.0;
-    return [
-      [x, [cam[0] + m, cam[1] - m], [zTubos - hz + m, zBoca + hz - m]],
-      [x, ord(m ? yCamara : cam[1 - frente], equipo.y[frente] - HACIA * e), [zTubos - hz + m, zTubos + hz - m]],
-      [x, ord(m ? yCamara : cam[frente], pasillo + HACIA * e), [zBoca - hz + m, zBoca + hz - m]],
-    ];
-  };
-  const pieza_ = (c_, nombre, cajas) => {
-    const [primera, ...resto] = cajas.map((q) => bloque(c_, nombre, ...q));
-    for (const otra of resto) unir(c_, primera, otra);
-    return primera;
-  };
-  const xFuera = [xc - anchoConducto / 2.0, xc + anchoConducto / 2.0];
-  const conducto = pieza_(comp, 'saphir_conducto', tramos(xFuera, 0.0));
-  restar(comp, conducto, pieza_(comp, 'corte_conducto', tramos([xFuera[0] + c.pared, xFuera[1] - c.pared], c.pared)));
-  for (let k = 1; k <= 2; k++) {
-    const x0 = xFuera[0] + c.pared + k * canal + (k - 1) * c.tabique;
-    pieza_(comp, `saphir_conducto_tabique_${k}`, tramos([x0, x0 + c.tabique], c.pared).map(([x, y, z], j) =>
-      [x, j ? ord(yCamara, j === 1 ? equipo.y[frente] : pasillo) : y, z]));
-  }
-  // los pasos del conducto por el aislamiento y por los tableros
-  const pasar = (c_, nombre, y, z) => restar(c_, c_.cuerpo(nombre), bloque(c_, 'corte_conducto', xFuera, y, z));
-  pasar(comp, 'saphir_aislamiento_registro', [caja.y[frente], equipo.y[frente]].sort((p, q) => p - q), [zTubos - hz, zTubos + hz]);
-  pasar(fijo, 'tabique_pasillo_dentro', ord(BANO.y_muro, cam[1 - frente]), [zTubos - hz, zTubos + hz]);
-  pasar(fijo, 'tabique_pasillo_fuera', tableroPasillo, [zBoca - hz, zBoca + hz]);
-
-  // la trampilla: el hueco de la rejilla, del ancho del equipo y hasta debajo
-  // del conducto, en los dos tableros
-  const hueco = { x: equipo.x, z: [equipo.z[0], zTubos - hz - a.trampilla_bajo_tubos] };
-  for (const nombre of ['tabique_pasillo_dentro', 'tabique_pasillo_fuera']) {
-    restar(fijo, fijo.cuerpo(nombre), bloque(fijo, 'corte_trampilla', hueco.x, ord(pasillo, BANO.y_muro), hueco.z));
-  }
-  const h = a.trampilla_holgura;
-  bloque(comp, 'saphir_trampilla', [hueco.x[0] + h, hueco.x[1] - h], tableroPasillo, [hueco.z[0] + h, hueco.z[1] - h]);
-  resumen.aire_conductos = comp.cuerpos.length;
-}
-
 // El baño: plataforma, armario, tabiques, puerta, ducha e inodoro.
 function bano() {
   // R103: la plataforma del inodoro, de la bisagra al tabique de la cocina
@@ -1546,17 +1443,16 @@ function bano() {
   // plataforma se cierra con un estante. R103b: se mete por debajo de la
   // columna, hasta la bisagra.
   const techoWc = BANO_INODORO.z[1];
-  const armario = mueble('armario_wc', RUTA_BANO,
+  mueble('armario_wc', RUTA_BANO,
     { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(0.0, DG_LINEA - ESPESOR), z: [SUELO, techoWc] },
     { trasera: ['y', HACIA < 0 ? 1 : 0], puertas: true, bahias: 2,
-      estantes: [(DG.plataforma - ESPESOR) / (techoWc - SUELO)],
+      estantes: [(DG_PLATAFORMA_Z - SUELO - ESPESOR) / (techoWc - SUELO)],
       bandas: [[DG_PLATAFORMA_Z + 2.0, techoWc - ESPESOR]] });
 
   const fijo = componente('tabiques_y_puerta', RUTA_BANO);
   tabiquesYPuerta(fijo);
   const equipo = componente('instalaciones_bano', RUTA_BANO);
   duchaGiratoria(fijo, equipo);
-  aireConductos(plat, armario, fijo);
   // el tubo del inodoro baja por la plataforma hasta el suelo de la casa
   wcTiny(equipo, BANO_INODORO, ['x', 1], SUELO, plat);
   resumen.instalaciones_bano = equipo.cuerpos.length;
@@ -1566,6 +1462,20 @@ function bano() {
     for (const cuerpo of comp.cuerpos) cuerpo.forma = cuerpo.forma.mirror('YZ', [centroX, 0, 0]);
   }
   chaflanBano(fijo);
+  plat.restar(plat.cuerpo('plataforma_wc_tablero'), fijo.cuerpo('tabique_chaflan').forma);
+  // La guia y las lamas necesitan paso en el canto de la plataforma.
+  for (const [ruta, nombre] of [['persiana_bano', 'persiana_bano_guia_inferior'],
+    ['persiana_bano/cerrada', 'persiana_bano_lamas'], ['persiana_bano/abierta', 'persiana_bano_lamas']]) {
+    const herramienta = M.componentes.get(`${RUTA_BANO.join('/')}/${ruta}`).cuerpo(nombre).forma;
+    for (const cuerpo of [...plat.cuerpos]) plat.restar(cuerpo, herramienta);
+  }
+  // El chaflan y la guia separan dos fragmentos que no tienen apoyo.
+  plat.quitar(plat.cuerpo('plataforma_wc_tablero_1'));
+  const cerco = plat.cuerpo('plataforma_wc_cerco_x0_1');
+  if (cerco) {
+    plat.quitar(plat.cuerpo('plataforma_wc_cerco_x0'));
+    cerco.nombre = 'plataforma_wc_cerco_x0';
+  }
   resumen.tabiques_y_puerta = fijo.cuerpos.length;
 }
 

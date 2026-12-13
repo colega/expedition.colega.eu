@@ -274,8 +274,7 @@ Caja
                      deposito_agua, altos_comedor, ventana_comedor
     Bano             tabiques_y_puerta, instalaciones_bano, armario_wc,
                      plataforma_wc, ducha_cerrada, ducha_abierta,
-                     persiana_bano (abierta y cerrada), ventana_bano,
-                     aire_conductos (R132)
+                     persiana_bano (abierta y cerrada), ventana_bano
     suelo_elevado
   rampa              cerrada, oculta de serie (R111)
   rampa_abierta      la misma, de terraza; cada una con la rueda de repuesto
@@ -335,8 +334,8 @@ cosa con su motivo. Es la única lista: no se copia aquí.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio y el informe sale limpio: 775 cuerpos,
-554 en el interior.
+Al día, el modelo da 0 fuera de sitio y el informe sale limpio: 776 cuerpos,
+555 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

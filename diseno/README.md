@@ -50,24 +50,16 @@ elevado de 50 (R3). De la trasera a la cabina:
     los demás componentes. En el modelo, la bandeja recogida queda a 56 mm
     del filtro y a 15 mm del reactor, medidos en la dirección del fondo.
   - Altos de 422 por el horno, desde 1678 (R86).
-  - Baño de 1417 x 700 por dentro (R32). La ducha queda junto a la cama. Su
+  - Baño de 1436 x 775 por dentro junto al inodoro (R32). La ducha queda junto a la cama. Su
     puerta giratoria de 50, a 100 de la pared y entre dos columnas, lleva el
     lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
     110, a 150 del suelo. Al otro lado, una plataforma de
-    348 con el Separett Tiny encima, de espaldas a la cocina, y un armario contra
+    250, a 100 sobre el plato, con el Separett Tiny encima, de espaldas a la cocina, y un armario contra
     la pared que remata con su tapa (R103, R103c, R104). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
     armario.
-  - Bajo la plataforma, el aire acondicionado de conductos, un **Truma Saphir
-    comfort RC** de 628 × 400 × 290, atravesado y hacia la trasera, metido
-    también bajo el armario, en una caja de aislamiento acústico de 20. Su
-    cara corta da al tabique del pasillo, que es doble (15 + 60 + 15) y crece
-    hacia el pasillo: arriba están las tres bocas de 65, y debajo queda la
-    rejilla de retorno, a la que se llega por una trampilla en el tabique.
-    Un conducto impreso en 3D junta las tres bocas en un tubo de 273 de ancho
-    con tres canales, cada uno con la sección de una boca, sube por la cámara
-    y sale al pasillo a 2000 (R132).
+  - El tabique del pasillo junto al inodoro lleva un tablero de 15 (R132).
   - Se entra por un hueco recto de 600 junto a la cama, frente a la puerta
     de entrada, a ras del plato y hasta 80 del techo. Las guías de la persiana
     horizontal Lulukabaraka PD200 giran dentro del baño. Al abrirla, las
@@ -263,14 +255,6 @@ elevado de 50 (R3). De la trasera a la cabina:
   separada o grifo de varias vías), la alimentación protegida, las llaves
   de aislamiento, la señalización y la protección ante fallo o caudal
   excesivo.
-- **Aire de conductos (R132).** Las cotas del Saphir comfort RC, 628 × 400 ×
-  290, son las del propietario: falta confirmar con la ficha de Truma la
-  posición y el diámetro de las bocas del equipo, la toma de aire, el
-  desagüe del condensado y su salida afuera, el filtro y el lado de
-  servicio. Queda por rematar la salida del aire al pasillo. Falta la alimentación de 230 V desde
-  el cuadro (R121) y el mando. Con la plataforma a 348, sobre ella quedan
-  1702 hasta el techo, y del plato de la ducha sube 198. Con la ducha
-  abierta, el lavabo queda a 572 sobre la plataforma.
 - **Escalón de la cama (R101).** Quitado por ahora: del suelo al colchón
   quedan 1020. Hay que decidir cómo se sube a la cama.
 - **Peldaño de la puerta (R15).** El umbral está a 1410 del suelo firme y no
@@ -279,7 +263,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   claraboya.
 - **Desagües.** No hay depósito de aguas grises (R21) ni salida dibujada para
   el fregadero, el plato de la ducha, la lavadora, el vaciado de seguridad del
-  Isotemp y el condensado del Saphir. El vaciado del depósito de agua acaba
+  Isotemp. El vaciado del depósito de agua acaba
   dentro del falso suelo (R127). Hay que decidir adónde va cada agua.
 - **Lavadora (R135).** Falta dibujar su toma de agua desde el baño, su desagüe
   por gravedad y su enchufe de 230 en el cuadro (1500 W). Dimensionar la placa
@@ -310,7 +294,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   BatteryProtect, y los cables de datos del Cerbo y del BMS (R123).
 - **Salida del tubo del Separett.** Baja por la plataforma hasta el suelo de la
   casa y de ahí tiene que salir afuera (R104).
-- **Baño**: sobre la plataforma quedan 1702 hasta el techo, y con la ducha
+- **Baño**: sobre la plataforma quedan 1800 hasta el techo, y con la ducha
   abierta la persiana da directamente al plato (R103).
 - **Persiana del baño (R133).** El perfil de las guías (14 x 20) es una
   estimación pendiente de medir en la PD200. La curva tiene 80 de radio. El

@@ -13,7 +13,6 @@ Las cotas, las posiciones y los modelos que ya están en el modelo viven en `reg
 - Prioridad al ecosistema **Victron Energy** por compatibilidad y fiabilidad.
 - **MultiPlus-II 24/5000** en lugar de Quattro 24/8000 para reducir el consumo en vacío.
 - Cocina de **inducción de dos fuegos con limitador de potencia total** para evitar sobrecargar el inversor.
-- Aire acondicionado previsto: **Truma Saphir comfort RC**, de conductos, bajo el inodoro (R132).
 - Calefacción de la célula a **diésel**; agua caliente probablemente también a diésel. Aún sin equipo ni regla (ver «Pendientes»).
 
 ## Dónde va
@@ -43,7 +42,6 @@ Todo va en el garaje, en el extremo de la cabina, detrás de una mampara de meta
 | Monitorización | Victron **Cerbo GX MK2** | 1 | R120 | En el modelo |
 | Pantalla | Victron **GX Touch 70** | 1 | | Opcional; no está en el modelo |
 | Cocina | Placa de inducción de dos fuegos con limitación de potencia conjunta | 1 | R28 | Modelo por seleccionar |
-| Aire acondicionado | Truma **Saphir comfort RC**, de conductos | 1 | R132 | Previsto; consumo y arranque por confirmar |
 
 Las secciones del cableado principal están en R123: 95 mm² por polo de cada batería al Class-T, 2 × 50 mm² por polo y fusible de 400 A al MultiPlus, 16 mm² a los MPPT (40 A), al Orion XS (60 A) y al BatteryProtect, 10 mm² y 30 A al Orion-Tr, y manguera de 3 × 6 mm² del MultiPlus al cuadro.
 
@@ -53,8 +51,7 @@ Lo que se sabe de cada consumo. Lo que no tiene cifra está por confirmar con su
 
 | Carga | Tensión | Potencia | Regla | Nota |
 | --- | --- | ---: | --- | --- |
-| Placa de inducción | 230 V | 1,8–2 kW con el aire en marcha | R28 | Hipótesis de diseño, no un límite validado |
-| Truma Saphir comfort RC | 230 V | por confirmar | R132 | También el arranque |
+| Placa de inducción | 230 V | 1,8–2 kW | R28 | Hipótesis de diseño, no un límite validado |
 | Lavadora secadora tinyWASH WT-1-EU | 230 V | 1.500 W | R135 | |
 | Resistencia del Isotemp Slim 20 | 230 V | 750 W | R126 | |
 | Horno encastrable compacto | 230 V | por elegir | R86 | |
@@ -64,7 +61,7 @@ Lo que se sabe de cada consumo. Lo que no tiene cifra está por confirmar con su
 | Reactor UV-8 steel | 24 V | 5 W como máximo | R131 | |
 | Ventilador del Separett Tiny | 12 V | 1,6 W | R104 | Por el Orion-Tr |
 
-Con lo que ya tiene cifra, la lavadora, el Isotemp y la placa limitada suman unos 4,3 kW. Eso supera lo que el MultiPlus-II 24/5000 da de forma continua (unos 4.000 W a 25 °C según la hoja de Victron, y menos en un garaje caliente). Además hay seis circuitos de 230 V (placa, aire, lavadora, Isotemp, horno y enchufes) y el cuadro tiene cinco automáticos (R122).
+Con lo que ya tiene cifra, la lavadora, el Isotemp y la placa limitada suman unos 4,3 kW. Eso supera lo que el MultiPlus-II 24/5000 da de forma continua (unos 4.000 W a 25 °C según la hoja de Victron, y menos en un garaje caliente). Además hay cinco circuitos de 230 V (placa, lavadora, Isotemp, horno y enchufes) y el cuadro tiene cinco automáticos (R122).
 
 ## Diagrama funcional
 
@@ -82,7 +79,7 @@ flowchart TD
     BUS --> BP["Smart BatteryProtect<br/>cargas 24 V"]
     BUS --> TR["Orion-Tr 24/12-30A<br/>cargas 12 V"]
     GRID["Entrada exterior 230 V<br/>(por decidir, R21)"] -.-> INV
-    INV --> AC["Cuadro Resi9 230 V<br/>inducción, Saphir, lavadora, Isotemp, horno y enchufes"]
+    INV --> AC["Cuadro Resi9 230 V<br/>inducción, lavadora, Isotemp, horno y enchufes"]
 ```
 
 El diagrama es **funcional**. Faltan conexiones de comunicación, seccionadores, fusibles de ramales, puesta a tierra y cableado de detalle.
@@ -93,7 +90,7 @@ Dos strings independientes de **2 paneles en serie**, cada uno de **980 Wp**, co
 
 ### Inversor y consumo
 
-El **MultiPlus-II 24/5000/120-50** es la opción elegida frente al Quattro 24/8000 por su menor consumo en vacío. La vitrocerámica inicial se sustituye en los planes por **inducción con límite de potencia total configurable**. Un ajuste de unos **1,8–2 kW** mientras funciona el aire acondicionado es una hipótesis de diseño, **no** un límite validado. Se debe comprobar potencia activa/aparente simultánea y margen térmico del inversor.
+El **MultiPlus-II 24/5000/120-50** es la opción elegida frente al Quattro 24/8000 por su menor consumo en vacío. La vitrocerámica inicial se sustituye en los planes por **inducción con límite de potencia total configurable**. Un ajuste de unos **1,8–2 kW** es una hipótesis de diseño, **no** un límite validado. Se debe comprobar potencia activa/aparente simultánea y margen térmico del inversor.
 
 Siempre que resulte práctico, elegir frigorífico, iluminación, bombas y otros consumos esenciales directamente a **24 V** para evitar mantener encendido el inversor innecesariamente. El MultiPlus-II elegido dispone de **una entrada CA**.
 
@@ -124,7 +121,7 @@ La carga desde el alternador del Atego se haría mediante uno o dos **Orion XS 1
 - **25 y 26 de noviembre de 2026:** los equipos entran en el modelo, en el garaje tras la mampara: baterías en torre sobre bastidor 4040, cadena Lynx con Class-T de 350 A y dos distribuidores, MultiPlus y cuadro Resi9 del lado de la puerta, Orion-Tr, BatteryProtect y desconectadores Blue Sea 9003e (R119 a R125).
 - **27 de noviembre de 2026:** primeras especificaciones de la instalación recogidas en el repositorio.
 - **1 de diciembre de 2026:** las cuatro Trina de 455 Wp se cambian por cuatro LONGi Hi-MO X10 de 490 Wp, monofaciales, sobre seis travesaños Sunfer G1.
-- **4 de diciembre de 2026:** el FreshJet del techo se sustituye por un Truma Saphir comfort RC de conductos bajo el inodoro.
+
 - **7 de diciembre de 2026:** la lavadora secadora tinyWASH WT-1-EU, de 1.500 W, entra en el garaje (R135).
 - **8 de diciembre de 2026:** el documento pasa a `diseno/` y se pone al día con R119 a R125, con una tabla de cargas.
 

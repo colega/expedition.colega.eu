@@ -70,14 +70,14 @@ export function huecos(modelo) {
     // la pared. R103: la puerta de la ducha tampoco, que se mueve y se separa
     // de la pared a proposito, ni el toallero, que cuelga del tabique (R106),
     // ni la plataforma del inodoro, que tiene el armario entre ella y la pared,
-    // ni los equipos de agua y el aire, que van dentro del mobiliario (R126 a
-    // R129, R131, R132).
+    // ni los equipos de agua, que van dentro del mobiliario (R126 a
+    // R129, R131).
     if (VEHICULO.has(comp.nombre) || vaEnElMuro(comp.nombre)
         || comp.nombre.startsWith('ducha_') || comp.nombre === 'toallero'
         || comp.nombre === 'plataforma_wc'
         || ['calefactor_agua', 'deposito_agua', 'prefiltrado_agua', 'bomba_agua', 'vaso_expansion_agua'].includes(comp.nombre)
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
-        || ['tratamiento_agua_cocina', 'residuos_hallbar', 'aire_conductos'].includes(comp.nombre)
+        || ['tratamiento_agua_cocina', 'residuos_hallbar'].includes(comp.nombre)
         // R28, R73: el fregadero y la vitro van embutidos en la encimera, y su
         // separacion de la pared es la de la regla
         || ['fregadero', 'vitroceramica'].includes(comp.nombre)

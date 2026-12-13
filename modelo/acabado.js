@@ -67,7 +67,6 @@ const MATERIALES = {
   ducha_abierta: 'Blanco lacado',
   plataforma_wc: 'Roble',
   armario_wc: 'Blanco lacado',
-  aire_conductos: 'Blanco mate',          // R132
   alto_bano: 'Blanco lacado',              // R107
   toallero: 'Esmalte blanco',          // R106
   tabiques_y_puerta: 'Blanco lacado',
@@ -118,11 +117,6 @@ const CUERPO_MATERIAL = {
 // Por el principio del nombre, que manda sobre el del componente.
 const POR_PREFIJO = [
   ['vidrio', 'Vidrio'],
-  // R132: el aislamiento del aire, sus tubos y sus bocas, y la trampilla del
-  // color del tabique
-  ['saphir_aislamiento', 'Negro mate'],
-  ['saphir_conducto', 'Blanco mate'],
-  ['saphir_trampilla', 'Blanco lacado'],
   // R133: la persiana del baño y sus guias
   ['persiana_bano_guia', 'Gris lacado'],
   ['persiana_bano', 'Blanco lacado'],

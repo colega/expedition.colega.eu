@@ -186,7 +186,7 @@ export const ALMOHADA = { fondo: 400.0, alto: 120.0, margen: 60.0, junta: 40.0 }
 export const ALTO_FONDO_CAMA = 303.2;
 
 // R101 Por ahora no hay escalon a los pies de la cama: el tabique del baño
-//      crece hacia el pasillo por el conducto del aire (R132). Del suelo al
+//      ocupa el paso. Del suelo al
 //      colchon quedan 1020.
 
 // R116 La trampilla es la puerta del garaje (R7), en el costado de la puerta, el
@@ -580,10 +580,9 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     x -600 a 885 de fuera a fuera. Los tabiques junto a la cama y en el
 //     pasillo hasta la plataforma son de 20: un contrachapado de 18 con 2 de
 //     recubrimiento impermeable por dentro. El tabique junto a la cocina es
-//     de 34. Por dentro mide 1417 de largo y 700 de ancho, del
-//     costado a la cara de dentro del tabique doble del pasillo (R92, R132),
-//     en y 485: estrecho, para que el pasillo hasta el aparador sea ancho. En
-//     la ducha llega a 770: el tabique del pasillo va de y 395 a 415 (R10).
+//     de 15. Por dentro mide 1436 de largo y 775 de ancho junto al inodoro,
+//     hasta la cara interior del tabique del pasillo (R132), en y 410. En la ducha
+//     llega a 770: el tabique del pasillo va de y 395 a 415 (R10).
 // R70 La esquina de fuera del lado de la cocina se corta a 45 grados: es la
 //     que se lleva los golpes al pasar a la cocina. El corte quita unos 63
 //     por cada lado y un tablero en diagonal cierra la camara del pasillo.
@@ -593,13 +592,12 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 //     Va de ras del plato de la ducha (R103), para que el agua no salga al
 //     pasillo, a 80 del techo. Debajo y encima, el tabique. El tabique del
 //     pasillo, de 20, va enrasado con la cara del pasillo
-//     del tabique doble (R132), y lo que este crece hacia el pasillo lo gana
-//     la ducha por dentro.
+//     del tabique del pasillo (R132).
 export const BANO = {
   x: [-600.0, 885.0],
   y_muro: 485.0,            // cara de dentro del tabique de la puerta
   y_fondo: COSTADO_COCINA,  // el muro de la caja
-  espesor: 34.0,
+  espesor: 15.0,
   espesor_esquina: 20.0,    // el de la cama y el del pasillo hasta la plataforma
   chaflan_exterior: 214.0 - 107.0 * Math.SQRT2,  // R70: corte sobre cada lado
   hueco: 600.0,
@@ -625,44 +623,9 @@ export const BANO = {
 export const PERSIANA_BANO = { modelo: 'Lulukabaraka PD200',
   lama: { ancho: 30.0, grueso: 10.2, largo: 2000.0 }, lamas: 31,
   guia: { ancho: 14.0, alto: 20.0 }, radio: 80.0, solape: 30.0 };
-// R132 El aire acondicionado es un Truma Saphir comfort RC de conductos, de
-//      628 x 400 x 290, bajo la plataforma del inodoro (R103):
-//      - Va atravesado, con los 628 a lo ancho del camion, contra el cerco de
-//        la plataforma del lado de la ducha, que del lado de la cocina baja el
-//        tubo del inodoro. Del tabique del pasillo llega por debajo del
-//        armario, que lo de debajo de la plataforma no se ve, hasta 14 de su
-//        trasera.
-//      - Lo envuelve una caja de aislamiento acustico de 20 por los seis
-//        lados; la cara del pasillo es un registro que se quita.
-//      - Su cara corta da al tabique del pasillo: arriba, las tres bocas de
-//        65 en fila, y debajo la rejilla de retorno, como en las fotos de
-//        Truma. Las bocas van hacia el lado de la cocina.
-//      - El tabique del pasillo, de la plataforma al tabique de la cocina,
-//        es doble: dos tableros de 15 con una camara de 60 entre ellos, y
-//        crece hacia el pasillo. De la esquina a la plataforma es de 20
-//        (R10), y ahi llega la ducha abierta (R103).
-//      - Desde el pasillo se llega a la rejilla por una trampilla en el
-//        tabique, del ancho del equipo y hasta debajo del conducto.
-//      - No lleva los tubos de Truma, que no caben en la camara. Un conducto
-//        impreso en 3D junta las tres bocas: un tubo que llena la camara, con
-//        la pared de fuera de 10, hueca para aislar, y dos tabiques de 2 que
-//        lo parten en tres canales, uno por boca. Cada canal tiene la seccion
-//        de una boca de 65, 83 x 40, asi que el tubo mide 273 de ancho. Sale
-//        de la cara del equipo, entra en la camara, sube por ella y sale al
-//        pasillo a 2000. Los tramos que cruzan tienen el alto de las bocas,
-//        65, mas su pared.
-export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
-  largo: 628.0, ancho: 400.0, alto: 290.0, aislamiento: 20.0,
-  tabique: { tablero: 15.0, camara: 60.0 },
-  trampilla_holgura: 2.0, trampilla_bajo_tubos: 10.0,
-  // las bocas del equipo, medidas en su cara del pasillo: el centro de la
-  // primera desde el canto del lado de la cocina, el paso entre ellas y su
-  // centro desde arriba
-  tubo: 65.0, tubos: { desde_lado: 60.0, paso: 75.0, desde_arriba: 55.0 },
-  boca: { z: 2000.0 },
-  // el conducto impreso en 3D: la pared de fuera, hueca, y los tabiques
-  // entre canales. El ancho sale de la seccion de las bocas
-  conducto: { pared: 10.0, tabique: 2.0 } };
+// R132 El tabique del pasillo junto al inodoro lleva un tablero de 15.
+//      Su cara exterior queda en y 395.
+export const TABIQUE_PASILLO = { exterior: 395.0, tablero: 15.0 };
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 
@@ -681,16 +644,16 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //        plano y sin reborde, que la puerta lo barre por encima. Va sobre una
 //        base de 110, que deja sitio al sifon: su cara queda a 150 del suelo.
 //        Abierta se queda de canto contra la plataforma.
-//      - Al otro lado, una plataforma de 348 sobre el suelo, con el aire
-//        debajo (R132), de la bisagra al tabique de la cocina y de la puerta al
+//      - Al otro lado, una plataforma de 250 sobre el suelo, de la bisagra
+//        al tabique de la cocina y de la puerta al
 //        tabique del pasillo, con el inodoro encima, de espaldas a la cocina.
 //        Solo lleva cerco del lado de la ducha: los otros lados son los
 //        tabiques y el armario.
 //      - Entre la bisagra y el tabique de la cocina, contra la pared, un armario
 //        que con sus puertas tiene el fondo de la linea de la puerta, 150, y
-//        que remata con la tapa del inodoro: 50 + 348 + 470 = 868. Sus puertas
+//        que remata con la tapa del inodoro: 50 + 250 + 470 = 770. Sus puertas
 //        arrancan en la plataforma, que tapa lo de abajo.
-//      - Sin alto: de la plataforma al techo quedan 1702.
+//      - Sin alto: de la plataforma al techo quedan 1800.
 //      La ducha cerrada y la abierta van en dos componentes, ducha_cerrada y
 //      ducha_abierta, para enseñar una u otra.
 // R103b Las dos columnas van de la pared de la caja a la cara de la puerta:
@@ -698,7 +661,7 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //         la puerta, 50, en su misma linea, contra el que cierra la ducha
 //         (luego, con pomo y pestillo). Detras, sin baldas, se esconde la
 //         persiana (R133).
-//       - La de la plataforma arranca en el armario, a 868, y llega al techo.
+//       - La de la plataforma arranca en el armario, a 770, y llega al techo.
 //         Tiene 68 de ancho y se cierra del lado de la ducha, con el tablero
 //         pegado a la bisagra; sus baldas abren hacia el inodoro.
 //       - El armario se mete por debajo de ella hasta ese mismo tablero, asi
@@ -706,7 +669,7 @@ export const AIRE_CONDUCTOS = { modelo: 'Truma Saphir comfort RC',
 //         ducha abierta es la pared del hueco de detras de la puerta.
 //       Las baldas van cada 300.
 // R103c El inodoro va centrado entre las puertas del armario y el tabique del
-//       pasillo: quedan 76 a cada lado.
+//       pasillo: quedan 113,5 a cada lado.
 export const DUCHA_GIRATORIA = {
   hueco_pared: 100.0,      // de la pared de la caja a la puerta
   grueso: 50.0,            // puerta, columnas y bisagra
@@ -716,8 +679,8 @@ export const DUCHA_GIRATORIA = {
   balda_paso: 300.0,
   plato: 40.0,
   plato_base: 110.0,
-  // R132: el aire, su aislamiento y el tablero
-  plataforma: AIRE_CONDUCTOS.alto + 2 * AIRE_CONDUCTOS.aislamiento + ESPESOR,
+  // R103: 100 por encima de la cara del plato
+  plataforma_sobre_plato: 100.0,
   // en la puerta, contado desde el eje de la bisagra
   lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 770 sobre el plato
   espejo: { ancho: 400.0, z: [1260.0, 1860.0], grueso: 5.0 },
@@ -875,7 +838,7 @@ export const PLACA = { modelo: 'LONGi Hi-MO X10 LR7-54HVH-490M', largo: 1800.0, 
   grueso: 30.0, potencia_w: 490.0, unidades: 4, borde: 75.0 };
 export const TRAVESANO_SOLAR = { modelo: 'Sunfer G1 2350', largo: 2350.0, ancho: 40.0, alto: 40.0,
   desde_extremo_placa: [300.0, 900.0, 1500.0] };
-// R23 Sin aire en el techo: va por conductos, bajo el inodoro (R132). La
+// R23 Sin aire en el techo. La
 //     banda central entre las placas queda libre, salvo la claraboya (R110).
 
 // R110 Sobre el baño, centrada en el largo de la caja, una claraboya Carbest Panorama 70x50:
@@ -893,8 +856,8 @@ export const CLARABOYA = { modelo: 'Carbest Panorama 70x50', corte: [700.0, 500.
 // --- fuera del proyecto --------------------------------------------------
 // R21 Descartados, o para mas adelante.
 export const FUERA = {
-  aire_de_techo: 'sustituido por el de conductos bajo el inodoro (R132)',
-  escalon_cama: 'quitado por ahora: el tabique del baño crece hacia el pasillo (R132)',
+  aire_de_techo: 'descartado',
+  escalon_cama: 'quitado por ahora',
   trampilla_elevadora: 'descartada',
   escalera_puerta_lateral: 'descartada',
   toldo_lateral: 'descartado',
@@ -922,6 +885,6 @@ export const FUERA = {
 // R139 Montantes de 30 x 30 bajo los perfiles de los pies y los travesaños, alineados con las uniones
 //      de los muebles y el extremo del armario de ropa.
 export function montantesCamaY() {
-  const cara = BANO.y_muro - (2 * AIRE_CONDUCTOS.tabique.tablero + AIRE_CONDUCTOS.tabique.camara);
+  const cara = TABIQUE_PASILLO.exterior;
   return [COSTADO_PUERTA + ESPESOR + BAJO_CAMA.zapatero, cara - BAJO_CAMA.armarios, cara];
 }

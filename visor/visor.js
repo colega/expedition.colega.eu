@@ -546,18 +546,21 @@ function elegir(malla) {
     elegido.userData.fila.classList.remove('elegido');
   }
   elegido = malla;
-  if (!malla) { info.style.display = 'none'; return; }
+  if (!malla) { info.hidden = true; return; }
   malla.material = materialElegido;
   malla.userData.fila.classList.add('elegido');
   // abre las ramas hasta el cuerpo, para verlo en el arbol
   for (let d = malla.userData.fila.parentElement; d && d.tagName === 'DETAILS'; d = d.parentElement) d.open = true;
-  malla.userData.fila.scrollIntoView({ block: 'nearest' });
   const b = malla.geometry.boundingBox;
   info.querySelector('.nombre').textContent = `${malla.userData.nombre} · ${malla.userData.material || 'sin material'}`;
   info.querySelector('.ruta').textContent = malla.userData.ruta;
   info.querySelector('.medidas').textContent = `${r1(b.max.x - b.min.x)} x ${r1(b.max.y - b.min.y)} x ${r1(b.max.z - b.min.z)} mm`;
   info.querySelector('.coordenadas').textContent = `x ${r1(b.min.x)} a ${r1(b.max.x)} · y ${r1(b.min.y)} a ${r1(b.max.y)} · z ${r1(b.min.z)} a ${r1(b.max.z)}`;
-  info.style.display = 'block';
+  info.hidden = false;
+  info.open = true;
+  $('lateral').classList.remove('plegado');
+  $('plegar').setAttribute('aria-expanded', 'true');
+  $('lateral').scrollTop = 0;
 }
 
 $('cerrarInfo').onclick = () => { elegir(null); pedirDibujo(); };

@@ -57,10 +57,16 @@
     h1 { font-size: 17px; font-weight: 650; letter-spacing: -.01em; margin: 0; }
     #estado { color: var(--suave); font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .bloque { padding: 14px 16px; border-bottom: 1px solid var(--linea); }
-    .bloque h2 {
+    .bloque > summary {
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none;
       font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600;
-      color: var(--suave); margin: 0 0 8px;
+      color: var(--suave);
     }
+    .bloque > summary::-webkit-details-marker { display: none; }
+    .bloque > summary::after { content: "▸"; font-size: 13px; transition: transform .15s; }
+    .bloque[open] > summary { margin-bottom: 8px; }
+    .bloque[open] > summary::after { transform: rotate(90deg); }
+    .bloque > summary:hover { color: var(--texto); }
 
     /* ---------------------------------------------------------- botones */
     button {
@@ -152,30 +158,26 @@
     #verArbol::after { content: "▸"; font-size: 13px; transition: transform .15s; }
     #verArbol[aria-expanded="true"]::after { transform: rotate(90deg); }
     #arbol { margin-top: 8px; }
-    details { margin-left: 14px; }
+    #arbol details { margin-left: 14px; }
     #arbol > details { margin-left: 0; }
-    summary {
+    #arbol summary {
       list-style: none; cursor: pointer; padding: 2px 6px; border-radius: 6px; white-space: nowrap;
       display: flex; align-items: center; gap: 6px;
     }
-    summary::-webkit-details-marker { display: none; }
-    summary::before { content: "▸"; width: 10px; color: var(--suave); font-size: 10px; flex: none; }
-    details[open] > summary::before { content: "▾"; }
-    details.hoja > summary::before { content: ""; }
-    summary .n { color: var(--suave); font-size: 11px; font-variant-numeric: tabular-nums; }
+    #arbol summary::-webkit-details-marker { display: none; }
+    #arbol summary::before { content: "▸"; width: 10px; color: var(--suave); font-size: 10px; flex: none; }
+    #arbol details[open] > summary::before { content: "▾"; }
+    #arbol details.hoja > summary::before { content: ""; }
+    #arbol summary .n { color: var(--suave); font-size: 11px; font-variant-numeric: tabular-nums; }
     .cuerpo { margin-left: 16px; display: flex; gap: 6px; align-items: center; white-space: nowrap; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
-    summary:hover, .cuerpo:hover { background: var(--hundido); }
-    .cuerpo.elegido, summary.elegido { background: var(--resalte); }
+    #arbol summary:hover, .cuerpo:hover { background: var(--hundido); }
+    .cuerpo.elegido, #arbol summary.elegido { background: var(--resalte); }
     input[type=checkbox] { margin: 0; accent-color: var(--acento); }
 
     /* ---------------------------------------------------------- modelo */
     main { position: relative; min-width: 0; }
     canvas { display: block; width: 100%; height: 100%; }
-    #info {
-      position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px);
-      background: var(--panel); border: 1px solid var(--linea); border-radius: calc(var(--radio) + 2px);
-      box-shadow: var(--sombra); padding: 10px 12px; display: none; font-size: 12px;
-    }
+    #info { font-size: 12px; }
     #info .nombre { font-weight: 600; }
     #info .cabecera { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     #info .acciones { display: flex; gap: 4px; flex: none; }
@@ -201,8 +203,7 @@
       button { padding: 8px 10px; font-size: 13px; }
       .segmentado button { padding: 8px 6px; }
       input[type=checkbox]:not(.interruptor) { width: 18px; height: 18px; }
-      summary, .cuerpo { padding: 5px 6px; }
-      #info { bottom: 8px; left: 8px; right: 8px; max-width: none; }
+      #arbol summary, .cuerpo { padding: 5px 6px; }
     }
   </style>
 </head>
@@ -216,79 +217,8 @@
       <div id="estado">Cargando el modelo…</div>
     </header>
 
-    <section class="bloque">
-      <h2>Mostrar</h2>
-      <div class="segmentado">
-        <button id="mostrarTodo" title="Todo el camión, con el paisaje">Todo</button>
-        <button id="soloInterior" title="Solo el interior, la puerta lateral y las trampillas del garaje">Interior</button>
-      </div>
-      <div class="segmentado">
-        <button id="soloDormitorio" title="Solo el dormitorio: de la base del colchón hacia arriba">Dormitorio</button>
-        <button id="soloGaraje" title="Solo el garaje: de la base del colchón hacia abajo">Garaje</button>
-        <button id="soloBano" title="Solo el baño">Baño</button>
-        <button id="soloCocina" title="Solo la cocina">Cocina</button>
-        <button id="soloComedor" title="Solo el comedor">Comedor</button>
-      </div>
-    </section>
-
-    <section class="bloque" id="abrir" hidden>
-      <h2>Abrir y cerrar</h2>
-      <div class="dos">
-        <button id="rampa" class="par" aria-pressed="false" hidden>
-          <span class="par-nombre">Rampa</span><span class="par-estado"></span>
-        </button>
-        <button id="ducha" class="par" aria-pressed="false" hidden>
-          <span class="par-nombre">Ducha</span><span class="par-estado"></span>
-        </button>
-        <button id="persianaBano" class="par" aria-pressed="false" hidden>
-          <span class="par-nombre">Persiana del baño</span><span class="par-estado"></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="bloque">
-      <h2>Escena</h2>
-      <div class="interruptores">
-        <label class="fila"><span>Paisaje</span><input type="checkbox" class="interruptor" id="paisaje" role="switch" checked></label>
-        <label class="fila"><span>Aristas</span><input type="checkbox" class="interruptor" id="aristas" role="switch" checked></label>
-        <label class="fila"><span>Suelo</span><input type="checkbox" class="interruptor" id="suelo" role="switch" checked></label>
-      </div>
-    </section>
-
-    <section class="bloque">
-      <h2>Color</h2>
-      <div class="fila-color">
-        <label><input type="color" id="color" disabled><span>Caja y cabina</span></label>
-        <button id="colorOriginal" disabled>Original</button>
-      </div>
-    </section>
-
-    <section class="bloque">
-      <h2>Medir</h2>
-      <div class="dos">
-        <button id="medir" aria-pressed="false">Entre aristas</button>
-        <button id="borrarMedidas">Borrar medidas</button>
-      </div>
-      <div id="pista" class="pista"></div>
-      <ol id="medidas"></ol>
-    </section>
-
-    <section class="bloque bloque-vistas">
-      <h2>Vista</h2>
-      <select id="vistas" aria-label="Vista"></select>
-    </section>
-
-    <div id="error"></div>
-
-    <section class="bloque">
-      <button id="verArbol" aria-expanded="false" aria-controls="arbol">Componentes</button>
-      <div id="arbol" hidden></div>
-    </section>
-  </aside>
-  <main>
-    <canvas id="lienzo"></canvas>
-    <div id="etiquetas"></div>
-    <div id="info">
+    <details class="bloque" id="info" open hidden>
+      <summary>Pieza seleccionada</summary>
       <div class="cabecera">
         <div class="nombre"></div>
         <div class="acciones">
@@ -301,7 +231,80 @@
       <div class="ruta"></div>
       <div class="medidas"></div>
       <div class="coordenadas"></div>
-    </div>
+    </details>
+
+    <details class="bloque" open>
+      <summary>Mostrar</summary>
+      <div class="segmentado">
+        <button id="mostrarTodo" title="Todo el camión, con el paisaje">Todo</button>
+        <button id="soloInterior" title="Solo el interior, la puerta lateral y las trampillas del garaje">Interior</button>
+      </div>
+      <div class="segmentado">
+        <button id="soloDormitorio" title="Solo el dormitorio: de la base del colchón hacia arriba">Dormitorio</button>
+        <button id="soloGaraje" title="Solo el garaje: de la base del colchón hacia abajo">Garaje</button>
+        <button id="soloBano" title="Solo el baño">Baño</button>
+        <button id="soloCocina" title="Solo la cocina">Cocina</button>
+        <button id="soloComedor" title="Solo el comedor">Comedor</button>
+      </div>
+    </details>
+
+    <details class="bloque" id="abrir" open hidden>
+      <summary>Abrir y cerrar</summary>
+      <div class="dos">
+        <button id="rampa" class="par" aria-pressed="false" hidden>
+          <span class="par-nombre">Rampa</span><span class="par-estado"></span>
+        </button>
+        <button id="ducha" class="par" aria-pressed="false" hidden>
+          <span class="par-nombre">Ducha</span><span class="par-estado"></span>
+        </button>
+        <button id="persianaBano" class="par" aria-pressed="false" hidden>
+          <span class="par-nombre">Persiana del baño</span><span class="par-estado"></span>
+        </button>
+      </div>
+    </details>
+
+    <details class="bloque" open>
+      <summary>Escena</summary>
+      <div class="interruptores">
+        <label class="fila"><span>Paisaje</span><input type="checkbox" class="interruptor" id="paisaje" role="switch" checked></label>
+        <label class="fila"><span>Aristas</span><input type="checkbox" class="interruptor" id="aristas" role="switch" checked></label>
+        <label class="fila"><span>Suelo</span><input type="checkbox" class="interruptor" id="suelo" role="switch" checked></label>
+      </div>
+    </details>
+
+    <details class="bloque" open>
+      <summary>Color</summary>
+      <div class="fila-color">
+        <label><input type="color" id="color" disabled><span>Caja y cabina</span></label>
+        <button id="colorOriginal" disabled>Original</button>
+      </div>
+    </details>
+
+    <details class="bloque" open>
+      <summary>Medir</summary>
+      <div class="dos">
+        <button id="medir" aria-pressed="false">Entre aristas</button>
+        <button id="borrarMedidas">Borrar medidas</button>
+      </div>
+      <div id="pista" class="pista"></div>
+      <ol id="medidas"></ol>
+    </details>
+
+    <details class="bloque bloque-vistas" open>
+      <summary>Vista</summary>
+      <select id="vistas" aria-label="Vista"></select>
+    </details>
+
+    <div id="error"></div>
+
+    <section class="bloque">
+      <button id="verArbol" aria-expanded="false" aria-controls="arbol">Componentes</button>
+      <div id="arbol" hidden></div>
+    </section>
+  </aside>
+  <main>
+    <canvas id="lienzo"></canvas>
+    <div id="etiquetas"></div>
   </main>
   <script type="module" src="./visor.js"></script>
 </body>

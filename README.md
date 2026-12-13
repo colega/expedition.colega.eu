@@ -64,7 +64,7 @@ En el visor:
   otra. Derecha e izquierda son las del conductor.
 - Con el ratón se gira (botón izquierdo), se desplaza (derecho) y se acerca
   (rueda).
-- Un clic sobre una pieza la elige: sale su nombre, su material, su ruta en el
+- Un clic sobre una pieza la elige: en la primera sección del panel salen su nombre, su material, su ruta en el
   árbol y sus cotas en el marco del modelo. Desde ahí, o con la tecla de
   borrar, se puede ocultar.
 - **Medir entre aristas**: con el botón **Entre aristas** encendido (que

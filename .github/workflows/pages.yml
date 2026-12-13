@@ -38,7 +38,7 @@ jobs:
       # el visor primero, que vacia dist/; luego construir deja ahi las mallas
       - run: npm run visor
       - run: npm run construir -- --estricto --mallas dist
-      # lo que escribe construir (despiece, ventanas) tiene que estar en git
+      # las ventanas que escribe construir tienen que estar en git
       - run: git diff --exit-code diseno/
       - run: cp docs/climatizacion-split.html dist/
       - uses: actions/configure-pages@v5

@@ -32,8 +32,8 @@ Cada push a `main` lo publica en GitHub Pages
 (`.github/workflows/pages.yml`). Antes pasa las pruebas y construye el modelo
 con `--estricto`: si algo queda fuera de sitio, si el informe da algún aviso o
 si la geometría no coincide con `diseno/referencia.jsonl`, no publica nada.
-Tampoco publica si el `despiece.csv` o el `ventanas.json` que escribe la
-construcción no son los que hay en git.
+Tampoco publica si el `ventanas.json` que escribe la construcción no coincide
+con el que hay en git.
 
 Con `npm run dev`, el visor construye el modelo él mismo, en un hilo aparte,
 con el mismo código que `npm run construir`: lo que se ve es lo que se
@@ -128,8 +128,7 @@ diseno/
   interior.js       sus muebles, su baño y sus ventanas
   electrico.js      la mampara, los equipos y el cableado del garaje
   referencia.jsonl  su inventario, para comparar (ver más abajo)
-  despiece.csv      sus tableros, que escribe npm run construir
-  ventanas.json     sus ventanas, ídem
+  ventanas.json     sus ventanas, que escribe npm run construir
 ```
 
 El resto, la caja, el camión, la puerta lateral, las trampillas, el acabado, las
@@ -150,9 +149,8 @@ paredes de la caja, la puerta lateral recorta los muebles y el zócalo, las
 trampillas cortan el muro y el garaje que ya existen, y el acabado va el último
 porque redondea y pinta cuerpos que ya existen.
 
-Escribe en `diseno/` el `despiece.csv`, con los tableros de la
-carpintería, y `ventanas.json`, con las ventanas tal como han quedado. Y saca un
-informe con las comprobaciones, que hay que mirar siempre después de tocar
+Escribe en `diseno/` el `ventanas.json`, con las ventanas tal como han quedado.
+Y saca un informe con las comprobaciones, que hay que mirar siempre después de tocar
 algo:
 
 - **verificar**: nada fuera de su zona. Debe dar 0 fuera de sitio; si no, el

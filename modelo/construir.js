@@ -1,4 +1,4 @@
-// Construye el camion en Node, escribe su despiece y sus ventanas, y pasa las
+// Construye el camion en Node, escribe sus ventanas y pasa las
 // comprobaciones.
 //
 //   node modelo/construir.js                  construye y comprueba
@@ -33,11 +33,7 @@ const inicio = Date.now();
 const modelo = construir((paso, descripcion) => console.log(`== ${paso.padEnd(16)} ${descripcion}`));
 const segundos = (Date.now() - inicio) / 1000;
 
-// el despiece de la carpinteria, de mayor a menor dentro de cada mueble
-const piezas = [...modelo.despiece].sort((a, b) => (a.mueble < b.mueble ? -1 : a.mueble > b.mueble ? 1 : b.area_m2 - a.area_m2));
-writeFileSync(aqui('despiece.csv'), 'mueble,pieza,espesor_mm,largo_mm,ancho_mm,area_m2\n'
-  + piezas.map((p) => [p.mueble, p.pieza, p.espesor.toFixed(1), p.largo.toFixed(1), p.ancho.toFixed(1),
-    p.area_m2.toFixed(3)].join(',') + '\n').join(''));
+const piezas = modelo.despiece;
 writeFileSync(aqui('ventanas.json'), JSON.stringify({ ventanas: modelo.notas.ventanas }, null, 1) + '\n');
 
 const filas = inventario(modelo);

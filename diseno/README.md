@@ -56,8 +56,12 @@ elevado de 50 (R3). De la trasera a la cabina:
     perpendicular a la pared (R103, R103b). El plato va sobre una base de
     110, a 150 del suelo. Al otro lado, una plataforma de
     250, a 100 sobre el plato, con el Separett Tiny encima, de espaldas a la cocina, y un armario contra
-    la pared que remata con su tapa (R103, R103c, R104). El inodoro queda
-    desplazado 70 hacia la ventana. En el tabique del pasillo hay un
+    la pared que remata con su tapa (R103, R103c, R104). El armario lleva
+    tableros de 15, sin trasera ni costado contra el tabique; las puertas
+    quedan bajo el techo; una es fija porque el inodoro impide abrirla.
+    Sobre el techo, junto al tabique de la cocina, hay una planta de hojas
+    verticales en una maceta gris (R142). El inodoro queda
+    desplazado 50 hacia la ventana. En el tabique del pasillo hay un
     toallero eléctrico de 800 x 500, separado 50 de la pared (R106). El tabique de la cocina lleva un segundo tablero, con una cámara
     de 30 y un perfil de 30 x 30 en la esquina (R141). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
@@ -69,7 +73,8 @@ elevado de 50 (R3). De la trasera a la cabina:
     lamas se recogen junto al tabique de la cama, detrás de la columna de la
     ducha (R10, R133). La esquina exterior del lado de la cocina es recta
     (R70). La ventana va en
-    el lado del inodoro, con su persiana a 65 del tabique de la cocina (R93).
+    el lado del inodoro, centrada entre el tabique interior de la cocina y
+    el cierre de la columna de la ducha (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
 - **Costado de la puerta**, el derecho, el de la acera:
   - Sofá en L con la mesa junto a la trasera (R20, R13).

@@ -627,6 +627,10 @@ export const TABIQUE_PASILLO = { exterior: 395.0, tablero: 15.0 };
 // R141 El tabique entre la cocina y el baño lleva un segundo tablero de 15,
 //      con una camara de 30 y un perfil de 30 x 30 en la esquina del pasillo.
 export const DOBLE_TABIQUE_BANO = { perfil: 30.0, tablero: 15.0 };
+// R142 Una planta de hojas verticales en maceta gris sobre el armario del WC,
+//      junto al tabique de la cocina, a igual distancia de los tres bordes
+//      mas cercanos del techo del armario.
+export const PLANTA_BANO = { diametro: 90.0, maceta_alto: 100.0, hojas_alto: 260.0, margen: 5.0 };
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 
@@ -653,7 +657,10 @@ export const DOBLE_TABIQUE_BANO = { perfil: 30.0, tablero: 15.0 };
 //      - Entre la bisagra y el tabique de la cocina, contra la pared, un armario
 //        que con sus puertas tiene el fondo de la linea de la puerta, 150, y
 //        que remata con la tapa del inodoro: 50 + 250 + 470 = 770. Sus puertas
-//        arrancan en la plataforma, que tapa lo de abajo.
+//        arrancan en la plataforma, que tapa lo de abajo. Todos sus tableros
+//        son de 15: sin trasera ni costado contra el tabique de la cocina.
+//        El frente queda debajo del techo, dentro de su fondo: una puerta
+//        y un panel fijo junto al inodoro, que impide abrir otra hoja.
 //      - Sin alto: de la plataforma al techo quedan 1800.
 //      La ducha cerrada y la abierta van en dos componentes, ducha_cerrada y
 //      ducha_abierta, para enseñar una u otra.
@@ -663,21 +670,18 @@ export const DOBLE_TABIQUE_BANO = { perfil: 30.0, tablero: 15.0 };
 //         (luego, con pomo y pestillo). Detras, sin baldas, se esconde la
 //         persiana (R133).
 //       - La de la plataforma arranca en el armario, a 770, y llega al techo.
-//         Tiene 68 de ancho y se cierra del lado de la ducha, con el tablero
-//         pegado a la bisagra; sus baldas abren hacia el inodoro.
+//         Es un tablero pegado a la bisagra, sin baldas hacia el inodoro.
 //       - El armario se mete por debajo de ella hasta ese mismo tablero, asi
 //         que de la bisagra al tabique de la cocina hay una sola pared: con la
 //         ducha abierta es la pared del hueco de detras de la puerta.
-//       Las baldas van cada 300.
-// R103c El inodoro va desplazado 70 hacia la ventana desde el centro entre
+// R103c El inodoro va desplazado 50 hacia la ventana desde el centro entre
 //       las puertas del armario y el tabique del pasillo.
+export const ARMARIO_WC = { tablero: 15.0 };
 export const DUCHA_GIRATORIA = {
   hueco_pared: 100.0,      // de la pared de la caja a la puerta
   grueso: 50.0,            // puerta, columnas y bisagra
   holgura: 5.0,            // de la puerta al plato, al techo y al tabique
   columna_izq: 44.0,       // la del tabique de la cama, a lo largo
-  columna_der: 68.0,       // la de encima del armario, con su cierre
-  balda_paso: 300.0,
   plato: 40.0,
   plato_base: 110.0,
   // R103: 100 por encima de la cara del plato
@@ -713,7 +717,7 @@ export const INODORO = { modelo: 'Separett Tiny 1270-03',
   radio_espalda: 40.0, zocalo: 40.0, zocalo_dentro: 20.0,
   hueco_ventilador: 100.0, aro: 23.0, aro_vuelo: 4.0,
   regleta: 30.0, salida_ventilacion: 50.0,
-  orina_litros: 7.5, solidos_litros: 14.5, hacia_ventana: 70.0 };
+  orina_litros: 7.5, solidos_litros: 14.5, hacia_ventana: 50.0 };
 
 // R106 Toallero electrico blanco en el tabique del pasillo, por dentro.
 //      Su borde inferior queda a 1000 sobre el suelo.
@@ -782,7 +786,6 @@ export const PERSIANA_CH = {
 };
 export const PERSIANA_COMUN = { fondo: 48.0, cajon: 95.0, guia: 47.0 };
 export const HOLGURA_PERSIANA = 5.0;
-export const SEPARACION_VENTANA_BANO = 65.0;  // R93: de la persiana al tabique de la cocina
 
 // La persiana CH que va con una ventana RA, con nombre (R96).
 export function persianaCh(modeloVentana) {
@@ -805,8 +808,9 @@ export function sobraPersiana(modeloVentana) {
 //     centrada en lo suyo:
 //       cocina      RA-35, entre la trasera y el baño (R9). Su persiana queda
 //                   125.5 sobre la vitro (R96b)
-//       baño        RA-03, en el lado del inodoro, con su persiana a 65
-//                   del tabique de la cocina (R96). Remata con las de su pared (R98)
+//       baño        RA-03, centrada entre el tabique interior de cocina y
+//                   el cierre de la columna de la ducha. Remata con las de
+//                   su pared (R98)
 //       perros      RA-35, en el largo de la cama, sobre la colchoneta
 //       comedor     RA-42, en el largo del sofa (R60)
 //       almohadas   RA-35, centrada en x 1546.1, con el alfeizar 197 sobre el

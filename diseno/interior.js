@@ -106,8 +106,8 @@ const DINTEL = { 'ancho+': R.dintelVentanas(R.ALTOS_BAJO_COCINA),
   'ancho-': R.dintelVentanas(R.ALTOS_BAJO_COMEDOR) };
 const CENTRO_VENTANA = {
   ventana_cocina: (TRASERA + BANO.x[0]) / 2.0,
-  // R93: junto al inodoro, medida desde la cara interior del tabique de la cocina
-  ventana_bano: BANO.x[0] + BANO_T + R.SEPARACION_VENTANA_BANO + R.persianaCh('RA-03').fuera[1] / 2.0,
+  // R93: las caras interiores del tabique de cocina y el cierre de la ducha.
+  ventana_bano: BANO.x[0] + BANO.x[1] - (BANO_DENTRO.x[1] + DG_PLATO_X[1] + ESPESOR) / 2,
   ventana_perros: (CAMA_PIES + FRONTAL) / 2.0,
   ventana_comedor: (TRASERA + R.SOFA.fin_x) / 2.0,
   ventana_almohadas: R.VENTANA_ALMOHADAS_X,
@@ -1272,23 +1272,16 @@ function duchaGiratoria(fijo, equipo) {
   const xb = DG_BISAGRA_X, sb = DG_EJE_S;
   const platoZ = DG_PLATO_Z;
 
-  // R103b: columnas de baldas, de la pared a la cara de la puerta, cerradas
-  // por un lado con un tablero
+  // R103b: cierres a ambos lados de la puerta de la ducha.
   const t = ESPESOR;
   const fondo = [0.0, DG_LINEA];
-  const baldas = (nombre, x, s, base) => {
-    for (let z = base + DG.balda_paso, k = 1; z + t < ALTO - 100.0; z += DG.balda_paso, k++) {
-      panel(fijo, `${nombre}_balda${k}`, x, banoYs(...s), [z, z + t]);
-    }
-  };
   // la de la cama se cierra por delante y abre hacia detras de la puerta
   const xi = [x0, x0 + DG.columna_izq];
   panel(fijo, 'columna_ducha_izq_cierre', xi, banoYs(DG.hueco_pared, DG_LINEA), [platoZ, ALTO]);  // del grueso de la puerta
   // la de la plataforma arranca en el armario y se cierra del lado de la ducha
-  const xd = [xb + g / 2.0, xb + g / 2.0 + DG.columna_der];
+  const xd = xb + g / 2.0;
   const techoArmario = BANO_INODORO.z[1];
-  panel(fijo, 'columna_ducha_der_cierre', [xd[0], xd[0] + t], banoYs(...fondo), [techoArmario, ALTO]);
-  baldas('columna_ducha_der', [xd[0] + t, xd[1]], fondo, techoArmario);
+  panel(fijo, 'columna_ducha_der_cierre', [xd, xd + t], banoYs(...fondo), [techoArmario, ALTO]);
   cilindro(fijo, 'bisagra_ducha', [xb, banoY(sb)], [platoZ, ALTO], g / 2.0);
 
   // plato plano, hasta las guias de la persiana y con la esquina siguiendo
@@ -1424,11 +1417,41 @@ function bano() {
   // plataforma se cierra con un estante. R103b: se mete por debajo de la
   // columna, hasta la bisagra.
   const techoWc = BANO_INODORO.z[1];
-  mueble('armario_wc', RUTA_BANO,
-    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(0.0, DG_LINEA - ESPESOR), z: [SUELO, techoWc] },
-    { trasera: ['y', HACIA < 0 ? 1 : 0], puertas: true, bahias: 2,
-      estantes: [(DG_PLATAFORMA_Z - SUELO - ESPESOR) / (techoWc - SUELO)],
-      bandas: [[DG_PLATAFORMA_Z + 2.0, techoWc - ESPESOR]] });
+  const armario = componente('armario_wc', RUTA_BANO);
+  const grueso = R.ARMARIO_WC.tablero;
+  const ax = [DG_PLATO_X[1], BANO_DENTRO.x[1]];
+  const fondo = banoYs(0, DG_LINEA - grueso);
+  const completo = banoYs(0, DG_LINEA);
+  const dentro = [ax[0] + grueso, ax[1]];
+  panel(armario, 'armario_wc_costado1', [ax[0], dentro[0]], fondo, [SUELO, techoWc - grueso]);
+  panel(armario, 'armario_wc_suelo', dentro, fondo, [SUELO, SUELO + grueso]);
+  panel(armario, 'armario_wc_estante1', dentro, fondo, [DG_PLATAFORMA_Z - grueso, DG_PLATAFORMA_Z]);
+  panel(armario, 'armario_wc_techo', ax, completo, [techoWc - grueso, techoWc]);
+  const paso = (dentro[1] - dentro[0]) / 2;
+  for (let k = 0; k < 2; k++) {
+    const rango = [dentro[0] + k * paso + R.FRENTE.junta / 2,
+      dentro[0] + (k + 1) * paso - R.FRENTE.junta / 2];
+    panel(armario, k === 0 ? 'armario_wc_puerta_1' : 'armario_wc_frente_fijo', rango, banoYs(DG_LINEA - grueso, DG_LINEA),
+      [DG_PLATAFORMA_Z + 2, techoWc - grueso]);
+  }
+  resumen.armario_wc = armario.cuerpos.length;
+
+  const planta = componente('planta_bano', RUTA_BANO);
+  const p = R.PLANTA_BANO;
+  const radio = p.diametro / 2;
+  const cx = ax[1] - DG_LINEA / 2;
+  const cy = banoY(DG_LINEA / 2);
+  const cima = techoWc + p.maceta_alto;
+  cilindro(planta, 'maceta_bano', [cx, cy], [techoWc, cima], radio);
+  cilindro(planta, 'tierra_maceta', [cx, cy], [cima, cima + 1], radio - p.margen);
+  for (const [k, dx] of [-24, -12, 0, 12, 24].entries()) {
+    const base = cx + dx;
+    const altura = p.hojas_alto * (1 - Math.abs(dx) / 100);
+    prisma(planta, `planta_bano_hoja_${k + 1}`, 'y', cy + (k % 2 ? 10 : -10), 4,
+      [[base - 5, cima + 1], [base + 5, cima + 1], [base + 12, cima + altura * 0.3],
+        [base + 10, cima + altura * 0.75], [base + dx / 3, cima + altura],
+        [base - 10, cima + altura * 0.75], [base - 12, cima + altura * 0.3]]);
+  }
 
   const fijo = componente('tabiques_y_puerta', RUTA_BANO);
   tabiquesYPuerta(fijo);

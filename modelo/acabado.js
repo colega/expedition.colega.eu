@@ -70,6 +70,7 @@ const MATERIALES = {
   alto_bano: 'Blanco lacado',              // R107
   toallero: 'Esmalte blanco',          // R106
   doble_tabique_bano: 'Blanco lacado',       // R141
+  planta_bano: 'Verde garrafa',              // R142
   tabiques_y_puerta: 'Blanco lacado',
   fregadero: 'Inox',
   vitroceramica: 'Esmalte negro',
@@ -78,6 +79,9 @@ const MATERIALES = {
 
 // El de un cuerpo con nombre propio, que manda sobre todo lo demas.
 const CUERPO_MATERIAL = {
+  armario_wc_frente_fijo: 'Gris lacado',
+  maceta_bano: 'Gris lacado',
+  tierra_maceta: 'Roble',
   uv8_filtro_carbon: 'Polietileno blanco',
   vitrifrigo_puerta: 'Gris lacado',
   parabrisas: 'Vidrio',

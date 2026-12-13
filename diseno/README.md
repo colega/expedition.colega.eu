@@ -60,7 +60,9 @@ elevado de 50 (R3). De la trasera a la cabina:
     tableros de 15, sin trasera ni costado contra el tabique; las puertas
     quedan bajo el techo; una es fija porque el inodoro impide abrirla.
     Sobre el techo, junto al tabique de la cocina, hay una planta de hojas
-    verticales en una maceta gris (R142). El inodoro queda
+    verticales en una maceta gris (R142). En el otro extremo hay un soporte
+    de madera vertical de 20 de diámetro y 150 de alto con un rollo de papel
+    de 110 de diámetro y 100 de alto (R143). El inodoro queda
     desplazado 50 hacia la ventana. En el tabique del pasillo hay un
     toallero eléctrico de 800 x 500, separado 50 de la pared (R106). El tabique de la cocina lleva un segundo tablero, con una cámara
     de 30 y un perfil de 30 x 30 en la esquina (R141). La plataforma solo

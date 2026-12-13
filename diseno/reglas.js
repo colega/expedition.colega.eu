@@ -631,6 +631,11 @@ export const DOBLE_TABIQUE_BANO = { perfil: 30.0, tablero: 15.0 };
 //      junto al tabique de la cocina, a igual distancia de los tres bordes
 //      mas cercanos del techo del armario.
 export const PLANTA_BANO = { diametro: 90.0, maceta_alto: 100.0, hojas_alto: 260.0, margen: 5.0 };
+// R143 Soporte vertical de madera para el rollo de papel sobre el armario:
+//      diametro 20 y altura 150, con espacio de 110 al cierre de la ducha.
+//      El rollo mide 110 de diametro y 100 de alto, con un hueco de 22.
+export const PORTARROLLO_WC = { diametro: 20.0, alto: 150.0, espacio: 110.0,
+  rollo_diametro: 110.0, rollo_alto: 100.0, rollo_hueco: 22.0 };
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 

@@ -1436,6 +1436,14 @@ function bano() {
   }
   resumen.armario_wc = armario.cuerpos.length;
 
+  const portarrollos = componente('portarrollos_wc', RUTA_BANO);
+  const rollo = R.PORTARROLLO_WC;
+  const centroRollo = [ax[0] + ESPESOR + rollo.espacio, banoY(DG_LINEA / 2)];
+  cilindro(portarrollos, 'soporte_rollo', centroRollo, [techoWc, techoWc + rollo.alto], rollo.diametro / 2);
+  const papel = cilindroForma(centroRollo, [techoWc, techoWc + rollo.rollo_alto], rollo.rollo_diametro / 2);
+  const huecoRollo = cilindroForma(centroRollo, [techoWc - 1, techoWc + rollo.rollo_alto + 1], rollo.rollo_hueco / 2);
+  portarrollos.poner('rollo_papel', papel.cut(huecoRollo));
+
   const planta = componente('planta_bano', RUTA_BANO);
   const p = R.PLANTA_BANO;
   const radio = p.diametro / 2;

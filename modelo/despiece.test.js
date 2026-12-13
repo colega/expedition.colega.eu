@@ -20,6 +20,16 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const armario = modelo.componentes.get('Caja/Interior/Bano/armario_wc');
   const techo = cuerpo('armario_wc', 'armario_wc_techo');
   const maceta = cuerpo('planta_bano', 'maceta_bano');
+  const soporte = cuerpo('portarrollos_wc', 'soporte_rollo');
+  const papel = cuerpo('portarrollos_wc', 'rollo_papel');
+  assert.ok(Math.abs(papel.z[0] - techo.z[1]) < 0.01);
+  assert.ok(Math.abs(papel.z[1] - papel.z[0] - 100) < 0.01);
+  assert.ok(Math.abs(papel.x[1] - papel.x[0] - 110) < 0.01);
+  assert.ok(Math.abs((papel.x[0] + papel.x[1] - soporte.x[0] - soporte.x[1]) / 2) < 0.01);
+  assert.ok(Math.abs(soporte.z[0] - techo.z[1]) < 0.01);
+  assert.ok(Math.abs(soporte.z[1] - soporte.z[0] - 150) < 0.01);
+  assert.ok(Math.abs(soporte.x[1] - soporte.x[0] - 20) < 0.01);
+  assert.ok(Math.abs(soporte.y[1] - soporte.y[0] - 20) < 0.01);
   assert.ok(Math.abs(maceta.z[0] - techo.z[1]) < 0.01);
   assert.ok(maceta.x[0] >= techo.x[0] && maceta.x[1] <= techo.x[1]);
   assert.ok(maceta.y[0] >= techo.y[0] && maceta.y[1] <= techo.y[1]);
@@ -39,6 +49,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const perfil = cuerpo('doble_tabique_bano', 'perfil_doble_tabique');
   const lateral = cuerpo('doble_tabique_bano', 'tabique_cocina_interior');
   const cierre = cuerpo('tabiques_y_puerta', 'columna_ducha_der_cierre');
+  assert.ok(Math.abs(cierre.x[0] - (soporte.x[0] + soporte.x[1]) / 2 - 110) < 0.01);
   assert.ok(!modelo.componentes.get('Caja/Interior/Bano/tabiques_y_puerta').cuerpos.some((c) => c.nombre.startsWith('columna_ducha_der_balda')));
   const ventana = cuerpo('ventana_bano', 'vidrio');
   assert.ok(Math.abs((ventana.x[0] + ventana.x[1]) / 2 - (lateral.x[1] + cierre.x[0]) / 2) < 0.01);

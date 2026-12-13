@@ -71,6 +71,7 @@ const MATERIALES = {
   toallero: 'Esmalte blanco',          // R106
   doble_tabique_bano: 'Blanco lacado',       // R141
   planta_bano: 'Verde garrafa',              // R142
+  portarrollos_wc: 'Roble',                  // R143
   tabiques_y_puerta: 'Blanco lacado',
   fregadero: 'Inox',
   vitroceramica: 'Esmalte negro',
@@ -81,6 +82,7 @@ const MATERIALES = {
 const CUERPO_MATERIAL = {
   armario_wc_frente_fijo: 'Gris lacado',
   maceta_bano: 'Gris lacado',
+  rollo_papel: 'Blanco mate',
   tierra_maceta: 'Roble',
   uv8_filtro_carbon: 'Polietileno blanco',
   vitrifrigo_puerta: 'Gris lacado',

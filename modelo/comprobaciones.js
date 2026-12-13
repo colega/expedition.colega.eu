@@ -69,12 +69,12 @@ export function huecos(modelo) {
     // Las ventanas van en el muro por definicion: no son muebles separados de
     // la pared. R103: la puerta de la ducha tampoco, que se mueve y se separa
     // de la pared a proposito, ni el toallero, que cuelga del tabique (R106),
-    // ni la plataforma del inodoro y la planta, que van sobre el mobiliario,
+    // ni la plataforma del inodoro y los objetos sobre el armario (R142, R143),
     // ni los equipos de agua, que van dentro del mobiliario (R126 a
     // R129, R131).
     if (VEHICULO.has(comp.nombre) || vaEnElMuro(comp.nombre)
         || comp.nombre.startsWith('ducha_') || comp.nombre === 'toallero'
-        || ['plataforma_wc', 'planta_bano'].includes(comp.nombre)
+        || ['plataforma_wc', 'planta_bano', 'portarrollos_wc'].includes(comp.nombre)
         || ['calefactor_agua', 'deposito_agua', 'prefiltrado_agua', 'bomba_agua', 'vaso_expansion_agua'].includes(comp.nombre)
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico'].includes(comp.nombre)
         || ['tratamiento_agua_cocina', 'residuos_hallbar'].includes(comp.nombre)

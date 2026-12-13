@@ -331,6 +331,8 @@
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_techo","caja":[-540,151,1035,1185,755,770],"litros":1.555,"area":0.2325,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[-200.5,134.5,1035,1050,302,755],"litros":2.276,"area":0.3272,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_frente_fijo","caja":[-538.5,-203.5,1035,1050,302,755],"litros":2.276,"area":0.3272,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"soporte_rollo","caja":[13,33,1100,1120,770,920],"litros":0.047,"area":0.0101,"material":"Roble","caras":3}
+{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"rollo_papel","caja":[-32,78,1055,1165,770,870],"litros":0.912,"area":0.0597,"material":"Blanco mate","caras":4}
 {"ruta":"Caja/Interior/Bano/planta_bano","nombre":"maceta_bano","caja":[-510,-420,1065,1155,770,870],"litros":0.636,"area":0.041,"material":"Gris lacado","caras":3}
 {"ruta":"Caja/Interior/Bano/planta_bano","nombre":"tierra_maceta","caja":[-505,-425,1070,1150,870,871],"litros":0.005,"area":0.0103,"material":"Roble","caras":3}
 {"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_1","caja":[-453,-429,1098,1102,871,1067.6],"litros":0.014,"area":0.0085,"material":"Verde garrafa","caras":9}

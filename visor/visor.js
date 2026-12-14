@@ -549,12 +549,14 @@ function inventario(despiece) {
       const medidas = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z].sort((a, b) => b - a).map(r1).join(' x ') + ' mm';
       return { malla, medidas };
     });
+  const etiqueta = (texto, clase) => { const e = document.createElement('span'); e.className = clase; e.textContent = texto; return e; };
   function pintar() {
     destino.replaceChildren();
     for (const [titulo, piezas] of [['Tableros', tableros], ['Perfiles', perfiles]]) {
       const seccion = document.createElement('details');
+      seccion.className = 'inv-seccion';
       const resumen = document.createElement('summary');
-      resumen.textContent = `${titulo} (${piezas.length})`;
+      resumen.append(etiqueta(titulo, 'inv-titulo'), etiqueta(piezas.length, 'inv-cuenta'));
       seccion.append(resumen);
       const grupos = new Map();
       for (const pieza of piezas) {
@@ -566,13 +568,14 @@ function inventario(despiece) {
       }
       for (const [clave, grupo] of [...grupos].sort(([a], [b]) => a.localeCompare(b, 'es', { numeric: true }))) {
         const detalles = document.createElement('details');
+        detalles.className = 'inv-grupo';
         const cabecera = document.createElement('summary');
-        cabecera.textContent = `${clave} (${grupo.length})`;
+        cabecera.append(etiqueta(clave, 'inv-nombre'), etiqueta(grupo.length, 'inv-cuenta'));
         detalles.append(cabecera);
         for (const pieza of grupo) {
           const boton = document.createElement('button');
-          boton.textContent = `${pieza.malla.userData.nombre}: ${pieza.medidas}`;
-          boton.style.display = 'block';
+          boton.className = 'inv-item';
+          boton.append(etiqueta(pieza.malla.userData.nombre, 'inv-pieza'), etiqueta(pieza.medidas, 'inv-medidas'));
           boton.onclick = () => {
             const m = pieza.malla;
             const ruta = m.userData.ruta.split('/');

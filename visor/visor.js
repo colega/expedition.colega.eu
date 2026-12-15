@@ -1,5 +1,5 @@
 // Visor del camion: el modelo se construye en trabajador.js, o llega ya mallado
-// en modelo.malla en la pagina publicada, y aqui se pinta con three.js. A la izquierda va el arbol de componentes: cada casilla muestra u
+// en modelo-<hash>.malla en la pagina publicada, y aqui se pinta con three.js. A la izquierda va el arbol de componentes: cada casilla muestra u
 // oculta un componente con todo lo que lleva dentro, o un cuerpo suelto. Un clic
 // en el modelo elige un cuerpo y da su ruta, su material y sus cotas; con el
 // modo de medir, mide entre aristas (medir.js).
@@ -14,6 +14,21 @@ import { codificarEstado, leerEstado } from './estado.js';
 
 // El modelo se empieza a pedir lo primero, mientras se monta la escena.
 const inicio = performance.now();
+const version = __VERSION_MODELO__;
+const pie = document.getElementById('version');
+if (version.hash) {
+  const enlace = document.createElement('a');
+  enlace.href = 'https://github.com/colega/expedition.colega.eu/commit/' + version.hash;
+  enlace.target = '_blank';
+  enlace.rel = 'noopener noreferrer';
+  enlace.textContent = 'Commit ' + version.hash.slice(0, 7);
+  const fecha = document.createElement('time');
+  fecha.dateTime = version.fecha;
+  fecha.textContent = new Date(version.fecha).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+  pie.append(enlace, ' · ', fecha);
+} else {
+  pie.textContent = 'Copia local sin versión';
+}
 
 // Para trabajar en una parte: ?solo=Camion/ruedas,Caja/Interior/Bano malla y
 // pinta solo esas ramas, sin paisaje y sin tocar lo guardado en el navegador;
@@ -31,8 +46,8 @@ function construirEnHilo() {
   trabajador.postMessage({ solo: SOLO });
 }
 async function descargar() {
-  const r = await fetch('modelo.malla');
-  if (!r.ok) throw new Error(`modelo.malla: ${r.status}`);
+  const r = await fetch(version.archivo);
+  if (!r.ok) throw new Error(`${version.archivo}: ${r.status}`);
   const datos = desempaquetar(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   datos.componentes = datos.componentes.filter((c) => dentro(c.ruta.join('/'), SOLO));
   return datos;

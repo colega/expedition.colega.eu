@@ -42,10 +42,13 @@ comprimido). Al guardar un cambio en `modelo/` o en `diseno/` la página se
 recarga sola y el camión se vuelve a levantar.
 
 La página publicada no construye nada: CI deja las mallas hechas en
-`dist/modelo.malla`, de 1,1 MB (`construir.js --mallas dist`,
+`dist/modelo-<hash>.malla`, de 1,2 MB (`construir.js --mallas dist`,
 `modelo/mallas.js`), y el visor solo las descarga y las pinta. Si no las
 encuentra, como en un `npm run visor` sin `--mallas`, construye
 el modelo en el navegador como en `npm run dev`.
+El nombre de las mallas incluye el hash completo del commit para separar
+la caché de cada versión. Al pie del panel aparece el enlace al commit
+y su fecha en la hora local del navegador.
 
 En el visor:
 

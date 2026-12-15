@@ -1,7 +1,7 @@
 // Las mallas del camion para el visor, y su paquete binario.
 //
 // trabajador.js las manda al visor por postMessage. En CI, construir.js
-// --mallas las guarda empaquetadas en dist/modelo.malla, y la pagina publicada
+// --mallas las guarda empaquetadas en dist/modelo-<hash>.malla, y la pagina publicada
 // las descarga ya hechas en vez de construir el camion en el navegador.
 
 // tolerancia de la malla en mm y en radianes: de sobra para mirar

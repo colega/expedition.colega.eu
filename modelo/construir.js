@@ -8,12 +8,13 @@
 //                                             aviso o diferencia con la
 //                                             referencia, como en CI
 //   node modelo/construir.js --mallas dist    ademas guarda las mallas del
-//                                             visor en dist/modelo.malla
+//                                             visor en dist/modelo-<hash>.malla
 //
 // Lo que se escribe va a diseno/. Sale con error si algo queda fuera de sitio.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { version } from './version.js';
 import { iniciar } from './oc_node.js';
 import { construir } from './camion.js';
 import { verificar, huecos, choques } from './comprobaciones.js';
@@ -52,7 +53,7 @@ let mallas = null;
 if (carpetaMallas) {
   const paquete = gzipSync(empaquetar({ tipo: 'modelo', componentes: mallar(modelo, null), despiece: modelo.despiece, notas: modelo.notas,
     colores, altura_piso: modelo.reglas.ALTURA_PISO }), { level: 9 });
-  const fichero = join(carpetaMallas, 'modelo.malla');
+  const fichero = join(carpetaMallas, version.archivo);
   writeFileSync(fichero, paquete);
   mallas = { fichero, mb: Math.round(paquete.length / 1e5) / 10 };
 }

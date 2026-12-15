@@ -2,7 +2,7 @@
 // colores de sus materiales.
 //
 // Es el mismo codigo que corre en Node con modelo/construir.js: lo que se ve es
-// lo que se comprueba. La pagina publicada no lo usa si tiene modelo.malla,
+// lo que se comprueba. La pagina publicada no lo usa si tiene modelo-<hash>.malla,
 // las mismas mallas hechas en CI (modelo/mallas.js).
 import opencascade from 'replicad-opencascadejs';
 import wasmUrl from 'replicad-opencascadejs/wasm?url';

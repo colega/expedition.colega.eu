@@ -243,6 +243,8 @@
       input[type=checkbox]:not(.interruptor) { width: 18px; height: 18px; }
       #arbol summary, .cuerpo { padding: 5px 6px; }
     }
+    #version { color: var(--suave); font-size: 12px; text-align: center; }
+    #version a { color: var(--acento); text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -344,6 +346,7 @@
       <label class="inv-filtro"><span>Agrupar tableros por</span><select id="agruparInventario"><option value="ubicacion">Ubicación</option><option value="grosor">Grosor</option></select></label>
       <div id="inventario"></div>
     </details>
+    <footer class="bloque" id="version"></footer>
   </aside>
   <main>
     <canvas id="lienzo"></canvas>

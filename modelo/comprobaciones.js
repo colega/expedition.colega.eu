@@ -105,8 +105,8 @@ export function huecos(modelo) {
 // Busca interferencias entre cuerpos de muebles distintos.
 //
 // Se mide el volumen comun de verdad, no el solape de cajas: hay piezas que no
-// son cajas (el tablero de la mesa con la esquina cortada y la esquina del baño
-// en ele, R69 y R70), y la caja de una ele abarca tambien el hueco. Tocarse no
+// son cajas (el tablero de la mesa con la esquina cortada y el frente del baño
+// con su puerta, R69 y R10), y su envolvente abarca tambien el hueco. Tocarse no
 // es solaparse: dos caras que coinciden dan volumen cero.
 //
 // Las piezas de un mismo mueble no se comparan: ahi el solape es de carpinteria
@@ -123,11 +123,16 @@ export function choques(modelo) {
     for (const cuerpo of comp.cuerpos) cuerpos.push({ comp, cuerpo, b: envolvente(cuerpo.forma) });
   }
   const solapan = (a, b) => ['x', 'y', 'z'].every((e) => a[e][0] < b[e][1] && b[e][0] < a[e][1]);
+  // Los estados de una misma hoja se excluyen. Sí se cruzan los de
+  // hojas diferentes (las cuatro combinaciones de acceso y ducha).
+  const alternativas = (u, v) => (u.includes('/ducha_abierta') && v.includes('/ducha_cerrada'))
+    || (u.includes('/acceso_bano/abierta') && v.includes('/acceso_bano/cerrada'));
   const lista = [];
   for (let i = 0; i < cuerpos.length; i++) {
     for (let j = i + 1; j < cuerpos.length; j++) {
       const a = cuerpos[i], b = cuerpos[j];
       if (a.comp === b.comp || !solapan(a.b, b.b)) continue;
+      if (alternativas(a.comp.clave, b.comp.clave) || alternativas(b.comp.clave, a.comp.clave)) continue;
       const volumen = measureVolume(a.cuerpo.forma.intersect(b.cuerpo.forma));
       if (volumen > MINIMO_MM3) {
         lista.push({ uno: `${a.comp.nombre}/${a.cuerpo.nombre}`, otro: `${b.comp.nombre}/${b.cuerpo.nombre}`,

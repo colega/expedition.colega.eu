@@ -75,13 +75,12 @@ En el visor:
   también en la lista del panel y se recuerdan. Solo se elige una
   arista que se vea: la que tapa otra pieza, no. Esc suelta la primera arista
   y, si no hay, apaga el modo.
-- La ducha sale cerrada: `ducha_abierta` viene oculta de serie. La rampa sale
-  abierta y `rampa`, la cerrada, oculta (R111). Los botones **Rampa** y
-  **Ducha** de "Abrir y cerrar" dicen cómo está cada una y cambian de la
-  abierta a la cerrada; si has ocultado las dos, vuelven a enseñar la cerrada.
-  Abierta, la tapa ciega de encima acompaña a la rampa y queda horizontal, de
-  visera. **Todo** deja la rampa y la ducha como salen de serie, nunca las dos
-  a la vez.
+- **Puerta del baño** y **Mampara de ducha** son independientes. Arrancan
+  cerrada y recogida. En cada posición de la mampara se pueden apagar
+  `hpl_ducha` y `hpl_lavabo` en `ducha_revestimientos` para examinar
+  `ducha_bastidor`. El marco y el pivote son fijos. **Rampa** arranca
+  abierta (R111), con la tapa horizontal de visera. **Todo** restablece
+  las tres posiciones iniciales.
 - **Color**: el selector cambia el color de la caja y la cabina (el verde
   militar de R29) en vivo, sin reconstruir. Se recuerda entre recargas y
   **Original** vuelve al de las reglas. Para dejar uno de forma definitiva se
@@ -161,8 +160,8 @@ algo:
   vitro, embutidos en la encimera, los equipos que van dentro de los muebles y
   lo del garaje.
 - **choques**: interferencias entre muebles, midiendo el volumen común de
-  verdad de los sólidos. Debe salir vacío. La caja envolvente de una ele, como
-  la esquina del baño (R70), incluye también el hueco.
+  verdad de los sólidos. Debe salir vacío. Se cruzan los cuatro estados del baño.
+  La prueba de despiece comprueba también los recorridos intermedios.
 - **sin_color**: cuerpos sin material o con uno que el visor no conoce. Debe
   salir vacío.
 - **deposito_agua**: medidas exteriores e interiores del depósito y su
@@ -209,6 +208,7 @@ modelo/
   materiales.js       el color de cada material, para el visor
   camion.js           el camión entero, en orden
   comprobaciones.js   verificar, huecos y choques
+  barrido.js          barridos del baño en la prueba de despiece
   inventario.js       el inventario y la comparación con la referencia
   mallas.js           las mallas para el visor y su paquete, con su prueba
                       en mallas.test.js
@@ -274,7 +274,9 @@ Caja
                      deposito_agua, altos_comedor, ventana_comedor
     Bano             tabiques_y_puerta, instalaciones_bano, armario_wc,
                      plataforma_wc, ducha_cerrada, ducha_abierta,
-                     persiana_bano (abierta y cerrada), ventana_bano, toallero, doble_tabique_bano, planta_bano, portarrollos_wc, cuadro_bano
+                     acceso_bano (abierta y cerrada), marco_acceso, ducha_pivote,
+                     ventana_bano, toallero, doble_tabique_bano, planta_bano,
+                     portarrollos_wc, cuadro_bano
     suelo_elevado
   rampa              cerrada, oculta de serie (R111)
   rampa_abierta      la misma, de terraza; cada una con la rueda de repuesto
@@ -334,8 +336,8 @@ cosa con su motivo. Es la única lista: no se copia aquí.
 
 ## Estado y cabos sueltos
 
-Al día, el modelo da 0 fuera de sitio y el informe sale limpio: 797 cuerpos,
-576 en el interior.
+Al día, el modelo da 0 fuera de sitio y el informe sale limpio: 900 cuerpos,
+679 en el interior.
 
 Contar los cuerpos no es una formalidad: `caja()` devuelve `null` cuando el
 rango que le llega mide cero, sin quejarse, y la pieza desaparece sin aviso.

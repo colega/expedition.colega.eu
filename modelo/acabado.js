@@ -1,3 +1,4 @@
+import { HPL } from '../diseno/reglas.js';
 // Redondeos y materiales: es lo que separa una maqueta de un camion.
 //
 // Las cajas de expedicion llevan las esquinas verticales redondeadas y el borde
@@ -69,11 +70,12 @@ const MATERIALES = {
   armario_wc: 'Blanco lacado',
   alto_bano: 'Blanco lacado',              // R107
   toallero: 'Esmalte blanco',          // R106
-  doble_tabique_bano: 'Blanco lacado',       // R141
+  doble_tabique_bano: HPL.material,       // R141
   planta_bano: 'Verde garrafa',              // R142
   portarrollos_wc: 'Roble',                  // R143
   cuadro_bano: 'Negro mate',                  // R144
-  tabiques_y_puerta: 'Blanco lacado',
+  tabiques_y_puerta: HPL.material,
+  marco_acceso: 'Aluminio blanco', vierteaguas: 'Aluminio blanco',
   fregadero: 'Inox',
   vitroceramica: 'Esmalte negro',
   suelo_elevado: 'Roble',
@@ -112,7 +114,6 @@ const CUERPO_MATERIAL = {
   zocalo_der: 'Aluminio',
   zocalo_izq_delante: 'Aluminio',     // partido por la puerta (R99)
   espejo_lavabo: 'Cromo',                    // R103
-  bisagra_ducha: 'Aluminio',          // R103
   remate_techo_izq: 'Aluminio',
   remate_techo_der: 'Aluminio',
   paragolpes_trasero: 'Acero',
@@ -131,9 +132,8 @@ const CUERPO_MATERIAL = {
 const POR_PREFIJO = [
   ['vidrio', 'Vidrio'],
   ['perfil_doble_tabique', 'Aluminio'],
-  // R133: la persiana del baño y sus guias
-  ['persiana_bano_guia', 'Gris lacado'],
-  ['persiana_bano', 'Blanco lacado'],
+  ['hpl_', HPL.material], ['inox_', 'Inox'], ['epdm_', 'Goma'],
+  ['perfil_4040_', 'Aluminio anodizado'], ['perfil_esquina_', 'Aluminio blanco'],
   ['ventanilla', 'Vidrio'],
   // guardabarros y faldillas, delante y detras, en plastico negro
   ['guardabarros', 'Negro mate'],

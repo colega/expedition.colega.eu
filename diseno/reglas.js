@@ -576,57 +576,28 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
   CENTRO_PUERTA + PASO_PUERTA / 2.0];
 
 // --- baño ----------------------------------------------------------------
-// R32 El baño va en el costado de la cocina, entre la encimera y la cama: de
-//     x -600 a 885 de fuera a fuera. Los tabiques junto a la cama y en el
-//     pasillo hasta la plataforma son de 20: un contrachapado de 18 con 2 de
-//     recubrimiento impermeable por dentro. El tabique junto a la cocina es
-//     de 15, con un segundo tablero de 15 y una cámara de 30 (R141). Por
-//     dentro mide 1391 de largo y 775 de ancho junto al inodoro,
-//     hasta la cara interior del tabique del pasillo (R132), en y 410. En la ducha
-//     llega a 770: el tabique del pasillo va de y 395 a 415 (R10).
-// R70 La esquina exterior del lado de la cocina es recta.
-// R10 La puerta de paso es una persiana horizontal (R133) frente a la puerta
-//     de entrada. El hueco mide 600 en el tabique del pasillo, junto a la
-//     cama. La guia gira por dentro del baño.
-//     Va de ras del plato de la ducha (R103), para que el agua no salga al
-//     pasillo, a 80 del techo. Debajo y encima, el tabique. El tabique del
-//     pasillo, de 20, va enrasado con la cara del pasillo
-//     del tabique del pasillo (R132).
+// R32 Compacto macizo blanco mate a dos caras. Contorno exterior fijo.
+// R70 Esquinas rectas con cantonera enrasada y cama elástica.
+// R132 Frente continuo, incluida la zona del WC.
+// R141 Dos pieles independientes en cocina con cámara técnica de 30.
+export const HPL = { material: 'HPL fenólico blanco mate', fijo: 12, cara: 6, kg_m3: 1350 };
+export const TABIQUE_PASILLO = { exterior: 395, tablero: HPL.fijo };
+export const DOBLE_TABIQUE_BANO = { perfil: 30, tablero: HPL.fijo };
 export const BANO = {
-  x: [-600.0, 885.0],
-  y_muro: 485.0,            // cara de dentro del tabique de la puerta
-  y_fondo: COSTADO_COCINA,  // el muro de la caja
-  espesor: 15.0,
-  espesor_esquina: 20.0,    // el de la cama y el del pasillo hasta la plataforma
-  hueco: 600.0,
-  hueco_desde_cama: 128.0,  // desde la cara del tabique que da a la cama
-  puerta_alto: ALTO_INTERIOR - PISO - 80.0,  // lo alto del hueco, desde el suelo
-  retranqueo: 16.0,
+  x: [-600, CAMA_PIES], y_fondo: COSTADO_COCINA, espesor: HPL.fijo,
+  esquina: { ala: 25, chapa: 2, elastico: 2 },
 };
-// R133 La persiana es una Lulukabaraka PD200 (persiana de ducha gran volumen):
-//      lamas de 30 x 10,2 y 2000 de largo, que se cortan al alto, y cuatro
-//      guias, dos arriba y dos abajo, con cierre magnetico y tirador por los
-//      dos lados.
-//      - Las guias van por dentro del baño, pegadas a los tabiques: por el de
-//        la cama, en los 14 que este gana al bajar a 20 (R32), dan la vuelta
-//        a la esquina en un cuarto de circulo y siguen por el del pasillo, que
-//        tambien es de 20.
-//      - Abierta, la persiana se esconde a lo largo del tabique de la cama,
-//        por detras de la columna de la ducha (R103b).
-//      - Cerrada solapa 30 detras de cada canto del hueco.
-//      - Abajo, la guia llena desde el suelo y sube 20 sobre el plato; arriba
-//        baja 20 bajo el hueco y llega al techo.
-//      - La curva tiene 80 de radio por el eje.
-//      Sin ficha del fabricante: el perfil de la guia (14 x 20) es supuesto.
-export const PERSIANA_BANO = { modelo: 'Lulukabaraka PD200',
-  lama: { ancho: 30.0, grueso: 10.2, largo: 2000.0 }, lamas: 31,
-  guia: { ancho: 14.0, alto: 20.0 }, radio: 80.0, solape: 30.0 };
-// R132 El tabique del pasillo junto al inodoro lleva un tablero de 15.
-//      Su cara exterior queda en y 395.
-export const TABIQUE_PASILLO = { exterior: 395.0, tablero: 15.0 };
-// R141 El tabique entre la cocina y el baño lleva un segundo tablero de 15,
-//      con una camara de 30 y un perfil de 30 x 30 en la esquina del pasillo.
-export const DOBLE_TABIQUE_BANO = { perfil: 30.0, tablero: 15.0 };
+// R10 Hueco CNC en el pasillo. El umbral drena hacia el plato.
+// R133 Hoja del recorte, giro exterior hacia la cama. Herrajes de estudio.
+// El solape se mide sobre la hoja. La junta de 4 trabaja a 3 en el cierre.
+export const ACCESO = {
+  hueco: 640, desde_cama: 54, dintel: 80, luz: 3, radio: 30, giro: 91,
+  bisagra: { vuelo: 10, radio: 7, bulon: 8, ala: 36, placa: 3, alto: 80, alturas: [150, 650, 1150, 1650] },
+  galce: { solape: 12, ala: 15, chapa: 3, junta: 4, compresion: 1 },
+  umbral: 20, caida: 4, tirador: { margen: 70, margen_interior: 170, z: 1100, vuelo: 42, alto: 160, radio: 8 },
+  canal: { margen: 30, fondo: 20, alto: 18, chapa: 2, subida: 6, sobre_umbral: 34,
+    salida: 8, receptor: [22, 65], vuelo_receptor: 65 },
+};
 // R142 Una planta de hojas verticales en maceta gris sobre el armario del WC,
 //      junto al tabique de la cocina, a igual distancia de los tres bordes
 //      mas cercanos del techo del armario.
@@ -642,63 +613,26 @@ export const CUADRO_BANO = { ancho: 300.0, alto: 400.0, base: 1100.0, marco: 15.
 // R102 La ventilacion del baño sigue saliendo por su ventana, que abre; la luz
 //      de arriba llega por la claraboya del techo (R110).
 
-// R103 Dentro del baño, una puerta giratoria hace de ducha:
-//      - Una puerta de 50 de grueso, paralela a la pared de la caja y a 100 de
-//        ella, entre dos columnas. Por la cara del baño lleva el lavabo, con su
-//        grifo y un espejo encima, y por la de la pared la alcachofa. Asi es la
-//        ducha cerrada.
-//      - Gira 90 grados sobre una bisagra, un cilindro de 50 de suelo a techo,
-//        hasta quedar perpendicular a la pared. Asi es la ducha abierta: la
-//        alcachofa mira al plato y el lavabo a la zona del inodoro.
-//      - Abierta llega hasta la guia de la persiana con 5 de holgura:
-//        770 - 14 - 100 - 50 - 5 = 601. Va de 5 por encima del plato a 5 del techo.
-//      - El plato va de la guia de la persiana (R133) a la bisagra y de la
-//        pared a la guia: 700 x 756, con la esquina en curva como la guia,
-//        plano y sin reborde, que la puerta lo barre por encima. Va sobre una
-//        base de 110, que deja sitio al sifon: su cara queda a 150 del suelo.
-//        Abierta se queda de canto contra la plataforma.
-//      - Al otro lado, una plataforma de 250 sobre el suelo, de la bisagra
-//        al tabique de la cocina y de la puerta al
-//        tabique del pasillo, con el inodoro encima, de espaldas a la cocina.
-//        Solo lleva cerco del lado de la ducha: los otros lados son los
-//        tabiques y el armario.
-//      - Entre la bisagra y el tabique de la cocina, contra la pared, un armario
-//        que con sus puertas tiene el fondo de la linea de la puerta, 150, y
-//        que remata con la tapa del inodoro: 50 + 250 + 470 = 770. Sus puertas
-//        arrancan en la plataforma, que tapa lo de abajo. Todos sus tableros
-//        son de 15: sin trasera ni costado contra el tabique de la cocina.
-//        El frente queda debajo del techo, dentro de su fondo: una puerta
-//        y un panel fijo junto al inodoro, que impide abrir otra hoja.
-//      - Sin alto: de la plataforma al techo quedan 1800.
-//      La ducha cerrada y la abierta van en dos componentes, ducha_cerrada y
-//      ducha_abierta, para enseñar una u otra.
-// R103b Las dos columnas van de la pared de la caja a la cara de la puerta:
-//       - La de la cama es solo un tablero de 44 de ancho y del grueso de
-//         la puerta, 50, en su misma linea, contra el que cierra la ducha
-//         (luego, con pomo y pestillo). Detras, sin baldas, se esconde la
-//         persiana (R133).
-//       - La de la plataforma arranca en el armario, a 770, y llega al techo.
-//         Es un tablero pegado a la bisagra, sin baldas hacia el inodoro.
-//       - El armario se mete por debajo de ella hasta ese mismo tablero, asi
-//         que de la bisagra al tabique de la cocina hay una sola pared: con la
-//         ducha abierta es la pared del hueco de detras de la puerta.
-// R103c El inodoro va desplazado 50 hacia la ventana desde el centro entre
-//       las puertas del armario y el tabique del pasillo.
-export const ARMARIO_WC = { tablero: 15.0 };
+// R103 Plato rectangular sin reborde en el barrido. Dos caras desmontables
+// sobre 4040. El lavabo gira al WC y la alcachofa queda sobre el plato.
+// R103b Muñones coaxiales, apoyo de carga abajo y guía arriba. El extremo
+// libre se dimensiona por radio de barrido, incluido el canto de la piel.
+// R103c Tiny de espaldas a cocina, desplazado hacia la ventana. Mueble
+// independiente de 15 bajo el cierre fijo del lado del pivote.
+export const ARMARIO_WC = { tablero: 15 };
 export const DUCHA_GIRATORIA = {
-  hueco_pared: 100.0,      // de la pared de la caja a la puerta
-  grueso: 50.0,            // puerta, columnas y bisagra
-  holgura: 5.0,            // de la puerta al plato, al techo y al tabique
-  columna_izq: 44.0,       // la del tabique de la cama, a lo largo
-  plato: 40.0,
-  plato_base: 110.0,
+  hueco_pared: 100, grueso: BASTIDOR.perfil + 2 * HPL.cara,
+  holgura: 5, ancho: 700, fondo: 750, plato: 40, plato_base: 110,
+  pivote: { diametro: 20, radio_apoyo: 22, apoyo: 10, placa: 8, brazo: 64,
+    inicio: 24, margen_plataforma: 6, pasador: 8, radio_indice: 16 },
+  refuerzos: { lavabo: 858, grifo: 1010, espejo_inferior: 1290, espejo_superior: 1830, ducha: 2010 },
+  servicio: { radio: 64, tubo: 26, agua: 14, separacion: 18, z: [780, 835] },
   // R103: 100 por encima de la cara del plato
   plataforma_sobre_plato: 100.0,
   // en la puerta, contado desde el eje de la bisagra
   lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 770 sobre el plato
   espejo: { ancho: 400.0, z: [1260.0, 1860.0], grueso: 5.0 },
-  // la alcachofa cabe entre la hoja y la pared con 5 a cada lado; su brazo,
-  // a ras de lo alto de la hoja
+  // La alcachofa queda a 6 del costado y el brazo a 5 del techo.
   alcachofa: { centro: 340.0, vuelo: 75.0, diametro: 90.0, z: 2055.0 },
 };
 
@@ -863,13 +797,10 @@ export const TRAVESANO_SOLAR = { modelo: 'Sunfer G1 2350', largo: 2350.0, ancho:
 //      doble cristal de seguridad tintado, con oscurecedor y mosquitera, LED y
 //      apertura a 60 grados con muelles de gas. El corte en el techo es de
 //      700 x 500 y la unidad, casi todo ella vidrio, mide 702 x 502 de fuera
-//      con 98 de altura. Va centrada en el ancho del plato de la ducha
-//      (R103), corrida 100 hacia el centro para que el hueco no llegue al
-//      marco de la puerta; la ventilacion del baño sigue siendo la de su
-//      ventana (R102).
+//      con 98 de altura. Centro transversal fijo, independiente del baño.
 export const CLARABOYA = { modelo: 'Carbest Panorama 70x50', corte: [700.0, 500.0],
   fuera: [702.0, 502.0], alto: 98.0, x_centro: 0.0,
-  y_centro: (BANO.y_muro + BANO.retranqueo + COSTADO_COCINA) / 2.0 - 100.0 };
+  y_centro: 743.0 };
 
 // --- fuera del proyecto --------------------------------------------------
 // R21 Descartados, o para mas adelante.

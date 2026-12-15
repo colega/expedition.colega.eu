@@ -68,10 +68,10 @@ const VISTAS = {
 
 // lo que sale oculto la primera vez: la ducha se enseña cerrada, y la rampa
 // abierta (R111). La clave cambia con esta lista, para que se vea la nueva.
-const PERSIANA_BANO = 'Caja/Interior/Bano/persiana_bano';
-const PERSIANA_BANO_ABIERTA = PERSIANA_BANO + '/abierta';
-const PERSIANA_BANO_CERRADA = PERSIANA_BANO + '/cerrada';
-const OCULTOS_DE_SERIE = ['Caja/Interior/Bano/ducha_abierta', PERSIANA_BANO_ABIERTA, 'Caja/rampa'];
+const ACCESO_BANO = 'Caja/Interior/Bano/acceso_bano';
+const ACCESO_BANO_ABIERTA = ACCESO_BANO + '/abierta';
+const ACCESO_BANO_CERRADA = ACCESO_BANO + '/cerrada';
+const OCULTOS_DE_SERIE = ['Caja/Interior/Bano/ducha_abierta', ACCESO_BANO_ABIERTA, 'Caja/rampa'];
 const CLAVE_OCULTOS = 'caja_atego.ocultos.2';
 
 const $ = (id) => document.getElementById(id);
@@ -322,12 +322,16 @@ const materialElegido = new THREE.MeshStandardMaterial({ color: 0xff9a1f, emissi
 // Lo que se oculta se recuerda entre recargas, que al cambiar una regla la
 // pagina se recarga sola. Si el navegador no deja guardar, se empieza de cero.
 function leerOcultos() {
-  if (ESTADO_INICIAL) return new Set(ESTADO_INICIAL.o);
+  if (ESTADO_INICIAL) {
+    const lista = new Set(ESTADO_INICIAL.o);
+    if (!lista.has(ACCESO_BANO_CERRADA)) lista.add(ACCESO_BANO_ABIERTA);
+    return lista;
+  }
   if (SOLO) return new Set(OCULTOS_DE_SERIE);
   try {
     const guardado = localStorage.getItem(CLAVE_OCULTOS);
     const lista = new Set(guardado ? JSON.parse(guardado) : OCULTOS_DE_SERIE);
-    if (!lista.has(PERSIANA_BANO_CERRADA)) lista.add(PERSIANA_BANO_ABIERTA);
+    if (!lista.has(ACCESO_BANO_CERRADA)) lista.add(ACCESO_BANO_ABIERTA);
     return lista;
   } catch {
     return new Set(OCULTOS_DE_SERIE);
@@ -376,6 +380,10 @@ function nodo(ruta) {
 
 function alternar(clave, visible) {
   const n = nodos.get(clave);
+  if (visible) for (const { abierta, cerrada } of Object.values(PARES)) {
+    const otra = clave === abierta ? cerrada : clave === cerrada ? abierta : null;
+    if (otra && nodos.get(otra)?.grupo.visible) alternar(otra, false);
+  }
   n.grupo.visible = visible;
   n.casilla.checked = visible;
   if (visible) ocultos.delete(clave); else ocultos.add(clave);
@@ -465,7 +473,8 @@ function mostrarSolo(claves, apagar = []) {
   for (const m of mallas) { m.visible = true; m.userData.casilla.checked = true; }
   for (const n of nodos.values()) {
     const visible = (!claves || claves.some((c) => dentro(n.clave, c) || dentro(c, n.clave)))
-      && !apagar.some((c) => dentro(n.clave, c));
+      // Se oculta el grupo, sus hijos heredan la visibilidad al abrir.
+      && !apagar.includes(n.clave);
     n.grupo.visible = visible;
     n.casilla.checked = visible;
     if (!visible) ocultos.add(n.clave);
@@ -506,14 +515,14 @@ for (const [id, zona] of [['soloDormitorio', 'Dormitorio'], ['soloGaraje', 'Gara
 const PARES = {
   rampa: { abierta: 'Caja/rampa_abierta', cerrada: 'Caja/rampa' },
   ducha: { abierta: 'Caja/Interior/Bano/ducha_abierta', cerrada: 'Caja/Interior/Bano/ducha_cerrada' },
-  persianaBano: { abierta: PERSIANA_BANO_ABIERTA, cerrada: PERSIANA_BANO_CERRADA },
+  accesoBano: { abierta: ACCESO_BANO_ABIERTA, cerrada: ACCESO_BANO_CERRADA },
 };
 const seVeRama = (clave) => nodos.has(clave) && seVe(nodos.get(clave).grupo);
 function pintaPares() {
   for (const [id, { abierta, cerrada }] of Object.entries(PARES)) {
     const estado = seVeRama(abierta) ? 'abierta' : seVeRama(cerrada) ? 'cerrada' : 'oculta';
     $(id).setAttribute('aria-pressed', String(estado === 'abierta'));
-    $(id).querySelector('.par-estado').textContent = estado;
+    $(id).querySelector('.par-estado').textContent = id === 'ducha' && estado !== 'oculta' ? (estado === 'abierta' ? 'desplegada' : 'recogida') : estado;
   }
 }
 for (const [id, { abierta, cerrada }] of Object.entries(PARES)) {
@@ -542,7 +551,8 @@ function inventario(despiece) {
     const malla = mallas.find((m) => m.userData.ruta === p.ruta && m.userData.nombre === p.pieza);
     return malla ? [{ malla, medidas: `${p.largo} x ${p.ancho} x ${p.espesor} mm`, grosor: p.espesor }] : [];
   });
-  const perfiles = mallas.filter((m) => m.userData.material?.startsWith('Aluminio') &&
+  const perfiles = mallas.filter((m) => !m.userData.ruta.includes('/ducha_abierta/')
+    && !m.userData.ruta.includes('/acceso_bano/abierta/') && m.userData.material?.startsWith('Aluminio') &&
     /^(perfil_|montante_|bastidor_(montante|travesano)_|travesano_solar_)/.test(m.userData.nombre))
     .map((malla) => {
       const b = malla.geometry.boundingBox;

@@ -322,76 +322,179 @@
 {"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_travesano3","caja":[-709,-691,-1167,1167,0,32],"litros":1.344,"area":0.2346,"material":"Roble","caras":6}
 {"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_travesano4","caja":[-186.7,-168.7,-1167,1167,0,32],"litros":1.344,"area":0.2346,"material":"Roble","caras":6}
 {"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_travesano5","caja":[335.7,353.7,-1167,1167,0,32],"litros":1.344,"area":0.2346,"material":"Roble","caras":6}
-{"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_tablero","caja":[-540,151,410,1035,282,300],"litros":7.731,"area":0.9102,"material":"Roble","caras":11}
-{"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_cerco_x0","caja":[133,151,427.1,1035,50,282],"litros":2.533,"area":0.3117,"material":"Roble","caras":8}
-{"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_travesano1","caja":[-203.5,-185.5,428,1017,50,282],"litros":2.46,"area":0.3029,"material":"Roble","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_costado1","caja":[136,151,1050,1185,50,755],"litros":1.428,"area":0.2156,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_suelo","caja":[-540,136,1050,1185,50,65],"litros":1.369,"area":0.2069,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_estante1","caja":[-540,136,1050,1185,285,300],"litros":1.369,"area":0.2069,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_techo","caja":[-540,151,1035,1185,755,770],"litros":1.555,"area":0.2325,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[-200.5,134.5,1035,1050,302,755],"litros":2.276,"area":0.3272,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_frente_fijo","caja":[-538.5,-203.5,1035,1050,302,755],"litros":2.276,"area":0.3272,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"soporte_rollo","caja":[13,33,1100,1120,770,920],"litros":0.047,"area":0.0101,"material":"Roble","caras":3}
-{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"rollo_papel","caja":[-32,78,1055,1165,770,870],"litros":0.912,"area":0.0597,"material":"Blanco mate","caras":4}
-{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"maceta_bano","caja":[-510,-420,1065,1155,770,870],"litros":0.636,"area":0.041,"material":"Gris lacado","caras":3}
-{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"tierra_maceta","caja":[-505,-425,1070,1150,870,871],"litros":0.005,"area":0.0103,"material":"Roble","caras":3}
-{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_1","caja":[-453,-429,1098,1102,871,1067.6],"litros":0.014,"area":0.0085,"material":"Verde garrafa","caras":9}
-{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_2","caja":[-465,-441,1118,1122,871,1098.8],"litros":0.016,"area":0.0098,"material":"Verde garrafa","caras":9}
-{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_3","caja":[-477,-453,1098,1102,871,1130],"litros":0.018,"area":0.0112,"material":"Verde garrafa","caras":9}
-{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_4","caja":[-489,-465,1118,1122,871,1098.8],"litros":0.016,"area":0.0098,"material":"Verde garrafa","caras":9}
-{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_5","caja":[-501,-477,1098,1102,871,1067.6],"litros":0.014,"area":0.0085,"material":"Verde garrafa","caras":9}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_entrada","caja":[151,885,395,1185,50,2100],"litros":43.163,"area":4.148,"material":"Blanco lacado","caras":36}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_pasillo_fuera","caja":[-585,151,395,410,50,2100],"litros":22.632,"area":3.1012,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_lado_cocina","caja":[-600,-585,395,1185,50,2100],"litros":24.293,"area":3.3242,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_izq_cierre","caja":[807,851,1035,1085,200,2100],"litros":4.18,"area":0.3616,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_cierre","caja":[133,151,1035,1185,770,2100],"litros":3.591,"area":0.4523,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"bisagra_ducha","caja":[151,201,1035,1085,200,2100],"litros":3.731,"area":0.3024,"material":"Aluminio","caras":3}
-{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_guia_inferior","caja":[107,865,415,1185,50,220],"litros":3.521,"area":0.5493,"material":"Gris lacado","caras":56}
-{"ruta":"Caja/Interior/Bano/persiana_bano","nombre":"persiana_bano_guia_superior","caja":[107,865,415,1185,2000,2100],"litros":2.071,"area":0.3402,"material":"Gris lacado","caras":56}
-{"ruta":"Caja/Interior/Bano/persiana_bano/cerrada","nombre":"persiana_bano_lamas","caja":[127,787.6,416.9,427.6,220,2000],"litros":11.983,"area":2.3994,"material":"Blanco lacado","caras":10}
-{"ruta":"Caja/Interior/Bano/persiana_bano/abierta","nombre":"persiana_bano_lamas","caja":[852.9,863.1,525,1185,220,2000],"litros":11.983,"area":2.3994,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_montante_1","caja":[-7,33,460,490,1050,1850],"litros":0.96,"area":0.1144,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_montante_2","caja":[-467,-427,460,490,1050,1850],"litros":0.96,"area":0.1144,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_1","caja":[-427,-7,460,490,1149.3,1179.3],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_2","caja":[-427,-7,460,490,1263.6,1293.6],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_3","caja":[-427,-7,460,490,1377.9,1407.9],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_4","caja":[-427,-7,460,490,1492.1,1522.1],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_5","caja":[-427,-7,460,490,1606.4,1636.4],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_6","caja":[-427,-7,460,490,1720.7,1750.7],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_1_1","caja":[-7,33,410,460,1195,1225],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_1_2","caja":[-7,33,410,460,1675,1705],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_2_1","caja":[-467,-427,410,460,1195,1225],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_2_2","caja":[-467,-427,410,460,1675,1705],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha_base","caja":[151,851,429,1185,50,160],"litros":58.085,"area":1.373,"material":"Esmalte blanco","caras":18}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha","caja":[151,851,429,1185,160,200],"litros":21.122,"area":1.1713,"material":"Esmalte blanco","caras":18}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"desague","caja":[481,571,790,880,192,201],"litros":0.057,"area":0.0153,"material":"Cromo","caras":3}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_zocalo","caja":[-440,-63,593.5,951.5,300,340],"litros":4.849,"area":0.2951,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_cuerpo","caja":[-540,-43,573.5,971.5,340,720],"litros":68.447,"area":0.9625,"material":"Esmalte blanco","caras":8}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_aro","caja":[-540,-39,569.5,975.5,720,743],"litros":4.256,"area":0.407,"material":"Esmalte blanco","caras":8}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_tapa","caja":[-510,-43,573.5,971.5,743,770],"litros":4.559,"area":0.3798,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_regleta","caja":[-540,-510,593.5,951.5,743,766],"litros":0.247,"area":0.0393,"material":"Esmalte blanco","caras":6}
-{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_ventilacion","caja":[-515,-465,747.5,797.5,50,340],"litros":0.569,"area":0.0495,"material":"Esmalte blanco","caras":3}
-{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"puerta_ducha","caja":[201,802,1035,1085,205,2095],"litros":56.795,"area":2.5209,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"lavabo","caja":[296,696,885,1035,870,970],"litros":3.769,"area":0.2953,"material":"Blanco lacado","caras":11}
-{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"grifo_cuerpo","caja":[481,511,1005,1035,970,1040],"litros":0.063,"area":0.0102,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"grifo_cano","caja":[484,508,945,1005,1015,1040],"litros":0.036,"area":0.0071,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"espejo_lavabo","caja":[296,696,1030,1035,1260,1860],"litros":1.2,"area":0.49,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_brazo","caja":[504,528,1085,1135,2075,2095],"litros":0.024,"area":0.0054,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_alcachofa","caja":[471,561,1090,1180,2055,2075],"litros":0.127,"area":0.0184,"material":"Cromo","caras":3}
-{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"puerta_ducha","caja":[151,201,434,1035,205,2095],"litros":56.795,"area":2.5209,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"lavabo","caja":[1,151,540,940,870,970],"litros":3.769,"area":0.2953,"material":"Blanco lacado","caras":11}
-{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"grifo_cuerpo","caja":[121,151,725,755,970,1040],"litros":0.063,"area":0.0102,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"grifo_cano","caja":[61,121,728,752,1015,1040],"litros":0.036,"area":0.0071,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"espejo_lavabo","caja":[146,151,540,940,1260,1860],"litros":1.2,"area":0.49,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_brazo","caja":[201,251,708,732,2075,2095],"litros":0.024,"area":0.0054,"material":"Cromo","caras":6}
-{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_alcachofa","caja":[206,296,675,765,2055,2075],"litros":0.127,"area":0.0184,"material":"Cromo","caras":3}
-{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_marco","caja":[-540,-528,622.5,922.5,1150,1550],"litros":1.44,"area":0.2568,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_lienzo","caja":[-528,-526,637.5,907.5,1165,1535],"litros":0.2,"area":0.2024,"material":"Blanco mate","caras":6}
-{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_figura_verde","caja":[-526,-525,658.5,766.5,1198,1410],"litros":0.011,"area":0.0234,"material":"Verde garrafa","caras":5}
-{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_figura_azul","caja":[-526,-525,787.5,877.5,1210,1358],"litros":0.013,"area":0.0271,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_figura_tierra","caja":[-526,-525,718.5,838.5,1378,1510],"litros":0.008,"area":0.0162,"material":"Terracota","caras":6}
-{"ruta":"Caja/Interior/Bano/doble_tabique_bano","nombre":"perfil_doble_tabique","caja":[-585,-555,410,440,50,2100],"litros":1.845,"area":0.2478,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Bano/doble_tabique_bano","nombre":"tabique_cocina_interior","caja":[-555,-540,410,1185,50,2100],"litros":23.831,"area":3.2623,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_tablero","caja":[-546,173,407,1033,282,300],"litros":8.063,"area":0.9473,"material":"Roble","caras":7}
+{"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_cerco_x0","caja":[155,173,407,1033,50,282],"litros":2.614,"area":0.3214,"material":"Roble","caras":6}
+{"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_travesano1","caja":[-195.5,-177.5,425,1015,50,282],"litros":2.464,"area":0.3034,"material":"Roble","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_costado1","caja":[158,173,1048,1185,50,755],"litros":1.449,"area":0.2184,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_suelo","caja":[-546,158,1048,1185,50,65],"litros":1.447,"area":0.2181,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_estante1","caja":[-546,158,1048,1185,285,300],"litros":1.447,"area":0.2181,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_techo","caja":[-546,173,1033,1185,755,770],"litros":1.639,"area":0.2447,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[-192.5,156.5,1033,1048,302,755],"litros":2.371,"area":0.3403,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_frente_fijo","caja":[-544.5,-195.5,1033,1048,302,755],"litros":2.371,"area":0.3403,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"soporte_rollo","caja":[41,61,1099,1119,770,920],"litros":0.047,"area":0.0101,"material":"Roble","caras":3}
+{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"rollo_papel","caja":[-4,106,1054,1164,770,870],"litros":0.912,"area":0.0597,"material":"Blanco mate","caras":4}
+{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"maceta_bano","caja":[-515,-425,1064,1154,770,870],"litros":0.636,"area":0.041,"material":"Gris lacado","caras":3}
+{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"tierra_maceta","caja":[-510,-430,1069,1149,870,871],"litros":0.005,"area":0.0103,"material":"Roble","caras":3}
+{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_1","caja":[-458,-434,1097,1101,871,1067.6],"litros":0.014,"area":0.0085,"material":"Verde garrafa","caras":9}
+{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_2","caja":[-470,-446,1117,1121,871,1098.8],"litros":0.016,"area":0.0098,"material":"Verde garrafa","caras":9}
+{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_3","caja":[-482,-458,1097,1101,871,1130],"litros":0.018,"area":0.0112,"material":"Verde garrafa","caras":9}
+{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_4","caja":[-494,-470,1117,1121,871,1098.8],"litros":0.016,"area":0.0098,"material":"Verde garrafa","caras":9}
+{"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_5","caja":[-506,-482,1097,1101,871,1067.6],"litros":0.014,"area":0.0085,"material":"Verde garrafa","caras":9}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_cama","caja":[873,885,399,1185,50,2100],"litros":19.163,"area":3.2905,"material":"HPL fenólico blanco mate","caras":8}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_lado_cocina","caja":[-600,-588,399,1185,50,2100],"litros":19.163,"area":3.2905,"material":"HPL fenólico blanco mate","caras":8}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_pasillo_fuera","caja":[-588,873,395,407,50,2100],"litros":21.908,"area":3.8294,"material":"HPL fenólico blanco mate","caras":22}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_izq_cierre","caja":[828,873,1033,1045,200,2100],"litros":1.026,"area":0.2177,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_cierre","caja":[161,173,1033,1185,770,2100],"litros":2.37,"area":0.4339,"material":"HPL fenólico blanco mate","caras":10}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"perfil_esquina_cama","caja":[860,885,395,420,50,2100],"litros":0.197,"area":0.2052,"material":"Aluminio blanco","caras":8}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"epdm_esquina_cama","caja":[860,883,397,420,50,2100],"litros":0.18,"area":0.1888,"material":"Goma","caras":8}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"perfil_esquina_cocina","caja":[-600,-575,395,420,50,2100],"litros":0.197,"area":0.2052,"material":"Aluminio blanco","caras":8}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"epdm_esquina_cocina","caja":[-598,-575,397,420,50,2100],"litros":0.18,"area":0.1888,"material":"Goma","caras":8}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"perfil_asiento","caja":[176,846,407,410,205,2035],"litros":0.218,"area":0.1744,"material":"Aluminio blanco","caras":22}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"perfil_galce","caja":[176,846,410,413,205,2035],"litros":0.433,"area":0.3176,"material":"Aluminio blanco","caras":22}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"epdm_perimetral","caja":[196,826,407,410,225,2015],"litros":0.143,"area":0.1238,"material":"Goma","caras":18}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"umbral","caja":[173,873,407,435,50,220],"litros":3.229,"area":0.2831,"material":"Aluminio blanco","caras":14}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"receptor_vierteaguas","caja":[766,809,330,435,208,220],"litros":0.024,"area":0.0139,"material":"Aluminio blanco","caras":10}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_eje_0","caja":[827,835,381,389,330,410],"litros":0.004,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_nudo_0","caja":[824,838,378,392,330,370],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_placa_fija_0","caja":[831,867,392,395,330,370],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_eje_1","caja":[827,835,381,389,830,910],"litros":0.004,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_nudo_1","caja":[824,838,378,392,830,870],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_placa_fija_1","caja":[831,867,392,395,830,870],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_eje_2","caja":[827,835,381,389,1330,1410],"litros":0.004,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_nudo_2","caja":[824,838,378,392,1330,1370],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_placa_fija_2","caja":[831,867,392,395,1330,1370],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_eje_3","caja":[827,835,381,389,1830,1910],"litros":0.004,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_nudo_3","caja":[824,838,378,392,1830,1870],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_placa_fija_3","caja":[831,867,392,395,1830,1870],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"inox_cerradero","caja":[176,206,413,417,1075,1125],"litros":0.006,"area":0.0036,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada","nombre":"hpl_acceso","caja":[194,828,395,407,223,2017],"litros":13.639,"area":2.3309,"material":"HPL fenólico blanco mate","caras":10}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_nudo_0","caja":[824,838,378,392,370,410],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_placa_movil_0","caja":[795,831,392,395,370,410],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_nudo_1","caja":[824,838,378,392,870,910],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_placa_movil_1","caja":[795,831,392,395,870,910],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_nudo_2","caja":[824,838,378,392,1370,1410],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_placa_movil_2","caja":[795,831,392,395,1370,1410],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_nudo_3","caja":[824,838,378,392,1870,1910],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_placa_movil_3","caja":[795,831,392,395,1870,1910],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_asa_interior","caja":[353,369,433,449,1020,1180],"litros":0.032,"area":0.0084,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_pie_interior1020","caja":[353,369,407,441,1012,1028],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_pie_interior1180","caja":[353,369,407,441,1172,1188],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_asa_exterior","caja":[253,269,353,369,1020,1180],"litros":0.032,"area":0.0084,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_pie_exterior1020","caja":[253,269,361,395,1012,1028],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_pie_exterior1180","caja":[253,269,361,395,1172,1188],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_caja_cierre","caja":[214,238,407,417,1080,1120],"litros":0.01,"area":0.0032,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_leva","caja":[196,232,417,423,1094,1106],"litros":0.003,"area":0.0014,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_mariposa_privacidad","caja":[222,230,423,433,1085,1115],"litros":0.002,"area":0.0012,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/herrajes","nombre":"inox_desbloqueo_moneda","caja":[212,240,389,395,1086,1114],"litros":0.004,"area":0.0019,"material":"Inox","caras":8}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/vierteaguas","nombre":"perfil_canaleta","caja":[221,801.2,407,427,254,278],"litros":0.061,"area":0.0637,"material":"Aluminio blanco","caras":12}
+{"ruta":"Caja/Interior/Bano/acceso_bano/cerrada/vierteaguas","nombre":"epdm_faldon","caja":[221,785,407,429,237,252],"litros":0.043,"area":0.0321,"material":"Goma","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta","nombre":"hpl_acceso","caja":[809.1,832.1,-252.3,381.8,223,2017],"litros":13.639,"area":2.3309,"material":"HPL fenólico blanco mate","caras":10}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_nudo_0","caja":[824,838,378,392,370,410],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_placa_movil_0","caja":[821,824.6,348.8,384.9,370,410],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_nudo_1","caja":[824,838,378,392,870,910],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_placa_movil_1","caja":[821,824.6,348.8,384.9,870,910],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_nudo_2","caja":[824,838,378,392,1370,1410],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_placa_movil_2","caja":[821,824.6,348.8,384.9,1370,1410],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_nudo_3","caja":[824,838,378,392,1870,1910],"litros":0.004,"area":0.003,"material":"Inox","caras":4}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_placa_movil_3","caja":[821,824.6,348.8,384.9,1870,1910],"litros":0.004,"area":0.0033,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_asa_interior","caja":[775.2,791.2,-93.9,-77.9,1020,1180],"litros":0.032,"area":0.0084,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_pie_interior1020","caja":[783.1,817.3,-93.9,-77.3,1012,1028],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_pie_interior1180","caja":[783.1,817.3,-93.9,-77.3,1172,1188],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_asa_exterior","caja":[856.9,872.9,-192.5,-176.5,1020,1180],"litros":0.032,"area":0.0084,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_pie_exterior1020","caja":[830.8,865.1,-193.1,-176.5,1012,1028],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_pie_exterior1180","caja":[830.8,865.1,-193.1,-176.5,1172,1188],"litros":0.007,"area":0.0021,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_caja_cierre","caja":[809.4,819.8,-232.5,-208.3,1080,1120],"litros":0.01,"area":0.0032,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_leva","caja":[803.5,809.7,-226.6,-214.5,1094,1130],"litros":0.003,"area":0.0014,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_mariposa_privacidad","caja":[793.5,803.6,-224.7,-216.6,1085,1115],"litros":0.002,"area":0.0012,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/herrajes","nombre":"inox_desbloqueo_moneda","caja":[831.3,837.8,-234.1,-206,1086,1114],"litros":0.004,"area":0.0019,"material":"Inox","caras":8}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/vierteaguas","nombre":"perfil_canaleta","caja":[789.5,819.6,-225.6,354.8,254,278],"litros":0.061,"area":0.0637,"material":"Aluminio blanco","caras":12}
+{"ruta":"Caja/Interior/Bano/acceso_bano/abierta/vierteaguas","nombre":"epdm_faldon","caja":[787.8,819.6,-225.7,338.6,237,252],"litros":0.043,"area":0.0321,"material":"Goma","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_montante_1","caja":[2.5,42.5,457,487,1050,1850],"litros":0.96,"area":0.1144,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_montante_2","caja":[-457.5,-417.5,457,487,1050,1850],"litros":0.96,"area":0.1144,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_1","caja":[-417.5,2.5,457,487,1149.3,1179.3],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_2","caja":[-417.5,2.5,457,487,1263.6,1293.6],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_3","caja":[-417.5,2.5,457,487,1377.9,1407.9],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_4","caja":[-417.5,2.5,457,487,1492.1,1522.1],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_5","caja":[-417.5,2.5,457,487,1606.4,1636.4],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_barra_6","caja":[-417.5,2.5,457,487,1720.7,1750.7],"litros":0.378,"area":0.0522,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_1_1","caja":[2.5,42.5,407,457,1195,1225],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_1_2","caja":[2.5,42.5,407,457,1675,1705],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_2_1","caja":[-457.5,-417.5,407,457,1195,1225],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/toallero","nombre":"toallero_soporte_2_2","caja":[-457.5,-417.5,407,457,1675,1705],"litros":0.06,"area":0.0094,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha_base","caja":[173,873,435,1185,50,160],"litros":56.29,"area":1.3874,"material":"Esmalte blanco","caras":7}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"plato_ducha","caja":[173,873,435,1185,160,200],"litros":20.746,"area":1.1646,"material":"Esmalte blanco","caras":7}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"desague","caja":[478,568,765,855,192,201],"litros":0.057,"area":0.0153,"material":"Cromo","caras":3}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_zocalo","caja":[-446,-69,591,949,300,340],"litros":4.849,"area":0.2951,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_cuerpo","caja":[-546,-49,571,969,340,720],"litros":68.447,"area":0.9625,"material":"Esmalte blanco","caras":8}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_aro","caja":[-546,-45,567,973,720,743],"litros":4.256,"area":0.407,"material":"Esmalte blanco","caras":8}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_tapa","caja":[-516,-49,571,969,743,770],"litros":4.559,"area":0.3798,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_regleta","caja":[-546,-516,591,949,743,766],"litros":0.247,"area":0.0393,"material":"Esmalte blanco","caras":6}
+{"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_ventilacion","caja":[-521,-471,745,795,50,340],"litros":0.569,"area":0.0495,"material":"Esmalte blanco","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_apoyo_carga","caja":[183,227,1037,1081,200,210],"litros":0.014,"area":0.0049,"material":"Inox","caras":7}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_eje_carga","caja":[195,215,1049,1069,210,218],"litros":0.003,"area":0.0011,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_tope_carga0","caja":[253,261,1079,1087,200,218],"litros":0.001,"area":0.0006,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_tope_carga1","caja":[177,185,1003,1011,200,218],"litros":0.001,"area":0.0006,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_apoyo_guia","caja":[183,227,1037,1081,2090,2100],"litros":0.015,"area":0.0044,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_eje_guia","caja":[195,215,1049,1069,2082,2090],"litros":0.003,"area":0.0011,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_tope_guia0","caja":[253,261,1079,1087,2082,2100],"litros":0.001,"area":0.0006,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_pivote","nombre":"inox_tope_guia1","caja":[177,185,1003,1011,2082,2100],"litros":0.001,"area":0.0006,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"lavabo","caja":[325,725,883,1033,870,970],"litros":3.769,"area":0.2953,"material":"Blanco lacado","caras":11}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"grifo_cuerpo","caja":[510,540,1003,1033,970,1040],"litros":0.063,"area":0.0102,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"grifo_cano","caja":[513,537,943,1003,1015,1040],"litros":0.036,"area":0.0071,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"espejo_lavabo","caja":[325,725,1028,1033,1260,1860],"litros":1.2,"area":0.49,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_brazo","caja":[533,557,1085,1134,2075,2095],"litros":0.024,"area":0.0053,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_alcachofa","caja":[500,590,1089,1179,2055,2075],"litros":0.127,"area":0.0184,"material":"Cromo","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_eje","caja":[229,269,1039,1079,218,2082],"litros":2.942,"area":0.3069,"material":"Aluminio anodizado","caras":9}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_libre","caja":[783,823,1039,1079,218,2082],"litros":2.982,"area":0.3014,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_base","caja":[269,783,1039,1079,218,258],"litros":0.822,"area":0.0854,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_cabeza","caja":[269,783,1039,1079,2042,2082],"litros":0.822,"area":0.0854,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_lavabo","caja":[269,783,1039,1079,838,878],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_grifo","caja":[269,783,1039,1079,990,1030],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_espejo_inferior","caja":[269,783,1039,1079,1270,1310],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_espejo_superior","caja":[269,783,1039,1079,1810,1850],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_ducha","caja":[269,783,1039,1079,1990,2030],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_brazo_inferior","caja":[185,269,1039,1079,210,218],"litros":0.022,"area":0.0082,"material":"Inox","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_indexador","caja":[217,225,1055,1063,203,240],"litros":0.002,"area":0.001,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_pomo_indexador","caja":[214,228,1052,1066,240,248],"litros":0.001,"area":0.0007,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_brazo_superior","caja":[185,269,1039,1079,2082,2090],"litros":0.023,"area":0.0081,"material":"Inox","caras":7}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_mensula_145","caja":[340,360,903,1033,864,870],"litros":0.016,"area":0.007,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_anclaje_145","caja":[340,360,1027,1033,810,864],"litros":0.006,"area":0.003,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_mensula_495","caja":[690,710,903,1033,864,870],"litros":0.016,"area":0.007,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"inox_anclaje_495","caja":[690,710,1027,1033,810,864],"litros":0.006,"area":0.003,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_revestimientos","nombre":"hpl_lavabo","caja":[229,823,1033,1039,218,2082],"litros":6.64,"area":2.2432,"material":"HPL fenólico blanco mate","caras":7}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_revestimientos","nombre":"hpl_ducha","caja":[229,823,1079,1085,218,2082],"litros":6.643,"area":2.2439,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"lavabo","caja":[29,179,539,939,870,970],"litros":3.769,"area":0.2953,"material":"Blanco lacado","caras":11}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"grifo_cuerpo","caja":[149,179,724,754,970,1040],"litros":0.063,"area":0.0102,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"grifo_cano","caja":[89,149,727,751,1015,1040],"litros":0.036,"area":0.0071,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"espejo_lavabo","caja":[174,179,539,939,1260,1860],"litros":1.2,"area":0.49,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_brazo","caja":[231,280,707,731,2075,2095],"litros":0.024,"area":0.0053,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_alcachofa","caja":[235,325,674,764,2055,2075],"litros":0.127,"area":0.0184,"material":"Cromo","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_eje","caja":[185,225,995,1035,218,2082],"litros":2.942,"area":0.3069,"material":"Aluminio anodizado","caras":9}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_libre","caja":[185,225,441,481,218,2082],"litros":2.982,"area":0.3014,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_base","caja":[185,225,481,995,218,258],"litros":0.822,"area":0.0854,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_cabeza","caja":[185,225,481,995,2042,2082],"litros":0.822,"area":0.0854,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_lavabo","caja":[185,225,481,995,838,878],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_grifo","caja":[185,225,481,995,990,1030],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_espejo_inferior","caja":[185,225,481,995,1270,1310],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_espejo_superior","caja":[185,225,481,995,1810,1850],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_ducha","caja":[185,225,481,995,1990,2030],"litros":0.806,"area":0.0887,"material":"Aluminio anodizado","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_brazo_inferior","caja":[185,225,995,1079,210,218],"litros":0.022,"area":0.0082,"material":"Inox","caras":8}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_indexador","caja":[201,209,1039,1047,203,240],"litros":0.002,"area":0.001,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_pomo_indexador","caja":[198,212,1036,1050,240,248],"litros":0.001,"area":0.0007,"material":"Inox","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_brazo_superior","caja":[185,225,995,1079,2082,2090],"litros":0.023,"area":0.0081,"material":"Inox","caras":7}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_mensula_145","caja":[49,179,904,924,864,870],"litros":0.016,"area":0.007,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_anclaje_145","caja":[173,179,904,924,810,864],"litros":0.006,"area":0.003,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_mensula_495","caja":[49,179,554,574,864,870],"litros":0.016,"area":0.007,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"inox_anclaje_495","caja":[173,179,554,574,810,864],"litros":0.006,"area":0.003,"material":"Inox","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_revestimientos","nombre":"hpl_lavabo","caja":[179,185,441,1035,218,2082],"litros":6.64,"area":2.2432,"material":"HPL fenólico blanco mate","caras":7}
+{"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_revestimientos","nombre":"hpl_ducha","caja":[225,231,441,1035,218,2082],"litros":6.643,"area":2.2439,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_marco","caja":[-546,-534,620,920,1150,1550],"litros":1.44,"area":0.2568,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_lienzo","caja":[-534,-532,635,905,1165,1535],"litros":0.2,"area":0.2024,"material":"Blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_figura_verde","caja":[-532,-531,656,764,1198,1410],"litros":0.011,"area":0.0234,"material":"Verde garrafa","caras":5}
+{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_figura_azul","caja":[-532,-531,785,875,1210,1358],"litros":0.013,"area":0.0271,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_figura_tierra","caja":[-532,-531,716,836,1378,1510],"litros":0.008,"area":0.0162,"material":"Terracota","caras":6}
+{"ruta":"Caja/Interior/Bano/doble_tabique_bano","nombre":"perfil_doble_tabique","caja":[-588,-558,407,437,50,2100],"litros":1.845,"area":0.2478,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Bano/doble_tabique_bano","nombre":"tabique_cocina_interior","caja":[-558,-546,407,1185,50,2100],"litros":19.139,"area":3.2577,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_abajo","caja":[-1999,-886,1250,1254,1135,1179],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_arriba","caja":[-1999,-886,1250,1254,1616,1660],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_izq","caja":[-1999,-1956,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}
@@ -418,32 +521,32 @@
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_arriba","caja":[-1963,-922,1137,1185,1578.5,1673.5],"litros":4.747,"area":0.3068,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_izq","caja":[-1963,-1916,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_der","caja":[-969,-922,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_abajo","caja":[-495,88,1250,1254,1206,1248.5],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_arriba","caja":[-495,88,1250,1254,1616.5,1659],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_izq","caja":[-495,-452.5,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_der","caja":[45.5,88,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_abajo","caja":[-500,93,1250,1252,1201,1206],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_arriba","caja":[-500,93,1250,1252,1659,1664],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_izq","caja":[-500,-495,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_der","caja":[88,93,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_abajo","caja":[-452.5,45.5,1210,1254,1248.5,1268.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_arriba","caja":[-452.5,45.5,1210,1254,1596.5,1616.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_izq","caja":[-452.5,-432.5,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_der","caja":[25.5,45.5,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_abajo","caja":[-461,54,1210,1250,1240,1248.5],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_arriba","caja":[-461,54,1210,1250,1616.5,1625],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_izq","caja":[-461,-452.5,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_der","caja":[45.5,54,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_abajo","caja":[-431,24,1185,1210,1270,1280],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_arriba","caja":[-431,24,1185,1210,1585,1595],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_izq","caja":[-431,-421,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_der","caja":[14,24,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio","caja":[-432.5,25.5,1247,1253,1268.5,1596.5],"litros":0.901,"area":0.3099,"material":"Vidrio","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio_interior","caja":[-421,14,1185,1189,1280,1585],"litros":0.531,"area":0.2713,"material":"Vidrio","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_abajo","caja":[-458,51,1137,1185,1188.5,1283.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_arriba","caja":[-458,51,1137,1185,1581.5,1676.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_izq","caja":[-458,-411,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_der","caja":[4,51,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_abajo","caja":[-484,99,1250,1254,1206,1248.5],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_arriba","caja":[-484,99,1250,1254,1616.5,1659],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_izq","caja":[-484,-441.5,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_der","caja":[56.5,99,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_abajo","caja":[-489,104,1250,1252,1201,1206],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_arriba","caja":[-489,104,1250,1252,1659,1664],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_izq","caja":[-489,-484,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_der","caja":[99,104,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_abajo","caja":[-441.5,56.5,1210,1254,1248.5,1268.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_arriba","caja":[-441.5,56.5,1210,1254,1596.5,1616.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_izq","caja":[-441.5,-421.5,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_der","caja":[36.5,56.5,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_abajo","caja":[-450,65,1210,1250,1240,1248.5],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_arriba","caja":[-450,65,1210,1250,1616.5,1625],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_izq","caja":[-450,-441.5,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_der","caja":[56.5,65,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_abajo","caja":[-420,35,1185,1210,1270,1280],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_arriba","caja":[-420,35,1185,1210,1585,1595],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_izq","caja":[-420,-410,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_der","caja":[25,35,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio","caja":[-421.5,36.5,1247,1253,1268.5,1596.5],"litros":0.901,"area":0.3099,"material":"Vidrio","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio_interior","caja":[-410,25,1185,1189,1280,1585],"litros":0.531,"area":0.2713,"material":"Vidrio","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_abajo","caja":[-447,62,1137,1185,1188.5,1283.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_arriba","caja":[-447,62,1137,1185,1581.5,1676.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_izq","caja":[-447,-400,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_der","caja":[15,62,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/ventana_perros","nombre":"ra_brida_abajo","caja":[1028.5,2141.5,1250,1254,1135,1179],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/ventana_perros","nombre":"ra_brida_arriba","caja":[1028.5,2141.5,1250,1254,1616,1660],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/ventana_perros","nombre":"ra_brida_izq","caja":[1028.5,1071.5,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}

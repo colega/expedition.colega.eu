@@ -1,7 +1,7 @@
 # Diseño
 
 Baño con ducha junto a la cama, inodoro sobre plataforma junto a la cocina
-y persiana de paso frente a la puerta de entrada.
+y puerta abatible frente a la puerta de entrada.
 
 ## El diseño
 
@@ -50,32 +50,21 @@ elevado de 50 (R3). De la trasera a la cabina:
     los demás componentes. En el modelo, la bandeja recogida queda a 56 mm
     del filtro y a 15 mm del reactor, medidos en la dirección del fondo.
   - Altos de 422 por el horno, desde 1678 (R86).
-  - Baño de 1391 x 775 por dentro junto al inodoro (R32). La ducha queda junto a la cama. Su
-    puerta giratoria de 50, a 100 de la pared y entre dos columnas, lleva el
-    lavabo y el espejo por delante y la alcachofa por detrás, y abierta queda
-    perpendicular a la pared (R103, R103b). El plato va sobre una base de
-    110, a 150 del suelo. Al otro lado, una plataforma de
-    250, a 100 sobre el plato, con el Separett Tiny encima, de espaldas a la cocina, y un armario contra
-    la pared que remata con su tapa (R103, R103c, R104). El armario lleva
-    tableros de 15, sin trasera ni costado contra el tabique; las puertas
-    quedan bajo el techo; una es fija porque el inodoro impide abrirla.
-    Sobre el techo, junto al tabique de la cocina, hay una planta de hojas
-    verticales en una maceta gris (R142). En el otro extremo hay un soporte
-    de madera vertical de 20 de diámetro y 150 de alto con un rollo de papel
-    de 110 de diámetro y 100 de alto (R143). Sobre el inodoro cuelga un
-    cuadro abstracto de 300 x 400 con marco negro (R144). El inodoro queda
+  - **Baño de 1419 × 778** entre paramentos (R32). La [construcción,
+    el despiece y las holguras](bano.md) detallan el acceso abatible,
+    el plato de 700 × 750 y la mampara de 52 con lavabo, grifo, espejo
+    y alcachofa (R10, R103, R103b, R132 y R133). El Separett Tiny da
+    la espalda a la cocina sobre la plataforma, 100 por encima del plato.
+    El armario de 15 bajo la ventana remata a la altura de la tapa del WC,
+    sin trasera ni costado contra el tabique. Un frente es fijo junto al
+    inodoro. Sobre el armario van la planta y el portarrollos, y sobre
+    el WC, el cuadro de 300 × 400 (R142–R144). El inodoro queda
     desplazado 50 hacia la ventana. En el tabique del pasillo hay un
     toallero eléctrico de 800 x 500, separado 50 de la pared (R106). El tabique de la cocina lleva un segundo tablero, con una cámara
     de 30 y un perfil de 30 x 30 en la esquina (R141). La plataforma solo
     lleva cerco del lado de la ducha: los otros lados son los tabiques y el
     armario.
-  - El tabique del pasillo junto al inodoro lleva un tablero de 15 (R132).
-  - Se entra por un hueco recto de 600 junto a la cama, frente a la puerta
-    de entrada, a ras del plato y hasta 80 del techo. Las guías de la persiana
-    horizontal Lulukabaraka PD200 giran dentro del baño. Al abrirla, las
-    lamas se recogen junto al tabique de la cama, detrás de la columna de la
-    ducha (R10, R133). La esquina exterior del lado de la cocina es recta
-    (R70). La ventana va en
+  - La ventana va en
     el lado del inodoro, centrada entre el tabique interior de la cocina y
     el cierre de la columna de la ducha (R93).
   - Colchoneta de los perros, a ras del colchón (R53).
@@ -305,14 +294,9 @@ elevado de 50 (R3). De la trasera a la cabina:
   BatteryProtect, y los cables de datos del Cerbo y del BMS (R123).
 - **Salida del tubo del Separett.** Baja por la plataforma hasta el suelo de la
   casa y de ahí tiene que salir afuera (R104).
-- **Baño**: sobre la plataforma quedan 1800 hasta el techo, y con la ducha
-  abierta la persiana da directamente al plato (R103).
-- **Persiana del baño (R133).** El perfil de las guías (14 x 20) es una
-  estimación pendiente de medir en la PD200. La curva tiene 80 de radio. El
-  visor muestra las lamas abiertas o cerradas. Falta dibujar el tirador y la
-  cinta magnética.
-  Abierta queda dentro de la ducha y se moja. Detrás de la
-  columna de la derecha queda un hueco de 50 x 100 sin usar (R103b).
+- **Baño.** Validar herrajes, peso, anclajes, paso de flexibles, pendiente
+  de desagüe, estanqueidad y ergonomía según [el plan de ensayo](bano.md).
+  Quedan 1800 sobre la plataforma.
 - **La ventana de las almohadas no va centrada en la cama (R93).** Su centro
   está en x 1546.1 y el de la cama en 1585.
 - **Las cotas del camión salen de fotos (R108)**, con unos 50 mm de margen.

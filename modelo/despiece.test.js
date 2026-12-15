@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
+import { barridoBano } from './barrido.js';
 import { iniciar } from './oc_node.js';
 import { construir } from './camion.js';
 import { envolvente } from './geo.js';
@@ -61,9 +62,9 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.ok(Math.abs(plataforma.z[1] - plato.z[1] - 100) < 0.01);
   assert.ok(Math.abs(plataforma.y[0] - fuera.y[1]) < 0.01);
   assert.equal(modelo.componentes.get('Caja/Interior/Bano/tabiques_y_puerta').cuerpo('tabique_pasillo_dentro'), null);
-  assert.ok(Math.abs(fuera.y[1] - fuera.y[0] - 15) < 0.01);
-  assert.ok(Math.abs(cocina.x[1] - cocina.x[0] - 15) < 0.01);
-  assert.ok(Math.abs((wc.y[0] + wc.y[1]) / 2 - 772.5) < 0.01);
+  assert.ok(Math.abs(fuera.y[1] - fuera.y[0] - 12) < 0.01);
+  assert.ok(Math.abs(cocina.x[1] - cocina.x[0] - 12) < 0.01);
+  assert.ok(Math.abs((wc.y[0] + wc.y[1]) / 2 - 770) < 0.01);
   assert.ok(Math.abs(toallero.z[1] - toallero.z[0] - 800) < 0.01);
   assert.ok(Math.abs(toallero.y[0] - fuera.y[1] - 50) < 0.01);
   assert.ok(Math.abs(toallero.y[1] - toallero.y[0] - 30) < 0.01);
@@ -71,14 +72,41 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.ok(Math.abs(perfil.y[1] - perfil.y[0] - 30) < 0.01);
   assert.ok(Math.abs(lateral.x[0] - cocina.x[1] - 30) < 0.01);
   assert.ok(Math.abs(wc.x[0] - lateral.x[1]) < 0.01);
-  assert.ok(Math.abs(wc.x[0] + 540) < 0.01);
+  assert.ok(Math.abs(wc.x[0] + 546) < 0.01);
   assert.ok(Math.abs(lateral.y[0] - fuera.y[1]) < 0.01);
   assert.ok(Math.abs(lateral.y[1] - 1185) < 0.01);
   assert.ok(Math.abs(cocina.x[0] + 600) < 0.01);
   assert.ok(Math.abs(cocina.x[1] - fuera.x[0]) < 0.01);
-  assert.ok(Math.abs(cocina.y[0] - fuera.y[0]) < 0.01);
+  const cantonera = cuerpo('marco_acceso', 'perfil_esquina_cocina');
+  assert.ok(Math.abs(cantonera.y[0] - fuera.y[0]) < 0.01);
+  const { chapa, elastico } = modelo.reglas.BANO.esquina;
+  assert.ok(Math.abs(cocina.y[0] - fuera.y[0] - chapa - elastico) < 0.01);
   assert.equal(modelo.componentes.get('Caja/Interior/Bano/tabiques_y_puerta').cuerpo('tabique_chaflan'), null);
   assert.ok(!modelo.componentes.has('Caja/Interior/Bano/aire_conductos'));
+  const medir = (b, eje) => Math.round(b[eje][1] - b[eje][0]);
+  assert.deepEqual(['x', 'y', 'z'].map(e => medir(plato, e)), [700, 750, 40]);
+  const hoja = cuerpo('acceso_bano/cerrada', 'hpl_acceso');
+  assert.deepEqual(['x', 'y', 'z'].map(e => medir(hoja, e)), [634, 12, 1794]);
+  assert.ok(Math.abs(hoja.y[0] - fuera.y[0]) < 0.01);
+  const hpl = modelo.despiece.filter(p => modelo.componentes.get(p.ruta).cuerpo(p.pieza).material === modelo.reglas.HPL.material);
+  assert.deepEqual(hpl.map(p => p.espesor).sort((a, b) => a - b), [6, 6, 12, 12, 12, 12, 12, 12, 12]);
+  for (const estado of ['abierta', 'cerrada']) {
+    const rama = 'ducha_' + estado;
+    const pieles = modelo.componentes.get('Caja/Interior/Bano/' + rama + '/ducha_revestimientos');
+    assert.equal(pieles.cuerpos.length, 2);
+    const bastidor = modelo.componentes.get('Caja/Interior/Bano/' + rama + '/ducha_bastidor');
+    assert.equal(bastidor.cuerpos.filter(p => p.nombre.startsWith('perfil_4040')).length, 9);
+    const dimension = estado === 'abierta' ? 'x' : 'y';
+    const caras = pieles.cuerpos.map(p => envolvente(p.forma)[dimension]);
+    assert.equal(Math.round(Math.max(...caras.flat()) - Math.min(...caras.flat())), 52);
+  }
+  const barrido = barridoBano(modelo);
+  console.log('Barrido del baño (mm y grados)', JSON.stringify(barrido));
+  assert.ok(barrido.minimos.entre_hojas.mm >= 5);
+  assert.ok(barrido.minimos.canaleta.mm >= 10);
+  assert.ok(barrido.minimos.umbral.mm >= 5);
+  assert.ok(barrido.minimos.plataforma.mm >= 5);
+  assert.ok(barrido.jamba >= 2.5 && barrido.margen >= 3);
   for (const pieza of modelo.despiece) {
     assert.ok(modelo.componentes.get(pieza.ruta)?.cuerpo(pieza.pieza), pieza.pieza);
   }

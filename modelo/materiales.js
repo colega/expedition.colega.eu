@@ -10,6 +10,8 @@ export const materiales = (R) => ({
   'Negro chasis': { color: R.NEGRO_CHASIS, rugosidad: 0.35 },
   'Blanco lacado': { color: [246, 246, 243], rugosidad: 0.3 },
   'Blanco mate': { color: [246, 246, 243], rugosidad: 0.7 },
+  [R.HPL.material]: { color: [247, 247, 244], rugosidad: 0.8 },
+  'Aluminio blanco': { color: [222, 226, 228], rugosidad: 0.4 },
   'Polietileno blanco': { color: [246, 246, 240], rugosidad: 0.6 },
   'Polipropileno azul': { color: [35, 79, 144], rugosidad: 0.55 },
   'PET transparente': { color: [203, 217, 230], rugosidad: 0.15, opacidad: 0.35 },

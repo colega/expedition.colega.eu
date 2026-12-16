@@ -80,7 +80,7 @@ const DINTEL = { 'ancho+': R.dintelVentanas(R.ALTOS_BAJO_COCINA),
 const CENTRO_VENTANA = {
   ventana_cocina: (TRASERA + BANO.x[0]) / 2.0,
   // R93: las caras interiores del tabique de cocina y el cierre de la ducha.
-  ventana_bano: BANO.x[0] + BANO.x[1] - (BANO_DENTRO.x[1] + DG_PLATO_X[1] + R.ARMARIO_WC.tablero) / 2,
+  ventana_bano: BANO.x[0] + BANO.x[1] - (BANO_DENTRO.x[1] + DG_PLATO_X[1] + R.HPL.cara) / 2,
   ventana_perros: (CAMA_PIES + FRONTAL) / 2.0,
   ventana_comedor: (TRASERA + R.SOFA.fin_x) / 2.0,
   ventana_almohadas: R.VENTANA_ALMOHADAS_X,
@@ -1290,7 +1290,7 @@ function tabiquesYPuerta(fijo) {
 // R103. Se construye en posición recogida y se gira el conjunto completo.
 function duchaGiratoria(fijo, equipo) {
   const [x0, xd] = DG_PLATO_X, xb = DG_BISAGRA_X, yb = banoY(DG_EJE_S);
-  const p = DG.pivote, z = DG_PLATO_Z, g = DG.grueso / 2, t = R.ARMARIO_WC.tablero;
+  const p = DG.pivote, z = DG_PLATO_Z, g = DG.grueso / 2, t = R.HPL.cara;
   const f = R.BASTIDOR.perfil, z0 = z + DG_REBAJE, z1 = DG_TECHO_HOJA;
   const largo = DG_LARGO, inicio = p.inicio;
   const eje = [xb, yb, 0];
@@ -1298,6 +1298,8 @@ function duchaGiratoria(fijo, equipo) {
   const m = DG.marco, mitad = m.perfil / 2;
   const perfilY = [yb - mitad, yb + mitad], techo = [ALTO - m.perfil, ALTO];
   bloque(soporte, 'columna_ducha_izq_cierre', [x0, x0 + m.cierre], perfilY, [z, techo[0]]);
+  panel(soporte, 'hpl_columna_izq_ducha', [x0, x0 + m.cierre], [perfilY[1], perfilY[1] + t], [z, techo[0]]);
+  panel(soporte, 'hpl_columna_izq_lavabo', [x0, x0 + m.cierre], [perfilY[0] - t, perfilY[0]], [z, techo[0]]);
   bloque(soporte, 'perfil_4040_techo_cierre', [x0, xb - mitad], perfilY, techo);
   panel(fijo, 'columna_ducha_der_cierre', [xd, xd + t], banoYs(0, DG_LINEA), [SUELO, ALTO]);
   const servicio = DG.servicio;
@@ -1313,8 +1315,16 @@ function duchaGiratoria(fijo, equipo) {
   const perfilX = [xb - mitad, xb + mitad];
   for (const [nombre, tramo] of [['techo', techo], ['plato', [z, z + m.perfil]]])
     bloque(soporte, 'perfil_4040_' + nombre, perfilX, nombre === 'techo' ? banoYs(0, BANO_ANCHO) : fondo, tramo);
+  const [ladoCama, ladoWc] = perfilX;
+  panel(soporte, 'hpl_techo_lado_wc', [ladoWc, ladoWc + t], banoYs(DG_LINEA, BANO_ANCHO), techo);
+  panel(soporte, 'hpl_techo_lado_ducha_pared', [ladoCama - t, ladoCama], [perfilY[1] + t, BANO.y_fondo], techo);
+  panel(soporte, 'hpl_techo_lado_ducha_pasillo', [ladoCama - t, ladoCama], [BANO_DENTRO.y[0], perfilY[0] - t], techo);
+  panel(soporte, 'hpl_techo_cierre_ducha', [x0, ladoCama], [perfilY[1], perfilY[1] + t], techo);
+  panel(soporte, 'hpl_techo_cierre_lavabo', [x0, ladoCama], [perfilY[0] - t, perfilY[0]], techo);
   bloque(soporte, 'perfil_apoyo_junta_ducha', perfilX, [BANO_DENTRO.y[0], fondo[0]], [z, techo[0]]);
   bloque(soporte, 'perfil_40120_pared', perfilX, banoYs(0, m.montante), [z + m.perfil, ALTO - m.perfil]);
+  panel(soporte, 'hpl_montante_pared_ducha', [perfilX[0] - t, perfilX[0]],
+    banoYs(0, m.montante), [z + m.perfil, techo[0]]);
   const hombro = p.inicio - mitad;
   for (const [i, h] of p.alturas.entries()) {
     bloque(soporte, 'articulacion_base_fija_' + i, perfilX,
@@ -1468,7 +1478,7 @@ function bano() {
   const ax = [DG_PLATO_X[1], BANO_DENTRO.x[1]];
   const fondo = banoYs(0, DG_LINEA - grueso);
   const completo = banoYs(0, DG_LINEA);
-  const dentro = [ax[0] + grueso, ax[1]];
+  const dentro = [ax[0] + R.HPL.cara, ax[1]];
   panel(armario, 'armario_wc_suelo', dentro, fondo, [SUELO, SUELO + grueso]);
   panel(armario, 'armario_wc_estante1', dentro, fondo, [DG_PLATAFORMA_Z - grueso, DG_PLATAFORMA_Z]);
   panel(armario, 'armario_wc_techo', dentro, completo, [techoWc - grueso, techoWc]);

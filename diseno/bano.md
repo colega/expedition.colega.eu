@@ -9,7 +9,7 @@ la cocina y Z desde el suelo de la caja. El piso habitable queda en Z 50.
   rectas. HPL compacto macizo blanco mate a dos caras de 12, también en
   ambas pieles de cocina, con cámara libre de 30. Interior de X −546 a 873
   y de Y 430 a 1185, **1419 × 755** entre paramentos. Armario de 15 y
-  plataforma de 18. El eje de la ventana del WC queda en X −194 (R93).
+  plataforma de 18. El eje de la ventana del WC queda en X −189,5 (R93).
 - R103 y R103c. Plato rectangular **700 × 750** de canto plano, sin
   reborde en el recorrido, X 173 a 873 e Y 430 a 1185. Base 110 y plato
   40, cara en Z 200 y plataforma en Z 300. El canto del plato queda a 5 del tabique del pasillo. Hay un alojamiento Ø130 en la base bajo el sumidero
@@ -44,7 +44,12 @@ mecanizar, incluido el rebaje de las cantoneras.
 | Frente al pasillo | 1 | 1461 × 2050 × 12 |
 | Cama y piel exterior de cocina | 2 | 763 × 2050 × 12 |
 | Piel interior de cocina | 1 | 755 × 2050 × 12 |
-| Cierre de ducha y costado del armario | 1 | 176 × 2050 × 15 |
+| Cierre de ducha y costado del armario | 1 | 176 × 2050 × 6 |
+| Caras anchas de la columna junto a la cama | 2 | 80 × 1860 × 6 |
+| Cara ancha del montante hacia la ducha | 1 | 120 × 1820 × 6 |
+| Laterales del perfil de techo sobre la columna | 2 | 660 × 40 × 6 |
+| Laterales largos del perfil de techo transversal | 2 | 579 × 40 × 6 |
+| Lateral corto del perfil de techo transversal | 1 | 124 × 40 × 6 |
 | Acceso, aprovechando el frente | 1 | 534 × 1794 × 12 |
 | Caras de mampara | 2 | 565 × 1810 × 6 |
 
@@ -54,7 +59,7 @@ cinco interiores de **485**. Total 7,015 m, **9,79 kg** a 1,395 kg/m.
 No usar la densidad del aluminio macizo con esas envolventes.
 
 Con los litros netos de `referencia.jsonl` y 1,35 kg/L, los cuatro
-tabiques principales pesan **110,0 kg** y el cierre de HPL que hace de costado del armario **7,3 kg**.
+tabiques principales pesan **110,0 kg** y el cierre de HPL que hace de costado del armario **2,9 kg**.
 El HPL del acceso pesa **15,5 kg**. Estimar **17 kg** con piezas móviles
 de inox, canaleta y goma. Las dos caras de la mampara pesan **16,6 kg**,
 **26,4 kg** con bastidor. Presupuestar hasta **40 kg** equipada contando unos

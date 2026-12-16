@@ -325,13 +325,13 @@
 {"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_tablero","caja":[-546,162,430,1009,282,300],"litros":7.341,"area":0.8649,"material":"Roble","caras":7}
 {"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_cerco_x0","caja":[144,162,430,1009,50,282],"litros":2.418,"area":0.2979,"material":"Roble","caras":6}
 {"ruta":"Caja/Interior/Bano/plataforma_wc","nombre":"plataforma_wc_travesano1","caja":[-201,-183,448,991,50,282],"litros":2.268,"area":0.2799,"material":"Roble","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_suelo","caja":[-546,158,1024,1185,50,65],"litros":1.7,"area":0.2526,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_estante1","caja":[-546,158,1024,1185,285,300],"litros":1.7,"area":0.2526,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_techo","caja":[-546,158,1009,1185,755,770],"litros":1.859,"area":0.2742,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[-192.5,156.5,1009,1024,302,755],"litros":2.371,"area":0.3403,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_frente_fijo","caja":[-544.5,-195.5,1009,1024,302,755],"litros":2.371,"area":0.3403,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"soporte_rollo","caja":[38,58,1087,1107,770,920],"litros":0.047,"area":0.0101,"material":"Roble","caras":3}
-{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"rollo_papel","caja":[-7,103,1042,1152,770,870],"litros":0.912,"area":0.0597,"material":"Blanco mate","caras":4}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_suelo","caja":[-546,167,1024,1185,50,65],"litros":1.722,"area":0.2558,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_estante1","caja":[-546,167,1024,1185,285,300],"litros":1.722,"area":0.2558,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_techo","caja":[-546,167,1009,1185,755,770],"litros":1.882,"area":0.2776,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_puerta_1","caja":[-188,165.5,1009,1024,302,755],"litros":2.402,"area":0.3445,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/armario_wc","nombre":"armario_wc_frente_fijo","caja":[-544.5,-191,1009,1024,302,755],"litros":2.402,"area":0.3445,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"soporte_rollo","caja":[47,67,1087,1107,770,920],"litros":0.047,"area":0.0101,"material":"Roble","caras":3}
+{"ruta":"Caja/Interior/Bano/portarrollos_wc","nombre":"rollo_papel","caja":[2,112,1042,1152,770,870],"litros":0.912,"area":0.0597,"material":"Blanco mate","caras":4}
 {"ruta":"Caja/Interior/Bano/planta_bano","nombre":"maceta_bano","caja":[-503,-413,1052,1142,770,870],"litros":0.636,"area":0.041,"material":"Gris lacado","caras":3}
 {"ruta":"Caja/Interior/Bano/planta_bano","nombre":"tierra_maceta","caja":[-498,-418,1057,1137,870,871],"litros":0.005,"area":0.0103,"material":"Roble","caras":3}
 {"ruta":"Caja/Interior/Bano/planta_bano","nombre":"planta_bano_hoja_1","caja":[-446,-422,1085,1089,871,1067.6],"litros":0.014,"area":0.0085,"material":"Verde garrafa","caras":9}
@@ -342,7 +342,7 @@
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_cama","caja":[873,885,422,1185,50,2100],"litros":18.598,"area":3.1956,"material":"HPL fenólico blanco mate","caras":8}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_lado_cocina","caja":[-600,-588,422,1185,50,2100],"litros":18.598,"area":3.1956,"material":"HPL fenólico blanco mate","caras":8}
 {"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"tabique_pasillo_fuera","caja":[-588,873,418,430,50,2100],"litros":24.068,"area":4.187,"material":"HPL fenólico blanco mate","caras":22}
-{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_cierre","caja":[158,173,1009,1185,50,2100],"litros":5.412,"area":0.7884,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/tabiques_y_puerta","nombre":"columna_ducha_der_cierre","caja":[167,173,1009,1185,50,2100],"litros":2.165,"area":0.7483,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"perfil_esquina_cama","caja":[860,885,418,443,50,2100],"litros":0.197,"area":0.2052,"material":"Aluminio blanco","caras":8}
 {"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"epdm_esquina_cama","caja":[860,883,420,443,50,2100],"litros":0.18,"area":0.1888,"material":"Goma","caras":8}
 {"ruta":"Caja/Interior/Bano/marco_acceso","nombre":"perfil_esquina_cocina","caja":[-600,-575,418,443,50,2100],"litros":0.197,"area":0.2052,"material":"Aluminio blanco","caras":8}
@@ -428,11 +428,19 @@
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_regleta","caja":[-546,-516,590.5,948.5,743,766],"litros":0.247,"area":0.0393,"material":"Esmalte blanco","caras":6}
 {"ruta":"Caja/Interior/Bano/instalaciones_bano","nombre":"wc_ventilacion","caja":[-521,-471,744.5,794.5,50,340],"litros":0.569,"area":0.0495,"material":"Esmalte blanco","caras":3}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"columna_ducha_izq_cierre","caja":[793,873,1015,1055,200,2060],"litros":5.952,"area":0.4528,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_columna_izq_ducha","caja":[793,873,1055,1061,200,2060],"litros":0.893,"area":0.3209,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_columna_izq_lavabo","caja":[793,873,1009,1015,200,2060],"litros":0.893,"area":0.3209,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"perfil_4040_techo_cierre","caja":[213,873,1015,1055,2060,2100],"litros":1.056,"area":0.1088,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"perfil_4040_techo","caja":[173,213,430,1185,2060,2100],"litros":1.208,"area":0.124,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"perfil_4040_plato","caja":[173,213,435,1185,200,240],"litros":1.2,"area":0.1232,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_techo_lado_wc","caja":[167,173,430,1009,2060,2100],"litros":0.139,"area":0.0537,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_techo_lado_ducha_pared","caja":[213,219,1061,1185,2060,2100],"litros":0.03,"area":0.0119,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_techo_lado_ducha_pasillo","caja":[213,219,430,1009,2060,2100],"litros":0.139,"area":0.0537,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_techo_cierre_ducha","caja":[213,873,1055,1061,2060,2100],"litros":0.158,"area":0.0612,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_techo_cierre_lavabo","caja":[213,873,1009,1015,2060,2100],"litros":0.158,"area":0.0612,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"perfil_apoyo_junta_ducha","caja":[173,213,430,435,200,2060],"litros":0.372,"area":0.1678,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"perfil_40120_pared","caja":[173,213,1065,1185,240,2060],"litros":8.736,"area":0.592,"material":"Aluminio anodizado","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"hpl_montante_pared_ducha","caja":[213,219,1065,1185,240,2060],"litros":1.31,"area":0.4601,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"articulacion_base_fija_0","caja":[173,213,1055,1065,380,420],"litros":0.016,"area":0.0048,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"articulacion_fija_0","caja":[173,213,1035,1055,380,400],"litros":0.016,"area":0.004,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_marco","nombre":"articulacion_base_fija_1","caja":[173,213,1055,1065,1130,1170],"litros":0.016,"area":0.0048,"material":"Aluminio anodizado","caras":6}
@@ -530,32 +538,32 @@
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_arriba","caja":[-1963,-922,1137,1185,1578.5,1673.5],"litros":4.747,"area":0.3068,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_izq","caja":[-1963,-1916,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_der","caja":[-969,-922,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_abajo","caja":[-485.5,97.5,1250,1254,1206,1248.5],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_arriba","caja":[-485.5,97.5,1250,1254,1616.5,1659],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_izq","caja":[-485.5,-443,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_der","caja":[55,97.5,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_abajo","caja":[-490.5,102.5,1250,1252,1201,1206],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_arriba","caja":[-490.5,102.5,1250,1252,1659,1664],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_izq","caja":[-490.5,-485.5,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_der","caja":[97.5,102.5,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_abajo","caja":[-443,55,1210,1254,1248.5,1268.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_arriba","caja":[-443,55,1210,1254,1596.5,1616.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_izq","caja":[-443,-423,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_der","caja":[35,55,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_abajo","caja":[-451.5,63.5,1210,1250,1240,1248.5],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_arriba","caja":[-451.5,63.5,1210,1250,1616.5,1625],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_izq","caja":[-451.5,-443,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_der","caja":[55,63.5,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_abajo","caja":[-421.5,33.5,1185,1210,1270,1280],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_arriba","caja":[-421.5,33.5,1185,1210,1585,1595],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_izq","caja":[-421.5,-411.5,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_der","caja":[23.5,33.5,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio","caja":[-423,35,1247,1253,1268.5,1596.5],"litros":0.901,"area":0.3099,"material":"Vidrio","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio_interior","caja":[-411.5,23.5,1185,1189,1280,1585],"litros":0.531,"area":0.2713,"material":"Vidrio","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_abajo","caja":[-448.5,60.5,1137,1185,1188.5,1283.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_arriba","caja":[-448.5,60.5,1137,1185,1581.5,1676.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_izq","caja":[-448.5,-401.5,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_der","caja":[13.5,60.5,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_abajo","caja":[-481,102,1250,1254,1206,1248.5],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_arriba","caja":[-481,102,1250,1254,1616.5,1659],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_izq","caja":[-481,-438.5,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_der","caja":[59.5,102,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_abajo","caja":[-486,107,1250,1252,1201,1206],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_arriba","caja":[-486,107,1250,1252,1659,1664],"litros":0.006,"area":0.0083,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_izq","caja":[-486,-481,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_junta_der","caja":[102,107,1250,1252,1206,1659],"litros":0.005,"area":0.0064,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_abajo","caja":[-438.5,59.5,1210,1254,1248.5,1268.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_arriba","caja":[-438.5,59.5,1210,1254,1596.5,1616.5],"litros":0.438,"area":0.0655,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_izq","caja":[-438.5,-418.5,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_hoja_der","caja":[39.5,59.5,1210,1254,1268.5,1596.5],"litros":0.289,"area":0.0437,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_abajo","caja":[-447,68,1210,1250,1240,1248.5],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_arriba","caja":[-447,68,1210,1250,1616.5,1625],"litros":0.175,"area":0.0506,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_izq","caja":[-447,-438.5,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_cuerpo_der","caja":[59.5,68,1210,1250,1248.5,1616.5],"litros":0.125,"area":0.0364,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_abajo","caja":[-417,38,1185,1210,1270,1280],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_arriba","caja":[-417,38,1185,1210,1585,1595],"litros":0.114,"area":0.0323,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_izq","caja":[-417,-407,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_interior_der","caja":[28,38,1185,1210,1280,1585],"litros":0.076,"area":0.0219,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio","caja":[-418.5,39.5,1247,1253,1268.5,1596.5],"litros":0.901,"area":0.3099,"material":"Vidrio","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"vidrio_interior","caja":[-407,28,1185,1189,1280,1585],"litros":0.531,"area":0.2713,"material":"Vidrio","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_abajo","caja":[-444,65,1137,1185,1188.5,1283.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_arriba","caja":[-444,65,1137,1185,1581.5,1676.5],"litros":2.321,"area":0.1547,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_izq","caja":[-444,-397,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ch_der","caja":[18,65,1137,1185,1283.5,1581.5],"litros":0.672,"area":0.0611,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/ventana_perros","nombre":"ra_brida_abajo","caja":[1028.5,2141.5,1250,1254,1135,1179],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/ventana_perros","nombre":"ra_brida_arriba","caja":[1028.5,2141.5,1250,1254,1616,1660],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/ventana_perros","nombre":"ra_brida_izq","caja":[1028.5,1071.5,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}

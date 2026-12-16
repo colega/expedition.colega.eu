@@ -28,8 +28,9 @@ la cocina y Z desde el suelo de la caja. El piso habitable queda en Z 50.
   se atornillan al travesaño a Z 858 mediante casquillos pasantes. Los
   travesaños de grifo, espejo y ducha se centran en 1010, 1290, 1830 y
   2010. El borde del lavabo queda a 770 sobre el plato. El giro de 90°
-  orienta el lavabo hacia el WC. La piel comienza a 18 del plato y se
-  detiene a 6 del frente de la plataforma.
+  orienta el lavabo hacia el WC. La piel comienza a 45 del plato y se
+  detiene a 5 del canto de la plataforma. Este canto queda 11 hacia el WC
+  desde el lado del plato para dejar paso a la hoja.
 
 ## Despiece y masa en seco
 
@@ -41,21 +42,20 @@ mecanizar, incluido el rebaje de las cantoneras.
 | Frente al pasillo | 1 | 1461 × 2050 × 12 |
 | Cama y piel exterior de cocina | 2 | 786 × 2050 × 12 |
 | Piel interior de cocina | 1 | 778 × 2050 × 12 |
-| Cierre junto a cama | 1 | 45 × 1900 × 12 |
-| Cierre sobre armario | 1 | 152 × 1330 × 12 |
+| Cierre sobre armario | 1 | 176 × 1330 × 12 |
 | Acceso, aprovechando el frente | 1 | 634 × 1794 × 12 |
-| Caras de mampara | 2 | 594 × 1864 × 6 |
+| Caras de mampara | 2 | 565 × 1810 × 6 |
 
 Aluxprofile 4040 en la mampara, representado por la envolvente del perfil
-como en R124. Dos montantes de **1864**, dos travesaños de extremo y
-cinco interiores de **514**. Total 7,326 m, **10,22 kg** a 1,395 kg/m.
+como en R124. Dos montantes de **1810**, dos travesaños de extremo y
+cinco interiores de **485**. Total 7,015 m, **9,79 kg** a 1,395 kg/m.
 No usar la densidad del aluminio macizo con esas envolventes.
 
 Con los litros netos de `referencia.jsonl` y 1,35 kg/L, los cuatro
-tabiques principales pesan **107,1 kg** y los dos cierres **4,6 kg**.
+tabiques principales pesan **107,1 kg** y el cierre de HPL sobre el armario **3,7 kg**.
 El HPL del acceso pesa **18,4 kg**. Estimar **20 kg** con piezas móviles
-de inox, canaleta y goma. Las dos caras de la mampara pesan **17,9 kg**,
-**28,2 kg** con bastidor. Presupuestar **39 kg** equipada contando unos
+de inox, canaleta y goma. Las dos caras de la mampara pesan **16,6 kg**,
+**26,4 kg** con bastidor. Presupuestar hasta **40 kg** equipada contando unos
 0,7 de soportes, 3 de espejo de vidrio, 4 de lavabo ligero y 3 de
 grifería, fijaciones y flexibles. Son estimaciones sin agua. Faltan los
 pesos comerciales, el marco fijo, el umbral y los anclajes a la célula.
@@ -79,13 +79,21 @@ de plancha y fresa que permita recuperar la hoja con 3 de luz.
 - Leva positiva contra cerradero para la marcha, mariposa de privacidad
   y desbloqueo por moneda. Retractar la leva antes de girar. Definir el
   mecanismo interno, contraplacas pasantes y retención en apertura.
-- Pivote de mampara en X 205, Y 1059. Dos muñones Ø20, asiento inferior
-  de carga y guía superior Ø44, brazos de 8 a los extremos del montante,
-  topes tangentes e indexador Ø8 en dos alojamientos a 90°. Retraer el
-  pasador para moverla. Dimensionar contraplacas y refuerzos estructurales
-  en base y techo, sin cargar el plato. Verificar momento del lavabo,
-  flexión y bloqueo bajo frenada. Los taladros de servicio requieren
-  aprobación del fabricante del perfil o refuerzo local.
+- Marco fijo en `ducha_marco`: perfiles ranurados de 40 × 40, uno
+  de pared a tabique en el techo y otro sobre el plato. Un tercer perfil
+  de 40 × 40 une el del techo con la cabeza de la columna junto a la cama.
+  El brazo de la alcachofa pasa 5 por debajo del perfil durante el giro. Montante de
+  40 × 120 contra la pared exterior, con 120 en el sentido de apertura.
+  El travesaño inferior llega al costado del armario del WC. El perfil de
+  40 × 80 junto a la cama prolonga el plano del bastidor recogido, con 5
+  de holgura entre los cantos.
+- Tres [articulaciones Aluxprofile de 40 × 40](https://www.aluxprofile.es/articulacion-giratoria-40/a3751?m=4365)
+  a Z 400, 1150 y 1900, con eje común en X 193, Y 1035. La separación
+  en posición desplegada es 60 entre montante y hoja, con 5 hasta el
+  borde del plato: 750 - 120 - 60 - 5 = 565. El modelo usa envolventes
+  simplificadas. Confirmar con el fabricante la carga admisible y
+  dimensionar los anclajes a la célula y el bloqueo para la marcha.
+  La carga del marco debe llegar a la estructura sin cargar el plato.
 - Registro entre Z 780 y 835. Pasamuros Ø28 para desagüe flexible Ø26
   y dos Ø16 para agua Ø14. Curvas locales concéntricas de radio 55, 64
   y 73. Previsión de subidas por los travesaños y acceso bajo lavabo.
@@ -118,19 +126,18 @@ también el paso de agua junto al pivote y bajo la mampara hacia el WC.
 `npm run construir` cruza sólidos de las cuatro combinaciones extremas.
 `npm run prueba` recorre ambas hojas cada 0,5° (33 123 combinaciones)
 con cajas orientadas de los sólidos y la descarga cada 0,1°. Son mínimos
-muestreados, conservadores para piezas redondas. Se excluyen del barrido
-por cajas los encajes de los ejes y el marco de la propia puerta. El
+muestreados, conservadores para piezas redondas. El barrido del acceso trata el hueco redondeado y los asientos del eje
+por separado. El de la mampara incluye el marco fijo. El
 radio exterior del canto da 2,62 de reserva en la jamba. Los apoyos,
 topes y juntas tienen contacto intencionado.
 
 | Par comprobado | Separación en mm |
 |---|---:|
-| Mampara y mariposa de privacidad a 86° | 7,69 |
-| Mampara y canaleta | 13,69 |
-| Mampara y umbral | 5,45 |
-| Mampara y plataforma | 6 |
-| Mampara y conjunto fijo del marco | 23,45 |
-| Brazo inferior y armario del WC (envolventes) | 3,72 |
+| Mampara y mariposa de privacidad a 90° | 7 |
+| Mampara y canaleta | 13 |
+| Mampara y umbral | 25 |
+| Mampara y plataforma | 5 |
+| Mampara y conjunto fijo del marco | 22,43 |
 | Acceso y muebles cerrados | 29,9 |
 | Acceso y puerta de la célula | 932,7 |
 

@@ -81,7 +81,7 @@ En el visor:
 - **Puerta del baño** y **Mampara de ducha** son independientes. Arrancan
   cerrada y recogida. En cada posición de la mampara se pueden apagar
   `hpl_ducha` y `hpl_lavabo` en `ducha_revestimientos` para examinar
-  `ducha_bastidor`. El marco y el pivote son fijos. **Rampa** arranca
+  `ducha_bastidor`. El marco y las bases fijas de las articulaciones quedan en `ducha_marco`. **Rampa** arranca
   abierta (R111), con la tapa horizontal de visera. **Todo** restablece
   las tres posiciones iniciales.
 - **Color**: el selector cambia el color de la caja y la cabina (el verde
@@ -277,7 +277,7 @@ Caja
                      deposito_agua, altos_comedor, ventana_comedor
     Bano             tabiques_y_puerta, instalaciones_bano, armario_wc,
                      plataforma_wc, ducha_cerrada, ducha_abierta,
-                     acceso_bano (abierta y cerrada), marco_acceso, ducha_pivote,
+                     acceso_bano (abierta y cerrada), marco_acceso, ducha_marco,
                      ventana_bano, toallero, doble_tabique_bano, planta_bano,
                      portarrollos_wc, cuadro_bano
     suelo_elevado

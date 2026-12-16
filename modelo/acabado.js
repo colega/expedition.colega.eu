@@ -64,6 +64,7 @@ const MATERIALES = {
   alto_almohadas: 'Blanco lacado',
   aparador: 'Blanco lacado',
   // R103: la ducha giratoria, la plataforma del inodoro y su armario
+  ducha_marco: 'Aluminio anodizado',
   ducha_cerrada: 'Blanco lacado',
   ducha_abierta: 'Blanco lacado',
   plataforma_wc: 'Roble',
@@ -133,6 +134,7 @@ const POR_PREFIJO = [
   ['vidrio', 'Vidrio'],
   ['perfil_doble_tabique', 'Aluminio'],
   ['hpl_', HPL.material], ['inox_', 'Inox'], ['epdm_', 'Goma'],
+  ['articulacion_', 'Aluminio anodizado'], ['columna_ducha_izq_cierre', 'Aluminio anodizado'],
   ['perfil_4040_', 'Aluminio anodizado'], ['perfil_esquina_', 'Aluminio blanco'],
   ['ventanilla', 'Vidrio'],
   // guardabarros y faldillas, delante y detras, en plastico negro

@@ -615,25 +615,24 @@ export const CUADRO_BANO = { ancho: 300.0, alto: 400.0, base: 1100.0, marco: 15.
 
 // R103 Plato rectangular sin reborde en el barrido. Dos caras desmontables
 // sobre 4040. El lavabo gira al WC y la alcachofa queda sobre el plato.
-// R103b Muñones coaxiales, apoyo de carga abajo y guía arriba. El extremo
-// libre se dimensiona por radio de barrido, incluido el canto de la piel.
+// R103b Marco fijo de aluminio y tres articulaciones 40x40 para una hoja de hasta 40 kg.
 // R103c Tiny de espaldas a cocina, desplazado hacia la ventana. Mueble
 // independiente de 15 bajo el cierre fijo del lado del pivote.
 export const ARMARIO_WC = { tablero: 15 };
 export const DUCHA_GIRATORIA = {
-  hueco_pared: 100, grueso: BASTIDOR.perfil + 2 * HPL.cara,
+  grueso: BASTIDOR.perfil + 2 * HPL.cara,
   holgura: 5, ancho: 700, fondo: 750, plato: 40, plato_base: 110,
-  pivote: { diametro: 20, radio_apoyo: 22, apoyo: 10, placa: 8, brazo: 64,
-    inicio: 24, margen_plataforma: 6, pasador: 8, radio_indice: 16 },
+  marco: { perfil: 40, montante: 120, cierre: 80, holgura_vertical: 5 },
+  pivote: { inicio: 30, alturas: [400, 1150, 1900] },
   refuerzos: { lavabo: 858, grifo: 1010, espejo_inferior: 1290, espejo_superior: 1830, ducha: 2010 },
   servicio: { radio: 64, tubo: 26, agua: 14, separacion: 18, z: [780, 835] },
   // R103: 100 por encima de la cara del plato
-  plataforma_sobre_plato: 100.0,
+  plataforma_sobre_plato: 100.0, holgura_plataforma: 5,
   // en la puerta, contado desde el eje de la bisagra
   lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 770 sobre el plato
   espejo: { ancho: 400.0, z: [1260.0, 1860.0], grueso: 5.0 },
-  // La alcachofa queda a 6 del costado y el brazo a 5 del techo.
-  alcachofa: { centro: 340.0, vuelo: 75.0, diametro: 90.0, z: 2055.0 },
+  // La alcachofa queda a 6 del costado y el brazo pasa a 5 bajo el perfil de techo.
+  alcachofa: { centro: 340.0, vuelo: 75.0, diametro: 90.0, z: 2015.0 },
 };
 
 // R88 El inodoro es un Separett Tiny 1270-03, separador de orina con bidon y

@@ -51,15 +51,15 @@ const banoYs = (a, b) => ord(banoY(a), banoY(b));
 
 // R103: la puerta giratoria de la ducha
 const DG = R.DUCHA_GIRATORIA;
-const DG_EJE_S = DG.hueco_pared + DG.grueso / 2.0;              // eje de la puerta
-const DG_LINEA = DG.hueco_pared + DG.grueso;                     // su cara del baño
+const DG_EJE_S = DG.marco.montante + DG.pivote.inicio;              // eje de la puerta
+const DG_LINEA = DG_EJE_S + DG.grueso / 2;                     // su cara del baño
 const DG_PLATO_X = [BANO_DENTRO.x[0], BANO_DENTRO.x[0] + DG.ancho];
 const DG_S_MAX = DG.fondo;
-const DG_BISAGRA_X = DG_PLATO_X[1] - DG.grueso / 2 - DG.pivote.margen_plataforma;
-const DG_LARGO = Math.floor(Math.sqrt((DG_S_MAX - DG_EJE_S - DG.holgura) ** 2 - (DG.grueso / 2) ** 2));
+const DG_BISAGRA_X = DG_PLATO_X[1] - DG.marco.perfil / 2;
+const DG_LARGO = DG_S_MAX - DG_EJE_S - DG.holgura;
 const DG_PLATO_Z = SUELO + DG.plato_base + DG.plato;
 const DG_PLATAFORMA_Z = DG_PLATO_Z + DG.plataforma_sobre_plato;
-const DG_REBAJE = DG.pivote.apoyo + DG.pivote.placa;
+const DG_REBAJE = DG.marco.perfil + DG.marco.holgura_vertical;
 const DG_TECHO_HOJA = ALTO - DG_REBAJE;
 // Ejes en el sistema definitivo, tras la reflexión de montaje.
 const reflejar = x => BANO.x[0] + BANO.x[1] - x;
@@ -1297,8 +1297,11 @@ function duchaGiratoria(fijo, equipo) {
   const f = R.BASTIDOR.perfil, z0 = z + DG_REBAJE, z1 = DG_TECHO_HOJA;
   const largo = DG_LARGO, inicio = p.inicio;
   const eje = [xb, yb, 0];
-  panel(fijo, 'columna_ducha_izq_cierre', [x0, xb - largo - DG.holgura],
-    [yb - g, yb - g + t], [z, ALTO]);
+  const soporte = componente('ducha_marco', RUTA_BANO);
+  const m = DG.marco, mitad = m.perfil / 2;
+  const perfilY = [yb - mitad, yb + mitad], techo = [ALTO - m.perfil, ALTO];
+  bloque(soporte, 'columna_ducha_izq_cierre', [x0, x0 + m.cierre], perfilY, [z, techo[0]]);
+  bloque(soporte, 'perfil_4040_techo_cierre', [x0, xb - mitad], perfilY, techo);
   const cierre = panel(fijo, 'columna_ducha_der_cierre', [xd, xd + t],
     banoYs(0, DG_LINEA), [BANO_INODORO.z[1], ALTO]);
   const servicio = DG.servicio;
@@ -1315,20 +1318,16 @@ function duchaGiratoria(fijo, equipo) {
   equipo.restar(plato, cilindroForma(sumidero, [SUELO, z + 1], 45));
   cilindro(equipo, 'desague', sumidero, [z - 8, z + 1], 45);
 
-  const soporte = componente('ducha_pivote', RUTA_BANO);
-  const radio = p.diametro / 2, indice = p.radio_indice, rp = p.pasador / 2;
-  for (const [nombre, cota, sentido] of [['carga', z, 1], ['guia', ALTO, -1]]) {
-    const tramo = (a, b) => ord(cota + sentido * a, cota + sentido * b);
-    const asiento = cilindro(soporte, 'inox_apoyo_' + nombre, [xb, yb], tramo(0, p.apoyo), p.radio_apoyo);
-    cilindro(soporte, 'inox_eje_' + nombre, [xb, yb], tramo(p.apoyo, DG_REBAJE), radio);
-    if (nombre === 'carga') {
-      for (const centro of [[xb - indice, yb], [xb, yb - indice]])
-        soporte.restar(asiento, cilindroForma(centro, tramo(2, p.apoyo + 1), rp + 0.5));
-    }
-    // Topes tangentes a los flancos de las pletinas en los extremos de carrera.
-    const distancia = p.brazo - 12, lateral = f / 2 + rp;
-    for (const [i, centro] of [[xb - distancia, yb + lateral], [xb + lateral, yb - distancia]].entries())
-      cilindro(soporte, 'inox_tope_' + nombre + i, centro, tramo(0, DG_REBAJE), rp);
+  const perfilX = [xb - mitad, xb + mitad];
+  for (const [nombre, tramo] of [['techo', techo], ['plato', [z, z + m.perfil]]])
+    bloque(soporte, 'perfil_4040_' + nombre, perfilX, nombre === 'techo' ? banoYs(0, BANO_ANCHO) : fondo, tramo);
+  bloque(soporte, 'perfil_40120_pared', perfilX, banoYs(0, m.montante), [z + m.perfil, ALTO - m.perfil]);
+  const hombro = p.inicio - mitad;
+  for (const [i, h] of p.alturas.entries()) {
+    bloque(soporte, 'articulacion_base_fija_' + i, perfilX,
+      banoYs(m.montante, m.montante + hombro), [h - mitad, h + mitad]);
+    bloque(soporte, 'articulacion_fija_' + i, perfilX,
+      banoYs(m.montante + hombro, DG_EJE_S), [h - mitad, h]);
   }
 
   const lav = DG.lavabo, esp = DG.espejo, alc = DG.alcachofa;
@@ -1364,16 +1363,9 @@ function duchaGiratoria(fijo, equipo) {
       [servicio.separacion / 2, servicio.z[1] - 10, servicio.agua]]) {
       marco.restar(montante, cilindroEntre('x', [yb + v, altura], [xb - inicio - f - 1, xb - inicio + 1], diam / 2 + 1));
     }
-    for (const [nombre, altura] of [['inferior', [z0 - p.placa, z0]], ['superior', [z1, z1 + p.placa]]]) {
-      const placa = pieza(marco, 'inox_brazo_' + nombre, [0, p.brazo], ancho, altura);
-      marco.unir(placa, cilindroForma([xb, yb], altura, f / 2));
-      marco.restar(placa, cilindroForma([xb, yb], [altura[0] - 1, altura[1] + 1], radio + 0.2));
-      if (nombre === 'inferior') {
-        const centro = [xb - indice, yb];
-        marco.restar(placa, cilindroForma(centro, [z, z0 + 1], rp + 0.3));
-        cilindro(marco, 'inox_indexador', centro, [z + 3, z0 + 22], rp);
-        cilindro(marco, 'inox_pomo_indexador', centro, [z0 + 22, z0 + 30], 7);
-      }
+    for (const [i, h] of p.alturas.entries()) {
+      pieza(marco, 'articulacion_base_movil_' + i, [mitad, inicio], ancho, [h - mitad, h + mitad]);
+      pieza(marco, 'articulacion_movil_' + i, [0, mitad], ancho, [h, h + mitad]);
     }
     const cu = lav.centro, mu = lav.ancho / 2;
     const lavabo = pieza(comp, 'lavabo', [cu - mu, cu + mu], [-g - lav.vuelo, -g], [lav.borde - lav.alto, lav.borde]);
@@ -1465,7 +1457,7 @@ function bano() {
   // R103: la plataforma del inodoro, de la bisagra al tabique de la cocina
   const plat = componente('plataforma_wc', RUTA_BANO);
   plataforma(plat, 'plataforma_wc',
-    { x: [DG_PLATO_X[1], BANO_DENTRO.x[1]], y: banoYs(DG_LINEA, BANO_ANCHO), z: [SUELO, DG_PLATAFORMA_Z] });
+    { x: [DG_BISAGRA_X + DG.grueso / 2 + DG.holgura_plataforma, BANO_DENTRO.x[1]], y: banoYs(DG_LINEA, BANO_ANCHO), z: [SUELO, DG_PLATAFORMA_Z] });
   // solo el cerco de la ducha: los otros lados son los tabiques y el armario
   for (const lado of ['x1', 'y0', 'y1']) plat.quitar(plat.cuerpo(`plataforma_wc_cerco_${lado}`));
   resumen.plataforma_wc = plat.cuerpos.length;

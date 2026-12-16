@@ -35,9 +35,6 @@ export function barridoBano(modelo) {
   const acceso = dentro('acceso_bano/cerrada');
   const fijas = piezas.filter(p => !/Bano\/(ducha_(abierta|cerrada)|acceso_bano)/.test(p.ruta));
   const minimos = {};
-  // Pasador retraído por encima del apoyo antes de girar.
-  const pasador = ducha.find(p => p.nombre === 'inox_indexador');
-  pasador.z = pasador.z.map(h => h + D.pivote.apoyo);
   function comprobar(grupo, p, q, angulo) {
     const d = separar(p, q);
     if (d < -0.001) throw Error(`${angulo}°: ${p.nombre} / ${q.nombre} (${d.toFixed(2)} mm)`);
@@ -52,7 +49,7 @@ export function barridoBano(modelo) {
   const radio = Math.hypot(x - hoja.x + hoja.a, hoja.y + hoja.b - y);
   if (radio >= A.hueco) throw Error('El canto de la puerta no libra la jamba');
   const pasillo = fijas.filter(p => !p.ruta.includes('/Bano/') || /tabique_cama|plataforma_wc|umbral|receptor_|toallero/.test(p.nombre));
-  const obstaculos = fijas.filter(p => !p.ruta.endsWith('/ducha_pivote'));
+  const obstaculos = fijas;
   const pasos = [];
   for (let i = 0; i <= 2 * A.giro; i++) {
     const angulo = i / 2;
@@ -98,7 +95,7 @@ export function barridoBano(modelo) {
 // Reserva local hasta el registro del WC. Desde el canto del montante
 // salen tres arcos concéntricos tangentes al tramo fijo. Se comprueba
 // la envolvente transversal incluida la pared exterior de cada tubo.
-function pasoFlexible({ servicio: s, pivote, grueso }) {
+function pasoFlexible({ servicio: s, pivote, grueso, marco }) {
   const bajo = -grueso / 2 + 2;
   const alto = s.radio - pivote.inicio + Math.max(s.tubo, s.separacion + s.agua) / 2 + 5;
   let margen = Infinity;
@@ -114,7 +111,7 @@ function pasoFlexible({ servicio: s, pivote, grueso }) {
       for (let k = 0; k <= i; k++) {
         const a = k * Math.PI / 360;
         const x = -pivote.inicio * Math.cos(t) + s.radio * Math.sin(t) - (s.radio + v) * Math.sin(a);
-        if (x + r < grueso / 2 + pivote.margen_plataforma) continue;
+        if (x + r < marco.perfil / 2) continue;
         const y = inicio - s.radio * Math.cos(t) + (s.radio + v) * Math.cos(a);
         margen = Math.min(margen, y - r - bajo, alto - y - r);
       }

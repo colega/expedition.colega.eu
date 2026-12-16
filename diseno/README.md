@@ -50,13 +50,14 @@ elevado de 50 (R3). De la trasera a la cabina:
     los demás componentes. En el modelo, la bandeja recogida queda a 56 mm
     del filtro y a 15 mm del reactor, medidos en la dirección del fondo.
   - Altos de 422 por el horno, desde 1678 (R86).
-  - **Baño de 1419 × 778** entre paramentos (R32). La [construcción,
+  - **Baño de 1419 × 755** entre paramentos (R32). La [construcción,
     el despiece y las holguras](bano.md) detallan el acceso abatible,
     el plato de 700 × 750 y la mampara de 52 con lavabo, grifo, espejo
     y alcachofa (R10, R103, R103b, R132 y R133). El Separett Tiny da
     la espalda a la cocina sobre la plataforma, 100 por encima del plato.
     El armario de 15 bajo la ventana remata a la altura de la tapa del WC,
-    sin trasera ni costado contra el tabique. Un frente es fijo junto al
+    sin trasera ni costado contra el tabique. El cierre de ducha baja hasta
+    el suelo y hace de costado del otro lado. Un frente es fijo junto al
     inodoro. Sobre el armario van la planta y el portarrollos, y sobre
     el WC, el cuadro de 300 × 400 (R142–R144). El inodoro queda
     desplazado 50 hacia la ventana. En el tabique del pasillo hay un

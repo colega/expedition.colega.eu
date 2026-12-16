@@ -134,6 +134,7 @@ const POR_PREFIJO = [
   ['vidrio', 'Vidrio'],
   ['perfil_doble_tabique', 'Aluminio'],
   ['hpl_', HPL.material], ['inox_', 'Inox'], ['epdm_', 'Goma'],
+  ['perfil_apoyo_junta_ducha', 'Aluminio anodizado'],
   ['articulacion_', 'Aluminio anodizado'], ['columna_ducha_izq_cierre', 'Aluminio anodizado'],
   ['perfil_4040_', 'Aluminio anodizado'], ['perfil_esquina_', 'Aluminio blanco'],
   ['ventanilla', 'Vidrio'],

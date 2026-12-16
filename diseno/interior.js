@@ -80,7 +80,7 @@ const DINTEL = { 'ancho+': R.dintelVentanas(R.ALTOS_BAJO_COCINA),
 const CENTRO_VENTANA = {
   ventana_cocina: (TRASERA + BANO.x[0]) / 2.0,
   // R93: las caras interiores del tabique de cocina y el cierre de la ducha.
-  ventana_bano: BANO.x[0] + BANO.x[1] - (BANO_DENTRO.x[1] + DG_PLATO_X[1] + BANO_T) / 2,
+  ventana_bano: BANO.x[0] + BANO.x[1] - (BANO_DENTRO.x[1] + DG_PLATO_X[1] + R.ARMARIO_WC.tablero) / 2,
   ventana_perros: (CAMA_PIES + FRONTAL) / 2.0,
   ventana_comedor: (TRASERA + R.SOFA.fin_x) / 2.0,
   ventana_almohadas: R.VENTANA_ALMOHADAS_X,
@@ -1200,7 +1200,7 @@ function tabiquesYPuerta(fijo) {
     marco.poner('epdm_esquina_' + lado, asiento.cut(esquina(chapa)));
   }
 
-  const a = AX, b = a + A.hueco, bajo = DG_PLATO_Z + A.umbral, alto = ALTO - A.dintel;
+  const a = AX, b = a + A.hueco, bajo = DG_PLATO_Z + A.sobre_plato, alto = ALTO - A.dintel;
   const recorte = (m, ys) => {
     const pieza = { forma: cajaForma([a + m, b - m], ys, [bajo + m, alto - m]) };
     redondear(pieza, A.radio + A.luz - m, e => Math.abs(e.startPoint.y - e.endPoint.y) > 0.1);
@@ -1214,20 +1214,15 @@ function tabiquesYPuerta(fijo) {
   const topeGalce = aro('perfil_galce', -g.ala, labio, [y + j, y + j + g.chapa]);
   aro('epdm_perimetral', A.luz + 2, labio, [y, y + j]);
 
-  // Umbral con cajeado de la pequeña bandeja de retorno, bajo el galce.
+  // Bandeja de retorno encastrada en el tabique, con salida sobre el plato.
   const canal = A.canal, fin = banoY(DG_S_MAX);
-  const umbral = prisma(marco, 'umbral', 'x', (DG_PLATO_X[0] + DG_PLATO_X[1]) / 2, DG.ancho,
-    [[y, SUELO], [fin, SUELO], [fin, bajo - A.caida], [y, bajo]]);
-  for (const pieza of [asientoGalce, topeGalce]) marco.restar(umbral, pieza.forma);
   const [r0, r1] = canal.receptor.map(u => a + u);
   const inicio = frente - canal.vuelo_receptor;
   const suelo = bajo - 12;
   const cajaRetorno = cajaForma([r0, r1], [inicio, fin], [suelo, bajo]);
   fijo.restar(frontal, cajaRetorno);
-  marco.restar(umbral, cajaRetorno);
   const vaciado = prismaForma('x', (r0 + r1) / 2, r1 - r0 - 4,
     [[inicio + 2, bajo - 5], [fin + 1, suelo + 2], [fin + 1, bajo + 1], [inicio + 2, bajo + 1]]);
-  // Los perfiles se interrumpen bajo el umbral, sin taponar el retorno.
   for (const pieza of [asientoGalce, topeGalce]) marco.restar(pieza, cajaRetorno);
   marco.poner('receptor_vierteaguas', cajaRetorno.cut(vaciado));
 
@@ -1243,7 +1238,9 @@ function tabiquesYPuerta(fijo) {
     bloque(marco, 'inox_placa_fija_' + i, [a - bis.ala, a], [frente - bis.placa, frente], [c - bis.alto / 2, c]);
   }
   const dorso = y + j + g.chapa;
-  bloque(marco, 'inox_cerradero', [b - labio, b + g.ala], [dorso, dorso + 4], [tir.z - 25, tir.z + 25]);
+  const cerradero = bloque(marco, 'inox_cerradero', [b - labio, b],
+    [dorso - g.chapa, dorso], [tir.z - 25, tir.z + 25]);
+  marco.restar(topeGalce, cerradero.forma);
   for (const abierta of [false, true]) {
     const hoja = componente(abierta ? 'abierta' : 'cerrada', [...RUTA_BANO, 'acceso_bano']);
     const herraje = componente('herrajes', hoja.ruta);
@@ -1267,7 +1264,7 @@ function tabiquesYPuerta(fijo) {
     const cx = b - 35;
     bloque(herraje, 'inox_caja_cierre', [cx - 12, cx + 12], [y, dorso + 4], [tz - 20, tz + 20]);
     bloque(herraje, 'inox_leva', abierta ? [cx - 6, cx + 6] : [cx - 6, b - 5],
-      [dorso + 4, dorso + 10], abierta ? [tz - 6, tz + 30] : [tz - 6, tz + 6]);
+      [dorso, dorso + 6], abierta ? [tz - 6, tz + 30] : [tz - 6, tz + 6]);
     bloque(herraje, 'inox_mariposa_privacidad', [cx - 4, cx + 4], [dorso + 10, dorso + 20], [tz - 15, tz + 15]);
     const emergencia = cilindroEntre('y', [cx, tz], [frente - 6, frente], 14);
     herraje.poner('inox_desbloqueo_moneda', emergencia.cut(cajaForma([cx - 9, cx + 9],
@@ -1277,14 +1274,14 @@ function tabiquesYPuerta(fijo) {
     // a toda la sección y al taladro, no solo al borde visible.
     const vierte = componente('vierteaguas', hoja.ruta);
     const l = a + canal.margen, d = b - canal.margen, w = canal.chapa;
-    const h = bajo + canal.sobre_umbral, f = y + canal.fondo;
+    const h = bajo + canal.sobre_hueco, f = y + canal.fondo;
     const u = cajaForma([l, d], [y, f], [h, h + canal.alto])
       .cut(cajaForma([l + w, d - w], [y + w, f - w], [h + w, h + canal.alto + 1]))
       .cut(cilindroForma([l + canal.salida, (y + f) / 2], [h - 1, h + w + 1], canal.salida / 2));
     vierte.poner('perfil_canaleta', u.rotate(-Math.atan2(canal.subida, d - l) * 180 / Math.PI, [l, y, h], [0, 1, 0]));
     const inicioFaldon = l + 2 * canal.salida;
     prisma(vierte, 'epdm_faldon', 'x', (inicioFaldon + d) / 2, d - inicioFaldon,
-      [[y, h - 2], [y, h - 6], [f + 2, bajo + labio + 2], [f + 2, bajo + labio + 5]]);
+      [[y, h - 2], [y, h - 6], [f + canal.vuelo_faldon, bajo + labio + 2], [f + canal.vuelo_faldon, bajo + labio + 5]]);
     if (abierta) for (const grupo of [hoja, herraje, vierte])
       for (const p of grupo.cuerpos) p.forma = p.forma.rotate(-A.giro, [a, AY, 0], [0, 0, 1]);
   }
@@ -1293,7 +1290,7 @@ function tabiquesYPuerta(fijo) {
 // R103. Se construye en posición recogida y se gira el conjunto completo.
 function duchaGiratoria(fijo, equipo) {
   const [x0, xd] = DG_PLATO_X, xb = DG_BISAGRA_X, yb = banoY(DG_EJE_S);
-  const p = DG.pivote, z = DG_PLATO_Z, g = DG.grueso / 2, t = BANO_T;
+  const p = DG.pivote, z = DG_PLATO_Z, g = DG.grueso / 2, t = R.ARMARIO_WC.tablero;
   const f = R.BASTIDOR.perfil, z0 = z + DG_REBAJE, z1 = DG_TECHO_HOJA;
   const largo = DG_LARGO, inicio = p.inicio;
   const eje = [xb, yb, 0];
@@ -1302,13 +1299,8 @@ function duchaGiratoria(fijo, equipo) {
   const perfilY = [yb - mitad, yb + mitad], techo = [ALTO - m.perfil, ALTO];
   bloque(soporte, 'columna_ducha_izq_cierre', [x0, x0 + m.cierre], perfilY, [z, techo[0]]);
   bloque(soporte, 'perfil_4040_techo_cierre', [x0, xb - mitad], perfilY, techo);
-  const cierre = panel(fijo, 'columna_ducha_der_cierre', [xd, xd + t],
-    banoYs(0, DG_LINEA), [BANO_INODORO.z[1], ALTO]);
+  panel(fijo, 'columna_ducha_der_cierre', [xd, xd + t], banoYs(0, DG_LINEA), [SUELO, ALTO]);
   const servicio = DG.servicio;
-  // Paso hacia el registro encima del armario, sin taladrar el eje.
-  const margen = Math.max(servicio.tubo, servicio.separacion + servicio.agua) / 2 + 5;
-  fijo.restar(cierre, cajaForma([xd - 1, xd + t + 1],
-    [yb - g + 2, yb + servicio.radio - p.inicio + margen], servicio.z));
 
   const fondo = banoYs(0, DG_S_MAX);
   const base = bloque(equipo, 'plato_ducha_base', DG_PLATO_X, fondo, [SUELO, z - DG.plato]);
@@ -1321,6 +1313,7 @@ function duchaGiratoria(fijo, equipo) {
   const perfilX = [xb - mitad, xb + mitad];
   for (const [nombre, tramo] of [['techo', techo], ['plato', [z, z + m.perfil]]])
     bloque(soporte, 'perfil_4040_' + nombre, perfilX, nombre === 'techo' ? banoYs(0, BANO_ANCHO) : fondo, tramo);
+  bloque(soporte, 'perfil_apoyo_junta_ducha', perfilX, [BANO_DENTRO.y[0], fondo[0]], [z, techo[0]]);
   bloque(soporte, 'perfil_40120_pared', perfilX, banoYs(0, m.montante), [z + m.perfil, ALTO - m.perfil]);
   const hombro = p.inicio - mitad;
   for (const [i, h] of p.alturas.entries()) {
@@ -1463,8 +1456,7 @@ function bano() {
   resumen.plataforma_wc = plat.cuerpos.length;
   // y el armario contra la pared, que remata con la tapa del inodoro. Con las
   // puertas tiene el fondo de la linea de la puerta, y lo de debajo de la
-  // plataforma se cierra con un estante. R103b: se mete por debajo de la
-  // columna, hasta la bisagra.
+  // plataforma se cierra con un estante. La columna de ducha hace de costado.
   const techoWc = BANO_INODORO.z[1];
   const armario = componente('armario_wc', RUTA_BANO);
   const grueso = R.ARMARIO_WC.tablero;
@@ -1472,10 +1464,9 @@ function bano() {
   const fondo = banoYs(0, DG_LINEA - grueso);
   const completo = banoYs(0, DG_LINEA);
   const dentro = [ax[0] + grueso, ax[1]];
-  panel(armario, 'armario_wc_costado1', [ax[0], dentro[0]], fondo, [SUELO, techoWc - grueso]);
   panel(armario, 'armario_wc_suelo', dentro, fondo, [SUELO, SUELO + grueso]);
   panel(armario, 'armario_wc_estante1', dentro, fondo, [DG_PLATAFORMA_Z - grueso, DG_PLATAFORMA_Z]);
-  panel(armario, 'armario_wc_techo', ax, completo, [techoWc - grueso, techoWc]);
+  panel(armario, 'armario_wc_techo', dentro, completo, [techoWc - grueso, techoWc]);
   const paso = (dentro[1] - dentro[0]) / 2;
   for (let k = 0; k < 2; k++) {
     const rango = [dentro[0] + k * paso + R.FRENTE.junta / 2,
@@ -1487,7 +1478,7 @@ function bano() {
 
   const portarrollos = componente('portarrollos_wc', RUTA_BANO);
   const rollo = R.PORTARROLLO_WC;
-  const centroRollo = [ax[0] + BANO_T + rollo.espacio, banoY(DG_LINEA / 2)];
+  const centroRollo = [dentro[0] + rollo.espacio, banoY(DG_LINEA / 2)];
   cilindro(portarrollos, 'soporte_rollo', centroRollo, [techoWc, techoWc + rollo.alto], rollo.diametro / 2);
   const papel = cilindroForma(centroRollo, [techoWc, techoWc + rollo.rollo_alto], rollo.rollo_diametro / 2);
   const huecoRollo = cilindroForma(centroRollo, [techoWc - 1, techoWc + rollo.rollo_alto + 1], rollo.rollo_hueco / 2);

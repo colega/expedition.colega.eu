@@ -45,7 +45,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.equal(armario.cuerpo('armario_wc_trasera'), null);
   assert.equal(armario.cuerpo('armario_wc_costado2'), null);
   const tableros = modelo.despiece.filter((p) => p.ruta === armario.clave);
-  assert.equal(tableros.length, 6);
+  assert.equal(tableros.length, 5);
   assert.ok(tableros.every((p) => p.espesor === 15));
   for (const nombre of ['armario_wc_puerta_1', 'armario_wc_frente_fijo']) {
     const puerta = cuerpo('armario_wc', nombre);
@@ -64,7 +64,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.equal(modelo.componentes.get('Caja/Interior/Bano/tabiques_y_puerta').cuerpo('tabique_pasillo_dentro'), null);
   assert.ok(Math.abs(fuera.y[1] - fuera.y[0] - 12) < 0.01);
   assert.ok(Math.abs(cocina.x[1] - cocina.x[0] - 12) < 0.01);
-  assert.ok(Math.abs((wc.y[0] + wc.y[1]) / 2 - 758) < 0.01);
+  assert.ok(Math.abs((wc.y[0] + wc.y[1]) / 2 - 769.5) < 0.01);
   assert.ok(Math.abs(toallero.z[1] - toallero.z[0] - 800) < 0.01);
   assert.ok(Math.abs(toallero.y[0] - fuera.y[1] - 50) < 0.01);
   assert.ok(Math.abs(toallero.y[1] - toallero.y[0] - 30) < 0.01);
@@ -89,7 +89,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.deepEqual(['x', 'y', 'z'].map(e => medir(hoja, e)), [534, 12, 1794]);
   assert.ok(Math.abs(hoja.y[0] - fuera.y[0]) < 0.01);
   const hpl = modelo.despiece.filter(p => modelo.componentes.get(p.ruta).cuerpo(p.pieza).material === modelo.reglas.HPL.material);
-  assert.deepEqual(hpl.map(p => p.espesor).sort((a, b) => a - b), [6, 6, 12, 12, 12, 12, 12, 12]);
+  assert.deepEqual(hpl.map(p => p.espesor).sort((a, b) => a - b), [6, 6, 12, 12, 12, 12, 12, 15]);
   for (const estado of ['abierta', 'cerrada']) {
     const rama = 'ducha_' + estado;
     const pieles = modelo.componentes.get('Caja/Interior/Bano/' + rama + '/ducha_revestimientos');
@@ -105,19 +105,25 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.equal(medir(desplegada, 'y'), 565);
   assert.equal(medir(desplegada, 'z'), 1810);
   assert.equal(Math.round(montante.y[0] - desplegada.y[1]), 60);
-  assert.equal(Math.round(desplegada.y[0] - plato.y[0]), 5);
+  const apoyoJunta = cuerpo('ducha_marco', 'perfil_apoyo_junta_ducha');
+  assert.equal(medir(apoyoJunta, 'y'), 5);
+  assert.equal(Math.round(apoyoJunta.y[0] - fuera.y[1]), 0);
+  assert.equal(Math.round(desplegada.y[0] - apoyoJunta.y[1]), 5);
   const recogida = cuerpo('ducha_cerrada/ducha_bastidor', 'perfil_4040_libre');
   const columna = cuerpo('ducha_marco', 'columna_ducha_izq_cierre');
   const travesano = cuerpo('ducha_marco', 'perfil_4040_plato');
-  const costado = cuerpo('armario_wc', 'armario_wc_costado1');
   assert.ok(columna.y.every((y, i) => Math.abs(y - recogida.y[i]) < 0.01));
   assert.equal(Math.round(columna.x[0] - recogida.x[1]), 5);
-  assert.equal(Math.round(travesano.x[0] - costado.x[1]), 0);
+  assert.equal(Math.round(travesano.x[0] - cierre.x[1]), 0);
+  assert.equal(Math.round(techo.x[1] - cierre.x[0]), 0);
+  const cierreSolido = modelo.componentes.get('Caja/Interior/Bano/tabiques_y_puerta').cuerpo('columna_ducha_der_cierre');
+  assert.equal(cierreSolido.forma.faces.length, 6);
+  assert.ok(cierre.z[0] < travesano.z[0] && cierre.z[1] >= montante.z[1]);
+  assert.equal(modelo.componentes.get('Caja/Interior/Bano/armario_wc').cuerpo('armario_wc_costado1'), null);
   const barrido = barridoBano(modelo);
   console.log('Barrido del baño (mm y grados)', JSON.stringify(barrido));
   assert.ok(barrido.minimos.entre_hojas.mm >= 5);
   assert.ok(barrido.minimos.canaleta.mm >= 10);
-  assert.ok(barrido.minimos.umbral.mm >= 5);
   assert.ok(barrido.minimos.plataforma.mm >= 5);
   assert.ok(barrido.jamba >= 2.5 && barrido.margen >= 3);
   for (const pieza of modelo.despiece) {

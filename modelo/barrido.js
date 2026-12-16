@@ -27,7 +27,7 @@ function separar(p, q) {
 }
 
 export function barridoBano(modelo) {
-  const { ACCESO: A, DUCHA_GIRATORIA: D } = modelo.reglas;
+  const { ACCESO: A } = modelo.reglas;
   const piezas = [...modelo.todos()].filter(({ comp }) =>
     comp.clave.startsWith('Caja/Interior/') || comp.nombre === 'puerta_lateral').map(caja);
   const dentro = (ruta) => piezas.filter(p => p.ruta.includes('/Bano/' + ruta));
@@ -48,8 +48,24 @@ export function barridoBano(modelo) {
   const [x, y] = EJES_BANO.acceso;
   const radio = Math.hypot(x - hoja.x + hoja.a, hoja.y + hoja.b - y);
   if (radio >= A.hueco) throw Error('El canto de la puerta no libra la jamba');
-  const pasillo = fijas.filter(p => !p.ruta.includes('/Bano/') || /tabique_cama|plataforma_wc|umbral|receptor_|toallero/.test(p.nombre));
+  const pasillo = fijas.filter(p => !p.ruta.includes('/Bano/') || /tabique_cama|plataforma_wc|receptor_|toallero/.test(p.nombre));
   const obstaculos = fijas;
+  // Proyección vertical de toda la boca sobre la bandeja (descontar paredes).
+  const receptor = fijas.find(p => p.nombre === 'receptor_vierteaguas');
+  const canal = acceso.find(p => p.nombre === 'perfil_canaleta');
+  const r = A.canal.salida / 2;
+  const pendiente = Math.atan2(A.canal.subida, A.hueco - 2 * A.canal.margen);
+  const salida = { x: x - A.canal.margen - 2 * r * Math.cos(pendiente), y: canal.y };
+  let margen = Infinity;
+  const bordePlato = receptor.y + receptor.b;
+  for (let i = 0; i <= A.giro * 10; i++) {
+    const [p] = giro([salida], EJES_BANO.acceso, i / 10);
+    // Por el lado del plato el receptor queda abierto.
+    if (p.y - r >= bordePlato) continue;
+    margen = Math.min(margen, receptor.a - Math.abs(p.x - receptor.x) - r - 2,
+      p.y - (receptor.y - receptor.b) - r - 2);
+  }
+  if (margen <= 0) throw Error('La descarga sale del receptor');
   const pasos = [];
   for (let i = 0; i <= 2 * A.giro; i++) {
     const angulo = i / 2;
@@ -61,13 +77,15 @@ export function barridoBano(modelo) {
   }
   for (let i = 0; i <= 180; i++) {
     const angulo = i / 2;
+    // La mampara se acciona con el acceso abierto. En sus extremos, el acceso puede girar.
+    const primerPaso = i === 0 || i === 180 ? 0 : pasos.length - 1;
     for (const p of giro(ducha, EJES_BANO.ducha, -angulo)) {
       for (const q of obstaculos) {
-        const grupo = q.nombre === 'umbral' ? 'umbral' : q.nombre.startsWith('plataforma_wc') ? 'plataforma'
+        const grupo = q.nombre.startsWith('plataforma_wc') ? 'plataforma'
           : q.ruta.endsWith('/marco_acceso') ? 'galce' : 'resto';
         comprobar(grupo, p, q, angulo);
       }
-      for (let k = 0; k < pasos.length; k++) for (const q of pasos[k]) {
+      for (let k = primerPaso; k < pasos.length; k++) for (const q of pasos[k]) {
         // Descartar en Z antes de proyectar. La leva extendida envuelve
         // su alcance máximo hacia el cerradero.
         if (p.z[1] + 30 < q.z[0] || q.z[1] + 30 < p.z[0]) continue;
@@ -76,48 +94,5 @@ export function barridoBano(modelo) {
       }
     }
   }
-  // Proyección vertical de toda la boca sobre la bandeja (descontar paredes).
-  const receptor = fijas.find(p => p.nombre === 'receptor_vierteaguas');
-  const canal = acceso.find(p => p.nombre === 'perfil_canaleta');
-  const r = A.canal.salida / 2;
-  const pendiente = Math.atan2(A.canal.subida, A.hueco - 2 * A.canal.margen);
-  const salida = { x: x - A.canal.margen - 2 * r * Math.cos(pendiente), y: canal.y };
-  let margen = Infinity;
-  for (let i = 0; i <= A.giro * 10; i++) {
-    const [p] = giro([salida], EJES_BANO.acceso, i / 10);
-    margen = Math.min(margen, receptor.a - Math.abs(p.x - receptor.x) - r - 2,
-      receptor.b - Math.abs(p.y - receptor.y) - r - 2);
-  }
-  if (margen <= 0) throw Error('La descarga sale del receptor');
-  return { minimos, jamba: A.hueco - radio, margen, servicio: pasoFlexible(D) };
-}
-
-// Reserva local hasta el registro del WC. Desde el canto del montante
-// salen tres arcos concéntricos tangentes al tramo fijo. Se comprueba
-// la envolvente transversal incluida la pared exterior de cada tubo.
-function pasoFlexible({ servicio: s, pivote, grueso, marco }) {
-  const bajo = -grueso / 2 + 2;
-  const alto = s.radio - pivote.inicio + Math.max(s.tubo, s.separacion + s.agua) / 2 + 5;
-  let margen = Infinity;
-  for (let i = 0; i <= 180; i++) {
-    const t = i * Math.PI / 360;
-    const fin = s.radio * (1 - Math.cos(t)) - pivote.inicio * Math.sin(t);
-    const inicio = -pivote.inicio * Math.sin(t);
-    for (const v of [-s.separacion / 2, 0, s.separacion / 2]) {
-      const r = (v ? s.agua : s.tubo) / 2;
-      if (s.radio + v <= r) throw Error('Curva inviable en el registro');
-      // Al cruzar el plano del cierre la línea ya ha ganado altura en Y.
-      // Solo cuentan puntos que alcanzan el plano, incluso por su radio.
-      for (let k = 0; k <= i; k++) {
-        const a = k * Math.PI / 360;
-        const x = -pivote.inicio * Math.cos(t) + s.radio * Math.sin(t) - (s.radio + v) * Math.sin(a);
-        if (x + r < marco.perfil / 2) continue;
-        const y = inicio - s.radio * Math.cos(t) + (s.radio + v) * Math.cos(a);
-        margen = Math.min(margen, y - r - bajo, alto - y - r);
-      }
-      margen = Math.min(margen, fin + v - r - bajo, alto - fin - v - r);
-    }
-  }
-  if (margen <= 0) throw Error('El flexible no libra el cierre');
-  return margen;
+  return { minimos, jamba: A.hueco - radio, margen };
 }

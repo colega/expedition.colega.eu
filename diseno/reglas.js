@@ -581,22 +581,22 @@ export const PUERTA_CAJA_X = [CENTRO_PUERTA - PASO_PUERTA / 2.0,
 // R132 Frente continuo, incluida la zona del WC.
 // R141 Dos pieles independientes en cocina con cámara técnica de 30.
 export const HPL = { material: 'HPL fenólico blanco mate', fijo: 12, cara: 6, kg_m3: 1350 };
-export const TABIQUE_PASILLO = { exterior: 395, tablero: HPL.fijo };
+export const TABIQUE_PASILLO = { exterior: 418, tablero: HPL.fijo };
 export const DOBLE_TABIQUE_BANO = { perfil: 30, tablero: HPL.fijo };
 export const BANO = {
   x: [-600, CAMA_PIES], y_fondo: COSTADO_COCINA, espesor: HPL.fijo,
   esquina: { ala: 25, chapa: 2, elastico: 2 },
 };
-// R10 Hueco CNC en el pasillo. El umbral drena hacia el plato.
+// R10 Hueco CNC en el pasillo. La bandeja de retorno drena hacia el plato.
 // R133 Hoja del recorte, giro exterior hacia la cama. Herrajes de estudio.
 // El solape se mide sobre la hoja. La junta de 4 trabaja a 3 en el cierre.
 export const ACCESO = {
   hueco: 540, desde_cama: 104, dintel: 80, luz: 3, radio: 30, giro: 91,
   bisagra: { vuelo: 10, radio: 7, bulon: 8, ala: 36, placa: 3, alto: 80, alturas: [150, 650, 1150, 1650] },
-  galce: { solape: 12, ala: 15, chapa: 3, junta: 4, compresion: 1 },
-  umbral: 20, caida: 4, tirador: { margen: 70, margen_interior: 170, z: 1100, vuelo: 42, alto: 160, radio: 8 },
-  canal: { margen: 30, fondo: 20, alto: 18, chapa: 2, subida: 6, sobre_umbral: 34,
-    salida: 8, receptor: [22, 65], vuelo_receptor: 65 },
+  galce: { solape: 12, ala: 15, chapa: 2, junta: 4, compresion: 1 },
+  sobre_plato: 20, tirador: { margen: 70, margen_interior: 170, z: 1100, vuelo: 42, alto: 160, radio: 8 },
+  canal: { margen: 30, fondo: 10, vuelo_faldon: 1, alto: 18, chapa: 2, subida: 6, sobre_hueco: 34,
+    salida: 6, receptor: [16, 65], vuelo_receptor: 65 },
 };
 // R142 Una planta de hojas verticales en maceta gris sobre el armario del WC,
 //      junto al tabique de la cocina, a igual distancia de los tres bordes
@@ -616,8 +616,8 @@ export const CUADRO_BANO = { ancho: 300.0, alto: 400.0, base: 1100.0, marco: 15.
 // R103 Plato rectangular sin reborde en el barrido. Dos caras desmontables
 // sobre 4040. El lavabo gira al WC y la alcachofa queda sobre el plato.
 // R103b Marco fijo de aluminio y tres articulaciones 40x40 para una hoja de hasta 40 kg.
-// R103c Tiny de espaldas a cocina, desplazado hacia la ventana. Mueble
-// independiente de 15 bajo el cierre fijo del lado del pivote.
+// R103c Tiny de espaldas a cocina, desplazado hacia la ventana. Armario
+// de 15 con el cierre fijo de la ducha como costado.
 export const ARMARIO_WC = { tablero: 15 };
 export const DUCHA_GIRATORIA = {
   grueso: BASTIDOR.perfil + 2 * HPL.cara,
@@ -625,7 +625,7 @@ export const DUCHA_GIRATORIA = {
   marco: { perfil: 40, montante: 120, cierre: 80, holgura_vertical: 5 },
   pivote: { inicio: 30, alturas: [400, 1150, 1900] },
   refuerzos: { lavabo: 858, grifo: 1010, espejo_inferior: 1290, espejo_superior: 1830, ducha: 2010 },
-  servicio: { radio: 64, tubo: 26, agua: 14, separacion: 18, z: [780, 835] },
+  servicio: { tubo: 26, agua: 14, separacion: 18, z: [780, 835] },
   // R103: 100 por encima de la cara del plato
   plataforma_sobre_plato: 100.0, holgura_plataforma: 5,
   // en la puerta, contado desde el eje de la bisagra

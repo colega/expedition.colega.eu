@@ -26,7 +26,10 @@ la cocina y Z desde el suelo de la caja. El piso habitable queda en Z 50.
   ocultar por separado en `ducha_revestimientos`. Los soportes del lavabo
   se atornillan al travesaño a Z 858 mediante casquillos pasantes. Los
   travesaños de grifo, espejo y ducha se centran en 1010, 1290, 1830 y
-  2010. El borde del lavabo queda a 770 sobre el plato. El giro de 90°
+  2010. El mezclador de ducha va en la cara de la alcachofa, centrado
+  bajo ella en el travesaño de Z 1010. Se representa con un mando compacto
+  de 40 de vuelo, pendiente de elegir modelo comercial. El borde del lavabo
+  queda a 770 sobre el plato. El giro de 90°
   orienta el lavabo hacia el WC. La piel comienza a 45 del plato y se
   detiene a 5 del canto de la plataforma. Este canto queda 11 hacia el WC
   desde el lado del plato para dejar paso a la hoja.

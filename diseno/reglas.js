@@ -631,6 +631,7 @@ export const DUCHA_GIRATORIA = {
   // en la puerta, contado desde el eje de la bisagra
   lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 770 sobre el plato
   espejo: { ancho: 400.0, z: [1260.0, 1860.0], grueso: 5.0 },
+  mezclador: { diametro: 60, mando: 38, base: 8, vuelo: 40 },
   // La alcachofa queda a 6 del costado y el brazo pasa a 5 bajo el perfil de techo.
   alcachofa: { centro: 340.0, vuelo: 75.0, diametro: 90.0, z: 2015.0 },
 };

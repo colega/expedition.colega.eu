@@ -443,6 +443,8 @@
 {"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"grifo_cuerpo","caja":[498,528,979,1009,970,1040],"litros":0.063,"area":0.0102,"material":"Cromo","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"grifo_cano","caja":[501,525,919,979,1015,1040],"litros":0.036,"area":0.0071,"material":"Cromo","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"espejo_lavabo","caja":[313,713,1004,1009,1260,1860],"litros":1.2,"area":0.49,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_mezclador_base","caja":[503,563,1061,1069,980,1040],"litros":0.023,"area":0.0072,"material":"Cromo","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_mezclador_mando","caja":[514,552,1069,1101,991,1029],"litros":0.036,"area":0.0061,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_brazo","caja":[521,545,1061,1110,2035,2055],"litros":0.024,"area":0.0053,"material":"Cromo","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_cerrada","nombre":"ducha_alcachofa","caja":[488,578,1065,1155,2015,2035],"litros":0.127,"area":0.0184,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Bano/ducha_cerrada/ducha_bastidor","nombre":"perfil_4040_eje","caja":[223,263,1015,1055,245,2055],"litros":2.855,"area":0.2983,"material":"Aluminio anodizado","caras":9}
@@ -470,6 +472,8 @@
 {"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"grifo_cuerpo","caja":[137,167,700,730,970,1040],"litros":0.063,"area":0.0102,"material":"Cromo","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"grifo_cano","caja":[77,137,703,727,1015,1040],"litros":0.036,"area":0.0071,"material":"Cromo","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"espejo_lavabo","caja":[162,167,515,915,1260,1860],"litros":1.2,"area":0.49,"material":"Cromo","caras":6}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_mezclador_base","caja":[219,227,665,725,980,1040],"litros":0.023,"area":0.0072,"material":"Cromo","caras":3}
+{"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_mezclador_mando","caja":[227,259,676,714,991,1029],"litros":0.036,"area":0.0061,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_brazo","caja":[219,268,683,707,2035,2055],"litros":0.024,"area":0.0053,"material":"Cromo","caras":6}
 {"ruta":"Caja/Interior/Bano/ducha_abierta","nombre":"ducha_alcachofa","caja":[223,313,650,740,2015,2035],"litros":0.127,"area":0.0184,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Bano/ducha_abierta/ducha_bastidor","nombre":"perfil_4040_eje","caja":[173,213,965,1005,245,2055],"litros":2.855,"area":0.2983,"material":"Aluminio anodizado","caras":9}

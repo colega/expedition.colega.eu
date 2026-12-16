@@ -1374,6 +1374,11 @@ function duchaGiratoria(fijo, equipo) {
     pieza(comp, 'grifo_cano', [cu - 12, cu + 12], [-g - 90, -g - 30], [lav.borde + 45, lav.borde + 70]);
     pieza(comp, 'espejo_lavabo', [cu - esp.ancho / 2, cu + esp.ancho / 2], [-g - esp.grueso, -g], esp.z);
     const ca = alc.centro;
+    const mezcla = DG.mezclador, centroMezcla = [xb - ca, DG.refuerzos.grifo];
+    comp.poner('ducha_mezclador_base', cilindroEntre('y', centroMezcla,
+      [yb + g, yb + g + mezcla.base], mezcla.diametro / 2));
+    comp.poner('ducha_mezclador_mando', cilindroEntre('y', centroMezcla,
+      [yb + g + mezcla.base, yb + g + mezcla.vuelo], mezcla.mando / 2));
     pieza(comp, 'ducha_brazo', [ca - 12, ca + 12], [g, alc.vuelo], [alc.z + 20, alc.z + 40]);
     cilindro(comp, 'ducha_alcachofa', [xb - ca, yb + alc.vuelo], [alc.z, alc.z + 20], alc.diametro / 2);
     if (abierta) for (const grupo of [comp, marco, pieles])

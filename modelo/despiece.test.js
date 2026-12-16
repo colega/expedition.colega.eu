@@ -86,7 +86,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const medir = (b, eje) => Math.round(b[eje][1] - b[eje][0]);
   assert.deepEqual(['x', 'y', 'z'].map(e => medir(plato, e)), [700, 750, 40]);
   const hoja = cuerpo('acceso_bano/cerrada', 'hpl_acceso');
-  assert.deepEqual(['x', 'y', 'z'].map(e => medir(hoja, e)), [634, 12, 1794]);
+  assert.deepEqual(['x', 'y', 'z'].map(e => medir(hoja, e)), [534, 12, 1794]);
   assert.ok(Math.abs(hoja.y[0] - fuera.y[0]) < 0.01);
   const hpl = modelo.despiece.filter(p => modelo.componentes.get(p.ruta).cuerpo(p.pieza).material === modelo.reglas.HPL.material);
   assert.deepEqual(hpl.map(p => p.espesor).sort((a, b) => a - b), [6, 6, 12, 12, 12, 12, 12, 12]);

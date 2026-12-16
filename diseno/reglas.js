@@ -591,7 +591,7 @@ export const BANO = {
 // R133 Hoja del recorte, giro exterior hacia la cama. Herrajes de estudio.
 // El solape se mide sobre la hoja. La junta de 4 trabaja a 3 en el cierre.
 export const ACCESO = {
-  hueco: 640, desde_cama: 54, dintel: 80, luz: 3, radio: 30, giro: 91,
+  hueco: 540, desde_cama: 104, dintel: 80, luz: 3, radio: 30, giro: 91,
   bisagra: { vuelo: 10, radio: 7, bulon: 8, ala: 36, placa: 3, alto: 80, alturas: [150, 650, 1150, 1650] },
   galce: { solape: 12, ala: 15, chapa: 3, junta: 4, compresion: 1 },
   umbral: 20, caida: 4, tirador: { margen: 70, margen_interior: 170, z: 1100, vuelo: 42, alto: 160, radio: 8 },

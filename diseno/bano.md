@@ -16,12 +16,12 @@ la cocina y Z desde el suelo de la caja. El piso habitable queda en Z 50.
   alojan el umbral. Hay un alojamiento Ø130 en la base bajo el sumidero
   Ø90. Comprobar el sifón, la pendiente de evacuación y la forma de los
   bordes del plato comercial antes de comprarlo.
-- R10 y R133. Puerta exteriormente enrasada. Hueco CNC **640 × 1800 R33**
-  entre Z 220 y 2020, hoja del recorte **634 × 1794 R30**. Luz nominal
-  3. Con 12 de solape sobre la hoja quedan **610 × 1770** entre galces
+- R10 y R133. Puerta exteriormente enrasada. Hueco CNC **540 × 1800 R33**
+  entre Z 220 y 2020, hoja del recorte **534 × 1794 R30**. Luz nominal
+  3. Con 12 de solape sobre la hoja quedan **510 × 1770** entre galces
   rectos, con esquinas R18. El borde efectivo inferior del galce queda
   35 sobre el plato, aunque la cresta del umbral está a 20. Con la puerta
-  abierta el asa interior proyecta el paso a unos **569** a su altura
+  abierta el asa interior proyecta el paso a unos **470** a su altura
   si se prolonga la línea de la jamba opuesta por el pasillo.
 - R103 y R103b. Mampara de **52 = 6 + 40 + 6**. Las caras se pueden
   ocultar por separado en `ducha_revestimientos`. Los soportes del lavabo
@@ -43,7 +43,7 @@ mecanizar, incluido el rebaje de las cantoneras.
 | Cama y piel exterior de cocina | 2 | 786 × 2050 × 12 |
 | Piel interior de cocina | 1 | 778 × 2050 × 12 |
 | Cierre sobre armario | 1 | 176 × 1330 × 12 |
-| Acceso, aprovechando el frente | 1 | 634 × 1794 × 12 |
+| Acceso, aprovechando el frente | 1 | 534 × 1794 × 12 |
 | Caras de mampara | 2 | 565 × 1810 × 6 |
 
 Aluxprofile 4040 en la mampara, representado por la envolvente del perfil
@@ -52,8 +52,8 @@ cinco interiores de **485**. Total 7,015 m, **9,79 kg** a 1,395 kg/m.
 No usar la densidad del aluminio macizo con esas envolventes.
 
 Con los litros netos de `referencia.jsonl` y 1,35 kg/L, los cuatro
-tabiques principales pesan **107,1 kg** y el cierre de HPL sobre el armario **3,7 kg**.
-El HPL del acceso pesa **18,4 kg**. Estimar **20 kg** con piezas móviles
+tabiques principales pesan **110,0 kg** y el cierre de HPL sobre el armario **3,7 kg**.
+El HPL del acceso pesa **15,5 kg**. Estimar **17 kg** con piezas móviles
 de inox, canaleta y goma. Las dos caras de la mampara pesan **16,6 kg**,
 **26,4 kg** con bastidor. Presupuestar hasta **40 kg** equipada contando unos
 0,7 de soportes, 3 de espejo de vidrio, 4 de lavabo ligero y 3 de
@@ -68,13 +68,10 @@ y juntas elásticas en techo y suelo. Definir juego, casquillos y apriete
 según dilatación del HPL, vibración y torsión de la caja. Confirmar formato
 de plancha y fresa que permita recuperar la hoja con 3 de luz.
 
-- Eje exterior en X 831, Y 385. Cuatro bisagras inox con alas de 36 × 40
-  y bulón Ø8. Limitar a **91°** con tope integrado por seleccionar. A unos
-  94° el asa exterior alcanza el plano del colchón en X 903. Se prefiere
-  el lado cama porque deja la hoja junto a los armarios. Hay que cerrarla
-  para abrirlos. Con bisagras en la otra jamba, X 191, la hoja a 90°
-  quedaría atravesada en el itinerario de la entrada al comedor. La entrada
-  exterior abre fuera de esta zona. Se comprueba su geometría de catálogo
+- Eje exterior en X 781, Y 385. Cuatro bisagras inox con alas de 36 × 40
+  y bulón Ø8. Limitar a **91°** con tope integrado por seleccionar.
+  Las bisagras quedan del lado de la cama. La entrada exterior abre fuera
+  de esta zona. Se comprueba su geometría de catálogo
   en posición cerrada. Validar el cruce de personas y la evacuación.
 - Leva positiva contra cerradero para la marcha, mariposa de privacidad
   y desbloqueo por moneda. Retractar la leva antes de girar. Definir el
@@ -128,18 +125,18 @@ también el paso de agua junto al pivote y bajo la mampara hacia el WC.
 con cajas orientadas de los sólidos y la descarga cada 0,1°. Son mínimos
 muestreados, conservadores para piezas redondas. El barrido del acceso trata el hueco redondeado y los asientos del eje
 por separado. El de la mampara incluye el marco fijo. El
-radio exterior del canto da 2,62 de reserva en la jamba. Los apoyos,
+radio exterior del canto da 2,55 de reserva en la jamba. Los apoyos,
 topes y juntas tienen contacto intencionado.
 
 | Par comprobado | Separación en mm |
 |---|---:|
-| Mampara y mariposa de privacidad a 90° | 7 |
-| Mampara y canaleta | 13 |
+| Mampara y mariposa de privacidad | 11,34 |
+| Mampara y canaleta | 16,63 |
 | Mampara y umbral | 25 |
 | Mampara y plataforma | 5 |
-| Mampara y conjunto fijo del marco | 22,43 |
-| Acceso y muebles cerrados | 29,9 |
-| Acceso y puerta de la célula | 932,7 |
+| Mampara y conjunto fijo del marco | 23 |
+| Acceso y muebles cerrados | 68 |
+| Acceso y puerta de la célula | 1032,7 |
 
 Verificar las tolerancias con los herrajes reales y una maqueta a escala
 natural antes del mecanizado. La ausencia de choques no certifica el

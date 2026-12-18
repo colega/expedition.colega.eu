@@ -304,3 +304,6 @@ elevado de 50 (R3). De la trasera a la cabina:
   La batalla de la ficha técnica las afina: si no es 4010, se corrigen
   `eje_delantero` y `eje_trasero` en `ATEGO`, y con ellos se mueven ruedas,
   ballestas, guardabarros y paso de rueda.
+
+La ducha lleva tres cestas de rejilla de acero inoxidable en la esquina junto
+al tabique de la cama, con frente de 120 mm para retener los envases (R140).

@@ -1302,6 +1302,23 @@ function duchaGiratoria(fijo, equipo) {
   panel(soporte, 'hpl_columna_izq_lavabo', [x0, x0 + m.cierre], [perfilY[0] - t, perfilY[0]], [z, techo[0]]);
   bloque(soporte, 'perfil_4040_techo_cierre', [x0, xb - mitad], perfilY, techo);
   panel(fijo, 'columna_ducha_der_cierre', [xd, xd + t], banoYs(0, DG_LINEA), [SUELO, ALTO]);
+  // R140: cestas entre el tabique de la cama, el cierre y la pared exterior.
+  const cestas = componente('cestas_ducha', RUTA_BANO);
+  const c = R.CESTAS_DUCHA;
+  const cx = [x0 + c.margen, x0 + m.cierre - c.margen];
+  const cy = [perfilY[1] + t + c.margen, BANO.y_fondo];
+  for (const [i, altura] of c.alturas.entries()) {
+    const nombre = `inox_cesta_${i + 1}`;
+    for (let x = cx[0]; x <= cx[1] - c.varilla; x += c.paso)
+      bloque(cestas, `${nombre}_fondo_${x}`, [x, x + c.varilla], cy, [altura, altura + c.varilla]);
+    for (let y = cy[0]; y <= cy[1] - c.varilla; y += c.paso)
+      bloque(cestas, `${nombre}_travesano_${y}`, cx, [y, y + c.varilla], [altura + c.varilla, altura + 2 * c.varilla]);
+    for (let h = altura + 2 * c.varilla; h <= altura + c.pared - c.varilla; h += c.paso)
+      bloque(cestas, `${nombre}_frente_${h}`, [cx[1] - c.varilla, cx[1]], cy, [h, h + c.varilla]);
+    for (let y = cy[0]; y <= cy[1] - c.varilla; y += c.paso)
+      bloque(cestas, `${nombre}_montante_${y}`, [cx[1] - 2 * c.varilla, cx[1] - c.varilla],
+        [y, y + c.varilla], [altura + 2 * c.varilla, altura + c.pared]);
+  }
   const servicio = DG.servicio;
 
   const fondo = banoYs(0, DG_S_MAX);

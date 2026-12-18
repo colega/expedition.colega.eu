@@ -837,3 +837,7 @@ export function montantesCamaY() {
   const cara = TABIQUE_PASILLO.exterior;
   return [COSTADO_PUERTA + ESPESOR + BAJO_CAMA.zapatero, cara - BAJO_CAMA.armarios, cara];
 }
+
+// R140 Tres cestas de ducha de acero inoxidable, con fondo drenante y frente
+//      de rejilla de 120 mm para retener los envases durante la marcha.
+export const CESTAS_DUCHA = { alturas: [800, 1150, 1500], pared: 120, varilla: 4, paso: 25, margen: 5 };

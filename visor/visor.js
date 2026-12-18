@@ -631,6 +631,7 @@ function elegir(malla) {
     elegido.userData.fila.classList.remove('elegido');
   }
   elegido = malla;
+  $('ocultarElegidoToolbar').hidden = !malla;
   if (!malla) { info.hidden = true; return; }
   malla.material = materialElegido;
   malla.userData.fila.classList.add('elegido');
@@ -649,19 +650,21 @@ function elegir(malla) {
 }
 
 $('cerrarInfo').onclick = () => { elegir(null); pedirDibujo(); };
-$('ocultarElegido').onclick = () => {
+const ocultarElegido = () => {
   if (!elegido) return;
   const m = elegido;
   elegir(null);
   m.userData.casilla.checked = false;
   m.userData.casilla.onchange();
+  pedirDibujo();
 };
+$('ocultarElegido').onclick = ocultarElegido;
+$('ocultarElegidoToolbar').onclick = ocultarElegido;
 // la tecla de borrar oculta el cuerpo elegido, salvo si se escribe en un campo
 addEventListener('keydown', (e) => {
   if (e.key !== 'Backspace' || !elegido || e.target.closest('input, select, textarea')) return;
   e.preventDefault();
-  $('ocultarElegido').onclick();
-  pedirDibujo();
+  ocultarElegido();
 });
 
 // se ve si el cuerpo y todos los grupos por encima estan visibles

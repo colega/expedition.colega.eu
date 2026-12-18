@@ -70,11 +70,11 @@ En el visor:
 - Un clic sobre una pieza la elige: en la primera sección del panel salen su nombre, su material, su ruta en el
   árbol y sus cotas en el marco del modelo. Desde ahí, o con la tecla de
   borrar, se puede ocultar.
-- **Medir entre aristas**: con el botón **Entre aristas** encendido (que
+- **Medir entre aristas**: con el botón de la regla encendido en el panel flotante (que
   intensifica las aristas si estaban atenuadas), la arista bajo el ratón se
   resalta; un clic elige la primera y otro la segunda. La medida es la
   distancia mínima entre las dos, con su Δx, Δy y Δz, y se queda dibujada con
-  una etiqueta hasta que se borra con su ×. Caben las que se quiera, salen
+  una etiqueta hasta que se borra con su × o con la regla tachada para borrar todas. Caben las que se quiera, salen
   también en la lista del panel y se recuerdan. Solo se elige una
   arista que se vea: la que tapa otra pieza, no. Esc suelta la primera arista
   y, si no hay, apaga el modo.

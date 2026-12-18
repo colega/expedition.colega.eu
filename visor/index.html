@@ -129,6 +129,8 @@
     }
 
     /* ------------------------------------------------------------ medir */
+    .herramientas { position: absolute; z-index: 1; top: 16px; right: 16px; display: flex; gap: 6px; padding: 4px; background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; box-shadow: var(--sombra); }
+    .herramientas button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; }
     .pista { color: var(--suave); font-size: 12px; margin-top: 8px; }
     .pista:empty { display: none; }
     #medidas { margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -322,10 +324,6 @@
 
     <details class="bloque" open>
       <summary>Medir</summary>
-      <div class="dos">
-        <button id="medir" aria-pressed="false">Entre aristas</button>
-        <button id="borrarMedidas">Borrar medidas</button>
-      </div>
       <div id="pista" class="pista"></div>
       <ol id="medidas"></ol>
     </details>
@@ -349,6 +347,10 @@
     <footer class="bloque" id="version"></footer>
   </aside>
   <main>
+    <div class="herramientas" role="toolbar" aria-label="Herramientas de medida">
+      <button id="medir" aria-label="Medir entre aristas" title="Medir entre aristas" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7 7 21l-4-4L17 3z M14 6l2 2 M11 9l2 2 M8 12l2 2 M5 15l2 2"/></svg></button>
+      <button id="borrarMedidas" aria-label="Borrar todas las medidas" title="Borrar todas las medidas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7 7 21l-4-4L17 3z M14 6l2 2 M11 9l2 2 M8 12l2 2 M5 15l2 2 M3 3l18 18"/></svg></button>
+    </div>
     <canvas id="lienzo"></canvas>
     <div id="etiquetas"></div>
   </main>

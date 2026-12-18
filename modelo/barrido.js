@@ -1,6 +1,6 @@
 // R103 y R133. Las cajas de los sólidos giran con sus ejes, no se vuelven
 // a encuadrar en cada paso. La separación proyectada es una cota inferior.
-import { EJES_BANO } from '../diseno/interior.js';
+import { EJES_BANO } from '../diseno/interior/bano.js';
 import { envolvente } from './geo.js';
 
 function caja({ cuerpo, comp }) {

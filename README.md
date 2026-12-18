@@ -127,7 +127,10 @@ diseno/
   README.md         su diseño y lo que tiene pendiente
   electricidad.md   la instalación eléctrica: equipos, cargas y pendientes
   reglas.js         sus reglas, R1 en adelante
-  interior.js       sus muebles, su baño y sus ventanas
+  interior.js       sus muebles, su baño y sus ventanas, en orden
+  interior/         interior.js por zonas:
+                    utiles.js (primitivas y cotas compartidas), dormitorio.js,
+                    cocina.js, comedor.js, bano.js y ventanas.js
   electrico.js      la mampara, los equipos y el cableado del garaje
   referencia.jsonl  su inventario, para comparar (ver más abajo)
   ventanas.json     sus ventanas, que escribe npm run construir

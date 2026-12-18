@@ -512,6 +512,10 @@ $('mostrarTodo').onclick = () => {
   mostrarSolo(null, OCULTOS_DE_SERIE);
   ponerPaisaje(true);
 };
+$('sinTejado').onclick = () => {
+  mostrarSolo(null, [...OCULTOS_DE_SERIE, 'Caja/techo']);
+  ponerPaisaje(true);
+};
 $('soloInterior').onclick = () => {
   mostrarSolo(null, [...OCULTOS_DE_SERIE, 'Caja/paredes', 'Caja/techo']);
   for (const m of mallas.filter((m) => m.userData.nombre === 'panel_ciego' && ['Caja/rampa', 'Caja/rampa_abierta'].includes(m.userData.ruta))) {

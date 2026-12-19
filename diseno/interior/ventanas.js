@@ -9,12 +9,11 @@ import {
 import { BANO, BANO_DENTRO, DG_PLATO_X } from './bano.js';
 import { resumen } from './contexto.js';
 
-// R93: las ventanas, cada una centrada en lo suyo y rematando con las de su
-// costado
+// R93: las ventanas rematan con las de su costado.
 const DINTEL = { 'ancho+': R.dintelVentanas(R.ALTOS_BAJO_COCINA),
   'ancho-': R.dintelVentanas(R.ALTOS_BAJO_COMEDOR) };
 const CENTRO_VENTANA = {
-  ventana_cocina: (TRASERA + BANO.x[0]) / 2.0,
+  ventana_cocina: (TRASERA + BANO.x[0]) / 2.0 + R.DESPLAZAMIENTO_VENTANA_COCINA,
   // R93: las caras interiores del tabique de cocina y el cierre de la ducha.
   ventana_bano: BANO.x[0] + BANO.x[1] - (BANO_DENTRO.x[1] + DG_PLATO_X[1] + R.HPL.cara) / 2,
   ventana_perros: (CAMA_PIES + FRONTAL) / 2.0,

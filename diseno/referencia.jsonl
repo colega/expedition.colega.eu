@@ -670,32 +670,32 @@
 {"ruta":"Caja/Interior/Bano/cuadro_bano","nombre":"cuadro_figura_tierra","caja":[-532,-531,715.5,835.5,1378,1510],"litros":0.008,"area":0.0162,"material":"Terracota","caras":6}
 {"ruta":"Caja/Interior/Bano/doble_tabique_bano","nombre":"perfil_doble_tabique","caja":[-588,-558,430,460,50,2100],"litros":1.845,"area":0.2478,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Bano/doble_tabique_bano","nombre":"tabique_cocina_interior","caja":[-558,-546,430,1185,50,2100],"litros":18.573,"area":3.1628,"material":"HPL fenólico blanco mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_abajo","caja":[-1999,-886,1250,1254,1135,1179],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_arriba","caja":[-1999,-886,1250,1254,1616,1660],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_izq","caja":[-1999,-1956,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_der","caja":[-929,-886,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_abajo","caja":[-2004,-881,1250,1252,1130,1135],"litros":0.011,"area":0.0157,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_arriba","caja":[-2004,-881,1250,1252,1660,1665],"litros":0.011,"area":0.0157,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_izq","caja":[-2004,-1999,1250,1252,1135,1660],"litros":0.005,"area":0.0074,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_der","caja":[-886,-881,1250,1252,1135,1660],"litros":0.005,"area":0.0074,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_abajo","caja":[-1956,-929,1210,1254,1179,1199],"litros":0.904,"area":0.1332,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_arriba","caja":[-1956,-929,1210,1254,1596,1616],"litros":0.904,"area":0.1332,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_izq","caja":[-1956,-1936,1210,1254,1199,1596],"litros":0.349,"area":0.0526,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_der","caja":[-949,-929,1210,1254,1199,1596],"litros":0.349,"area":0.0526,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_abajo","caja":[-1965,-920,1210,1250,1170,1179],"litros":0.376,"area":0.1031,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_arriba","caja":[-1965,-920,1210,1250,1616,1625],"litros":0.376,"area":0.1031,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_izq","caja":[-1965,-1956,1210,1250,1179,1616],"litros":0.157,"area":0.0435,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_der","caja":[-929,-920,1210,1250,1179,1616],"litros":0.157,"area":0.0435,"material":"Verde militar","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_abajo","caja":[-1935,-950,1185,1210,1200,1210],"litros":0.246,"area":0.0695,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_arriba","caja":[-1935,-950,1185,1210,1585,1595],"litros":0.246,"area":0.0695,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_izq","caja":[-1935,-1925,1185,1210,1210,1585],"litros":0.094,"area":0.0268,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_der","caja":[-960,-950,1185,1210,1210,1585],"litros":0.094,"area":0.0268,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"vidrio","caja":[-1936,-949,1247,1253,1199,1596],"litros":2.351,"area":0.8003,"material":"Vidrio","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"vidrio_interior","caja":[-1925,-960,1185,1189,1210,1585],"litros":1.448,"area":0.7345,"material":"Vidrio","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_abajo","caja":[-1963,-922,1137,1185,1121.5,1216.5],"litros":4.747,"area":0.3068,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_arriba","caja":[-1963,-922,1137,1185,1578.5,1673.5],"litros":4.747,"area":0.3068,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_izq","caja":[-1963,-1916,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_der","caja":[-969,-922,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_abajo","caja":[-1849,-736,1250,1254,1135,1179],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_arriba","caja":[-1849,-736,1250,1254,1616,1660],"litros":0.196,"area":0.1072,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_izq","caja":[-1849,-1806,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_brida_der","caja":[-779,-736,1250,1254,1179,1616],"litros":0.075,"area":0.0414,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_abajo","caja":[-1854,-731,1250,1252,1130,1135],"litros":0.011,"area":0.0157,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_arriba","caja":[-1854,-731,1250,1252,1660,1665],"litros":0.011,"area":0.0157,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_izq","caja":[-1854,-1849,1250,1252,1135,1660],"litros":0.005,"area":0.0074,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_junta_der","caja":[-736,-731,1250,1252,1135,1660],"litros":0.005,"area":0.0074,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_abajo","caja":[-1806,-779,1210,1254,1179,1199],"litros":0.904,"area":0.1332,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_arriba","caja":[-1806,-779,1210,1254,1596,1616],"litros":0.904,"area":0.1332,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_izq","caja":[-1806,-1786,1210,1254,1199,1596],"litros":0.349,"area":0.0526,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_hoja_der","caja":[-799,-779,1210,1254,1199,1596],"litros":0.349,"area":0.0526,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_abajo","caja":[-1815,-770,1210,1250,1170,1179],"litros":0.376,"area":0.1031,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_arriba","caja":[-1815,-770,1210,1250,1616,1625],"litros":0.376,"area":0.1031,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_izq","caja":[-1815,-1806,1210,1250,1179,1616],"litros":0.157,"area":0.0435,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_cuerpo_der","caja":[-779,-770,1210,1250,1179,1616],"litros":0.157,"area":0.0435,"material":"Verde militar","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_abajo","caja":[-1785,-800,1185,1210,1200,1210],"litros":0.246,"area":0.0695,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_arriba","caja":[-1785,-800,1185,1210,1585,1595],"litros":0.246,"area":0.0695,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_izq","caja":[-1785,-1775,1185,1210,1210,1585],"litros":0.094,"area":0.0268,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ra_interior_der","caja":[-810,-800,1185,1210,1210,1585],"litros":0.094,"area":0.0268,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"vidrio","caja":[-1786,-799,1247,1253,1199,1596],"litros":2.351,"area":0.8003,"material":"Vidrio","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"vidrio_interior","caja":[-1775,-810,1185,1189,1210,1585],"litros":1.448,"area":0.7345,"material":"Vidrio","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_abajo","caja":[-1813,-772,1137,1185,1121.5,1216.5],"litros":4.747,"area":0.3068,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_arriba","caja":[-1813,-772,1137,1185,1578.5,1673.5],"litros":4.747,"area":0.3068,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_izq","caja":[-1813,-1766,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/ventana_cocina","nombre":"ch_der","caja":[-819,-772,1137,1185,1216.5,1578.5],"litros":0.817,"area":0.0733,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_abajo","caja":[-481,102,1250,1254,1206,1248.5],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_arriba","caja":[-481,102,1250,1254,1616.5,1659],"litros":0.099,"area":0.0546,"material":"Verde militar","caras":6}
 {"ruta":"Caja/Interior/Bano/ventana_bano","nombre":"ra_brida_izq","caja":[-481,-438.5,1250,1254,1248.5,1616.5],"litros":0.063,"area":0.0346,"material":"Verde militar","caras":6}

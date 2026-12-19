@@ -20,7 +20,7 @@ function frentesDeEncimera(comp, nombre, c, basePuerta) {
   frente(comp, 'encimera_puerta_' + nombre, c, 'y', 0, x, [basePuerta, baseCajon - junta]);
 }
 
-// El marco comparte el plano de los frentes. La balda soporta el aparato
+// El remate superior comparte el plano de los frentes. La balda soporta el aparato
 // y por debajo quedan la caja extraíble del cajón y el juego para sus guías.
 function frigorificoDeCocina(comp, c) {
   const r = R.FRIGORIFICO;
@@ -55,15 +55,16 @@ function frigorificoDeCocina(comp, c) {
   const tiradorX = [x[1] - 139, x[1] - 19], tiradorZ = [z[1] - 51, z[1] - 19];
   restar(frigo, puerta, bloque(frigo, 'corte_tirador', tiradorX, [caraFrente - 1, caraFrente + 8], tiradorZ));
   bloque(frigo, 'vitrifrigo_tirador', tiradorX, [caraFrente + 5, caraFrente + 8], tiradorZ);
-  anillo(frigo, 'vitrifrigo_marco', 'y', 'x', [centro, centroZ],
-    [r.marco.alto, r.marco.ancho], [r.alto + 2, r.ancho + 2], [caraFrente, c.y[0]]);
+  const altoRemate = (r.marco.alto - r.alto - 2) / 2;
+  bloque(frigo, 'vitrifrigo_marco_arriba', aLoAncho(r.marco.ancho),
+    [caraFrente, c.y[0]], [c.z[1] - altoRemate, c.z[1]]);
 
   const cajon = componente('cajon_frigorifico', COCINA);
   const cajaX = [paso[0] + r.cajon.guia, paso[1] - r.cajon.guia];
   const cajaY = [dentro[0], dentro[0] + r.cajon.fondo];
   const cajaZ = [sueloCajon + junta, balda[0] - t - junta];
   if (cajaZ[1] <= cajaZ[0] + r.cajon.tablero) throw new Error('No hay altura para el cajón del frigorífico.');
-  frente(cajon, 'encimera_cajon_frigo', c, 'y', 0, aLoAncho(r.marco.ancho),
+  frente(cajon, 'encimera_cajon_frigo', c, 'y', 0, aLoAncho(r.hueco.ancho - 2 * junta),
     [sueloCajon + junta / 2, c.z[1] - r.marco.alto - junta]);
   const tc = r.cajon.tablero;
   panel(cajon, 'cajon_frigo_fondo', cajaX, cajaY, [cajaZ[0], cajaZ[0] + tc]);
@@ -251,8 +252,10 @@ export function cocina() {
   const inicioHueco = finHueco - R.FRIGORIFICO.hueco.ancho;
   const centroFrigo = (inicioHueco + finHueco) / 2;
   const mFrigo = { x: [centroFrigo - anchoFrigo / 2, centroFrigo + anchoFrigo / 2], y, z };
-  const mVitro = { x: [TRASERA, mFrigo.x[0]], y, z };
-  const mFregadero = { x: [mFrigo.x[1], fin], y, z };
+  // Los frentes laterales cubren íntegramente los cantos de los tabiques.
+  const mediaJunta = R.FRENTE.junta / 2;
+  const mVitro = { x: [TRASERA, inicioHueco + mediaJunta], y, z };
+  const mFregadero = { x: [finHueco - mediaJunta, fin], y, z };
   const comp = componente('encimera', COCINA);
   const dentro = [y[0], y[1] - ESPESOR];
   const entre = [TRASERA + ESPESOR, fin - ESPESOR];

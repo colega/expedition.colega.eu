@@ -35,18 +35,23 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   const cerca = (a, b) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
   const izq = uno('encimera_tabique_vitro'), der = uno('encimera_tabique_fregadero');
   const balda = uno('encimera_frigo_balda'), cuerpo = uno('vitrifrigo_cuerpo');
-  const marcoI = uno('vitrifrigo_marco_izq'), marcoD = uno('vitrifrigo_marco_der');
+  const remate = uno('vitrifrigo_marco_arriba');
+  for (const n of ['vitrifrigo_marco_izq', 'vitrifrigo_marco_der', 'vitrifrigo_marco_abajo'])
+    assert.ok(!todos.some(p => p.nombre === n), n);
   cerca(longitud(izq, 'x'), R.TABIQUE_COCINA); cerca(longitud(der, 'x'), R.TABIQUE_COCINA);
   cerca(der.x[0] - izq.x[1], R.FRIGORIFICO.hueco.ancho);
-  cerca(marcoD.x[1] - marcoI.x[0], R.FRIGORIFICO.marco.ancho);
+  cerca(longitud(remate, 'x'), R.FRIGORIFICO.marco.ancho);
   cerca(cuerpo.x[1] - cuerpo.x[0], R.FRIGORIFICO.ancho);
   assert.ok(cuerpo.x[0] > izq.x[1] && cuerpo.x[1] < der.x[0]);
   cerca(balda.z[1], cuerpo.z[0]);
-  // El perfil se solapa con los dos cantos, sin rellenos de fondo completo.
-  for (const [marco, tabique] of [[marcoI, izq], [marcoD, der]]) {
-    assert.ok(marco.x[0] <= tabique.x[0] && marco.x[1] >= tabique.x[1]);
-    cerca(marco.y[1], tabique.y[0]);
-  }
+  // Los frentes cubren todo el canto de cada tabique y dejan junta al cajón.
+  for (const nombre of ['encimera_cajon_vitro', 'encimera_puerta_vitro', 'encimera_puerta_registro_frigo'])
+    cerca(uno(nombre).x[1], izq.x[1]);
+  for (const nombre of ['encimera_cajon_fregadero', 'encimera_puerta_fregadero'])
+    cerca(uno(nombre).x[0], der.x[0]);
+  const frenteFrigo = uno('encimera_cajon_frigo');
+  cerca(frenteFrigo.x[0] - izq.x[1], R.FRENTE.junta);
+  cerca(der.x[0] - frenteFrigo.x[1], R.FRENTE.junta);
   const rejilla = R.FRIGORIFICO.rejilla, { hilo, luz } = rejilla.malla;
   const intervalos = Math.ceil((rejilla.paso + hilo) / (luz + hilo));
   assert.ok(rejilla.paso / intervalos - hilo <= luz);
@@ -102,12 +107,14 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   // Comprueba la geometría, no sustituye el plano de una bisagra comercial.
   for (const [nombre, lado, signo] of [
     ['encimera_puerta_vitro', 0, -1], ['encimera_puerta_registro_frigo', 0, -1],
-    ['encimera_puerta_fregadero', 1, 1],
+    ['encimera_puerta_fregadero', 1, 1], ['vitrifrigo_puerta', 0, -1],
   ]) {
     const hoja = todos.find(p => p.nombre === nombre), p = caja(hoja.b);
     const eje = [hoja.b.x[lado], hoja.b.y[0]];
     const fijas = todos.filter(q => q !== hoja && q.nombre !== 'vitrifrigo_tirador');
-    for (let angulo = 0; angulo <= 90; angulo += 0.5) {
+    // La puerta del frigorífico alcanza la mesa antes de 90° con este eje ideal.
+    const limite = nombre === 'vitrifrigo_puerta' ? 75 : 90;
+    for (let angulo = 0; angulo <= limite; angulo += 0.5) {
       const movida = girar(p, eje, signo * angulo);
       for (const q of fijas) assert.ok(separacion(movida, caja(q.b)) >= -tol,
         `${nombre} a ${angulo}° / ${q.nombre}`);
@@ -115,4 +122,4 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   }
 });
 
-test.todo('comprobar la puerta del Vitrifrigo con la cinemática real de su bisagra y el marco Door Inside');
+test.todo('comprobar apertura completa del Vitrifrigo con la bisagra real y la mesa');

@@ -138,11 +138,11 @@
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_frigo_apoyo1","caja":[-1684.5,-1669.5,587,1167,141,159],"litros":0.157,"area":0.0388,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_frigo_apoyo2","caja":[-1157.5,-1142.5,587,1167,141,159],"litros":0.157,"area":0.0388,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_frigo_remoto_balda","caja":[-2267,-1699.5,587,1167,468,486],"litros":5.925,"area":0.6996,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_registro_frigo","caja":[-2283.5,-1712,569,587,68,484.5],"litros":4.285,"area":0.5116,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_cajon_vitro","caja":[-2283.5,-1712,569,587,712,932],"litros":2.263,"area":0.28,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_vitro","caja":[-2283.5,-1712,569,587,487.5,709],"litros":2.279,"area":0.2817,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_cajon_fregadero","caja":[-1115,-601.5,569,587,712,932],"litros":2.033,"area":0.2523,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_fregadero","caja":[-1115,-601.5,569,587,68,709],"litros":5.925,"area":0.6999,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_registro_frigo","caja":[-2283.5,-1684.5,569,587,68,484.5],"litros":4.491,"area":0.5355,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_cajon_vitro","caja":[-2283.5,-1684.5,569,587,712,932],"litros":2.372,"area":0.293,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_vitro","caja":[-2283.5,-1684.5,569,587,487.5,709],"litros":2.388,"area":0.2949,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_cajon_fregadero","caja":[-1142.5,-601.5,569,587,712,932],"litros":2.142,"area":0.2654,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_fregadero","caja":[-1142.5,-601.5,569,587,68,709],"litros":6.242,"area":0.7361,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_aro","caja":[-1030,-630,655,1105,988,996],"litros":1.44,"area":0.3736,"material":"Inox","caras":6}
 {"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_cuba","caja":[-990,-670,695,1065,838,988],"litros":17.76,"area":0.4438,"material":"Inox","caras":6}
 {"ruta":"Caja/Interior/Cocina/fregadero","nombre":"fregadero_grifo","caja":[-848,-812,1057,1093,988,1248],"litros":0.265,"area":0.0314,"material":"Inox","caras":3}
@@ -153,11 +153,8 @@
 {"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_cuerpo","caja":[-1676,-1151,611,1134,177,944],"litros":210.599,"area":2.1568,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_puerta","caja":[-1676,-1151,569,611,177,944],"litros":16.882,"area":0.9163,"material":"Gris lacado","caras":11}
 {"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_tirador","caja":[-1290,-1170,574,577,893,925],"litros":0.012,"area":0.0086,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_marco_abajo","caja":[-1707.5,-1119.5,569,587,171,176],"litros":0.053,"area":0.0272,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_marco_arriba","caja":[-1707.5,-1119.5,569,587,945,950],"litros":0.053,"area":0.0272,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_marco_izq","caja":[-1707.5,-1677,569,587,176,945],"litros":0.422,"area":0.0757,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_marco_der","caja":[-1150,-1119.5,569,587,176,945],"litros":0.422,"area":0.0757,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"encimera_cajon_frigo","caja":[-1707.5,-1119.5,569,587,69.5,168],"litros":1.043,"area":0.1406,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"encimera_cajon_frigo","caja":[-1681.5,-1145.5,569,587,69.5,168],"litros":0.95,"area":0.1284,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_fondo","caja":[-1672,-1155,587,1087,71,83],"litros":3.102,"area":0.5414,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_costado1","caja":[-1672,-1660,587,1087,83,138],"litros":0.33,"area":0.0683,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_costado2","caja":[-1167,-1155,587,1087,83,138],"litros":0.33,"area":0.0683,"material":"Blanco lacado","caras":6}

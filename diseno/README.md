@@ -22,20 +22,18 @@ elevado de 50 (R3). De la trasera a la cabina:
     interiores de vitro, frigorífico y fregadero son respectivamente
     567,5, 542 y 509,5 mm. El frigorífico **Vitrifrigo C130L CHR HP**
     gris de 130 L va desplazado hacia el fregadero. El aparato mide
-    525 × 565 × 767 mm (ancho × fondo × alto). El marco Door Inside va
-    a ras de los frentes, con la bisagra hacia la vitro. El hueco de
-    montaje mide 542 × 598 × 773 mm. El marco de 588 × 779 mm
-    invade 8 mm de la luz del fregadero en el plano frontal; sus frentes
-    se estrechan para dejar la junta. El paso frontal queda en 501,5 mm.
-    Para recuperar ese paso podría estudiarse un montaje del marco adelantado
-    y desmontable, compatible con la puerta y sus fijaciones, pendiente de
-    confirmar con el fabricante; se conserva el accesorio en el modelo.
-    Los tabiques dan apoyo al perfil de fijación. El manual permite fijar el
-    aparato mediante el perfil o sus puntos previstos, pero falta definir y
-    dimensionar los tornillos y la unión de los tabiques. Con un eje ideal en
-    el canto frontal, el barrido de la puerta modelada choca con el marco:
-    falta la geometría real de la bisagra para comprobar este montaje. Las
-    bisagras y las guías del cajón tampoco están definidas. La balda tiene dos
+    525 × 565 × 767 mm (ancho × fondo × alto), con la bisagra hacia la
+    vitro. El hueco de montaje mide 542 × 598 × 773 mm. Los frentes laterales
+    cubren los cantos completos de los dos tabiques; el cajón del frigorífico
+    deja 3 mm de junta a cada lado. La puerta del aparato, de 525 mm de ancho,
+    deja 8,5 mm respecto a cada frente lateral. Del perfil Door Inside solo
+    se representa el remate superior; se han retirado los dos laterales y el
+    inferior. El manual permite fijar el aparato por los orificios de su base
+    frontal o sus casquillos interiores; faltan las cotas reales, tornillos y
+    dimensionado de esa fijación y del remate superior. Con un eje ideal en
+    el canto frontal, el barrido de la puerta modelada alcanza la mesa a unos
+    79°; hay que verificar la trayectoria de la bisagra real y el acceso antes
+    de fabricar. También quedan por comprobar las guías del cajón. La balda tiene dos
     listones continuos bajo sus bordes; sus uniones están por dimensionar.
     Debajo, un cajón con 493 × 476 × 55 mm
     útiles. La unidad refrigerante remota queda bajo la vitro, con registro

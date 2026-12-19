@@ -13,7 +13,8 @@ import { resumen } from './contexto.js';
 const DINTEL = { 'ancho+': R.dintelVentanas(R.ALTOS_BAJO_COCINA),
   'ancho-': R.dintelVentanas(R.ALTOS_BAJO_COMEDOR) };
 const CENTRO_VENTANA = {
-  ventana_cocina: (TRASERA + BANO.x[0]) / 2.0 + R.DESPLAZAMIENTO_VENTANA_COCINA,
+  ventana_cocina: TRASERA + R.VITRO.margen + R.VITRO.ancho + R.SEPARACION_PERSIANA_VITRO
+    + R.persianaCh('RA-35').fuera[1] / 2,
   // R93: las caras interiores del tabique de cocina y el cierre de la ducha.
   ventana_bano: BANO.x[0] + BANO.x[1] - (BANO_DENTRO.x[1] + DG_PLATO_X[1] + R.HPL.cara) / 2,
   ventana_perros: (CAMA_PIES + FRONTAL) / 2.0,

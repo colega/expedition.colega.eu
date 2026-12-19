@@ -170,9 +170,9 @@ elevado de 50 (R3). De la trasera a la cabina:
   Orion-Tr 24/12 con el Cerbo GX. Nada de lo que Victron no deja encima de las
   baterías queda encima de ellas. El cableado principal va con las secciones de
   los manuales (R123).
-- **Ventanas** de Outbound con persiana por dentro. La de la cocina queda 150 mm
-  hacia la cabina desde el centro entre la trasera y el baño, más lejos de la
-  vitro; las demás se sitúan en sus zonas. Las de un costado rematan a la misma cota: 1600 en el de la cocina y
+- **Ventanas** de Outbound con persiana por dentro. El borde de la persiana de
+  la cocina queda a 50 mm del borde de la vitro en sentido longitudinal; las
+  demás se sitúan en sus zonas. Las de un costado rematan a la misma cota: 1600 en el de la cocina y
   1672 en el de la puerta (R90, R93, R96). Por fuera, los marcos de las
   ventanas y de la puerta van pintados del color de la caja, con una junta de
   silicona negra de 5 alrededor (R114).

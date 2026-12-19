@@ -752,9 +752,8 @@ export function sobraPersiana(modeloVentana) {
 //     costado y el del comedor en el otro (R80). Asi el paso acaba en 1600 en
 //     el de la cocina y en 1672 en el de la puerta. Lo que manda es el hueco
 //     de paso, y a lo ancho cada ventana va situada así:
-//       cocina      RA-35, 150 hacia la cabina desde el centro entre la
-//                   trasera y el baño (R9), para alejarla de la vitro. Su persiana queda
-//                   125.5 sobre la vitro (R96b)
+//       cocina      RA-35, con el borde de su persiana a 50 del borde de la
+//                   vitro en sentido longitudinal y 125.5 sobre ella (R96b)
 //       baño        RA-03, centrada entre el tabique interior de cocina y
 //                   el cierre de la columna de la ducha. Remata con las de
 //                   su pared (R98)
@@ -764,7 +763,7 @@ export function sobraPersiana(modeloVentana) {
 //                   colchon y la persiana por encima de las almohadas
 //     La rampa no lleva ventana (R54).
 export const HOLGURA_PERSIANA_ALTO = 4.5;
-export const DESPLAZAMIENTO_VENTANA_COCINA = 150;
+export const SEPARACION_PERSIANA_VITRO = 50;
 export const VENTANAS = [
   // nombre, componente, pared, modelo
   ['ventana de la cocina', 'ventana_cocina', 'ancho+', 'RA-35'],

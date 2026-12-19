@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import { measureVolume } from 'replicad';
 import { iniciar } from './oc_node.js';
 import { construir } from './camion.js';
-import { envolvente } from './geo.js';
+import { envolvente, caja as cajaForma } from './geo.js';
 
 const tol = 0.01;
 const solapan = (a, b) => ['x', 'y', 'z'].every(e => a[e][0] < b[e][1] - tol && b[e][0] < a[e][1] - tol);
@@ -62,9 +62,15 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   for (const tipo of ['entrada', 'salida']) for (const orientacion of ['vertical', 'horizontal']) {
     assert.equal(todos.filter(p => p.nombre.startsWith(`rejilla_frigo_${tipo}_malla_${orientacion}_`)).length, intervalos - 1);
   }
-  for (const n of ['encimera_frigo_apoyo1', 'encimera_frigo_apoyo2']) {
-    const apoyo = uno(n);
-    cerca(apoyo.z[1], balda.z[0]); cerca(longitud(apoyo, 'y'), longitud(balda, 'y'));
+  for (const n of ['perfil_frigo_apoyo1', 'perfil_frigo_apoyo2']) {
+    const apoyo = todos.find(p => p.nombre === n);
+    assert.ok(apoyo);
+    cerca(apoyo.b.z[1], balda.z[0]); cerca(longitud(apoyo.b, 'y'), longitud(balda, 'y'));
+    cerca(longitud(apoyo.b, 'x'), R.FRIGORIFICO.soporte.ala);
+    cerca(longitud(apoyo.b, 'z'), R.FRIGORIFICO.soporte.ala);
+    const { ala, espesor } = R.FRIGORIFICO.soporte;
+    cerca(measureVolume(apoyo.forma), (2 * ala * espesor - espesor ** 2) * longitud(balda, 'y'));
+    assert.equal(m.componentes.get(apoyo.ruta).cuerpo(n).material, 'Aluminio');
   }
   // El informe general no compara piezas del mismo componente.
   for (let i = 0; i < cocina.length; i++) for (let j = i + 1; j < cocina.length; j++) {
@@ -82,7 +88,14 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
       && !(grupo === 'residuos_hallbar' && p.nombre === 'encimera_puerta_fregadero'));
     for (const p of moviles) {
       const barrida = { ...p.b, y: [p.b.y[0] - recorrido, p.b.y[1]] };
-      for (const q of fijas) assert.ok(!solapan(barrida, q.b), `${p.nombre} al extraer / ${q.nombre}`);
+      for (const q of fijas) {
+        if (!solapan(barrida, q.b)) continue;
+        // El angular en L no llena su caja envolvente.
+        if (q.nombre.startsWith('perfil_frigo_apoyo')) {
+          const barrido = cajaForma(barrida.x, barrida.y, barrida.z);
+          assert.ok(measureVolume(barrido.intersect(q.forma.clone())) < 1, `${p.nombre} al extraer / ${q.nombre}`);
+        } else assert.fail(`${p.nombre} al extraer / ${q.nombre}`);
+      }
     }
     if (grupo === 'residuos_hallbar') {
       const cubo = uno('hallbar_cubo_2'), frente = uno('encimera_puerta_fregadero');

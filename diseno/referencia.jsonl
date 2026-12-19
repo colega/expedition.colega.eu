@@ -135,8 +135,8 @@
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_tabique_fregadero","caja":[-1142.5,-1127.5,587,1167,68,950],"litros":7.673,"area":1.067,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_tablero","caja":[-2285,-600,565,1185,950,988],"litros":29.351,"area":1.8347,"material":"Blanco lacado","caras":14}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_frigo_balda","caja":[-1684.5,-1142.5,587,1167,159,177],"litros":5.658,"area":0.6691,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_frigo_apoyo1","caja":[-1684.5,-1669.5,587,1167,141,159],"litros":0.157,"area":0.0388,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_frigo_apoyo2","caja":[-1157.5,-1142.5,587,1167,141,159],"litros":0.157,"area":0.0388,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/encimera","nombre":"perfil_frigo_apoyo1","caja":[-1684.5,-1669.5,587,1167,144,159],"litros":0.032,"area":0.0349,"material":"Aluminio","caras":8}
+{"ruta":"Caja/Interior/Cocina/encimera","nombre":"perfil_frigo_apoyo2","caja":[-1157.5,-1142.5,587,1167,144,159],"litros":0.032,"area":0.0349,"material":"Aluminio","caras":8}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_frigo_remoto_balda","caja":[-2267,-1699.5,587,1167,468,486],"litros":5.925,"area":0.6996,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_puerta_registro_frigo","caja":[-2283.5,-1684.5,569,587,68,484.5],"litros":4.491,"area":0.5355,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_cajon_vitro","caja":[-2283.5,-1684.5,569,587,712,932],"litros":2.372,"area":0.293,"material":"Gris lacado","caras":6}
@@ -156,10 +156,10 @@
 {"ruta":"Caja/Interior/Cocina/frigorifico","nombre":"vitrifrigo_marco_arriba","caja":[-1707.5,-1119.5,569,587,945,950],"litros":0.053,"area":0.0272,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"encimera_cajon_frigo","caja":[-1681.5,-1145.5,569,587,69.5,168],"litros":0.95,"area":0.1284,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_fondo","caja":[-1672,-1155,587,1087,71,83],"litros":3.102,"area":0.5414,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_costado1","caja":[-1672,-1660,587,1087,83,138],"litros":0.33,"area":0.0683,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_costado2","caja":[-1167,-1155,587,1087,83,138],"litros":0.33,"area":0.0683,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_frontal","caja":[-1660,-1167,587,599,83,138],"litros":0.325,"area":0.0674,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_trasera","caja":[-1660,-1167,1075,1087,83,138],"litros":0.325,"area":0.0674,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_costado1","caja":[-1672,-1660,587,1087,83,154],"litros":0.426,"area":0.0847,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_costado2","caja":[-1167,-1155,587,1087,83,154],"litros":0.426,"area":0.0847,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_frontal","caja":[-1660,-1167,587,599,83,154],"litros":0.42,"area":0.0835,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/cajon_frigorifico","nombre":"cajon_frigo_trasera","caja":[-1660,-1167,1075,1087,83,154],"litros":0.42,"area":0.0835,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/unidad_frigorifico","nombre":"vitrifrigo_unidad_remota","caja":[-2134.5,-1840.5,922,1092,68,248],"litros":8.996,"area":0.267,"material":"Negro mate","caras":6}
 {"ruta":"Caja/Interior/Cocina/rejillas_frigorifico","nombre":"rejilla_frigo_entrada_camisa_abajo","caja":[-2205.5,-2029.5,1167,1250,80,83],"litros":0.044,"area":0.0308,"material":"Aluminio anodizado","caras":6}
 {"ruta":"Caja/Interior/Cocina/rejillas_frigorifico","nombre":"rejilla_frigo_entrada_camisa_arriba","caja":[-2205.5,-2029.5,1167,1250,253,256],"litros":0.044,"area":0.0308,"material":"Aluminio anodizado","caras":6}

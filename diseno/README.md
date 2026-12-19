@@ -34,8 +34,8 @@ elevado de 50 (R3). De la trasera a la cabina:
     el canto frontal, el barrido de la puerta modelada alcanza la mesa a unos
     79°; hay que verificar la trayectoria de la bisagra real y el acceso antes
     de fabricar. También quedan por comprobar las guías del cajón. La balda tiene dos
-    listones continuos bajo sus bordes; sus uniones están por dimensionar.
-    Debajo, un cajón con 493 × 476 × 55 mm
+    perfiles continuos de aluminio en L de 15 × 15 × 2 mm bajo sus bordes;
+    sus uniones están por dimensionar. Debajo, un cajón con 493 × 476 × 71 mm
     útiles. La unidad refrigerante remota queda bajo la vitro, con registro
     desde el pasillo y dos pasos de 170 × 170 mm al exterior por el costado
     izquierdo. Una malla de hilo de 1 mm tras cada rejilla limita su luz a

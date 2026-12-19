@@ -39,11 +39,13 @@ function frigorificoDeCocina(comp, c) {
   }
 
   panel(comp, 'encimera_frigo_balda', paso, dentro, balda);
-  // Listones continuos bajo la balda; la caja queda por debajo de ellos.
-  const apoyoFondo = dentro;
-  for (const [k, x] of [[1, [paso[0], paso[0] + R.TABIQUE_COCINA]],
-    [2, [paso[1] - R.TABIQUE_COCINA, paso[1]]]]) {
-    panel(comp, `encimera_frigo_apoyo${k}`, x, apoyoFondo, [balda[0] - t, balda[0]]);
+  // Angulares continuos: ala horizontal bajo la balda y vertical contra el tabique.
+  const { ala, espesor } = r.soporte;
+  for (const [k, x, signo] of [[1, paso[0], 1], [2, paso[1], -1]]) {
+    const seccion = [[0, 0], [ala, 0], [ala, -espesor], [espesor, -espesor],
+      [espesor, -ala], [0, -ala]].map(([dx, dz]) => [x + signo * dx, balda[0] + dz]);
+    comp.poner(`perfil_frigo_apoyo${k}`, prismaForma('y', (dentro[0] + dentro[1]) / 2,
+      dentro[1] - dentro[0], seccion));
   }
 
   const frigo = componente('frigorifico', COCINA);
@@ -62,7 +64,7 @@ function frigorificoDeCocina(comp, c) {
   const cajon = componente('cajon_frigorifico', COCINA);
   const cajaX = [paso[0] + r.cajon.guia, paso[1] - r.cajon.guia];
   const cajaY = [dentro[0], dentro[0] + r.cajon.fondo];
-  const cajaZ = [sueloCajon + junta, balda[0] - t - junta];
+  const cajaZ = [sueloCajon + junta, balda[0] - r.soporte.espesor - junta];
   if (cajaZ[1] <= cajaZ[0] + r.cajon.tablero) throw new Error('No hay altura para el cajón del frigorífico.');
   frente(cajon, 'encimera_cajon_frigo', c, 'y', 0, aLoAncho(r.hueco.ancho - 2 * junta),
     [sueloCajon + junta / 2, c.z[1] - r.marco.alto - junta]);

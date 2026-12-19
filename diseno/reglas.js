@@ -389,7 +389,8 @@ export const VITRO = { largo: 520.0, ancho: 300.0, grueso: 8.0, holgura_hueco: 3
 //      se destina a la vitro, conservando el hueco útil del fregadero. Los
 //      frentes laterales cubren los tabiques. Solo queda el remate superior
 //      del perfil Door Inside; el aparato se fija por sus puntos previstos.
-//      El frigorífico apoya en una balda fija y debajo queda un cajón extraíble.
+//      La balda fija del frigorífico apoya en dos perfiles de aluminio en L
+//      de 15 x 15 x 2 mm. Debajo queda un cajón extraíble.
 //      La unidad remota y sus dos rejillas exteriores se acotan desde la
 //      pared trasera. El registro queda bajo la vitro, del lado del pasillo.
 export const TABIQUE_COCINA = 15.0;
@@ -398,6 +399,7 @@ export const FRIGORIFICO = { modelo: 'Vitrifrigo C130L CHR HP', volumen_l: 130,
   hueco: { ancho: 542.0, alto: 771.0, fondo: 567.0 },
   marco: { ancho: 588.0, alto: 779.0 },
   cajon: { fondo: 500.0, tablero: 12.0, guia: 12.5 },
+  soporte: { ala: 15.0, espesor: 2.0 },
   unidad: { ancho: 294.0, fondo: 170.0, alto: 180.0, centro_desde_trasera: 297.5, holgura_pared: 75.0,
     alto_compartimento: 400.0 },
   rejilla: { paso: 170.0, borde: 12.0, camisa: 3.0, grueso: 3.0, separacion_x: 130.0,

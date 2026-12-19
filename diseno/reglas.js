@@ -384,12 +384,14 @@ export const FREGADERO = { ancho: 400.0, fondo: 450.0, cuba: 150.0, margen: 30.0
   pared: 80.0, aro: 8.0 };
 export const VITRO = { largo: 520.0, ancho: 300.0, grueso: 8.0, holgura_hueco: 30.0,
   fuegos: 2, margen: 40.0, retranqueo: 40.0 };
-// R130 Vitrifrigo C130L CHR HP gris de 130 L, centrado entre los extremos de
-//      la encimera con dos módulos laterales del mismo ancho. El marco Door
+// R130 Vitrifrigo C130L CHR HP gris de 130 L, entre la vitro y el fregadero.
+//      El mueble inferior comparte dos tabiques de 15 mm; el espacio recuperado
+//      se destina a la vitro, conservando el hueco útil del fregadero. El marco Door
 //      Inside va justo bajo el tablero y la puerta queda a ras de los frentes.
 //      El frigorífico apoya en una balda fija y debajo queda un cajón extraíble.
 //      La unidad remota y sus dos rejillas exteriores se acotan desde la
 //      pared trasera. El registro queda bajo la vitro, del lado del pasillo.
+export const TABIQUE_COCINA = 15.0;
 export const FRIGORIFICO = { modelo: 'Vitrifrigo C130L CHR HP', volumen_l: 130,
   ancho: 525.0, alto: 767.0, fondo: 565.0, puerta: 42.0,
   hueco: { ancho: 542.0, alto: 771.0, fondo: 567.0 },

@@ -18,12 +18,22 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Costado de la cocina**, el izquierdo:
   - Encimera de 620 de fondo, de la trasera al baño, a 988 (R79, R84, R95).
     Fregadero junto al baño y vitro de dos fuegos junto a la trasera (R28).
-  - Frigorífico **Vitrifrigo C130L CHR HP** gris de 130 L, centrado justo
-    bajo la encimera (R130). Los módulos de la vitro y del fregadero
-    miden 545,5 mm de ancho cada uno. El aparato mide
+  - Mueble inferior continuo con dos tabiques de 15 mm (R130). Las luces
+    interiores de vitro, frigorífico y fregadero son respectivamente
+    567,5, 542 y 509,5 mm. El frigorífico **Vitrifrigo C130L CHR HP**
+    gris de 130 L va desplazado hacia el fregadero. El aparato mide
     525 × 565 × 767 mm (ancho × fondo × alto). El marco Door Inside va
     a ras de los frentes, con la bisagra hacia la vitro. El hueco de
-    montaje mide 542 × 598 × 773 mm. Debajo, un cajón con 493 × 476 × 73 mm
+    montaje mide 542 × 598 × 773 mm. El marco de 588 × 779 mm
+    invade 8 mm de la luz del fregadero en el plano frontal; sus frentes
+    se estrechan para dejar la junta. El paso frontal queda en 501,5 mm.
+    Para recuperar ese paso podría estudiarse un montaje del marco adelantado
+    y desmontable, compatible con la puerta y sus fijaciones, pendiente de
+    confirmar con el fabricante; se conserva el accesorio en el modelo.
+    Las bisagras, las guías del cajón y los anclajes del frigorífico no están
+    modelados y deben definirse antes de fabricar. La balda tiene dos apoyos
+    posteriores atornillados a los tabiques, pendientes de dimensionar.
+    Debajo, un cajón con 493 × 476 × 73 mm
     útiles. La unidad refrigerante remota queda bajo la vitro, con registro
     desde el pasillo y dos pasos de 170 × 170 mm al exterior por el costado
     izquierdo. [Ficha de Vitrifrigo](https://www.vitrifrigo.com/es_es/frigorifico-congelador-c130l-chr-hp-gris)

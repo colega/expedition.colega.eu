@@ -400,7 +400,7 @@ export const FRIGORIFICO = { modelo: 'Vitrifrigo C130L CHR HP', volumen_l: 130,
   unidad: { ancho: 294.0, fondo: 170.0, alto: 180.0, centro_desde_trasera: 297.5, holgura_pared: 75.0,
     alto_compartimento: 400.0 },
   rejilla: { paso: 170.0, borde: 12.0, camisa: 3.0, grueso: 3.0, separacion_x: 130.0,
-    centros_z: [100.0, 300.0], lamas: 7 } };
+    centros_z: [100.0, 300.0], lamas: 7, malla: { luz: 5.0, hilo: 1.0 } } };
 // R131 Tratamiento del agua de la cocina bajo el fregadero: WM aquatec UV-8
 //      steel KLW, un filtro de carbon activo seguido de un reactor UV-C LED,
 //      solo en la derivacion fria de la cocina. Se dibujan provisionalmente

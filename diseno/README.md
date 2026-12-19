@@ -30,13 +30,23 @@ elevado de 50 (R3). De la trasera a la cabina:
     Para recuperar ese paso podría estudiarse un montaje del marco adelantado
     y desmontable, compatible con la puerta y sus fijaciones, pendiente de
     confirmar con el fabricante; se conserva el accesorio en el modelo.
-    Las bisagras, las guías del cajón y los anclajes del frigorífico no están
-    modelados y deben definirse antes de fabricar. La balda tiene dos apoyos
-    posteriores atornillados a los tabiques, pendientes de dimensionar.
-    Debajo, un cajón con 493 × 476 × 73 mm
+    Los tabiques dan apoyo al perfil de fijación. El manual permite fijar el
+    aparato mediante el perfil o sus puntos previstos, pero falta definir y
+    dimensionar los tornillos y la unión de los tabiques. Con un eje ideal en
+    el canto frontal, el barrido de la puerta modelada choca con el marco:
+    falta la geometría real de la bisagra para comprobar este montaje. Las
+    bisagras y las guías del cajón tampoco están definidas. La balda tiene dos
+    listones continuos bajo sus bordes; sus uniones están por dimensionar.
+    Debajo, un cajón con 493 × 476 × 55 mm
     útiles. La unidad refrigerante remota queda bajo la vitro, con registro
     desde el pasillo y dos pasos de 170 × 170 mm al exterior por el costado
-    izquierdo. [Ficha de Vitrifrigo](https://www.vitrifrigo.com/es_es/frigorifico-congelador-c130l-chr-hp-gris)
+    izquierdo. Una malla de hilo de 1 mm tras cada rejilla limita su luz a
+    4,87 mm; la sección geométrica libre, descontando conservadoramente
+    malla y lamas, es al menos 17 182 mm² por rejilla. El manual pide luz
+    máxima de 5 mm y pasos de al menos 120 × 120 mm para la unidad remota;
+    falta comprobar la ventilación con los herrajes y componentes reales.
+    [Manual de Vitrifrigo](https://www.vitrifrigo.com/es_es/amfile/file/download/file/318/product/809/).
+    [Ficha de Vitrifrigo](https://www.vitrifrigo.com/es_es/frigorifico-congelador-c130l-chr-hp-gris)
   - Bajo el fregadero, un **IKEA HÅLLBAR 204.228.53** con dos cubos de 10 L
     **803.980.58** en fila, con extracción hacia el pasillo y guías fijadas a
     la base (R140). La estructura mide 265 × 450 × 315 mm. La altura del
@@ -50,7 +60,9 @@ elevado de 50 (R3). De la trasera a la cabina:
     1,3 mm en el plano interior del mueble y 19,3 mm en el plano exterior
     de la puerta. Para sacarlo verticalmente por completo se necesitarían
     al menos 469,3 mm de recorrido desde la posición dibujada,
-    más holgura. Hay que medir la carrera real de las guías y el asa. El
+    más holgura. La prueba geométrica recorre 481 mm con la puerta abierta;
+    no demuestra que las guías reales alcancen esa carrera. Hay que medirlas
+    y comprobar el asa y las bisagras reales. El
     borde superior dibujado queda 424 mm bajo la cuba; el sifón, el grifo y
     sus conexiones inferiores no están modelados.
     [Montaje de IKEA](https://www.ikea.com/es/es/assembly_instructions/hallbar-estructura-extraible-residuos-gris-claro__AA-2160542-4-2.pdf)

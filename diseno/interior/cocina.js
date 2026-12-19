@@ -39,9 +39,8 @@ function frigorificoDeCocina(comp, c) {
   }
 
   panel(comp, 'encimera_frigo_balda', paso, dentro, balda);
-  // Apoyos atornillados a los tabiques, detrás del recorrido de la caja.
-  const apoyoFondo = [dentro[0] + r.cajon.fondo, dentro[1]];
-  if (apoyoFondo[1] <= apoyoFondo[0]) throw new Error('No hay fondo para los apoyos de la balda.');
+  // Listones continuos bajo la balda; la caja queda por debajo de ellos.
+  const apoyoFondo = dentro;
   for (const [k, x] of [[1, [paso[0], paso[0] + R.TABIQUE_COCINA]],
     [2, [paso[1] - R.TABIQUE_COCINA, paso[1]]]]) {
     panel(comp, `encimera_frigo_apoyo${k}`, x, apoyoFondo, [balda[0] - t, balda[0]]);
@@ -62,7 +61,8 @@ function frigorificoDeCocina(comp, c) {
   const cajon = componente('cajon_frigorifico', COCINA);
   const cajaX = [paso[0] + r.cajon.guia, paso[1] - r.cajon.guia];
   const cajaY = [dentro[0], dentro[0] + r.cajon.fondo];
-  const cajaZ = [sueloCajon + junta, balda[0] - junta];
+  const cajaZ = [sueloCajon + junta, balda[0] - t - junta];
+  if (cajaZ[1] <= cajaZ[0] + r.cajon.tablero) throw new Error('No hay altura para el cajón del frigorífico.');
   frente(cajon, 'encimera_cajon_frigo', c, 'y', 0, aLoAncho(r.marco.ancho),
     [sueloCajon + junta / 2, c.z[1] - r.marco.alto - junta]);
   const tc = r.cajon.tablero;
@@ -115,6 +115,18 @@ function unidadFrigorifico(comp, c, entre) {
       const abajo = cz - r.paso / 2 + (lama + 1) * pasoLamas - r.grueso / 2;
       bloque(rejillas, nombre + '_lama_' + (lama + 1), [cx - r.paso / 2, cx + r.paso / 2],
         [exterior, exterior + r.grueso], [abajo, abajo + r.grueso]);
+    }
+    // Malla de protección en dos planos, detrás de las lamas (manual Vitrifrigo).
+    const { luz, hilo } = r.malla;
+    const intervalos = Math.ceil((r.paso + hilo) / (luz + hilo));
+    const pasoMalla = r.paso / intervalos;
+    for (let i = 1; i < intervalos; i++) {
+      const dx = cx - r.paso / 2 + i * pasoMalla;
+      const dz = cz - r.paso / 2 + i * pasoMalla;
+      bloque(rejillas, `${nombre}_malla_vertical_${i}`, [dx - hilo / 2, dx + hilo / 2],
+        [exterior - 2 * hilo, exterior - hilo], [cz - r.paso / 2, cz + r.paso / 2]);
+      bloque(rejillas, `${nombre}_malla_horizontal_${i}`, [cx - r.paso / 2, cx + r.paso / 2],
+        [exterior - hilo, exterior], [dz - hilo / 2, dz + hilo / 2]);
     }
   }
   return alto + t + junta / 2;

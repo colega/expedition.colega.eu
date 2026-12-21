@@ -1,5 +1,4 @@
-{"ruta":"Caja/paredes/pared_suelo","nombre":"panel_suelo","caja":[-2350,2350,-1250,1250,-65,-15],"litros":586.882,"area":24.185,"material":"Verde militar","caras":10}
-{"ruta":"Caja/paredes/pared_suelo","nombre":"aisl_suelo","caja":[-2285,2285,-1185,1185,-15,0],"litros":162.464,"area":21.87,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/paredes/pared_suelo","nombre":"contrachapado_suelo","caja":[-2350,2350,-1250,1250,-20,0],"litros":234.753,"area":23.7592,"material":"Contrachapado de carrocero","caras":10}
 {"ruta":"Caja/paredes/pared_costado_izq","nombre":"panel_costado_izq","caja":[-2350,2350,1050,1250,-15,2115],"litros":437.949,"area":19.4225,"material":"Verde militar","caras":47}
 {"ruta":"Caja/paredes/pared_costado_izq","nombre":"aisl_costado_izq","caja":[-2300,2300,1185,1200,0,2100],"litros":125.074,"area":17.0216,"material":"Blanco lacado","caras":22}
 {"ruta":"Caja/paredes/pared_costado_der","nombre":"panel_costado_der","caja":[-2350,2350,-1250,-1050,-15,2115],"litros":356.871,"area":16.624,"material":"Verde militar","caras":47}
@@ -813,13 +812,13 @@
 {"ruta":"Camion/chasis","nombre":"travesano_5","caja":[2240,2360,-355,355,-335,-195],"litros":11.928,"area":0.4028,"material":"Negro chasis","caras":6}
 {"ruta":"Camion/chasis","nombre":"travesano_6","caja":[3340,3460,-355,355,-335,-195],"litros":11.928,"area":0.4028,"material":"Negro chasis","caras":6}
 {"ruta":"Camion/chasis","nombre":"travesano_7","caja":[4240,4360,-355,355,-335,-195],"litros":11.928,"area":0.4028,"material":"Negro chasis","caras":6}
-{"ruta":"Camion/chasis","nombre":"falso_izq","caja":[-2350,2350,-465,-365,-165,-65],"litros":47,"area":1.9,"material":"Negro chasis","caras":6}
-{"ruta":"Camion/chasis","nombre":"falso_der","caja":[-2350,2350,365,465,-165,-65],"litros":47,"area":1.9,"material":"Negro chasis","caras":6}
-{"ruta":"Camion/chasis","nombre":"falso_travesano_1","caja":[-2250,-2150,-385,385,-145,-65],"litros":6.16,"area":0.2932,"material":"Negro chasis","caras":6}
-{"ruta":"Camion/chasis","nombre":"falso_travesano_2","caja":[-1050,-950,-385,385,-145,-65],"litros":6.16,"area":0.2932,"material":"Negro chasis","caras":6}
-{"ruta":"Camion/chasis","nombre":"falso_travesano_3","caja":[350,450,-385,385,-145,-65],"litros":6.16,"area":0.2932,"material":"Negro chasis","caras":6}
-{"ruta":"Camion/chasis","nombre":"falso_travesano_4","caja":[1550,1650,-385,385,-145,-65],"litros":6.16,"area":0.2932,"material":"Negro chasis","caras":6}
-{"ruta":"Camion/chasis","nombre":"falso_travesano_5","caja":[2150,2250,-385,385,-145,-65],"litros":6.16,"area":0.2932,"material":"Negro chasis","caras":6}
+{"ruta":"Camion/chasis","nombre":"falso_izq","caja":[-2350,2350,-465,-365,-165,-20],"litros":68.15,"area":2.332,"material":"Negro chasis","caras":6}
+{"ruta":"Camion/chasis","nombre":"falso_der","caja":[-2350,2350,365,465,-165,-20],"litros":68.15,"area":2.332,"material":"Negro chasis","caras":6}
+{"ruta":"Camion/chasis","nombre":"falso_travesano_1","caja":[-2250,-2150,-385,385,-145,-20],"litros":9.625,"area":0.3715,"material":"Negro chasis","caras":6}
+{"ruta":"Camion/chasis","nombre":"falso_travesano_2","caja":[-1050,-950,-385,385,-145,-20],"litros":9.625,"area":0.3715,"material":"Negro chasis","caras":6}
+{"ruta":"Camion/chasis","nombre":"falso_travesano_3","caja":[350,450,-385,385,-145,-20],"litros":9.625,"area":0.3715,"material":"Negro chasis","caras":6}
+{"ruta":"Camion/chasis","nombre":"falso_travesano_4","caja":[1550,1650,-385,385,-145,-20],"litros":9.625,"area":0.3715,"material":"Negro chasis","caras":6}
+{"ruta":"Camion/chasis","nombre":"falso_travesano_5","caja":[2150,2250,-385,385,-145,-20],"litros":9.625,"area":0.3715,"material":"Negro chasis","caras":6}
 {"ruta":"Camion/chasis","nombre":"eje_trasero","caja":[-760,-620,-767.5,767.5,-865,-725],"litros":23.629,"area":0.7059,"material":"Negro chasis","caras":3}
 {"ruta":"Camion/chasis","nombre":"ballesta_trasero_izq","caja":[-1190,-190,-445,-405,-735,-365],"litros":14.8,"area":0.8496,"material":"Negro chasis","caras":6}
 {"ruta":"Camion/chasis","nombre":"ballesta_trasero_der","caja":[-1190,-190,405,445,-735,-365],"litros":14.8,"area":0.8496,"material":"Negro chasis","caras":6}

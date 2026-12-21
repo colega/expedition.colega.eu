@@ -4,8 +4,8 @@
 // claraboya, depositos, cofre, rueda de repuesto, guardabarros traseros y
 // la proteccion lateral del camion de verdad (R108).
 //
-// Las cotas parten de la caja: exterior 4700 x 2500 x 2230, con la cara de abajo
-// a -65 y la de arriba a 2165 en el marco del modelo (R1).
+// Las cotas parten de la caja: la cara de abajo esta a -20 y la de arriba
+// a 2165 en el marco del modelo (R1).
 import { CAJA, CAMION, PAREDES, caja, cilindroCentrado, muros, ord } from './geo.js';
 import { ponerRueda } from './chasis.js';
 
@@ -18,7 +18,7 @@ export function exterior(modelo) {
     caja_y: [-1250.0, 1250.0],
     // la cara de fuera del techo la pone la regla: lo de encima cuelga de aqui
     techo: R.TECHO_EXT,
-    fondo: -65.0,
+    fondo: -R.SUELO_CAJA.grueso,
     suelo: -R.ALTURA_PISO,
     eje_trasero: R.ATEGO.eje_trasero,
     eje_z: -R.ALTURA_PISO + R.ATEGO.rueda_diam / 2,

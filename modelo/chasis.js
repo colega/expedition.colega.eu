@@ -2,7 +2,7 @@
 //
 // Marco del modelo, en mm: origen en el centro del suelo interior de la caja.
 // X crece hacia la cabina, Y es el ancho, Z la altura. El suelo interior esta a
-// 0, la cara inferior exterior de la caja a -65 y el suelo firme a -1360. Los
+// 0, la cara inferior exterior de la caja a -20 y el suelo firme a -1360. Los
 // ejes y las ruedas son los del camion de verdad (R108).
 import { makeBox, makeCylinder } from 'replicad';
 import { CAMION, caja, cilindroCentrado, ord } from './geo.js';
@@ -58,10 +58,10 @@ export function ponerRueda(comp, sufijo, eje, centro, sentido, ATEGO, TACOS) {
 }
 
 export function chasis(modelo) {
-  const { ALTURA_PISO, ATEGO, TACOS } = modelo.reglas;
+  const { ALTURA_PISO, ATEGO, TACOS, SUELO_CAJA } = modelo.reglas;
   const P = {
     suelo: -ALTURA_PISO,      // cota del terreno
-    caja_fondo: -65.0,        // cara inferior de la caja
+    caja_fondo: -SUELO_CAJA.grueso, // cara inferior de la caja
     caja_trasera: -2350.0,    // cara exterior trasera
     caja_frontal: 2350.0,     // cara exterior delantera
     falso_alto: 100.0,        // canto del falso chasis
@@ -80,7 +80,7 @@ export function chasis(modelo) {
   };
   P.batalla = P.eje_delantero - P.eje_trasero;
   P.eje_z = P.suelo + P.rueda_diam / 2.0;
-  P.larguero_top = P.caja_fondo - P.falso_alto;
+  P.larguero_top = -65 - P.falso_alto;
   P.larguero_bot = P.larguero_top - P.larguero_alto;
 
   const ch = modelo.nuevo(CAMION, 'chasis');

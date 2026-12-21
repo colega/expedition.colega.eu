@@ -12,14 +12,15 @@
 // van seguidas: cada una conserva el numero con el que se decidio.
 
 // --- caja y estructura ---------------------------------------------------
-// R1  Caja exterior de 4700 x 2500 x 2230, de panel sandwich de 50 con 15 de
-//     aislamiento en paredes, suelo y techo. Por dentro quedan 4570 x 2370 x
-//     2100, que es la altura libre del camion de verdad.
+// R1  Paredes y techo de panel sandwich de 50 con 15 de aislamiento. El suelo
+//     es contrachapado de carrocero de 20, sin aislamiento, continuo hasta el
+//     exterior. Por dentro quedan 4570 x 2370 x 2100.
 export const MURO = { panel: 50.0, aislamiento: 15.0 };
+export const SUELO_CAJA = { grueso: 20.0, material: 'Contrachapado de carrocero' };
 export const ALTO_INTERIOR = 2100.0;
 export const INTERIOR = { largo: 4570.0, ancho: 2370.0, alto: ALTO_INTERIOR };
-// canto de la envolvente arriba y abajo: dos paneles y los dos aislamientos
-export const CAJA_ALTO_EXT = ALTO_INTERIOR + 2 * MURO.panel + 2 * MURO.aislamiento;
+// altura exterior desde el contrachapado hasta la cara superior del techo
+export const CAJA_ALTO_EXT = ALTO_INTERIOR + MURO.panel + MURO.aislamiento + SUELO_CAJA.grueso;
 // cara de fuera del techo, en el marco del modelo
 export const TECHO_EXT = ALTO_INTERIOR + MURO.panel + MURO.aislamiento;
 // las cuatro paredes por dentro
@@ -32,7 +33,7 @@ export const COSTADO_COCINA = INTERIOR.ancho / 2.0;     // el izquierdo
 //      salen de sus fotos de perfil, escaladas con la caja de R1, asi que
 //      valen con unos 50 mm de margen:
 //        - el suelo interior de la caja queda a 1360 del suelo firme, y la cara
-//          de abajo de la caja a 1295: el eje queda 795 por encima del suelo,
+//          de abajo de la caja a 1340: el eje queda 795 por encima del suelo,
 //          bajo el bastidor, y el resto lo pone el radio de la rueda
 //        - el eje delantero va 970 por delante de la caja, en x 3320, y el
 //          trasero en x -690, bajo la esquina del sofa: 4010 de batalla y
@@ -43,7 +44,7 @@ export const ATEGO = { eje_delantero: 3320.0, eje_trasero: -690.0, rueda_diam: 1
   rueda_ancho: 365.0, llanta_diam: 560.0, via: 1900.0 };
 
 // R34 La envolvente sale partida en piezas, una por capa y pared: los dos
-//     costados, el frontal, el suelo y el techo, agrupadas en el visor por
+//     costados, el frontal y el techo, y el suelo de contrachapado, agrupados por
 //     pared, para poder ocultarla de una pieza y mirar dentro de la caja de
 //     una vez. Sin pared trasera: su plano lo cubren la rampa y su tapa ciega
 //     (R21, R54).

@@ -6,7 +6,9 @@ y puerta abatible frente a la puerta de entrada.
 ## El diseño
 
 La caja va sobre un Mercedes Atego: 4570 x 2370 x 2100 por dentro, de panel
-sándwich de 50 con 15 de aislamiento (R1). Toda la casa va sobre un suelo
+sándwich de 50 con 15 de aislamiento en paredes y techo. Una plataforma continua
+de contrachapado de carrocero de 20 forma el suelo exterior de toda la caja,
+bajo el garaje y el suelo elevado, sin aislamiento inferior (R1). La casa va sobre un suelo
 elevado de 50 (R3). De la trasera a la cabina:
 
 - **Trasera.** Una rampa elevadora que hace de terraza (R54). Se puede ver
@@ -228,9 +230,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   diámetros y cuatro manguitos de compresión (dos por diámetro), sin inventario amplio.
   Comprobar altura con aislamiento y fijación; avisar antes de elevar el suelo.
 
-- **Aislamiento inferior y protección contra heladas.** La caja real no tiene
-  aislamiento inferior, aunque el modelo representa una capa `aisl_suelo` de
-  15 mm. Aclarar y corregir esa discrepancia. Estudiar aislamiento del suelo
+- **Aislamiento inferior y protección contra heladas.** Estudiar aislamiento del suelo
   original bajo las tuberías del falso suelo (actualmente 32 mm útiles, no un
   límite fijo: se puede elevar el falso suelo si las instalaciones lo requieren;
   avisar al propietario antes de cambiar la altura) y bajo el depósito

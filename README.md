@@ -207,7 +207,7 @@ node modelo/construir.js --referencia
 modelo/
   geo.js              árbol de componentes y primitivas: cajas, cilindros,
                       prismas, placas, cortes, uniones y redondeos
-  caja.js             la envolvente, en diez cuerpos (R34)
+  caja.js             la envolvente y la plataforma de suelo (R34)
   chasis.js           bastidor, falso chasis, ejes y ruedas
   cabina.js           la cabina
   exterior.js         rampa, techo, bajos y accesorios
@@ -313,9 +313,9 @@ Las cotas de catálogo van con la letra que usa el fabricante en su hoja de
 medidas: las ventanas, las persianas y la puerta de Outbound (R90, R96, R99) y
 el Separett Tiny (R104).
 
-Las paredes de la caja salen en diez cuerpos, cinco por capa (R34): `panel_*`
-por fuera y `aisl_*` por dentro, cada uno con su cara (`costado_izq`,
-`costado_der`, `frontal`, `suelo`, `techo`). No hay trasera: ese plano lo
+Las paredes y el techo llevan `panel_*` por fuera y `aisl_*` por dentro (R34).
+El suelo es una plataforma continua de contrachapado de carrocero (R1).
+No hay trasera: ese plano lo
 cubren la rampa y su tapa ciega (`pared_trasera` en `FUERA`). Se ocultan de
 uno en uno desde el árbol. Un hueco que cruza una pared de lado a lado la parte
 en dos, y el segundo trozo se llama como el primero con `_1`.

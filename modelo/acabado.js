@@ -87,6 +87,7 @@ const MATERIALES = {
 
 // El de un cuerpo con nombre propio, que manda sobre todo lo demas.
 const CUERPO_MATERIAL = {
+  contrachapado_suelo: 'Contrachapado de carrocero',
   armario_wc_frente_fijo: 'Gris lacado',
   maceta_bano: 'Gris lacado',
   rollo_papel: 'Blanco mate',
@@ -249,7 +250,7 @@ function redondeos(modelo) {
     }
     return techo.cuerpo(nombre);
   };
-  for (const nombre of ['panel_suelo', 'panel_techo', 'panel_costado_izq', 'panel_costado_der']) {
+  for (const nombre of ['contrachapado_suelo', 'panel_techo', 'panel_costado_izq', 'panel_costado_der']) {
     redondear(pieza(nombre), RADIOS.caja_vertical, (e) => direccion(e) === 'z'
       && cerca(Math.abs(e.startPoint.x), 2350) && cerca(Math.abs(e.startPoint.y), 1250));
   }

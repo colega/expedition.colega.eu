@@ -122,7 +122,7 @@ export const NEGRO_CHASIS = [28, 28, 30];
 //         cota (R97)
 //       - el del comedor mide 350 y arranca a 1750
 //       - los dos de la cama que quedan, el de las almohadas y el de la cabina,
-//         miden 250 y arrancan a 1850: sobre el colchon quedan 780
+//         miden 250 y arrancan a 1850: sobre el colchon quedan 793
 export const ALTOS_BAJO_COMEDOR = ALTO_INTERIOR - 350.0;                  // 1750
 export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 1850
 // R86 Los altos de la cocina se acotan por dentro, que ahi va un horno
@@ -140,11 +140,11 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 //     costado: 1400 a lo largo de la caja, asi que los pies quedan en x 885.
 // R7  Debajo hay un garaje cerrado por los seis lados, que posa en el suelo de
 //     la caja. El acceso son las trampillas de los dos costados (R116, R117).
-// R4  El colchon tiene 200 de grueso: apoya en la base del colchon y su cara de
-//     arriba queda a 1070.
-// R6  La base del colchon, o sea el somier, queda a 870. Sobre el colchon quedan
-//     1030 hasta el techo, mas de los 900 que pide R5.
-//     Mantener la cara superior del colchon a 1070. Si se sube, las almohadas
+// R4  El colchon tiene 150 de grueso: apoya sobre Froli Travel y su cara de
+//     arriba queda a 1057 sin carga.
+// R6  La base del colchon queda a 870. Sobre el colchon quedan
+//     1043 hasta el techo, mas de los 900 que pide R5.
+//     Si se sube el colchon, las almohadas
 //     taparian la ventana del dormitorio (R49, R93).
 // R118 La pared del garaje del lado de los pies, la frontal, sube hasta 952, 82
 //      por encima de la base del colchon, y la base y el colchon no apoyan
@@ -152,7 +152,11 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 //      vez de 1400. La trasera y los dos costados del garaje llegan solo hasta
 //      la estructura de la cama. La base va de pared a pared de la caja. De la base hacia arriba todo
 //      es dormitorio, y de la base hacia abajo, garaje.
-export const CAMA = { ancho: 1400.0, somier: 870.0, colchon: 200.0, pies: 952.0 };
+// R145 Froli Travel: muelles encajables de 138 x 138 y altura 37 sin carga,
+//      sobre el tablero y bajo el colchón y la colchoneta de perros. La retícula
+//      es esquemática; montaje, medios elementos y zonas blandas por verificar.
+export const FROLI = { modelo: 'Froli Travel', alto: 37, elemento: 138, paso: 156, filas_x: 8, filas_y: 15 };
+export const CAMA = { ancho: 1400.0, somier: 870.0, colchon: 150.0, pies: 952.0 };
 export const CAMA_PIES = FRONTAL - CAMA.ancho;                            // 885
 export const CAMA_LECHO_X = [CAMA_PIES + ESPESOR, FRONTAL];               // R118: tapa y colchon
 // R138 La base del colchon apoya en perfiles de aluminio de 30 x 30
@@ -187,7 +191,7 @@ export const ALTO_FONDO_CAMA = 303.2;
 
 // R101 Por ahora no hay escalon a los pies de la cama: el tabique del baño
 //      ocupa el paso. Del suelo al
-//      colchon quedan 1020.
+//      colchon quedan 1007.
 
 // R116 La trampilla es la puerta del garaje (R7), en el costado de la puerta, el
 //      derecho. El hueco libre mide 810 de ancho y 804 de alto, arranca a 300 de
@@ -759,7 +763,7 @@ export function sobraPersiana(modeloVentana) {
 //                   su pared (R98)
 //       perros      RA-35, en el largo de la cama, sobre la colchoneta
 //       comedor     RA-42, en el largo del sofa (R60)
-//       almohadas   RA-35, centrada en x 1546.1, con el alfeizar 197 sobre el
+//       almohadas   RA-35, centrada en x 1546.1, con el alfeizar 210 sobre el
 //                   colchon y la persiana por encima de las almohadas
 //     La rampa no lleva ventana (R54).
 export const HOLGURA_PERSIANA_ALTO = 4.5;

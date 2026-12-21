@@ -134,6 +134,7 @@ const CUERPO_MATERIAL = {
 
 // Por el principio del nombre, que manda sobre el del componente.
 const POR_PREFIJO = [
+  ['froli_', 'Elastómero azul'],
   ['rueda_escalon_', 'Goma'],
   ['vidrio', 'Vidrio'],
   ['perfil_doble_tabique', 'Aluminio'],

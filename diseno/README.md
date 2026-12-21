@@ -129,8 +129,13 @@ elevado de 50 (R3). De la trasera a la cabina:
   que se abre por dos trampillas, una en cada costado, a 300 de la pared de la
   cabina y a ras del suelo del garaje, con las bisagras hacia ella: la del
   costado de la puerta mide 810 x 804 (R116) y la de la cocina 600 x 600 (R117).
-  El colchón es de 200 y apoya en la base del colchón, a 870, junto a la pared
-  de los pies del garaje, que sube hasta 952 (R4, R6, R118). De la base hacia
+  Sobre la base, a 870, va un **Froli Travel** de 37 mm sin carga, con muelles
+  de elastómero encajados en cruces y ventilación bajo el colchón. El colchón
+  y la colchoneta de los perros tienen 150 mm y quedan a 1057 sin carga (R4,
+  R6, R145). El modelo representa 120 apoyos como cruces simplificadas; no
+  dibuja los enganches ni las distintas durezas. Hay que ajustar la retícula,
+  sus bordes y las zonas blandas al montaje real. [Manual de Froli](https://www.froli.com/shop/media/74/da/cb/1761662965/travel_montageanleitung.pdf).
+  La pared de los pies del garaje sube hasta 952 (R118). De la base hacia
   arriba todo es dormitorio, y hacia abajo, garaje. La base apoya en perfiles de aluminio de 30 x 30 que recorren su perímetro
   y en dos perfiles transversales sobre las traseras de los muebles y la
   mampara, en el garaje. Tres perfiles longitudinales unen los perfiles de
@@ -282,7 +287,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   de aislamiento, la señalización y la protección ante fallo o caudal
   excesivo.
 - **Escalón de la cama (R101).** Quitado por ahora: del suelo al colchón
-  quedan 1020. Hay que decidir cómo se sube a la cama.
+  quedan 1007. Hay que decidir cómo se sube a la cama.
 - **Peldaño de la puerta (R15).** El umbral está a 1410 del suelo firme y no
   hay nada para subir.
 - **Acceso al techo (R21).** No hay escalera, y arriba están las placas y la

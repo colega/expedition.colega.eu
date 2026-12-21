@@ -8,6 +8,22 @@ import { envolvente } from './geo.js';
 test('el despiece y las cotas del baño corresponden al modelo', async () => {
   await iniciar();
   const modelo = construir();
+  const cama = modelo.componentes.get('Caja/Interior/Dormitorio/cama');
+  const baseCama = envolvente(cama.cuerpo('base_colchon').forma);
+  const colchon = envolvente(cama.cuerpo('colchon').forma);
+  const perros = envolvente(cama.cuerpo('colchoneta_perros').forma);
+  const muelles = modelo.componentes.get('Caja/Interior/Dormitorio/froli').cuerpos;
+  assert.equal(muelles.length, modelo.reglas.FROLI.filas_x * modelo.reglas.FROLI.filas_y);
+  assert.ok(!modelo.despiece.some((p) => p.pieza.startsWith('froli_')));
+  for (const muelle of muelles) {
+    const b = envolvente(muelle.forma);
+    assert.ok(Math.abs(b.z[0] - baseCama.z[1]) < 0.01 && Math.abs(b.z[1] - colchon.z[0]) < 0.01);
+    assert.ok(b.x[0] >= baseCama.x[0] && b.x[1] <= baseCama.x[1]);
+    assert.ok(b.y[0] >= baseCama.y[0] && b.y[1] <= baseCama.y[1]);
+  }
+  assert.equal(colchon.z[1], 1057);
+  assert.equal(colchon.z[1] - colchon.z[0], 150);
+  assert.deepEqual(perros.z, colchon.z);
   assert.ok(modelo.despiece.some((p) => p.pieza === 'mesa_tablero'));
   assert.ok(!modelo.despiece.some((p) => p.pieza.startsWith('plato_ducha')));
   assert.ok(!modelo.despiece.some((p) => p.pieza === 'plataforma_wc_cerco_x1'));

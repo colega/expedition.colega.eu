@@ -1,7 +1,7 @@
 // El dormitorio: cama, sus altos en U, el garaje bajo la cama y el suelo elevado (R118).
 import * as R from '../reglas.js';
 import {
-  caja as cajaForma, cilindroEntre, DORMITORIO, GARAJE, INTERIOR,
+  caja as cajaForma, placa as placaForma, cilindroEntre, DORMITORIO, GARAJE, INTERIOR,
 } from '../../modelo/geo.js';
 import {
   componente, bloque, restar, unir, prisma, panel, placa, carcasa, estante, cajaGaraje, mueble, altoDePared, plataforma, ALTO, ESPESOR, SUELO, TRASERA, FRONTAL, COSTADO_PUERTA, COSTADO_COCINA, VUELO, CAMA_PIES,
@@ -166,9 +166,20 @@ export function dormitorio() {
   bandejaBicis(plegables());
   resumen.garaje = garaje.cuerpos.length;
   const perros = [...R.CAMA_PERROS];                                // R53
-  const colchonZ = [somier, somier + cama.colchon];
+  const colchonZ = [somier + R.FROLI.alto, somier + R.FROLI.alto + cama.colchon];
   const lecho = R.CAMA_LECHO_X;                                     // R118
   panel(comp, 'base_colchon', lecho, c.y, [somier - ESPESOR, somier]);
+  const f = R.FROLI, ancho = f.elemento / 2, brazo = f.elemento / 6;
+  const froli = componente('froli', DORMITORIO);
+  for (let i = 0; i < f.filas_x; i++) for (let j = 0; j < f.filas_y; j++) {
+    const x = (lecho[0] + lecho[1] + (2 * i + 1 - f.filas_x) * f.paso) / 2;
+    const y = (c.y[0] + c.y[1] + (2 * j + 1 - f.filas_y) * f.paso) / 2;
+    const contorno = [[-brazo, -ancho], [brazo, -ancho], [brazo, -brazo], [ancho, -brazo],
+      [ancho, brazo], [brazo, brazo], [brazo, ancho], [-brazo, ancho],
+      [-brazo, brazo], [-ancho, brazo], [-ancho, -brazo], [-brazo, -brazo]]
+      .map(([dx, dy]) => [x + dx, y + dy]);
+    froli.poner(`froli_${i + 1}_${j + 1}`, placaForma(contorno, [somier, colchonZ[0]]));
+  }
   const estructura = componente('estructura_cama', GARAJE);
   const perfil = R.PERFIL_CAMA;
   const z = [R.BAJO_ESTRUCTURA_CAMA, somier - ESPESOR];

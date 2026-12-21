@@ -261,7 +261,7 @@ Caja
   techo              tapa de arriba, 4 placas solares y sus 6 travesaños y
                      claraboya del baño
   Interior
-    Dormitorio       cama (base_colchon, colchon, colchoneta_perros,
+    Dormitorio       froli y cama (base_colchon, colchon, colchoneta_perros,
                      almohadas), alto_pies, alto_almohadas, alto_cabina,
                      ventana_perros, ventana_almohadas
     Garaje           garaje (fondo, frontal, trasera y costados), bajo la

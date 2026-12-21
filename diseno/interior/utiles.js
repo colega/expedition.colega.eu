@@ -2,7 +2,7 @@
 // Las cotas que todas las zonas comparten van aqui, derivadas de reglas.js.
 import * as R from '../reglas.js';
 import {
-  caja as cajaForma, cilindro as cilindroForma, placa as placaForma, prisma as prismaForma, envolvente, muros, ord, redondear,
+  caja as cajaForma, cilindro as cilindroForma, cilindroEntre, placa as placaForma, prisma as prismaForma, envolvente, muros, ord, redondear,
 } from '../../modelo/geo.js';
 import { M, resumen } from './contexto.js';
 
@@ -207,7 +207,16 @@ export function cajaGaraje(comp, nombre, c, pies, t = ESPESOR) {
   const altoArmarios = c.z[1] - t - R.BAJO_CAMA.fijo;
   panel(comp, nombre + '_faldon', frontalX, c.y, [dentroZ[0], SUELO]);
   panel(comp, nombre + '_tabique_bano', frontalX, [finArmarios, c.y[1]], [SUELO, pies]);
-  panel(comp, nombre + '_borde_cama', frontalX, [c.y[0], finArmarios], [altoArmarios, pies]);
+  const borde = panel(comp, nombre + '_borde_cama', frontalX, [c.y[0], finArmarios], [altoArmarios, pies]);
+  const { diametro, separacion, margen } = R.BAJO_CAMA.ventilacion;
+  const paso = diametro + separacion;
+  const cuantos = Math.floor((finArmarios - c.y[0] - 2 * margen - diametro) / paso) + 1;
+  const centro = (c.y[0] + finArmarios) / 2;
+  for (let i = 0; i < cuantos; i++) {
+    const y = centro + (i - (cuantos - 1) / 2) * paso;
+    comp.restar(borde, cilindroEntre('x', [y, c.z[1] + R.FROLI.alto / 2],
+      [frontalX[0] - 1, frontalX[1] + 1], diametro / 2));
+  }
   panel(comp, nombre + '_trasera', [c.x[1] - t, c.x[1]], c.y, dentroZ);
   const dentroX = [c.x[0] + t, c.x[1] - t];
   panel(comp, nombre + '_costado1', dentroX, [c.y[0], c.y[0] + t], dentroZ);

@@ -13,7 +13,14 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const frontal = ['garaje_faldon', 'garaje_tabique_bano', 'garaje_borde_cama'].map(n => garaje.cuerpo(n));
   assert.ok(frontal.every(Boolean));
   assert.equal(garaje.cuerpo('garaje_frontal'), null);
-  assert.ok(Math.abs(frontal.reduce((s, pieza) => s + measureVolume(pieza.forma), 0) - 18782000) < 500);
+  const v = modelo.reglas.BAJO_CAMA.ventilacion;
+  const ancho = envolvente(frontal[2].forma).y;
+  const cuantos = Math.floor((ancho[1] - ancho[0] - 2 * v.margen - v.diametro) / (v.diametro + v.separacion)) + 1;
+  assert.equal(cuantos, 38);
+  assert.ok((ancho[1] - ancho[0] - (cuantos - 1) * (v.diametro + v.separacion) - v.diametro) / 2 >= v.margen);
+  const volumenAnterior = 18782000;
+  const volumenTaladros = cuantos * Math.PI * (v.diametro / 2) ** 2 * modelo.reglas.ESPESOR;
+  assert.ok(Math.abs(frontal.reduce((s, pieza) => s + measureVolume(pieza.forma), 0) - volumenAnterior + volumenTaladros) < 500);
   const cama = modelo.componentes.get('Caja/Interior/Dormitorio/cama');
   const baseCama = envolvente(cama.cuerpo('base_colchon').forma);
   const colchon = envolvente(cama.cuerpo('colchon').forma);

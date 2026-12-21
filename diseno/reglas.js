@@ -235,8 +235,11 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //      y puerta. Por encima, el frontal se queda como panel fijo y aguanta la
 //      base del colchon.
 //      El frontal fijo se divide en faldón bajo el piso, tabique junto al baño
-//      y borde sobre los armarios.
+//      y borde sobre los armarios. El borde lleva agujeros de ventilación de
+//      20 mm, con 20 mm libres entre ellos y al menos 20 a los extremos,
+//      centrados en la altura del Froli.
 export const BAJO_CAMA = { zapatero: 500.0, armarios: 403.0, separacion_bano: 47.0, estantes_zapatero: 4, fijo: 50.0,
+  ventilacion: { diametro: 20.0, separacion: 20.0, margen: 20.0 },
   alto_puerta_ropa_inferior: 300.0,
   barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };
 

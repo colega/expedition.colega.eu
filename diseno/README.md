@@ -154,7 +154,10 @@ elevado de 50 (R3). De la trasera a la cabina:
   ve a la izquierda una pared lisa. Las puertas son trozos de la pared de los pies,
   a ras de ella, hasta 50 por debajo de la base del colchón. La parte fija se
   divide en faldón bajo el piso, tabique junto al baño y borde sobre los
-  armarios, que aguanta la base. Detrás del baño, colgada de esa misma
+  armarios, que aguanta la base. El borde lleva 38 agujeros de 20 mm, separados
+  20 mm entre bordes, a 28 mm de los extremos y centrados a la altura del
+  Froli para ventilarlo.
+  Detrás del baño, colgada de esa misma
   pared por dentro del garaje y centrada en el hueco, una lavadora secadora
   tinyWASH de 582 x 621 x 352, con la puerta hacia la cabina y a 10 por
   debajo del perfil de los pies. No tiene bomba de desagüe (R135). La mesa y las dos sillas plegables se guardan de

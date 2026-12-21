@@ -48,14 +48,13 @@ export const ATEGO = { eje_delantero: 3320.0, eje_trasero: -690.0, rueda_diam: 1
 //     pared, para poder ocultarla de una pieza y mirar dentro de la caja de
 //     una vez. Sin pared trasera: su plano lo cubren la rampa y su tapa ciega
 //     (R21, R54).
-//     El redondeo de 120 de las esquinas verticales necesita 120 mm de material
-//     en las dos caras que se juntan, y una pared suelta solo tiene los 50 del
-//     panel. Por eso los costados corren de punta a punta y envuelven 200 mm
-//     sobre la cara frontal y la trasera, y el suelo y el techo son la tapa
-//     entera. El frontal va entre los retornos. El borde de
-//     arriba se redondea a 40, que es lo que cabe en el canto del techo.
+//     Los costados corren de punta a punta y envuelven 200 mm sobre la cara
+//     frontal y la trasera, y el suelo y el techo son la tapa entera. El frontal
+//     va entre los retornos. Las esquinas verticales y el borde superior tienen
+//     un radio aproximado de 10 mm.
 //     Los huecos de ventana y de puerta se cortan contra las piezas a las que
 //     llegan: geo.muros() las busca.
+export const RADIO_CAJA = 10.0;
 // R37 El panel y el aislamiento de arriba van al componente 'techo', con el
 //     equipo que se monta encima. Asi ocultar el techo oculta todo lo de arriba
 //     y se ve dentro de la caja de una vez.

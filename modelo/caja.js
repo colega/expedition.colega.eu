@@ -37,9 +37,7 @@ export function caja(modelo) {
   const Z_PANEL = [-AISL, TOP - PANEL]; // tramo de pared entre suelo y techo
   const Z_AISL = [0, Z_PANEL[1] - AISL];
 
-  // R34: el costado se lleva las esquinas y las envuelve RETORNO hacia dentro de
-  // la cara frontal. Sin ese retorno la esquina se queda con 50 mm de cara y el
-  // redondeo de 120 no cabe.
+  // R34: el costado se lleva las esquinas y las envuelve hacia la cara frontal.
   const RETORNO = 200.0;
 
   // Contorno en planta de un costado, con los dos retornos de esquina.

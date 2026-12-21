@@ -8,10 +8,7 @@ import { HPL } from '../diseno/reglas.js';
 import { PAREDES, redondear } from './geo.js';
 import { C } from './cabina.js';
 
-// R34: el borde de techo baja de 60 a 40. El techo es una pieza suelta de
-// 50 mm de canto, y un redondeo de 60 no cabe en 50. Las esquinas verticales
-// se quedan en 120 porque los costados envuelven la esquina.
-const RADIOS = { caja_vertical: 120.0, caja_techo: 40.0, cabina_vertical: 150.0, cabina_techo: 90.0 };
+const RADIOS = { cabina_vertical: 150.0, cabina_techo: 90.0 };
 
 // El material de cada componente, para los cuerpos que no tienen uno propio.
 const MATERIALES = {
@@ -251,11 +248,11 @@ function redondeos(modelo) {
     return techo.cuerpo(nombre);
   };
   for (const nombre of ['contrachapado_suelo', 'panel_techo', 'panel_costado_izq', 'panel_costado_der']) {
-    redondear(pieza(nombre), RADIOS.caja_vertical, (e) => direccion(e) === 'z'
+    redondear(pieza(nombre), modelo.reglas.RADIO_CAJA, (e) => direccion(e) === 'z'
       && cerca(Math.abs(e.startPoint.x), 2350) && cerca(Math.abs(e.startPoint.y), 1250));
   }
   // la cara de fuera del techo, de la regla (R1)
-  redondear(pieza('panel_techo'), RADIOS.caja_techo, (e) => esHorizontal(e)
+  redondear(pieza('panel_techo'), modelo.reglas.RADIO_CAJA, (e) => esHorizontal(e)
     && cerca(e.startPoint.z, modelo.reglas.TECHO_EXT)
     && (cerca(Math.abs(e.startPoint.y), 1250) || cerca(Math.abs(e.startPoint.x), 2350)));
 

@@ -277,13 +277,17 @@ export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR } = {
 
 // Suelo elevado: tablero, cerco perimetral y travesaños (R3). Con perfil,
 // el cerco y los travesaños son perfiles de esa sección, sin despiece.
-export function plataforma(comp, nombre, c, perfil = 0) {
+export function plataforma(comp, nombre, c, perfil = 0, tableros = null) {
   const t = ESPESOR;
   const borde = perfil || t;
   const pieza = perfil ? bloque : panel;
   const tablero = [c.z[1] - t, c.z[1]];
   const cerco = [c.z[0], tablero[0]];
-  panel(comp, nombre + '_tablero', c.x, c.y, tablero);
+  if (tableros) {
+    for (const [sufijo, x, y] of tableros) panel(comp, `${nombre}_${sufijo}`, x, y, tablero);
+  } else {
+    panel(comp, nombre + '_tablero', c.x, c.y, tablero);
+  }
   pieza(comp, nombre + '_cerco_x0', [c.x[0], c.x[0] + borde], c.y, cerco);
   pieza(comp, nombre + '_cerco_x1', [c.x[1] - borde, c.x[1]], c.y, cerco);
   for (const [lado, banda] of [[0, [c.y[0], c.y[0] + borde]], [1, [c.y[1] - borde, c.y[1]]]]) {

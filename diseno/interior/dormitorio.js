@@ -224,12 +224,34 @@ export function dormitorio() {
     { trasera: ['y', 0], puertas: true });
 }
 
-// R3: de la trasera a los pies de la cama y de costado a costado.
+// R3: de la trasera a los pies de la cama y de costado a costado. El tablero
+// va partido en siete piezas rectangulares definidas por la planta de los
+// muebles que cubren, derivadas de sus reglas: bajo el sofa tramo, bajo la
+// cocina hasta la esquina del baño, bajo el deposito (aparador y retorno),
+// por el pasillo entre el baño y el frente del retorno y el aparador, bajo
+// toda la planta del baño, enfrente de la puerta hasta el baño, y el centro
+// del salon entre el tramo, la cocina, el deposito y el pasillo. Si cambia
+// el tamaño de un mueble de referencia, hay que revisar los tableros que se
+// apoyan en el.
 export function sueloElevado(pasoDesague) {
   const comp = componente('suelo_elevado', INTERIOR);
+  const s = R.SOFA;
+  const xTramo = s.fin_x - s.fondo;              // fin del tramo; arranque del retorno
+  const yTramo = COSTADO_PUERTA + s.fondo;       // frente del tramo y de la esquina
+  const yRetorno = yTramo + s.retorno;           // frente del retorno y del aparador
+  const yBano = R.TABIQUE_PASILLO.exterior;      // cara del baño que da al pasillo
+  const tableros = [
+    ['sofa_tramo', [TRASERA, xTramo], [COSTADO_PUERTA, yTramo]],
+    ['centro', [TRASERA, xTramo], [yTramo, yBano]],
+    ['cocina', [TRASERA, R.BANO.x[0]], [yBano, COSTADO_COCINA]],
+    ['deposito', [xTramo, R.FIN_COMEDOR], [COSTADO_PUERTA, yRetorno]],
+    ['pasillo', [xTramo, R.FIN_COMEDOR], [yRetorno, yBano]],
+    ['bano', R.BANO.x, [yBano, COSTADO_COCINA]],
+    ['entrada', [R.FIN_COMEDOR, CAMA_PIES], [COSTADO_PUERTA, yBano]],
+  ];
   plataforma(comp, 'suelo_elevado',
     { x: [TRASERA, CAMA_PIES], y: [COSTADO_PUERTA, COSTADO_COCINA], z: [0.0, SUELO] },
-    R.SUELO_ELEVADO.perfil);
-  comp.restar(comp.cuerpo('suelo_elevado_tablero'), pasoDesague);
+    R.SUELO_ELEVADO.perfil, tableros);
+  comp.restar(comp.cuerpo('suelo_elevado_deposito'), pasoDesague);
   resumen.suelo_elevado = comp.cuerpos.length;
 }

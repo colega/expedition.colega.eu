@@ -11,7 +11,8 @@ de contrachapado de carrocero de 20 forma el suelo de toda la caja entre los
 paneles exteriores, bajo el garaje y el suelo elevado, sin aislamiento inferior.
 Los paneles de las paredes bajan 100 bajo la cara inferior del contrachapado y
 forman un faldón (R1). La casa va sobre un suelo
-elevado de 58: tablero de 18 sobre perfiles de aluminio de 40 × 40 (R3).
+elevado de 58: tablero de 18 —partido en siete piezas según la planta de los
+muebles— sobre perfiles de aluminio de 40 × 40 (R3).
 De la trasera a la cabina:
 
 - **Trasera.** Una rampa elevadora que hace de terraza (R54). Se puede ver

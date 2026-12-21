@@ -101,6 +101,10 @@ export const TACOS = { pasos: 20, ancho: 95.0, alto: 22.0, cruce: 0.08 };
 //     de aluminio de 40 x 40 en cerco y travesaños cada 600, con 40 de luz
 //     por debajo. Llega de la trasera a los pies de la cama; la cama posa en
 //     el suelo de la caja. PISO es la cota donde posan los muebles.
+//     El tablero va partido en siete piezas rectangulares (sofa tramo,
+//     centro, cocina, deposito, pasillo, baño y entrada), definidas por la
+//     planta de los muebles que cubren: si cambia el tamaño de un mueble de
+//     referencia, hay que revisar los tableros que se apoyan en el.
 export const SUELO_ELEVADO = { perfil: 40.0, travesanos: 600.0 };
 
 // R26 Los tableros de la carpinteria son de 18. Puertas y cajones vuelan 18

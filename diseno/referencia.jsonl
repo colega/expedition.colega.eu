@@ -418,7 +418,13 @@
 {"ruta":"Caja/Interior/Comedor/deposito_agua","nombre":"deposito_cuerpo","caja":[-983.2,169.5,-1154.5,-124.1,81,460],"litros":39.028,"area":7.8127,"material":"Polietileno blanco","caras":14}
 {"ruta":"Caja/Interior/Comedor/deposito_agua","nombre":"deposito_tapa_inspeccion","caja":[-916.6,-716.6,-443.6,-243.6,460,468],"litros":0.251,"area":0.0679,"material":"Polietileno blanco","caras":3}
 {"ruta":"Caja/Interior/Comedor/deposito_agua","nombre":"deposito_desague","caja":[-832.6,-800.6,-359.6,-327.6,20,81],"litros":0.03,"area":0.0109,"material":"Polietileno blanco","caras":4}
-{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_tablero","caja":[-2285,885,-1185,1185,40,58],"litros":135.214,"area":15.2252,"material":"Roble","caras":7}
+{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_sofa_tramo","caja":[-2285,-1013.7,-1185,-593.6,40,58],"litros":13.533,"area":1.5708,"material":"Roble","caras":6}
+{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_centro","caja":[-2285,-1013.7,-593.6,418,40,58],"litros":23.149,"area":2.6543,"material":"Roble","caras":6}
+{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_cocina","caja":[-2285,-600,418,1185,40,58],"litros":23.263,"area":2.6731,"material":"Roble","caras":6}
+{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_deposito","caja":[-1013.7,200,-1185,-93.6,40,58],"litros":23.825,"area":2.7322,"material":"Roble","caras":7}
+{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_pasillo","caja":[-1013.7,200,-93.6,418,40,58],"litros":11.177,"area":1.304,"material":"Roble","caras":6}
+{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_bano","caja":[-600,885,418,1185,40,58],"litros":20.502,"area":2.3591,"material":"Roble","caras":6}
+{"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_entrada","caja":[200,885,-1185,418,40,58],"litros":19.765,"area":2.2785,"material":"Roble","caras":6}
 {"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_cerco_x0","caja":[-2285,-2245,-1185,1185,0,40],"litros":3.792,"area":0.3824,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_cerco_x1","caja":[845,885,-1185,1185,0,40],"litros":3.792,"area":0.3824,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/suelo_elevado","nombre":"suelo_elevado_cerco_y0","caja":[-2245,845,-1185,-1145,0,40],"litros":4.944,"area":0.4976,"material":"Aluminio","caras":6}

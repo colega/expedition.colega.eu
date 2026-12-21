@@ -152,8 +152,9 @@ elevado de 50 (R3). De la trasera a la cabina:
   300 de alto. Las dos puertas de arriba son iguales. Todos tienen 290 de fondo
   desde la cara del frontal y llegan al canto de la trampilla grande: al abrirla se
   ve a la izquierda una pared lisa. Las puertas son trozos de la pared de los pies,
-  a ras de ella, hasta 50 por debajo de la base del colchón: por encima la
-  pared queda fija y aguanta la base. Detrás del baño, colgada de esa misma
+  a ras de ella, hasta 50 por debajo de la base del colchón. La parte fija se
+  divide en faldón bajo el piso, tabique junto al baño y borde sobre los
+  armarios, que aguanta la base. Detrás del baño, colgada de esa misma
   pared por dentro del garaje y centrada en el hueco, una lavadora secadora
   tinyWASH de 582 x 621 x 352, con la puerta hacia la cabina y a 10 por
   debajo del perfil de los pies. No tiene bomba de desagüe (R135). La mesa y las dos sillas plegables se guardan de

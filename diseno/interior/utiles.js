@@ -202,7 +202,12 @@ export function estante(comp, nombre, c, cotas, trasera = null) {
 export function cajaGaraje(comp, nombre, c, pies, t = ESPESOR) {
   panel(comp, nombre + '_fondo', c.x, c.y, [c.z[0], c.z[0] + t]);
   const dentroZ = [c.z[0] + t, R.BAJO_ESTRUCTURA_CAMA];
-  panel(comp, nombre + '_frontal', [c.x[0], c.x[0] + t], c.y, [dentroZ[0], pies]);
+  const frontalX = [c.x[0], c.x[0] + t];
+  const finArmarios = R.TABIQUE_PASILLO.exterior - R.BAJO_CAMA.separacion_bano;
+  const altoArmarios = c.z[1] - t - R.BAJO_CAMA.fijo;
+  panel(comp, nombre + '_faldon', frontalX, c.y, [dentroZ[0], SUELO]);
+  panel(comp, nombre + '_tabique_bano', frontalX, [finArmarios, c.y[1]], [SUELO, pies]);
+  panel(comp, nombre + '_borde_cama', frontalX, [c.y[0], finArmarios], [altoArmarios, pies]);
   panel(comp, nombre + '_trasera', [c.x[1] - t, c.x[1]], c.y, dentroZ);
   const dentroX = [c.x[0] + t, c.x[1] - t];
   panel(comp, nombre + '_costado1', dentroX, [c.y[0], c.y[0] + t], dentroZ);

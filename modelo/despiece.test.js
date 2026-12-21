@@ -4,10 +4,16 @@ import { barridoBano } from './barrido.js';
 import { iniciar } from './oc_node.js';
 import { construir } from './camion.js';
 import { envolvente } from './geo.js';
+import { measureVolume } from 'replicad';
 
 test('el despiece y las cotas del baño corresponden al modelo', async () => {
   await iniciar();
   const modelo = construir();
+  const garaje = modelo.componentes.get('Caja/Interior/Garaje/garaje');
+  const frontal = ['garaje_faldon', 'garaje_tabique_bano', 'garaje_borde_cama'].map(n => garaje.cuerpo(n));
+  assert.ok(frontal.every(Boolean));
+  assert.equal(garaje.cuerpo('garaje_frontal'), null);
+  assert.ok(Math.abs(frontal.reduce((s, pieza) => s + measureVolume(pieza.forma), 0) - 18782000) < 500);
   const cama = modelo.componentes.get('Caja/Interior/Dormitorio/cama');
   const baseCama = envolvente(cama.cuerpo('base_colchon').forma);
   const colchon = envolvente(cama.cuerpo('colchon').forma);

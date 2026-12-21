@@ -234,6 +234,8 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //      suelo elevado a lo alto de los muebles, con la junta de R26 entre puerta
 //      y puerta. Por encima, el frontal se queda como panel fijo y aguanta la
 //      base del colchon.
+//      El frontal fijo se divide en faldón bajo el piso, tabique junto al baño
+//      y borde sobre los armarios.
 export const BAJO_CAMA = { zapatero: 500.0, armarios: 403.0, separacion_bano: 47.0, estantes_zapatero: 4, fijo: 50.0,
   alto_puerta_ropa_inferior: 300.0,
   barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };

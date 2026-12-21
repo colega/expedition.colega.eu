@@ -98,14 +98,24 @@ export const JUNTA = { ancho: 5.0, grueso: 2.0 };
 export const TACOS = { pasos: 20, ancho: 95.0, alto: 22.0, cruce: 0.08 };
 
 // R3  Toda la casa va sobre un suelo elevado: tablero de 18 sobre perfiles
-//     de aluminio de 40 x 40 en cerco y travesaños cada 600, con 40 de luz
-//     por debajo. Llega de la trasera a los pies de la cama; la cama posa en
-//     el suelo de la caja. PISO es la cota donde posan los muebles.
+//     de aluminio, con 40 de luz por debajo: de 40 x 40 en todo el perimetro
+//     y de 40 de alto por 80 de ancho bajo las juntas entre tableros, como
+//     perfiles individuales recortados en los cruces, para que cada tablero
+//     apoya en su lado de 40 y se pueda atornillar por el suyo (R146). Llega
+//     de la trasera a los pies de la cama; la cama posa en el suelo de la
+//     caja. PISO es la cota donde posan los muebles.
 //     El tablero va partido en siete piezas rectangulares (sofa tramo,
 //     centro, cocina, deposito, pasillo, baño y entrada), definidas por la
 //     planta de los muebles que cubren: si cambia el tamaño de un mueble de
 //     referencia, hay que revisar los tableros que se apoyan en el.
-export const SUELO_ELEVADO = { perfil: 40.0, travesanos: 600.0 };
+export const SUELO_ELEVADO = { perfil: 40.0, junta: 80.0, travesanos: 600.0 };
+
+// R146 Construccion con piezas sencillas y comprables: cada perfil, tablero
+//     y demas pieza se modela tal como se compraria, se cortaria y se
+//     montaria en la realidad (piezas individuales, con sus cortes y sus
+//     uniones), y no como un solido unico de forma compleja que no existe
+//     como pieza real. Ante la duda, se prefiere la pieza sencilla y
+//     repetible a la pieza fantastica ajustada al conjunto.
 
 // R26 Los tableros de la carpinteria son de 18. Puertas y cajones vuelan 18
 //     sobre la cara del mueble, con 3 de junta, y van en gris lacado. La

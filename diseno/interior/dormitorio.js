@@ -249,9 +249,29 @@ export function sueloElevado(pasoDesague) {
     ['bano', R.BANO.x, [yBano, COSTADO_COCINA]],
     ['entrada', [R.FIN_COMEDOR, CAMA_PIES], [COSTADO_PUERTA, yBano]],
   ];
+  const borde = R.SUELO_ELEVADO.perfil;
+  const mitad = R.SUELO_ELEVADO.junta / 2;
+  const dentro = { x: [TRASERA + borde, CAMA_PIES - borde],
+    y: [COSTADO_PUERTA + borde, COSTADO_COCINA - borde] };
+  const banda = (c) => [c - mitad, c + mitad];
+  // Perfiles de junta individuales de 40 x 80 bajo las juntas entre
+  // tableros, como piezas que se compran y se cortan: los de x van
+  // continuos y los de y recortados entre ellos. Cada tablero apoya en
+  // su lado de 40 del perfil y atornilla a el (R3, R146).
+  const apoyos = [
+    ['perfil_x_tramo', banda(xTramo), [dentro.y[0], yBano + mitad]],
+    ['perfil_x_bano', banda(R.BANO.x[0]), [yBano - mitad, dentro.y[1]]],
+    ['perfil_x_entrada', banda(R.FIN_COMEDOR), [dentro.y[0], yBano + mitad]],
+    ['perfil_y_tramo', [dentro.x[0], xTramo - mitad], banda(yTramo)],
+    ['perfil_y_retorno', [xTramo + mitad, R.FIN_COMEDOR - mitad], banda(yRetorno)],
+    ['perfil_y_bano_1', [dentro.x[0], xTramo - mitad], banda(yBano)],
+    ['perfil_y_bano_2', [xTramo + mitad, R.BANO.x[0] - mitad], banda(yBano)],
+    ['perfil_y_bano_3', [R.BANO.x[0] + mitad, R.FIN_COMEDOR - mitad], banda(yBano)],
+    ['perfil_y_bano_4', [R.FIN_COMEDOR + mitad, dentro.x[1]], banda(yBano)],
+  ];
   plataforma(comp, 'suelo_elevado',
     { x: [TRASERA, CAMA_PIES], y: [COSTADO_PUERTA, COSTADO_COCINA], z: [0.0, SUELO] },
-    R.SUELO_ELEVADO.perfil, tableros);
+    R.SUELO_ELEVADO.perfil, tableros, apoyos);
   comp.restar(comp.cuerpo('suelo_elevado_deposito'), pasoDesague);
   resumen.suelo_elevado = comp.cuerpos.length;
 }

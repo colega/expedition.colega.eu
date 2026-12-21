@@ -182,8 +182,8 @@ const POR_PREFIJO = [
   ['panel_', 'Verde militar'],
   // R10: los carriles de la corredera del baño
   ['carril_', 'Aluminio'],
-  // R3: cerco y travesaños del suelo elevado son perfiles de aluminio
-  ['suelo_elevado_cerco_', 'Aluminio'], ['suelo_elevado_travesano', 'Aluminio'],
+  // R3: cerco y perfiles de junta del suelo elevado son de aluminio
+  ['suelo_elevado_cerco_', 'Aluminio'], ['suelo_elevado_perfil_', 'Aluminio'],
   // R134: la barra, la corredera y las perchas del armario de los abrigos
   ['armario_abrigos_barra', 'Cromo'], ['armario_abrigos_corredera', 'Aluminio'], ['percha_', 'Roble'],
   // R135: la lavadora, con su placa de multiplex, el aro cromado y la puerta de cristal

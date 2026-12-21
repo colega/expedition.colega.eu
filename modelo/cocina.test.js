@@ -27,6 +27,17 @@ function separacion(p, q) {
 test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => {
   await iniciar();
   const m = construir(), R = m.reglas;
+  const bajos = m.componentes.get('Camion/bajos');
+  assert.ok(!bajos.cuerpo('deposito_gasoil'));
+  const unidad = bajos.cuerpo('vitrifrigo_unidad_remota');
+  assert.ok(unidad);
+  const ub = envolvente(unidad.forma);
+  assert.ok(ub.x[0] >= -2030 && ub.x[1] <= -1390 && ub.y[0] >= 720 && ub.y[1] <= 1180
+    && ub.z[0] >= -520 && ub.z[1] <= -150);
+  for (const q of bajos.cuerpos.filter(q => q !== unidad)) {
+    if (solapan(ub, envolvente(q.forma)))
+      assert.ok(measureVolume(unidad.forma.clone().intersect(q.forma.clone())) < 1, `unidad remota / ${q.nombre}`);
+  }
   const todos = [...m.todos()].filter(({ comp }) => comp.clave.startsWith('Caja/Interior/'))
     .map(({ comp, cuerpo }) => ({ ruta: comp.clave, nombre: cuerpo.nombre, forma: cuerpo.forma, b: envolvente(cuerpo.forma) }));
   const cocina = todos.filter(p => p.ruta === 'Caja/Interior/Cocina/encimera');
@@ -34,6 +45,8 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   const longitud = (b, e) => b[e][1] - b[e][0];
   const cerca = (a, b) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
   const izq = uno('encimera_tabique_vitro'), der = uno('encimera_tabique_fregadero');
+  assert.ok(!todos.some(p => p.nombre === 'encimera_suelo'));
+  cerca(izq.z[0], R.PISO); cerca(der.z[0], R.PISO);
   const balda = uno('encimera_frigo_balda'), cuerpo = uno('vitrifrigo_cuerpo');
   for (const n of ['vitrifrigo_marco_izq', 'vitrifrigo_marco_der', 'vitrifrigo_marco_abajo', 'vitrifrigo_marco_arriba'])
     assert.ok(!todos.some(p => p.nombre === n), n);
@@ -52,16 +65,6 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   const frenteFrigo = uno('encimera_cajon_frigo');
   cerca(frenteFrigo.x[0] - izq.x[1], R.FRENTE.junta);
   cerca(der.x[0] - frenteFrigo.x[1], R.FRENTE.junta);
-  const rejilla = R.FRIGORIFICO.rejilla, { hilo, luz } = rejilla.malla;
-  const intervalos = Math.ceil((rejilla.paso + hilo) / (luz + hilo));
-  assert.ok(rejilla.paso / intervalos - hilo <= luz);
-  // Cota conservadora: supone que ninguna lama coincide con los hilos.
-  const anchoLibre = rejilla.paso - (intervalos - 1) * hilo;
-  const altoLibre = anchoLibre - rejilla.lamas * rejilla.grueso;
-  assert.ok(anchoLibre * altoLibre >= 120 * 120);
-  for (const tipo of ['entrada', 'salida']) for (const orientacion of ['vertical', 'horizontal']) {
-    assert.equal(todos.filter(p => p.nombre.startsWith(`rejilla_frigo_${tipo}_malla_${orientacion}_`)).length, intervalos - 1);
-  }
   for (const n of ['perfil_frigo_apoyo1', 'perfil_frigo_apoyo2']) {
     const apoyo = todos.find(p => p.nombre === n);
     assert.ok(apoyo);
@@ -80,7 +83,9 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   }
   // Barrido conservador de las cajas envolventes. La puerta del fregadero
   // se considera abierta antes de extraer HÅLLBAR; no se incluye su herraje.
-  for (const [grupo, recorrido] of [['cajon_frigorifico', R.FRIGORIFICO.cajon.fondo],
+  for (const [grupo, recorrido] of [['cajon_escalon_frigo', R.FRIGORIFICO.cajon.fondo],
+    ['cajon_escalon_vitro', R.FRIGORIFICO.cajon.fondo],
+    ['cajon_escalon_fregadero', R.FRIGORIFICO.cajon.fondo],
     ['residuos_hallbar', R.HALLBAR.fondo + R.HALLBAR.separacion_frente + R.FRENTE.vuelo + R.FRENTE.junta]]) {
     const moviles = todos.filter(p => p.ruta.endsWith('/' + grupo));
     assert.ok(moviles.length);
@@ -106,6 +111,12 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
         assert.ok(separacion(caja(barrida), puertaAbierta) >= -tol, `${p.nombre} / puerta abierta`);
       }
     }
+  }
+  for (const nombre of ['vitro', 'frigo', 'fregadero']) {
+    const tapa = uno(`escalon_${nombre}_tapa`);
+    cerca(tapa.z[1], uno('escalon_frigo_tapa').z[1]);
+    for (let i = 1; i <= 2; i++) for (let j = 1; j <= 2; j++)
+      cerca(uno(`rueda_escalon_${nombre}_${i}_${j}`).z[0], R.PISO);
   }
   // Los cajones laterales solo tienen frente en el modelo; se verifica la
   // envolvente de ese frente, no una caja ni sus guías aún no diseñadas.

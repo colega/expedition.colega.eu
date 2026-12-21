@@ -389,21 +389,21 @@ export const VITRO = { largo: 520.0, ancho: 300.0, grueso: 8.0, holgura_hueco: 3
 //      se destina a la vitro, conservando el hueco útil del fregadero. Los
 //      frentes laterales cubren los tabiques y llegan a la altura de la nevera,
 //      con el mismo hueco superior. El aparato se fija por sus puntos previstos.
+//      Los tabiques apoyan directamente en el falso suelo, sin tablero inferior.
 //      La balda fija del frigorífico apoya en dos perfiles de aluminio en L
-//      de 15 x 15 x 2 mm. Debajo queda un cajón extraíble.
-//      La unidad remota y sus dos rejillas exteriores se acotan desde la
-//      pared trasera. El registro queda bajo la vitro, del lado del pasillo.
+//      de 15 x 15 x 2 mm. Bajo los tres módulos hay cajones-escalón con
+//      tapa y cuatro ruedas; sus elementos de carga y bloqueo están por validar.
+//      La unidad remota ocupa provisionalmente el lugar del depósito de gasóleo
+//      dibujado en los bajos; su montaje exterior queda por definir.
 export const TABIQUE_COCINA = 15.0;
 export const FRIGORIFICO = { modelo: 'Vitrifrigo C130L CHR HP', volumen_l: 130,
   ancho: 525.0, alto: 767.0, fondo: 565.0, puerta: 42.0,
   hueco: { ancho: 542.0, alto: 771.0, fondo: 567.0 },
   marco: { ancho: 588.0, alto: 779.0 },
-  cajon: { fondo: 500.0, tablero: 12.0, guia: 12.5 },
+  cajon: { fondo: 500.0, tablero: 12.0, holgura: 12.5, rueda_diametro: 25.0, rueda_ancho: 10.0, rueda_margen: 40.0 },
   soporte: { ala: 15.0, espesor: 2.0 },
-  unidad: { ancho: 294.0, fondo: 170.0, alto: 180.0, centro_desde_trasera: 297.5, holgura_pared: 75.0,
-    alto_compartimento: 400.0 },
-  rejilla: { paso: 170.0, borde: 12.0, camisa: 3.0, grueso: 3.0, separacion_x: 130.0,
-    centros_z: [100.0, 300.0], lamas: 7, malla: { luz: 5.0, hilo: 1.0 } } };
+  unidad: { ancho: 294.0, fondo: 170.0, alto: 180.0, centro_y: 950.0, centro_z: -335.0,
+    alto_compartimento: 400.0 } };
 // R131 Tratamiento del agua de la cocina bajo el fregadero: WM aquatec UV-8
 //      steel KLW, un filtro de carbon activo seguido de un reactor UV-C LED,
 //      solo en la derivacion fria de la cocina. Se dibujan provisionalmente
@@ -417,7 +417,7 @@ export const TRATAMIENTO_AGUA_COCINA = { modelo: 'WM aquatec UV-8 steel KLW',
   filtro: { diametro: 64.0, alto: 280.0 },
   sobre_suelo: 250.0, margen_costado: 40.0, separacion: 40.0 };
 // R140 HÅLLBAR 204.228.53 con dos cubos 803.980.58 de 10 litros, en fila,
-// sobre guias en el suelo del modulo del fregadero, hacia el pasillo. El
+// sobre guias en una balda del modulo del fregadero, hacia el pasillo. El
 // montaje muestra los cubos apoyados dentro de la bandeja. La base de 20 y
 // la altura total resultante de 346 son una estimacion a medir en el producto.
 export const HALLBAR = { ancho: 265.0, fondo: 450.0, alto: 315.0,

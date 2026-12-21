@@ -178,10 +178,11 @@ export function exterior(modelo) {
     bloque(bajos, 'deposito_grises', [200.0, 1100.0], [-380.0, 380.0], [-950.0, -600.0]);
   }
 
-  // detras de la rueda trasera: el deposito del camion en el costado de la
-  // cocina, como en la foto, y un cofre en el de la puerta
+  // Detrás de la rueda trasera, la unidad remota ocupa el sitio del depósito.
   const detras = [GB_ATRAS - 40.0 - 640.0, GB_ATRAS - 40.0];
-  bloque(bajos, 'deposito_gasoil', detras, [720.0, 1180.0], [-520.0, -150.0]);
+  const u = R.FRIGORIFICO.unidad, cx = (detras[0] + detras[1]) / 2;
+  bloque(bajos, 'vitrifrigo_unidad_remota', [cx - u.ancho / 2, cx + u.ancho / 2],
+    [u.centro_y - u.fondo / 2, u.centro_y + u.fondo / 2], [u.centro_z - u.alto / 2, u.centro_z + u.alto / 2]);
   bloque(bajos, 'cofre_der', detras, [-1240.0, -860.0], [-540.0, -120.0]);
 
   // guardabarros curvos sobre las ruedas traseras, y la faldilla detras

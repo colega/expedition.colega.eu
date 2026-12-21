@@ -48,6 +48,9 @@ const MATERIALES = {
   encimera: 'Blanco lacado',
   frigorifico: 'Negro mate',
   cajon_frigorifico: 'Blanco lacado',
+  cajon_escalon_vitro: 'Blanco lacado',
+  cajon_escalon_frigo: 'Blanco lacado',
+  cajon_escalon_fregadero: 'Blanco lacado',
   unidad_frigorifico: 'Negro mate',
   rejillas_frigorifico: 'Aluminio anodizado',
   altos_cocina: 'Blanco lacado',
@@ -131,6 +134,7 @@ const CUERPO_MATERIAL = {
 
 // Por el principio del nombre, que manda sobre el del componente.
 const POR_PREFIJO = [
+  ['rueda_escalon_', 'Goma'],
   ['vidrio', 'Vidrio'],
   ['perfil_doble_tabique', 'Aluminio'],
   ['perfil_frigo_apoyo', 'Aluminio'],

@@ -272,8 +272,8 @@ Caja
                      Victron, su bastidor y el cuadro de 230) y cableado
                      (R119 a R125)
     Cocina           encimera, altos_cocina, fregadero, vitroceramica,
-                     frigorifico, cajon_frigorifico, unidad_frigorifico,
-                     rejillas_frigorifico, tratamiento_agua_cocina,
+                     frigorifico, cajon_escalon_vitro, cajon_escalon_frigo,
+                     cajon_escalon_fregadero, tratamiento_agua_cocina,
                      ventana_cocina
     Comedor          sofa (3 módulos), calefactor_agua, prefiltrado_agua,
                      bomba_agua, vaso_expansion_agua, mesa, aparador,

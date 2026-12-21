@@ -18,7 +18,8 @@ elevado de 50 (R3). De la trasera a la cabina:
 - **Costado de la cocina**, el izquierdo:
   - Encimera de 620 de fondo, de la trasera al baño, a 988 (R79, R84, R95).
     Fregadero junto al baño y vitro de dos fuegos junto a la trasera (R28).
-  - Mueble inferior continuo con dos tabiques de 15 mm (R130). Las luces
+  - Mueble inferior sin tablero de suelo, con dos tabiques de 15 mm apoyados
+    directamente en el falso suelo (R130). Las luces
     interiores de vitro, frigorífico y fregadero son respectivamente
     567,5, 542 y 509,5 mm. El frigorífico **Vitrifrigo C130L CHR HP**
     gris de 130 L va desplazado hacia el fregadero. El aparato mide
@@ -33,21 +34,18 @@ elevado de 50 (R3). De la trasera a la cabina:
     dimensionado de esa fijación. Con un eje ideal en
     el canto frontal, el barrido de la puerta modelada alcanza la mesa a unos
     79°; hay que verificar la trayectoria de la bisagra real y el acceso antes
-    de fabricar. También quedan por comprobar las guías del cajón. La balda tiene dos
-    perfiles continuos de aluminio en L de 15 × 15 × 2 mm bajo sus bordes;
-    sus uniones están por dimensionar. Debajo, un cajón con 493 × 476 × 71 mm
-    útiles. La unidad refrigerante remota queda bajo la vitro, con registro
-    desde el pasillo y dos pasos de 170 × 170 mm al exterior por el costado
-    izquierdo. Una malla de hilo de 1 mm tras cada rejilla limita su luz a
-    4,87 mm; la sección geométrica libre, descontando conservadoramente
-    malla y lamas, es al menos 17 182 mm² por rejilla. El manual pide luz
-    máxima de 5 mm y pasos de al menos 120 × 120 mm para la unidad remota;
-    falta comprobar la ventilación con los herrajes y componentes reales.
+    de fabricar. La balda tiene dos perfiles continuos de aluminio en L de
+    15 × 15 × 2 mm bajo sus bordes; sus uniones están por dimensionar.
+    Bajo cada módulo hay un cajón-escalón con tapa y cuatro ruedas de 25 mm
+    sobre el falso suelo. Su geometría es provisional: falta validar la carga,
+    la estabilidad y el bloqueo antes de pisarlos. La unidad remota ocupa en
+    los bajos el lugar donde se dibujaba el depósito de gasóleo. El depósito
+    real y el montaje exterior de la unidad están pendientes de resolver.
     [Manual de Vitrifrigo](https://www.vitrifrigo.com/es_es/amfile/file/download/file/318/product/809/).
     [Ficha de Vitrifrigo](https://www.vitrifrigo.com/es_es/frigorifico-congelador-c130l-chr-hp-gris)
   - Bajo el fregadero, un **IKEA HÅLLBAR 204.228.53** con dos cubos de 10 L
     **803.980.58** en fila, con extracción hacia el pasillo y guías fijadas a
-    la base (R140). La estructura mide 265 × 450 × 315 mm. La altura del
+    una balda sobre el cajón-escalón (R140). La estructura mide 265 × 450 × 315 mm. La altura del
     conjunto dibujado es 346 mm, estimando 20 mm para la base bajo los cubos
     de 326 mm. El montaje de IKEA muestra los cubos apoyados dentro de la
     estructura; hay que medir la base, la tapa y el asa en el conjunto real.
@@ -61,7 +59,7 @@ elevado de 50 (R3). De la trasera a la cabina:
     más holgura. La prueba geométrica recorre 481 mm con la puerta abierta;
     no demuestra que las guías reales alcancen esa carrera. Hay que medirlas
     y comprobar el asa y las bisagras reales. El
-    borde superior dibujado queda 424 mm bajo la cuba; el sifón, el grifo y
+    borde superior dibujado queda 300 mm bajo la cuba; el sifón, el grifo y
     sus conexiones inferiores no están modelados.
     [Montaje de IKEA](https://www.ikea.com/es/es/assembly_instructions/hallbar-estructura-extraible-residuos-gris-claro__AA-2160542-4-2.pdf)
   - El filtro de carbón y el reactor UV-C WM aquatec UV-8 steel KLW se
@@ -190,6 +188,11 @@ elevado de 50 (R3). De la trasera a la cabina:
 
 ## Pendiente
 
+- **Cajones-escalón de cocina.** Dimensionar las tapas, las ruedas y sus
+  fijaciones para soportar a una persona, y resolver la estabilidad, el
+  bloqueo de las ruedas, la apertura de las tapas y los cierres de viaje.
+  No usar los cajones como escalón hasta validar esos elementos.
+
 - **Distribución de agua sanitaria.** Criterio del propietario (30/11/2026):
   cruzar el falso suelo únicamente con dos tuberías continuas de distribución,
   una fría y otra caliente, sin cruces ni uniones ocultas; hacer las
@@ -226,11 +229,12 @@ elevado de 50 (R3). De la trasera a la cabina:
   puntos fríos. Pendiente de decisión; no se cambia aún la geometría (R1, R3,
   R127).
 
-- **Frigorífico.** Definir la fijación de la balda y de la unidad remota,
-  las guías y el cierre de viaje del cajón, y el trazado de la línea
-  frigorífica y de la alimentación protegida de 24 V. Detallar el
-  sellado del registro y las rejillas exteriores con protección de
-  abertura máxima de 5 mm. [Manual de Vitrifrigo](https://www.vitrifrigo.com/es_es/amfile/file/download/file/318/product/809/)
+- **Frigorífico.** Definir la fijación de la balda, el soporte exterior de la
+  unidad remota, su protección frente a agua y golpes, ventilación, acceso y
+  trazado de la línea frigorífica y alimentación protegida de 24 V. Confirmar
+  con el fabricante que la instalación exterior y la distancia son adecuadas.
+  Resolver la ubicación del depósito de gasóleo real, retirado del modelo de
+  forma provisional. [Manual de Vitrifrigo](https://www.vitrifrigo.com/es_es/amfile/file/download/file/318/product/809/)
 
 - **Depósito de agua.** Dimensionar los apoyos y el anclaje para la carga
   del depósito lleno (R127).

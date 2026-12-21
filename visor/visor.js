@@ -311,6 +311,8 @@ function ponerColor(hex) {
   const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   colores[VERDE].color = rgb;
   cacheMateriales.get(VERDE)?.color.setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, THREE.SRGBColorSpace);
+  for (const m of mallas) if (m.userData.material === VERDE && m.userData.semitransparente)
+    m.userData.original.color.copy(cacheMateriales.get(VERDE).color);
   $('color').value = hex;
   pedirDibujo();
 }
@@ -333,6 +335,10 @@ function iniciarColor() {
 
 const materialAristas = new THREE.LineBasicMaterial({ color: 0x15170f, transparent: true, opacity: 0.45 });
 const materialElegido = new THREE.MeshStandardMaterial({ color: 0xff9a1f, emissive: 0x6b3300, roughness: 0.5 });
+const materialElegidoTransparente = materialElegido.clone();
+materialElegidoTransparente.transparent = true;
+materialElegidoTransparente.opacity = 0.5;
+materialElegidoTransparente.depthWrite = false;
 
 // ---------------------------------------------------------- ocultos guardados
 // Lo que se oculta se recuerda entre recargas, que al cambiar una regla la
@@ -651,8 +657,11 @@ function elegir(malla) {
   }
   elegido = malla;
   $('ocultarElegidoToolbar').hidden = !malla;
+  $('opacidadElegidoToolbar').hidden = !malla;
   if (!malla) { info.hidden = true; return; }
-  malla.material = materialElegido;
+  malla.material = malla.userData.semitransparente ? materialElegidoTransparente : materialElegido;
+  for (const id of ['opacidadElegido', 'opacidadElegidoToolbar'])
+    $(id).setAttribute('aria-pressed', String(!!malla.userData.semitransparente));
   malla.userData.fila.classList.add('elegido');
   // abre las ramas hasta el cuerpo, para verlo en el arbol
   for (let d = malla.userData.fila.parentElement; d && d.tagName === 'DETAILS'; d = d.parentElement) d.open = true;
@@ -669,6 +678,28 @@ function elegir(malla) {
 }
 
 $('cerrarInfo').onclick = () => { elegir(null); pedirDibujo(); };
+const alternarOpacidad = () => {
+  if (!elegido) return;
+  const datos = elegido.userData;
+  if (datos.semitransparente) {
+    datos.original.dispose();
+    datos.original = datos.materialInicial;
+    delete datos.materialInicial;
+    datos.semitransparente = false;
+  } else {
+    datos.materialInicial = datos.original;
+    datos.original = datos.original.clone();
+    datos.original.transparent = true;
+    datos.original.opacity = 0.5;
+    datos.original.depthWrite = false;
+    datos.semitransparente = true;
+  }
+  elegido.castShadow = !datos.original.transparent;
+  elegir(elegido);
+  pedirDibujo();
+};
+$('opacidadElegido').onclick = alternarOpacidad;
+$('opacidadElegidoToolbar').onclick = alternarOpacidad;
 const ocultarElegido = () => {
   if (!elegido) return;
   const m = elegido;

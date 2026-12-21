@@ -69,7 +69,8 @@ En el visor:
   (rueda).
 - Un clic sobre una pieza la elige: en la primera sección del panel salen su nombre, su material, su ruta en el
   árbol y sus cotas en el marco del modelo. Desde ahí, o con la tecla de
-  borrar, se puede ocultar.
+  borrar, se puede ocultar. El botón de opacidad alterna esa pieza entre su
+  material original y una opacidad del 50 % durante la sesión.
 - **Medir entre aristas**: con el botón de la regla encendido en el panel flotante (que
   intensifica las aristas si estaban atenuadas), la arista bajo el ratón se
   resalta; un clic elige la primera y otro la segunda. La medida es la

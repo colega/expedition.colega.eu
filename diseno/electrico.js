@@ -11,7 +11,7 @@ const T = R.ESPESOR;
 const XW = R.FRONTAL - T;                         // cara del tablero del garaje, 2267
 const XM = R.FRONTAL - R.MAMPARA.desde_frontal;   // cara de la mampara hacia la cabina, 2015
 const Y = [R.COSTADO_PUERTA + T, R.COSTADO_COCINA - T];  // costados del garaje por dentro
-const Z = [T, R.CAMA.somier - T];                 // del fondo a la base del colchon
+const Z = [0, R.CAMA.somier - T];                 // del contrachapado a la base del colchon
 const V = R.VICTRON;
 const E = R.ELECTRICO;
 
@@ -146,7 +146,7 @@ function equipos(M) {
   const g = E.holgura_cargador;
   const cy = E.columna_cargadores_y;
   const columna = {};
-  let techo = Z[1] - g;
+  let techo = Z[1] - g - T;
   for (const [nombre, e] of [['mppt1', V.mppt], ['mppt2', V.mppt], ['orion_xs', V.orion_xs]]) {
     columna[nombre] = enPared(comp, nombre, e, cy - e.ancho / 2.0, techo - e.alto);
     techo -= e.alto + g;
@@ -198,7 +198,7 @@ function cableado(M, q) {
   const yS = q.yp, xS = 2245.0;
   // el de arriba: sube, corre por encima del bastidor hasta su desconectador y
   // vuelve por delante de los montantes a su entrada, en y 300 desde el borde
-  const xIda = 2160.0, xVuelta = 2120.0, zIda = 600.0, zVuelta = 605.0;
+  const xIda = 2160.0, xVuelta = 2120.0, zIda = 600.0 - T, zVuelta = 605.0 - T;
   const yIn2B = dentro('bateria2+', entrada, entrada.y[0] + 168.0);
   cable(comp, 'cable_pos_bateria2', [b2.pos, [b2.pos[0], b2.pos[1], zIda], [xIda, b2.pos[1], zIda],
     [xIda, yS - 25.0, zIda], [xS, yS - 25.0, zIda], [xS, yS - 25.0, s2.z[1]]], C.bateria);
@@ -237,7 +237,7 @@ function cableado(M, q) {
     // a la pared; se arma del lado de la cocina y luego se refleja, asi que del
     // lado de la puerta van aqui en el extremo lejos de la torre
     const yB = E.lado_multiplus === 'puerta' ? q.mp.y[1] - borne : q.mp.y[0] + borne;
-    cable(comp, nombre, [[x, y, zL], [x, y, zMp], [x, ySube, zMp], [x, ySube, 80.0], [x, yB, 80.0],
+    cable(comp, nombre, [[x, y, zL], [x, y, zMp], [x, ySube, zMp], [x, ySube, 80.0 - T], [x, yB, 80.0 - T],
       [x, yB, q.mp.z[0]]], C.multiplus);
   });
 
@@ -275,8 +275,8 @@ function cableado(M, q) {
   const cu = q.cuadro;
   const yAc = E.lado_multiplus === 'puerta' ? q.mp.y[0] + 40.0 : q.mp.y[1] - 40.0;
   const yCu = (cu.y[0] + cu.y[1]) / 2.0;
-  cable(comp, 'cable_ac_multiplus', [[2150.0, yAc, q.mp.z[0]], [2150.0, yAc, 60.0], [2150.0, yCu, 60.0],
-    [2210.0, yCu, 60.0], [2210.0, yCu, cu.z[0]]], C.alterna);
+  cable(comp, 'cable_ac_multiplus', [[2150.0, yAc, q.mp.z[0]], [2150.0, yAc, 60.0 - T], [2150.0, yCu, 60.0 - T],
+    [2210.0, yCu, 60.0 - T], [2210.0, yCu, cu.z[0]]], C.alterna);
 }
 
 export function electrico(modelo) {

@@ -194,14 +194,13 @@ export function estante(comp, nombre, c, cotas, trasera = null) {
   });
 }
 
-// El garaje bajo la cama (R7): fondo y cuatro paredes. La tapa es la base del
+// El garaje bajo la cama (R7): cuatro paredes sobre el contrachapado. La tapa es la base del
 // colchon, que es del dormitorio (R118).
 //
 // La pared de los pies, la frontal, sube hasta `pies`. c.z[1] es la cara de
 // arriba de la base del colchon. Las otras tres paredes llegan hasta la estructura.
 export function cajaGaraje(comp, nombre, c, pies, t = ESPESOR) {
-  panel(comp, nombre + '_fondo', c.x, c.y, [c.z[0], c.z[0] + t]);
-  const dentroZ = [c.z[0] + t, R.BAJO_ESTRUCTURA_CAMA];
+  const dentroZ = [c.z[0], R.BAJO_ESTRUCTURA_CAMA];
   const frontalX = [c.x[0], c.x[0] + t];
   const finArmarios = R.TABIQUE_PASILLO.exterior - R.BAJO_CAMA.separacion_bano;
   const altoArmarios = c.z[1] - t - R.BAJO_CAMA.fijo;

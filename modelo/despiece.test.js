@@ -21,6 +21,17 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
     }
   }
   const garaje = modelo.componentes.get('Caja/Interior/Garaje/garaje');
+  assert.equal(garaje.cuerpo('garaje_fondo'), null);
+  for (const [componente, nombre] of [['estructura_cama', 'montante_pies_1'],
+    ['mesa_plegable', 'mesa_plegable'], ['sillas_plegables', 'silla_plegable_1'],
+    ['bandeja_bicis', 'carril_bandeja_1'], ['electrico', 'bateria1'],
+    ['mampara', 'carril_mampara_abajo_1']]) {
+    const pieza = modelo.componentes.get(`Caja/Interior/Garaje/${componente}`).cuerpo(nombre);
+    assert.equal(envolvente(pieza.forma).z[0], 0, nombre);
+  }
+  assert.equal(envolvente(modelo.componentes.get('Caja/Interior/Dormitorio/cama').cuerpo('base_colchon').forma).z[1], modelo.reglas.CAMA.somier);
+  const bandeja = modelo.componentes.get('Caja/Interior/Garaje/bandeja_bicis').cuerpo('bandeja_bicis');
+  assert.ok(envolvente(bandeja.forma).z[0] >= modelo.reglas.TRAMPILLA_GARAJE.z[0]);
   const frontal = ['garaje_faldon', 'garaje_tabique_bano', 'garaje_borde_cama'].map(n => garaje.cuerpo(n));
   assert.ok(frontal.every(Boolean));
   assert.equal(garaje.cuerpo('garaje_frontal'), null);
@@ -29,7 +40,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const cuantos = Math.floor((ancho[1] - ancho[0] - 2 * v.margen - v.diametro) / (v.diametro + v.separacion)) + 1;
   assert.equal(cuantos, 38);
   assert.ok((ancho[1] - ancho[0] - (cuantos - 1) * (v.diametro + v.separacion) - v.diametro) / 2 >= v.margen);
-  const volumenAnterior = 18782000;
+  const volumenAnterior = 18782000 + modelo.reglas.ESPESOR ** 2 * modelo.reglas.INTERIOR.ancho;
   const volumenTaladros = cuantos * Math.PI * (v.diametro / 2) ** 2 * modelo.reglas.ESPESOR;
   assert.ok(Math.abs(frontal.reduce((s, pieza) => s + measureVolume(pieza.forma), 0) - volumenAnterior + volumenTaladros) < 500);
   const cama = modelo.componentes.get('Caja/Interior/Dormitorio/cama');

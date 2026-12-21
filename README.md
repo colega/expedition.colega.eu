@@ -265,7 +265,7 @@ Caja
     Dormitorio       froli y cama (base_colchon, colchon, colchoneta_perros,
                      almohadas), alto_pies, alto_almohadas, alto_cabina,
                      ventana_perros, ventana_almohadas
-    Garaje           garaje (fondo, frontal, trasera y costados), bajo la
+    Garaje           garaje (frontal, trasera y costados), bajo la
                      base_colchon; estructura_cama (R138); zapatero, armario_abrigos y
                      armarios_ropa tras el frontal (R134); lavadora
                      tras el baño (R135); mesa_plegable y

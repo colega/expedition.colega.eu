@@ -33,7 +33,7 @@ function bajoCama(base) {
   const y0 = COSTADO_PUERTA + ESPESOR;
   const fin = BANO_CARA_PASILLO - B.separacion_bano;
   const ys = [y0, y0 + B.zapatero, fin - B.armarios, fin];
-  const z = [ESPESOR, base - B.fijo];
+  const z = [0, base - B.fijo];
   const dentroZ = [z[0] + ESPESOR, z[1] - ESPESOR];
   const puertaZ = [SUELO + J, z[1] - J];
   // Las puertas van a ras de los paneles fijos y dejan la junta de R26.
@@ -120,7 +120,7 @@ function plegables() {
   const yFin = COSTADO_PUERTA + ESPESOR + P.holgura_costado + P.silla.largo;
   let x = R.TRAMPILLA_GARAJE.x[0];
   const poner = (comp, nombre, p) => {
-    bloque(comp, nombre, [x, x + p.grueso], [yFin - p.largo, yFin], [ESPESOR, ESPESOR + p.ancho]);
+    bloque(comp, nombre, [x, x + p.grueso], [yFin - p.largo, yFin], [0, p.ancho]);
     x += p.grueso + P.separacion;
   };
   const mesa = componente('mesa_plegable', GARAJE);
@@ -141,11 +141,11 @@ function bandejaBicis(desde) {
   const x = [xc - B.ancho / 2, xc + B.ancho / 2];
   const y0 = COSTADO_PUERTA + ESPESOR;
   const y = [y0, y0 + B.largo];
-  const zc = ESPESOR + B.carril.alto;
+  const zc = B.carril.alto;
   const zb = zc + B.grueso;
   const comp = componente('bandeja_bicis', GARAJE);
-  bloque(comp, 'carril_bandeja_1', [x[0], x[0] + B.carril.ancho], y, [ESPESOR, zc]);
-  bloque(comp, 'carril_bandeja_2', [x[1] - B.carril.ancho, x[1]], y, [ESPESOR, zc]);
+  bloque(comp, 'carril_bandeja_1', [x[0], x[0] + B.carril.ancho], y, [0, zc]);
+  bloque(comp, 'carril_bandeja_2', [x[1] - B.carril.ancho, x[1]], y, [0, zc]);
   bloque(comp, 'bandeja_bicis', x, y, [zc, zb]);
   resumen.bandeja_bicis = comp.cuerpos.length;
 }
@@ -197,7 +197,7 @@ export function dormitorio() {
   }
   montantes.forEach((yc, k) => {
     const y = [yc - perfil / 2, yc + perfil / 2];
-    const alto = [ESPESOR, R.BAJO_ESTRUCTURA_CAMA];
+    const alto = [0, R.BAJO_ESTRUCTURA_CAMA];
     bloque(estructura, `perfil_longitudinal_${k + 1}`, [x0 + perfil, x1 - perfil], y, z);
     bloque(estructura, `montante_pies_${k + 1}`, [x0, x0 + perfil], y, alto);
     bloque(estructura, `montante_muebles_${k + 1}`, [xTraseras - perfil, xTraseras], y, alto);

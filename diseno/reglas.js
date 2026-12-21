@@ -141,8 +141,8 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 // --- dormitorio ----------------------------------------------------------
 // R71 La cama va atravesada contra la pared de la cabina, de costado a
 //     costado: 1400 a lo largo de la caja, asi que los pies quedan en x 885.
-// R7  Debajo hay un garaje cerrado por los seis lados, que posa en el suelo de
-//     la caja. El acceso son las trampillas de los dos costados (R116, R117).
+// R7  Debajo hay un garaje cuyo suelo es el contrachapado de la caja, sin
+//     tablero adicional. El acceso son las trampillas de los costados (R116, R117).
 // R4  El colchon tiene 150 de grueso: apoya sobre Froli Travel y su cara de
 //     arriba queda a 1057 sin carga.
 // R6  La base del colchon queda a 870. Sobre el colchon quedan
@@ -198,19 +198,19 @@ export const ALTO_FONDO_CAMA = 303.2;
 
 // R116 La trampilla es la puerta del garaje (R7), en el costado de la puerta, el
 //      derecho. El hueco libre mide 810 de ancho y 804 de alto, arranca a 300 de
-//      la pared frontal y baja hasta el tablero del fondo del garaje, sin escalon
-//      al sacar las cosas: de x 1175 a 1985 y de z 18 a 822. Atraviesa el muro de
+//      la pared frontal y queda 18 por encima del contrachapado: de x 1175 a
+//      1985 y de z 18 a 822. Atraviesa el muro de
 //      la caja y el costado del garaje. La hoja llena el hueco de fuera a dentro
 //      del muro y lleva alrededor una brida de 30 y la junta de silicona de R114,
 //      del color de la caja. Las bisagras van en el canto de la cabina, como las
 //      de la puerta (R99), y la cerradura en el otro.
 // R117 En el costado de la cocina, el izquierdo, otra trampilla al garaje, mas
-//      pequena: 600 x 600, tambien a 300 de la pared frontal y a ras del tablero
-//      del fondo, de x 1385 a 1985 y de z 18 a 618. Es como la de R116: hoja,
+//      pequena: 600 x 600, tambien a 300 de la pared frontal y a 18 del
+//      contrachapado, de x 1385 a 1985 y de z 18 a 618. Es como la de R116: hoja,
 //      brida, junta, bisagras en el canto de la cabina y cerradura en el otro.
 
 // Cotas de una trampilla del garaje: de la pared frontal hacia atras, y del
-// tablero del fondo hacia arriba.
+// umbral de las trampillas hacia arriba.
 const trampillaGaraje = (desde_frontal, ancho, alto) => ({ desde_frontal, ancho, alto,
   brida: 30.0, x: [FRONTAL - desde_frontal - ancho, FRONTAL - desde_frontal],
   z: [ESPESOR, ESPESOR + alto] });
@@ -273,9 +273,10 @@ export const PLEGABLES = { separacion: 10.0, holgura_costado: 35.0,
 
 // R137 En el hueco central del garaje, entre las sillas plegables y el carril de
 //      la mampara (R119), una bandeja extraible de 550 de ancho y 2000 de
-//      largo, sobre dos carriles de aluminio en el fondo del garaje. Arranca en
-//      el costado de la puerta y se orienta hacia la trampilla grande (R116).
-export const BANDEJA_BICIS = { ancho: 550.0, largo: 2000.0, carril: { alto: 10.0, ancho: 40.0 },
+//      largo, sobre dos carriles de aluminio apoyados en el contrachapado. Los
+//      carriles tienen 18 de alto para que la bandeja salve el umbral (R116).
+//      Arranca en el costado de la puerta y se orienta hacia la trampilla grande.
+export const BANDEJA_BICIS = { ancho: 550.0, largo: 2000.0, carril: { alto: ESPESOR, ancho: 40.0 },
   grueso: 10.0 };
 
 // --- garaje: electricidad -------------------------------------------------
@@ -329,7 +330,7 @@ export const VICTRON = {
 //      suben.
 export const ELECTRICO = { lado_multiplus: 'puerta', holgura_bateria: 20.0, hueco_bornes: 100.0, balda: 8.0,
   paso_cables: 40.0, bajo_multiplus: 100.0, holgura_cargador: 100.0, columna_cargadores_y: -790.0,
-  orion_tr_z: 400.0, cerbo_z: 650.0, cuadro_z: 450.0 };
+  orion_tr_z: 382.0, cerbo_z: 632.0, cuadro_z: 432.0 };
 
 // R124 La torre de baterias va en un bastidor de perfil de aluminio ranurado
 //      4040 de Aluxprofile (ranura de 8, 1.395 kg/m, Ix = Iy = 7.56 cm4), que
@@ -352,11 +353,11 @@ export const BASTIDOR = { modelo: 'Aluxprofile perfil ranurado 4040', perfil: 40
 //      la instalacion. Es un Blue Sea 9003e: 350 A continuos (la bateria da 300),
 //      600 A durante 5 minutos, hasta 48 V, esparragos M10. Mide 97.8 x 97.8 de
 //      brida y 78.7 de fondo con el mando. Van colgados uno encima de otro,
-//      encima del BatteryProtect, a 300 y a 460, con el mando rojo hacia la
+//      encima del BatteryProtect, a 282 y a 442, con el mando rojo hacia la
 //      mampara. No cortan con carga: antes se apagan el MultiPlus y los
 //      cargadores, y el dia a dia se apaga con el remote on/off del BMS.
 export const DESCONECTADOR = { modelo: 'Blue Sea 9003e', lado: 97.8, fondo: 78.7, mando: 20.0,
-  radio_mando: 30.0, continuo: 350.0, z: [300.0, 460.0] };
+  radio_mando: 30.0, continuo: 350.0, z: [282.0, 442.0] };
 
 // R122 El cuadro de 230 es un Schneider Resi9 MP MIP11108T de superficie, de una
 //      fila de 8 modulos: un diferencial de 2 modulos y 5 automaticos. Le llega

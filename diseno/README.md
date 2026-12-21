@@ -144,7 +144,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   y en dos perfiles transversales sobre las traseras de los muebles y la
   mampara, en el garaje. Tres perfiles longitudinales unen los perfiles de
   los pies y de la cabina sobre los montantes, y dividen los transversales en
-  cuatro tramos. Tres montantes bajo cada travesaño y bajo el perfil de los pies se alinean
+  cuatro tramos. Los montantes apoyan en el contrachapado. Tres montantes bajo cada travesaño y bajo el perfil de los pies se alinean
   con las uniones y el extremo de los muebles (R139). El perfil del lado de la entrada queda a ras del borde superior
   del hueco de la trampilla (R138).
 - **Bajo la cama**, detrás de la pared de los pies del garaje y abiertos al
@@ -166,7 +166,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   tinyWASH de 582 x 621 x 352, con la puerta hacia la cabina y a 10 por
   debajo del perfil de los pies. No tiene bomba de desagüe (R135). La mesa y las dos sillas plegables se guardan de
   canto tras los muebles bajo la cama y salen por la trampilla grande (R136).
-  En el hueco central, una bandeja extraíble
+  El contrachapado de la caja hace de suelo del garaje. Las trampillas conservan
+  su altura y su umbral queda 18 mm por encima de ese suelo. En el hueco central, una bandeja extraíble
   de 550 x 2000 sobre carriles, orientada hacia la misma trampilla (R137).
 - **Electricidad**, en el garaje, junto a la cabina, tras una mampara de
   metacrilato en cuatro piezas a 270 de la pared (R119). Equipos de Victron (R120,

@@ -23,43 +23,41 @@
 {"ruta":"Caja/Interior/Dormitorio/cama","nombre":"colchoneta_perros","caja":[903,2285,632,1185,907,1057],"litros":114.637,"area":2.109,"material":"Tela gris","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/cama","nombre":"almohada1","caja":[945,1565,-1185,-785,1057,1177],"litros":29.76,"area":0.7408,"material":"Tela clara","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/cama","nombre":"almohada2","caja":[1605,2225,-1185,-785,1057,1177],"litros":29.76,"area":0.7408,"material":"Tela clara","caras":6}
-{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_fondo","caja":[885,2285,-1185,1185,0,18],"litros":59.724,"area":6.7717,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_faldon","caja":[885,903,-1185,1185,18,50],"litros":1.365,"area":0.2382,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_faldon","caja":[885,903,-1185,1185,0,50],"litros":2.133,"area":0.3241,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_tabique_bano","caja":[885,903,371,1185,50,952],"litros":13.216,"area":1.5302,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_borde_cama","caja":[885,903,-1185,371,802,952],"litros":3.986,"area":0.5473,"material":"Blanco lacado","caras":44}
-{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_trasera","caja":[2267,2285,-1185,1185,18,822],"litros":34.299,"area":3.9252,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_costado1","caja":[903,1175,-1185,-1167,18,822],"litros":3.936,"area":0.4761,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_costado1_1","caja":[1985,2267,-1185,-1167,18,822],"litros":4.081,"area":0.4926,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_costado2","caja":[903,2267,1167,1185,18,822],"litros":13.26,"area":1.573,"material":"Blanco lacado","caras":10}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_trasera","caja":[1157,1175,-1167,-682,18,802],"litros":6.844,"area":0.8062,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_costado1","caja":[903,1157,-1167,-1149,18,802],"litros":3.584,"area":0.4356,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_costado2","caja":[933,1145,-685,-667,18,802],"litros":2.992,"area":0.3683,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_suelo","caja":[903,1157,-1149,-685,18,36],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_trasera","caja":[2267,2285,-1185,1185,0,822],"litros":35.067,"area":4.0112,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_costado1","caja":[903,2267,-1185,-1167,0,822],"litros":8.459,"area":1.0476,"material":"Blanco lacado","caras":10}
+{"ruta":"Caja/Interior/Garaje/garaje","nombre":"garaje_costado2","caja":[903,2267,1167,1185,0,822],"litros":13.702,"area":1.6443,"material":"Blanco lacado","caras":10}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_trasera","caja":[1157,1175,-1167,-682,0,802],"litros":7.001,"area":0.8243,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_costado1","caja":[903,1157,-1167,-1149,0,802],"litros":3.667,"area":0.4454,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_costado2","caja":[933,1145,-685,-667,0,802],"litros":3.06,"area":0.3766,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_suelo","caja":[903,1157,-1149,-685,0,18],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_techo","caja":[903,1157,-1149,-685,784,802],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante1","caja":[903,1157,-1149,-685,171.2,189.2],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante2","caja":[903,1157,-1149,-685,324.4,342.4],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante3","caja":[903,1157,-1149,-685,477.6,495.6],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante4","caja":[903,1157,-1149,-685,630.8,648.8],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante1","caja":[903,1157,-1149,-685,156.8,174.8],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante2","caja":[903,1157,-1149,-685,313.6,331.6],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante3","caja":[903,1157,-1149,-685,470.4,488.4],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_estante4","caja":[903,1157,-1149,-685,627.2,645.2],"litros":2.121,"area":0.2616,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/zapatero","nombre":"zapatero_puerta_1","caja":[885,903,-1183.5,-668.5,53,799],"litros":6.915,"area":0.8138,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_trasera","caja":[1157,1175,-652,-47,18,802],"litros":8.538,"area":0.9986,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_costado1","caja":[933,1145,-667,-649,18,802],"litros":2.992,"area":0.3683,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_costado2","caja":[933,1145,-50,-32,18,802],"litros":2.992,"area":0.3683,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_suelo","caja":[903,1157,-649,-50,18,36],"litros":2.739,"area":0.335,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_trasera","caja":[1157,1175,-652,-47,0,802],"litros":8.734,"area":1.0211,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_costado1","caja":[933,1145,-667,-649,0,802],"litros":3.06,"area":0.3766,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_costado2","caja":[933,1145,-50,-32,0,802],"litros":3.06,"area":0.3766,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_suelo","caja":[903,1157,-649,-50,0,18],"litros":2.739,"area":0.335,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_techo","caja":[903,1157,-649,-50,784,802],"litros":2.739,"area":0.335,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_puerta_1","caja":[885,903,-665.5,-33.5,53,799],"litros":8.486,"area":0.9926,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_corredera","caja":[903,1157,-374.5,-324.5,764,784],"litros":0.254,"area":0.0376,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_larguero","caja":[903,1121,-389.5,-309.5,746,764],"litros":0.314,"area":0.0456,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_montante","caja":[1121,1139,-399.5,-299.5,56,746],"litros":1.242,"area":0.1664,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_montante","caja":[1121,1139,-399.5,-299.5,38,746],"litros":1.274,"area":0.1707,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"armario_abrigos_barra","caja":[903,1121,-362,-337,693.5,718.5],"litros":0.107,"area":0.0181,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"percha_1","caja":[919.8,929.8,-559.5,-139.5,538.5,688.5],"litros":0.315,"area":0.0724,"material":"Roble","caras":5}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"percha_2","caja":[963.4,973.4,-559.5,-139.5,538.5,688.5],"litros":0.315,"area":0.0724,"material":"Roble","caras":5}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"percha_3","caja":[1007,1017,-559.5,-139.5,538.5,688.5],"litros":0.315,"area":0.0724,"material":"Roble","caras":5}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"percha_4","caja":[1050.6,1060.6,-559.5,-139.5,538.5,688.5],"litros":0.315,"area":0.0724,"material":"Roble","caras":5}
 {"ruta":"Caja/Interior/Garaje/armario_abrigos","nombre":"percha_5","caja":[1094.2,1104.2,-559.5,-139.5,538.5,688.5],"litros":0.315,"area":0.0724,"material":"Roble","caras":5}
-{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_trasera","caja":[1157,1175,-17,356,18,802],"litros":5.264,"area":0.6265,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_costado1","caja":[933,1145,-32,-14,18,802],"litros":2.992,"area":0.3683,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_costado2","caja":[933,1145,353,371,18,802],"litros":2.992,"area":0.3683,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_suelo","caja":[903,1157,-14,353,18,36],"litros":1.678,"area":0.2088,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_trasera","caja":[1157,1175,-17,356,0,802],"litros":5.385,"area":0.6406,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_costado1","caja":[933,1145,-32,-14,0,802],"litros":3.06,"area":0.3766,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_costado2","caja":[933,1145,353,371,0,802],"litros":3.06,"area":0.3766,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_suelo","caja":[903,1157,-14,353,0,18],"litros":1.678,"area":0.2088,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_techo","caja":[903,1157,-14,353,784,802],"litros":1.678,"area":0.2088,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_estante1","caja":[903,1157,-14,353,345.5,363.5],"litros":1.678,"area":0.2088,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Garaje/armarios_ropa","nombre":"armarios_ropa_estante2","caja":[903,1157,-14,353,568.5,586.5],"litros":1.678,"area":0.2088,"material":"Blanco lacado","caras":6}
@@ -71,12 +69,12 @@
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_aro","caja":[1243,1259,557.5,1027.5,282,752],"litros":2.776,"area":0.3706,"material":"Cromo","caras":3}
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_puerta","caja":[1259,1275,577.5,1007.5,302,732],"litros":2.324,"area":0.3121,"material":"Vidrio oscuro","caras":3}
 {"ruta":"Caja/Interior/Garaje/lavadora","nombre":"lavadora_pantalla","caja":[1243,1248,672.5,912.5,227,277],"litros":0.06,"area":0.0269,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/mesa_plegable","nombre":"mesa_plegable","caja":[1175,1213,-1117,-217,18,628],"litros":20.862,"area":1.2128,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_1","caja":[1223,1283,-1132,-217,18,678],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
-{"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_2","caja":[1293,1353,-1132,-217,18,678],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
-{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"carril_bandeja_1","caja":[1402.5,1442.5,-1167,833,18,28],"litros":0.8,"area":0.2008,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"carril_bandeja_2","caja":[1912.5,1952.5,-1167,833,18,28],"litros":0.8,"area":0.2008,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"bandeja_bicis","caja":[1402.5,1952.5,-1167,833,28,38],"litros":11,"area":2.251,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/mesa_plegable","nombre":"mesa_plegable","caja":[1175,1213,-1117,-217,0,610],"litros":20.862,"area":1.2128,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_1","caja":[1223,1283,-1132,-217,0,660],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
+{"ruta":"Caja/Interior/Garaje/sillas_plegables","nombre":"silla_plegable_2","caja":[1293,1353,-1132,-217,0,660],"litros":36.234,"area":1.3968,"material":"Tela gris","caras":6}
+{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"carril_bandeja_1","caja":[1402.5,1442.5,-1167,833,0,18],"litros":1.44,"area":0.2334,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"carril_bandeja_2","caja":[1912.5,1952.5,-1167,833,0,18],"litros":1.44,"area":0.2334,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/bandeja_bicis","nombre":"bandeja_bicis","caja":[1402.5,1952.5,-1167,833,18,28],"litros":11,"area":2.251,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/froli","nombre":"froli_1_1","caja":[979,1117,-1161,-1023,870,907],"litros":0.391,"area":0.0416,"material":"Elastómero azul","caras":14}
 {"ruta":"Caja/Interior/Dormitorio/froli","nombre":"froli_1_2","caja":[979,1117,-1005,-867,870,907],"litros":0.391,"area":0.0416,"material":"Elastómero azul","caras":14}
 {"ruta":"Caja/Interior/Dormitorio/froli","nombre":"froli_1_3","caja":[979,1117,-849,-711,870,907],"litros":0.391,"area":0.0416,"material":"Elastómero azul","caras":14}
@@ -209,17 +207,17 @@
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"perfil_muebles_4","caja":[1145,1175,386,1155,822,852],"litros":0.692,"area":0.0941,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"perfil_mampara_4","caja":[1997,2027,386,1155,822,852],"litros":0.692,"area":0.0941,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"perfil_longitudinal_1","caja":[933,2255,-682,-652,822,852],"litros":1.19,"area":0.1604,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_pies_1","caja":[903,933,-682,-652,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_muebles_1","caja":[1145,1175,-682,-652,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_mampara_1","caja":[1997,2027,-682,-652,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_pies_1","caja":[903,933,-682,-652,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_muebles_1","caja":[1145,1175,-682,-652,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_mampara_1","caja":[1997,2027,-682,-652,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"perfil_longitudinal_2","caja":[933,2255,-47,-17,822,852],"litros":1.19,"area":0.1604,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_pies_2","caja":[903,933,-47,-17,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_muebles_2","caja":[1145,1175,-47,-17,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_mampara_2","caja":[1997,2027,-47,-17,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_pies_2","caja":[903,933,-47,-17,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_muebles_2","caja":[1145,1175,-47,-17,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_mampara_2","caja":[1997,2027,-47,-17,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"perfil_longitudinal_3","caja":[933,2255,356,386,822,852],"litros":1.19,"area":0.1604,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_pies_3","caja":[903,933,356,386,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_muebles_3","caja":[1145,1175,356,386,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_mampara_3","caja":[1997,2027,356,386,18,822],"litros":0.724,"area":0.0983,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_pies_3","caja":[903,933,356,386,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_muebles_3","caja":[1145,1175,356,386,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_mampara_3","caja":[1997,2027,356,386,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"perfil_cabina","caja":[2255,2285,-1155,1155,822,852],"litros":2.079,"area":0.279,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_trasera","caja":[885,2285,1167,1185,1678,2100],"litros":10.634,"area":1.2472,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado1","caja":[885,903,632,1167,1678,2100],"litros":4.064,"area":0.486,"material":"Blanco lacado","caras":6}
@@ -1003,76 +1001,76 @@
 {"ruta":"Caja/trampilla_garaje_izq","nombre":"tg_hoja","caja":[1385,1985,1185,1254,18,618],"litros":24.84,"area":0.8856,"material":"Verde militar","caras":6}
 {"ruta":"Caja/trampilla_garaje_izq","nombre":"tg_cerradura","caja":[1445,1555,1254,1257,208,428],"litros":0.073,"area":0.0504,"material":"Negro mate","caras":6}
 {"ruta":"Caja/trampilla_garaje_izq","nombre":"tg_bisagra","caja":[1973,1993,1254,1257,78,558],"litros":0.029,"area":0.0222,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_1","caja":[2009,2015,-1167,-682,18,822],"litros":2.34,"area":0.7953,"material":"Metacrilato","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_2","caja":[2009,2015,-652,-47,18,822],"litros":2.919,"area":0.9897,"material":"Metacrilato","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_3","caja":[2009,2015,-17,356,18,822],"litros":1.799,"area":0.6139,"material":"Metacrilato","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_4","caja":[2009,2015,386,1167,18,822],"litros":3.768,"area":1.2749,"material":"Metacrilato","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_1","caja":[2002,2022,-1167,-682,18,38],"litros":0.194,"area":0.0396,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_2","caja":[2002,2022,-652,-47,18,38],"litros":0.242,"area":0.0492,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_3","caja":[2002,2022,-17,356,18,38],"litros":0.149,"area":0.0306,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_4","caja":[2002,2022,386,1167,18,38],"litros":0.312,"area":0.0633,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"tirador_mampara_1","caja":[1984,2009,-615,-585,375,495],"litros":0.09,"area":0.0147,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/mampara","nombre":"tirador_mampara_2","caja":[1984,2009,585,615,375,495],"litros":0.09,"area":0.0147,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bateria1","caja":[2038.5,2243.5,-420.5,420.5,18,224],"litros":35.515,"area":0.7758,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria1_pos","caja":[2204.9,2224.9,334.7,354.7,224,239],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria1_neg","caja":[2204.9,2224.9,-354.7,-334.7,224,239],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bateria2","caja":[2038.5,2243.5,-420.5,420.5,332,538],"litros":35.515,"area":0.7758,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria2_pos","caja":[2204.9,2224.9,334.7,354.7,538,553],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria2_neg","caja":[2204.9,2224.9,-354.7,-334.7,538,553],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_puerta_delante","caja":[2030,2070,-480.5,-440.5,18,578],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_puerta_detras","caja":[2227,2267,-480.5,-440.5,18,578],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_puerta_abajo","caja":[2070,2227,-480.5,-440.5,18,58],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_puerta_balda","caja":[2070,2227,-480.5,-440.5,284,324],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_puerta_arriba","caja":[2070,2227,-480.5,-440.5,538,578],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_cocina_delante","caja":[2030,2070,440.5,480.5,18,578],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_cocina_detras","caja":[2227,2267,440.5,480.5,18,578],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_cocina_abajo","caja":[2070,2227,440.5,480.5,18,58],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_cocina_balda","caja":[2070,2227,440.5,480.5,284,324],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_cocina_arriba","caja":[2070,2227,440.5,480.5,538,578],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_larguero_delante","caja":[2030,2070,-440.5,440.5,284,324],"litros":1.41,"area":0.1442,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_larguero_detras","caja":[2227,2267,-440.5,440.5,284,324],"litros":1.41,"area":0.1442,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"balda_baterias","caja":[2030,2267,-480.5,480.5,324,332],"litros":1.822,"area":0.4747,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_entrada","caja":[2170,2267,189,468,638,807],"litros":4.574,"area":0.1812,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_bms","caja":[2186.1,2267,36.6,189,639.3,805.8],"litros":2.053,"area":0.1023,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_distribuidor1","caja":[2187,2267,-215.7,36.6,638.1,806.9],"litros":3.409,"area":0.1526,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_distribuidor2","caja":[2187,2267,-468,-215.7,638.1,806.9],"litros":3.409,"area":0.1526,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"multiplus","caja":[2118,2267,-850.5,-520.5,118,725],"litros":29.846,"area":0.6798,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_230","caja":[2165.5,2267,-1106.7,-910.7,450,648],"litros":3.939,"area":0.1576,"material":"Blanco mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_diferencial","caja":[2155.5,2165.5,-980.7,-946.7,526.5,571.5],"litros":0.015,"area":0.0046,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_1","caja":[2155.5,2165.5,-998.7,-982.7,526.5,571.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_2","caja":[2155.5,2165.5,-1016.7,-1000.7,526.5,571.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_3","caja":[2155.5,2165.5,-1034.7,-1018.7,526.5,571.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_4","caja":[2155.5,2165.5,-1052.7,-1036.7,526.5,571.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_5","caja":[2155.5,2165.5,-1070.7,-1054.7,526.5,571.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"protector_bateria","caja":[2227,2267,520.5,626.5,118,173],"litros":0.233,"area":0.0245,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_protector_entrada","caja":[2219,2227,594,600,142.5,148.5],"litros":0,"area":0.0002,"material":"Cobre","caras":3}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_protector_salida","caja":[2219,2227,547,553,142.5,148.5],"litros":0,"area":0.0002,"material":"Cobre","caras":3}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mppt1","caja":[2197,2267,697,883,622,752],"litros":1.693,"area":0.0926,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mppt2","caja":[2197,2267,697,883,392,522],"litros":1.693,"area":0.0926,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"orion_xs","caja":[2214,2267,727.8,852.2,153.9,292],"litros":0.911,"area":0.0622,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"orion_tr","caja":[2181,2267,956.5,1143.5,400,531],"litros":2.107,"area":0.1037,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cerbo","caja":[2219,2267,973,1127,650,728],"litros":0.577,"area":0.0463,"material":"Azul Victron","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"desconectador_bateria1","caja":[2208.3,2267,524.6,622.4,300,397.8],"litros":0.561,"area":0.0421,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mando_desconectador_bateria1","caja":[2188.3,2208.3,543.5,603.5,318.9,378.9],"litros":0.057,"area":0.0094,"material":"Piloto rojo","caras":3}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"desconectador_bateria2","caja":[2208.3,2267,524.6,622.4,460,557.8],"litros":0.561,"area":0.0421,"material":"Negro mate","caras":6}
-{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mando_desconectador_bateria2","caja":[2188.3,2208.3,543.5,603.5,478.9,538.9],"litros":0.057,"area":0.0094,"material":"Piloto rojo","caras":3}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria2","caja":[2150.5,2254.5,335.2,608,553,609.5],"litros":0.14,"area":0.0304,"material":"Cable rojo","caras":31}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria2_lynx","caja":[2110.5,2254.5,290.5,558,430.5,638],"litros":0.207,"area":0.0446,"material":"Cable rojo","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_bateria2","caja":[2205.4,2224.4,-354.2,256.1,553,638],"litros":0.193,"area":0.0414,"material":"Negro mate","caras":17}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria1","caja":[2205.4,2254.5,335.2,583,239,300],"litros":0.093,"area":0.0204,"material":"Cable rojo","caras":24}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria1_lynx","caja":[2205.4,2254.5,433.9,583,397.8,638],"litros":0.118,"area":0.0258,"material":"Cable rojo","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_bateria1","caja":[2180.5,2254.5,-354.2,520,239,638],"litros":0.411,"area":0.0875,"material":"Negro mate","caras":45}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_multiplus_1","caja":[2187,2201,-817.5,-397.9,73,638],"litros":0.155,"area":0.0449,"material":"Cable rojo","caras":31}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_multiplus_2","caja":[2209,2223,-797.5,-397.9,73,638],"litros":0.152,"area":0.044,"material":"Cable rojo","caras":31}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_multiplus_1","caja":[2231,2245,-757.5,-435.8,73,638],"litros":0.14,"area":0.0406,"material":"Negro mate","caras":31}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_multiplus_2","caja":[2252,2266,-737.5,-435.8,73,638],"litros":0.137,"area":0.0397,"material":"Negro mate","caras":31}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_protector","caja":[2035.5,2244.5,-247.8,601.5,141,638],"litros":0.109,"area":0.0488,"material":"Cable rojo","caras":31}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_orion_tr","caja":[2046.3,2243.8,-192.1,1081.8,366.3,638],"litros":0.086,"area":0.0459,"material":"Negro mate","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_orion_tr","caja":[2056.3,2243.8,-162.1,1025.7,366.3,638],"litros":0.081,"area":0.0434,"material":"Cable rojo","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_orion_xs","caja":[2065.5,2244.5,-132.9,813.2,119.4,638],"litros":0.116,"area":0.0519,"material":"Negro mate","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_orion_xs","caja":[2075.5,2244.5,-102.9,775.8,119.4,638],"litros":0.111,"area":0.0494,"material":"Cable rojo","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_mppt2","caja":[2085.5,2244.5,-72.9,822.4,357.5,638],"litros":0.095,"area":0.0425,"material":"Negro mate","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_mppt2","caja":[2095.5,2244.5,-42.9,766.6,357.5,638],"litros":0.088,"area":0.0395,"material":"Cable rojo","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_mppt1","caja":[2105.5,2244.5,-12.9,822.4,587.5,638],"litros":0.074,"area":0.0331,"material":"Negro mate","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_mppt1","caja":[2115.5,2244.5,17.1,766.6,587.5,638],"litros":0.067,"area":0.0301,"material":"Cable rojo","caras":38}
-{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_ac_multiplus","caja":[2143.5,2216.5,-1015.2,-554,53.5,450],"litros":0.128,"area":0.0397,"material":"Cable gris","caras":24}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_1","caja":[2009,2015,-1167,-682,0,822],"litros":2.392,"area":0.813,"material":"Metacrilato","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_2","caja":[2009,2015,-652,-47,0,822],"litros":2.984,"area":1.0117,"material":"Metacrilato","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_3","caja":[2009,2015,-17,356,0,822],"litros":1.84,"area":0.6276,"material":"Metacrilato","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"mampara_metacrilato_4","caja":[2009,2015,386,1167,0,822],"litros":3.852,"area":1.3032,"material":"Metacrilato","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_1","caja":[2002,2022,-1167,-682,0,20],"litros":0.194,"area":0.0396,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_2","caja":[2002,2022,-652,-47,0,20],"litros":0.242,"area":0.0492,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_3","caja":[2002,2022,-17,356,0,20],"litros":0.149,"area":0.0306,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"carril_mampara_abajo_4","caja":[2002,2022,386,1167,0,20],"litros":0.312,"area":0.0633,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"tirador_mampara_1","caja":[1984,2009,-615,-585,366,486],"litros":0.09,"area":0.0147,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/mampara","nombre":"tirador_mampara_2","caja":[1984,2009,585,615,366,486],"litros":0.09,"area":0.0147,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bateria1","caja":[2038.5,2243.5,-420.5,420.5,0,206],"litros":35.515,"area":0.7758,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria1_pos","caja":[2204.9,2224.9,334.7,354.7,206,221],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria1_neg","caja":[2204.9,2224.9,-354.7,-334.7,206,221],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bateria2","caja":[2038.5,2243.5,-420.5,420.5,314,520],"litros":35.515,"area":0.7758,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria2_pos","caja":[2204.9,2224.9,334.7,354.7,520,535],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_bateria2_neg","caja":[2204.9,2224.9,-354.7,-334.7,520,535],"litros":0.005,"area":0.0016,"material":"Cobre","caras":3}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_puerta_delante","caja":[2030,2070,-480.5,-440.5,0,560],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_puerta_detras","caja":[2227,2267,-480.5,-440.5,0,560],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_puerta_abajo","caja":[2070,2227,-480.5,-440.5,0,40],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_puerta_balda","caja":[2070,2227,-480.5,-440.5,266,306],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_puerta_arriba","caja":[2070,2227,-480.5,-440.5,520,560],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_cocina_delante","caja":[2030,2070,440.5,480.5,0,560],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_montante_cocina_detras","caja":[2227,2267,440.5,480.5,0,560],"litros":0.896,"area":0.0928,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_cocina_abajo","caja":[2070,2227,440.5,480.5,0,40],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_cocina_balda","caja":[2070,2227,440.5,480.5,266,306],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_travesano_cocina_arriba","caja":[2070,2227,440.5,480.5,520,560],"litros":0.251,"area":0.0283,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_larguero_delante","caja":[2030,2070,-440.5,440.5,266,306],"litros":1.41,"area":0.1442,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"bastidor_larguero_detras","caja":[2227,2267,-440.5,440.5,266,306],"litros":1.41,"area":0.1442,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"balda_baterias","caja":[2030,2267,-480.5,480.5,306,314],"litros":1.822,"area":0.4747,"material":"Aluminio","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_entrada","caja":[2170,2267,189,468,620,789],"litros":4.574,"area":0.1812,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_bms","caja":[2186.1,2267,36.6,189,621.3,787.8],"litros":2.053,"area":0.1023,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_distribuidor1","caja":[2187,2267,-215.7,36.6,620.1,788.9],"litros":3.409,"area":0.1526,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"lynx_distribuidor2","caja":[2187,2267,-468,-215.7,620.1,788.9],"litros":3.409,"area":0.1526,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"multiplus","caja":[2118,2267,-850.5,-520.5,100,707],"litros":29.846,"area":0.6798,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_230","caja":[2165.5,2267,-1106.7,-910.7,432,630],"litros":3.939,"area":0.1576,"material":"Blanco mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_diferencial","caja":[2155.5,2165.5,-980.7,-946.7,508.5,553.5],"litros":0.015,"area":0.0046,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_1","caja":[2155.5,2165.5,-998.7,-982.7,508.5,553.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_2","caja":[2155.5,2165.5,-1016.7,-1000.7,508.5,553.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_3","caja":[2155.5,2165.5,-1034.7,-1018.7,508.5,553.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_4","caja":[2155.5,2165.5,-1052.7,-1036.7,508.5,553.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cuadro_automatico_5","caja":[2155.5,2165.5,-1070.7,-1054.7,508.5,553.5],"litros":0.007,"area":0.0027,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"protector_bateria","caja":[2227,2267,520.5,626.5,100,155],"litros":0.233,"area":0.0245,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_protector_entrada","caja":[2219,2227,594,600,124.5,130.5],"litros":0,"area":0.0002,"material":"Cobre","caras":3}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"borne_protector_salida","caja":[2219,2227,547,553,124.5,130.5],"litros":0,"area":0.0002,"material":"Cobre","caras":3}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mppt1","caja":[2197,2267,697,883,604,734],"litros":1.693,"area":0.0926,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mppt2","caja":[2197,2267,697,883,374,504],"litros":1.693,"area":0.0926,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"orion_xs","caja":[2214,2267,727.8,852.2,135.9,274],"litros":0.911,"area":0.0622,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"orion_tr","caja":[2181,2267,956.5,1143.5,382,513],"litros":2.107,"area":0.1037,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"cerbo","caja":[2219,2267,973,1127,632,710],"litros":0.577,"area":0.0463,"material":"Azul Victron","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"desconectador_bateria1","caja":[2208.3,2267,524.6,622.4,282,379.8],"litros":0.561,"area":0.0421,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mando_desconectador_bateria1","caja":[2188.3,2208.3,543.5,603.5,300.9,360.9],"litros":0.057,"area":0.0094,"material":"Piloto rojo","caras":3}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"desconectador_bateria2","caja":[2208.3,2267,524.6,622.4,442,539.8],"litros":0.561,"area":0.0421,"material":"Negro mate","caras":6}
+{"ruta":"Caja/Interior/Garaje/electrico","nombre":"mando_desconectador_bateria2","caja":[2188.3,2208.3,543.5,603.5,460.9,520.9],"litros":0.057,"area":0.0094,"material":"Piloto rojo","caras":3}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria2","caja":[2150.5,2254.5,335.2,608,535,591.5],"litros":0.14,"area":0.0304,"material":"Cable rojo","caras":31}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria2_lynx","caja":[2110.5,2254.5,290.5,558,412.5,620],"litros":0.207,"area":0.0446,"material":"Cable rojo","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_bateria2","caja":[2205.4,2224.4,-354.2,256.1,535,620],"litros":0.193,"area":0.0414,"material":"Negro mate","caras":17}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria1","caja":[2205.4,2254.5,335.2,583,221,282],"litros":0.093,"area":0.0204,"material":"Cable rojo","caras":24}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_bateria1_lynx","caja":[2205.4,2254.5,433.9,583,379.8,620],"litros":0.118,"area":0.0258,"material":"Cable rojo","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_bateria1","caja":[2180.5,2254.5,-354.2,520,221,620],"litros":0.411,"area":0.0875,"material":"Negro mate","caras":45}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_multiplus_1","caja":[2187,2201,-817.5,-397.9,55,620],"litros":0.155,"area":0.0449,"material":"Cable rojo","caras":31}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_multiplus_2","caja":[2209,2223,-797.5,-397.9,55,620],"litros":0.152,"area":0.044,"material":"Cable rojo","caras":31}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_multiplus_1","caja":[2231,2245,-757.5,-435.8,55,620],"litros":0.14,"area":0.0406,"material":"Negro mate","caras":31}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_multiplus_2","caja":[2252,2266,-737.5,-435.8,55,620],"litros":0.137,"area":0.0397,"material":"Negro mate","caras":31}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_protector","caja":[2035.5,2244.5,-247.8,601.5,123,620],"litros":0.109,"area":0.0488,"material":"Cable rojo","caras":31}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_orion_tr","caja":[2046.3,2243.8,-192.1,1081.8,348.3,620],"litros":0.086,"area":0.0459,"material":"Negro mate","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_orion_tr","caja":[2056.3,2243.8,-162.1,1025.7,348.3,620],"litros":0.081,"area":0.0434,"material":"Cable rojo","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_orion_xs","caja":[2065.5,2244.5,-132.9,813.2,101.4,620],"litros":0.116,"area":0.0519,"material":"Negro mate","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_orion_xs","caja":[2075.5,2244.5,-102.9,775.8,101.4,620],"litros":0.111,"area":0.0494,"material":"Cable rojo","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_mppt2","caja":[2085.5,2244.5,-72.9,822.4,339.5,620],"litros":0.095,"area":0.0425,"material":"Negro mate","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_mppt2","caja":[2095.5,2244.5,-42.9,766.6,339.5,620],"litros":0.088,"area":0.0395,"material":"Cable rojo","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_neg_mppt1","caja":[2105.5,2244.5,-12.9,822.4,569.5,620],"litros":0.074,"area":0.0331,"material":"Negro mate","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_pos_mppt1","caja":[2115.5,2244.5,17.1,766.6,569.5,620],"litros":0.067,"area":0.0301,"material":"Cable rojo","caras":38}
+{"ruta":"Caja/Interior/Garaje/cableado","nombre":"cable_ac_multiplus","caja":[2143.5,2216.5,-1015.2,-554,35.5,432],"litros":0.128,"area":0.0397,"material":"Cable gris","caras":24}

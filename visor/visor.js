@@ -525,7 +525,11 @@ $('sinTejado').onclick = () => {
   ponerPaisaje(true);
 };
 $('soloInterior').onclick = () => {
-  mostrarSolo(null, [...OCULTOS_DE_SERIE, 'Caja/paredes', 'Caja/techo']);
+  // Las paredes se apagan una a una y no pared_suelo: el contrachapado hace
+  // de suelo de la casa y del garaje, y tiene que seguir viendose.
+  mostrarSolo(null, [...OCULTOS_DE_SERIE, 'Caja/paredes/pared_frontal',
+    'Caja/paredes/pared_costado_izq', 'Caja/paredes/pared_costado_der',
+    'Caja/paredes/pared_trasera', 'Caja/techo']);
   for (const m of mallas.filter((m) => m.userData.nombre === 'panel_ciego' && ['Caja/rampa', 'Caja/rampa_abierta'].includes(m.userData.ruta))) {
     m.userData.casilla.checked = false;
     m.userData.casilla.onchange();

@@ -56,8 +56,9 @@ En el visor:
   **Componentes** lo muestra. Cada casilla muestra u oculta un componente con
   todo lo que lleva dentro, o un cuerpo suelto. Lo oculto se recuerda entre
   recargas. Los botones de **Mostrar** van en dos filas: **Todo** e **Interior**
-  arriba y las zonas debajo. **Todo** enciende todo, con paisaje; **Interior**
-  hace lo mismo salvo las paredes, el techo y el panel ciego de la rampa;
+  arriba y las zonas debajo.   **Todo** enciende todo, con paisaje; **Interior**
+  hace lo mismo salvo las paredes —menos el suelo de contrachapado, suelo de
+  la casa y del garaje—, el techo y el panel ciego de la rampa;
   **Dormitorio**, **Garaje**, **Baño**, **Cocina** y **Comedor** dejan
   únicamente esa zona del interior y apagan el paisaje. El garaje va de la
   `base_colchon` hacia abajo y el dormitorio de ahí hacia arriba (R118); las

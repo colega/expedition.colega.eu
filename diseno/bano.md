@@ -114,10 +114,8 @@ modelo cerrado. Canaleta en U desmontable de 480 × 10 × 18 con pared de
 que se puedan soltar para limpiar. [Referencia de montaje de
 Coastal](https://www.coastalshowerdoors.com/wp-content/uploads/2018/07/Gridscape-1-Swing-Door.pdf).
 
-El receptor de 49 × 82, abierto hacia el plato, recoge la descarga y
-la devuelve al plato con 7 de caída. La proyección de la boca conserva al
-menos 5,3 respecto a las paredes interiores del receptor a nivel. Redondear y proteger el saliente antes de fabricar.
-Ensayar con agua, puerta en movimiento y vehículo inclinado. Revisar
+La salida de la canaleta no tiene receptor; falta resolver cómo devuelve el
+agua al plato. Ensayar con agua, puerta en movimiento y vehículo inclinado. Revisar
 escorrentía sobre el galce al cruzarlo, retorno, salpicaduras, rebose,
 goteo por capilaridad y presión uniforme en todo el perímetro. Comprobar
 también el paso de agua junto al pivote y bajo la mampara hacia el WC.

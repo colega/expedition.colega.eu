@@ -48,24 +48,8 @@ export function barridoBano(modelo) {
   const [x, y] = EJES_BANO.acceso;
   const radio = Math.hypot(x - hoja.x + hoja.a, hoja.y + hoja.b - y);
   if (radio >= A.hueco) throw Error('El canto de la puerta no libra la jamba');
-  const pasillo = fijas.filter(p => !p.ruta.includes('/Bano/') || /tabique_cama|plataforma_wc|receptor_|toallero/.test(p.nombre));
+  const pasillo = fijas.filter(p => !p.ruta.includes('/Bano/') || /tabique_cama|plataforma_wc|toallero/.test(p.nombre));
   const obstaculos = fijas;
-  // Proyección vertical de toda la boca sobre la bandeja (descontar paredes).
-  const receptor = fijas.find(p => p.nombre === 'receptor_vierteaguas');
-  const canal = acceso.find(p => p.nombre === 'perfil_canaleta');
-  const r = A.canal.salida / 2;
-  const pendiente = Math.atan2(A.canal.subida, A.hueco - 2 * A.canal.margen);
-  const salida = { x: x - A.canal.margen - 2 * r * Math.cos(pendiente), y: canal.y };
-  let margen = Infinity;
-  const bordePlato = receptor.y + receptor.b;
-  for (let i = 0; i <= A.giro * 10; i++) {
-    const [p] = giro([salida], EJES_BANO.acceso, i / 10);
-    // Por el lado del plato el receptor queda abierto.
-    if (p.y - r >= bordePlato) continue;
-    margen = Math.min(margen, receptor.a - Math.abs(p.x - receptor.x) - r - 2,
-      p.y - (receptor.y - receptor.b) - r - 2);
-  }
-  if (margen <= 0) throw Error('La descarga sale del receptor');
   const pasos = [];
   for (let i = 0; i <= 2 * A.giro; i++) {
     const angulo = i / 2;
@@ -94,5 +78,5 @@ export function barridoBano(modelo) {
       }
     }
   }
-  return { minimos, jamba: A.hueco - radio, margen };
+  return { minimos, jamba: A.hueco - radio };
 }

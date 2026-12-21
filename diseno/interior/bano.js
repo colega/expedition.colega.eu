@@ -80,23 +80,11 @@ function tabiquesYPuerta(fijo) {
   const g = A.galce, j = g.junta - g.compresion, labio = A.luz + g.solape;
   const aro = (nombre, m, n, ys) => marco.poner(nombre,
     recorte(m, ys).cut(recorte(n, [ys[0] - 1, ys[1] + 1])));
-  const asientoGalce = aro('perfil_asiento', -g.ala, 0, [y, y + j]);
+  aro('perfil_asiento', -g.ala, 0, [y, y + j]);
   const topeGalce = aro('perfil_galce', -g.ala, labio, [y + j, y + j + g.chapa]);
   aro('epdm_perimetral', A.luz + 2, labio, [y, y + j]);
 
-  // Bandeja de retorno encastrada en el tabique, con salida sobre el plato.
-  const canal = A.canal, fin = banoY(DG_S_MAX);
-  const [r0, r1] = canal.receptor.map(u => a + u);
-  const inicio = frente - canal.vuelo_receptor;
-  const suelo = bajo - 12;
-  const cajaRetorno = cajaForma([r0, r1], [inicio, fin], [suelo, bajo]);
-  fijo.restar(frontal, cajaRetorno);
-  const vaciado = prismaForma('x', (r0 + r1) / 2, r1 - r0 - 4,
-    [[inicio + 2, bajo - 5], [fin + 1, suelo + 2], [fin + 1, bajo + 1], [inicio + 2, bajo + 1]]);
-  for (const pieza of [asientoGalce, topeGalce]) marco.restar(pieza, cajaRetorno);
-  marco.poner('receptor_vierteaguas', cajaRetorno.cut(vaciado));
-
-  const bis = A.bisagra, tir = A.tirador;
+  const bis = A.bisagra, tir = A.tirador, canal = A.canal;
   const nudo = (grupo, i, tramo) => {
     grupo.poner('inox_nudo_' + i, cilindroForma([a, AY], tramo, bis.radio)
       .cut(cilindroForma([a, AY], [tramo[0] - 1, tramo[1] + 1], bis.bulon / 2 + 0.1)));

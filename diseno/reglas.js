@@ -597,7 +597,7 @@ export const BANO = {
   x: [-600, CAMA_PIES], y_fondo: COSTADO_COCINA, espesor: HPL.fijo,
   esquina: { ala: 25, chapa: 2, elastico: 2 },
 };
-// R10 Hueco CNC en el pasillo. La bandeja de retorno drena hacia el plato.
+// R10 Hueco CNC en el pasillo. El retorno de agua de la canaleta está por resolver.
 // R133 Hoja del recorte, giro exterior hacia la cama. Herrajes de estudio.
 // El solape se mide sobre la hoja. La junta de 4 trabaja a 3 en el cierre.
 export const ACCESO = {
@@ -606,7 +606,7 @@ export const ACCESO = {
   galce: { solape: 12, ala: 15, chapa: 2, junta: 4, compresion: 1 },
   sobre_plato: 20, tirador: { margen: 70, margen_interior: 170, z: 1100, vuelo: 42, alto: 160, radio: 8 },
   canal: { margen: 30, fondo: 10, vuelo_faldon: 1, alto: 18, chapa: 2, subida: 6, sobre_hueco: 34,
-    salida: 6, receptor: [16, 65], vuelo_receptor: 65 },
+    salida: 6 },
 };
 // R142 Una planta de hojas verticales en maceta gris sobre el armario del WC,
 //      junto al tabique de la cocina, a igual distancia de los tres bordes

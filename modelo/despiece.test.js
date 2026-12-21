@@ -147,7 +147,8 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.ok(barrido.minimos.entre_hojas.mm >= 5);
   assert.ok(barrido.minimos.canaleta.mm >= 10);
   assert.ok(barrido.minimos.plataforma.mm >= 5);
-  assert.ok(barrido.jamba >= 2.5 && barrido.margen >= 3);
+  assert.ok(barrido.jamba >= 2.5);
+  assert.equal(modelo.componentes.get('Caja/Interior/Bano/marco_acceso').cuerpo('receptor_vierteaguas'), null);
   for (const pieza of modelo.despiece) {
     assert.ok(modelo.componentes.get(pieza.ruta)?.cuerpo(pieza.pieza), pieza.pieza);
   }

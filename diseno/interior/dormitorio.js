@@ -32,7 +32,8 @@ function bajoCama(garaje, base) {
   const detras = CAMA_PIES + ESPESOR;
   const x = [detras, R.TRAMPILLA_GARAJE.x[0]];
   const y0 = COSTADO_PUERTA + ESPESOR;
-  const ys = [y0, y0 + B.zapatero, BANO_CARA_PASILLO - B.armarios, BANO_CARA_PASILLO];
+  const fin = BANO_CARA_PASILLO - B.separacion_bano;
+  const ys = [y0, y0 + B.zapatero, fin - B.armarios, fin];
   const z = [ESPESOR, base - B.fijo];
   const dentroZ = [z[0] + ESPESOR, z[1] - ESPESOR];
   const puertaZ = [SUELO + J, z[1] - J];
@@ -77,7 +78,7 @@ function bajoCama(garaje, base) {
   }
   resumen.armario_abrigos = comp.cuerpos.length;
 
-  // El modulo de 450: ropa sucia abajo y dos compartimentos encima.
+  // El módulo de ropa: ropa sucia abajo y dos compartimentos encima.
   comp = componente('armarios_ropa', GARAJE);
   c = { x, y: [ys[2], ys[3]], z };
   carcasa(comp, 'armarios_ropa', c, { trasera: ['x', 1], recorteTrasera: [R.PERFIL_CAMA / 2, R.PERFIL_CAMA / 2] });

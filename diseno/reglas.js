@@ -222,7 +222,8 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //          la puerta, un larguero arriba que corre en una corredera bajo el
 //          techo del mueble y un montante al fondo. La barra va a lo largo
 //          de la caja, entre la puerta y el montante, y las perchas, atravesadas
-//        - un modulo de 450 con tres compartimentos superpuestos: abajo la
+//        - un modulo de 403 con frentes de 400 y 47 libres hasta el tabique
+//          del baño, con tres compartimentos superpuestos: abajo la
 //          ropa sucia, con una puerta de 300 de alto, y arriba dos puertas
 //          iguales para los compartimentos de usos varios
 //      Todos tienen 290 de fondo desde la cara del frontal y llegan al canto
@@ -233,7 +234,7 @@ export const TRAMPILLA_GARAJE_IZQ = trampillaGaraje(300.0, 600.0, 600.0);  // R1
 //      suelo elevado a lo alto de los muebles, con la junta de R26 entre puerta
 //      y puerta. Por encima, el frontal se queda como panel fijo y aguanta la
 //      base del colchon.
-export const BAJO_CAMA = { zapatero: 500.0, armarios: 450.0, estantes_zapatero: 4, fijo: 50.0,
+export const BAJO_CAMA = { zapatero: 500.0, armarios: 403.0, separacion_bano: 47.0, estantes_zapatero: 4, fijo: 50.0,
   alto_puerta_ropa_inferior: 300.0,
   barra: 25.0, perchas: 5, percha: { ancho: 420.0, alto: 150.0, grueso: 10.0 } };
 
@@ -844,7 +845,8 @@ export const FUERA = {
 //      de los muebles y el extremo del armario de ropa.
 export function montantesCamaY() {
   const cara = TABIQUE_PASILLO.exterior;
-  return [COSTADO_PUERTA + ESPESOR + BAJO_CAMA.zapatero, cara - BAJO_CAMA.armarios, cara];
+  const fin = cara - BAJO_CAMA.separacion_bano;
+  return [COSTADO_PUERTA + ESPESOR + BAJO_CAMA.zapatero, fin - BAJO_CAMA.armarios, fin];
 }
 
 // R140 Tres cestas de ducha de acero inoxidable, con fondo drenante y frente

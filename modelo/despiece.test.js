@@ -24,6 +24,12 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   assert.equal(colchon.z[1], 1057);
   assert.equal(colchon.z[1] - colchon.z[0], 150);
   assert.deepEqual(perros.z, colchon.z);
+  const ropa = modelo.componentes.get('Caja/Interior/Garaje/armarios_ropa');
+  for (const n of [1, 2, 3]) {
+    const b = envolvente(ropa.cuerpo(`armarios_ropa_puerta_${n}`).forma);
+    assert.ok(Math.abs(b.y[1] - b.y[0] - 400) < 0.01);
+    assert.ok(b.y[1] <= modelo.reglas.TABIQUE_PASILLO.exterior - modelo.reglas.BAJO_CAMA.separacion_bano);
+  }
   assert.ok(modelo.despiece.some((p) => p.pieza === 'mesa_tablero'));
   assert.ok(!modelo.despiece.some((p) => p.pieza.startsWith('plato_ducha')));
   assert.ok(!modelo.despiece.some((p) => p.pieza === 'plataforma_wc_cerco_x1'));

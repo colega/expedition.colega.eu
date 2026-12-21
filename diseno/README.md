@@ -11,7 +11,8 @@ de contrachapado de carrocero de 20 forma el suelo de toda la caja entre los
 paneles exteriores, bajo el garaje y el suelo elevado, sin aislamiento inferior.
 Los paneles de las paredes bajan 100 bajo la cara inferior del contrachapado y
 forman un faldón (R1). La casa va sobre un suelo
-elevado de 50 (R3). De la trasera a la cabina:
+elevado de 58: tablero de 18 sobre perfiles de aluminio de 40 × 40 (R3).
+De la trasera a la cabina:
 
 - **Trasera.** Una rampa elevadora que hace de terraza (R54). Se puede ver
   abierta: la hoja gira sobre su canto de abajo y queda a la altura del suelo,
@@ -20,7 +21,7 @@ elevado de 50 (R3). De la trasera a la cabina:
   repuesto como las del camión, a 40 de la hoja: cerrada, queda detrás de la
   rampa; abierta, cuelga bajo la terraza (R113).
 - **Costado de la cocina**, el izquierdo:
-  - Encimera de 620 de fondo, de la trasera al baño, a 988 (R79, R84, R95).
+  - Encimera de 620 de fondo, de la trasera al baño, a 996 (R79, R84, R95).
     Fregadero junto al baño y vitro de dos fuegos junto a la trasera (R28).
   - Mueble inferior sin tablero de suelo, con dos tabiques de 15 mm apoyados
     directamente en el falso suelo (R130). Las luces
@@ -231,16 +232,15 @@ elevado de 50 (R3). De la trasera a la cabina:
   20 mm en troncales de mayor caudal y 16 mm en derivaciones y troncal caliente
   si el cálculo lo permite. Kit de viaje reducido: algo de tubo de ambos
   diámetros y cuatro manguitos de compresión (dos por diámetro), sin inventario amplio.
-  Comprobar altura con aislamiento y fijación; avisar antes de elevar el suelo.
+  Comprobar la altura útil de 40 mm bajo el tablero con el aislamiento y la fijación.
 
 - **Aislamiento inferior y protección contra heladas.** Estudiar aislamiento del suelo
-  original bajo las tuberías del falso suelo (actualmente 32 mm útiles, no un
-  límite fijo: se puede elevar el falso suelo si las instalaciones lo requieren;
-  avisar al propietario antes de cambiar la altura) y bajo el depósito
-  de agua, sin comprometer el apoyo estructural, los racores ni el vaciado.
-  Valorar aislamiento por el exterior, puentes térmicos y temperatura en los
-  puntos fríos. Pendiente de decisión; no se cambia aún la geometría (R1, R3,
-  R127).
+  original bajo las tuberías del falso suelo (40 mm útiles sobre el
+  contrachapado, apoyado el tablero en perfiles de aluminio de 40 × 40) y bajo
+  el depósito de agua, sin comprometer el apoyo estructural, los racores ni el
+  vaciado. Valorar aislamiento por el exterior, puentes térmicos y temperatura
+  en los puntos fríos. Pendiente de decisión; no se cambia aún la geometría
+  (R1, R3, R127).
 
 - **Frigorífico.** Definir la fijación de la balda, el soporte exterior de la
   unidad remota, su protección frente a agua y golpes, ventilación, acceso y
@@ -295,8 +295,8 @@ elevado de 50 (R3). De la trasera a la cabina:
   de aislamiento, la señalización y la protección ante fallo o caudal
   excesivo.
 - **Escalón de la cama (R101).** Quitado por ahora: del suelo al colchón
-  quedan 1007. Hay que decidir cómo se sube a la cama.
-- **Peldaño de la puerta (R15).** El umbral está a 1410 del suelo firme y no
+  quedan 999. Hay que decidir cómo se sube a la cama.
+- **Peldaño de la puerta (R15).** El umbral está a 1418 del suelo firme y no
   hay nada para subir.
 - **Acceso al techo (R21).** No hay escalera, y arriba están las placas y la
   claraboya.

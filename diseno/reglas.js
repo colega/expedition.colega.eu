@@ -97,18 +97,18 @@ export const JUNTA = { ancho: 5.0, grueso: 2.0 };
 //      de alto sobre la goma. Las cotas salen de las fotos de la rueda.
 export const TACOS = { pasos: 20, ancho: 95.0, alto: 22.0, cruce: 0.08 };
 
-// R3  Toda la casa va sobre un suelo elevado de 50: tablero de 18 sobre un
-//     cerco con travesaños cada 600, con 32 de luz por debajo para nivelar.
-//     Llega de la trasera a los pies de la cama; la cama posa en el suelo de
-//     la caja. PISO es la cota donde posan los muebles.
-export const SUELO_ELEVADO = { alto: 50.0, travesanos: 600.0 };
-export const PISO = SUELO_ELEVADO.alto;
+// R3  Toda la casa va sobre un suelo elevado: tablero de 18 sobre perfiles
+//     de aluminio de 40 x 40 en cerco y travesaños cada 600, con 40 de luz
+//     por debajo. Llega de la trasera a los pies de la cama; la cama posa en
+//     el suelo de la caja. PISO es la cota donde posan los muebles.
+export const SUELO_ELEVADO = { perfil: 40.0, travesanos: 600.0 };
 
 // R26 Los tableros de la carpinteria son de 18. Puertas y cajones vuelan 18
 //     sobre la cara del mueble, con 3 de junta, y van en gris lacado. La
 //     cocina lleva frentes de cajón de 220 arriba, salvo el del frigorífico
 //     (R130). Los altos llevan cuatro puertas.
 export const ESPESOR = 18.0;
+export const PISO = ESPESOR + SUELO_ELEVADO.perfil;                  // R3: 58
 export const FRENTE = { grueso: 18.0, vuelo: 18.0, junta: 3.0,
   alto_cajon: 220.0, bahias_altos: 4 };
 
@@ -193,8 +193,8 @@ export const ALMOHADA = { fondo: 400.0, alto: 120.0, margen: 60.0, junta: 40.0 }
 export const ALTO_FONDO_CAMA = 303.2;
 
 // R101 Por ahora no hay escalon a los pies de la cama: el tabique del baño
-//      ocupa el paso. Del suelo al
-//      colchon quedan 1007.
+//     ocupa el paso. Del suelo al
+//      colchon quedan 999.
 
 // R116 La trampilla es la puerta del garaje (R7), en el costado de la puerta, el
 //      derecho. El hueco libre mide 810 de ancho y 804 de alto, arranca a 300 de
@@ -384,7 +384,7 @@ export const CABLES = { bateria: 19.0, multiplus: 14.0, cargador: 9.0, orion_tr:
 //     canto. El tablero vuela 22 sobre la carcasa: tapa los frentes de 18 y
 //     deja 4 de goteron.
 // R84 Del suelo a la cara inferior de la encimera hay 900. Con el tablero
-//     de 38 la encimera queda a 988.
+//     de 38 la encimera queda a 996.
 export const ENCIMERA = { fondo: 620.0, vuelo: 22.0, hueco: 900.0, tablero: 38.0 };
 // R28 Mirando de frente a la encimera, el fregadero va a la izquierda, junto
 //     al baño, y la vitro de dos fuegos a la derecha, junto a la trasera, con
@@ -648,7 +648,7 @@ export const DUCHA_GIRATORIA = {
   // R103: 100 por encima de la cara del plato
   plataforma_sobre_plato: 100.0, holgura_plataforma: 5,
   // en la puerta, contado desde el eje de la bisagra
-  lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 770 sobre el plato
+  lavabo: { centro: 320.0, ancho: 400.0, vuelo: 150.0, alto: 100.0, borde: 970.0 },  // 762 sobre el plato
   espejo: { ancho: 400.0, z: [1260.0, 1860.0], grueso: 5.0 },
   mezclador: { diametro: 60, mando: 38, base: 8, vuelo: 40 },
   // La alcachofa queda a 6 del costado y el brazo pasa a 5 bajo el perfil de techo.
@@ -767,7 +767,7 @@ export function sobraPersiana(modeloVentana) {
 //     el de la cocina y en 1672 en el de la puerta. Lo que manda es el hueco
 //     de paso, y a lo ancho cada ventana va situada así:
 //       cocina      RA-35, con el borde de su persiana a 50 del borde de la
-//                   vitro en sentido longitudinal y 125.5 sobre ella (R96b)
+//                   vitro en sentido longitudinal y 117.5 sobre ella (R96b)
 //       baño        RA-03, centrada entre el tabique interior de cocina y
 //                   el cierre de la columna de la ducha. Remata con las de
 //                   su pared (R98)

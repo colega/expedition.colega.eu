@@ -40,9 +40,13 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const cuantos = Math.floor((ancho[1] - ancho[0] - 2 * v.margen - v.diametro) / (v.diametro + v.separacion)) + 1;
   assert.equal(cuantos, 38);
   assert.ok((ancho[1] - ancho[0] - (cuantos - 1) * (v.diametro + v.separacion) - v.diametro) / 2 >= v.margen);
-  const volumenAnterior = 18782000 + modelo.reglas.ESPESOR ** 2 * modelo.reglas.INTERIOR.ancho;
+  const R = modelo.reglas;
+  const finArmarios = R.TABIQUE_PASILLO.exterior - R.BAJO_CAMA.separacion_bano;
+  const volumenFrontal = R.ESPESOR * (R.INTERIOR.ancho * R.PISO
+    + (R.COSTADO_COCINA - finArmarios) * (R.CAMA.pies - R.PISO)
+    + (finArmarios - R.COSTADO_PUERTA) * (R.CAMA.pies - (R.CAMA.somier - R.ESPESOR - R.BAJO_CAMA.fijo)));
   const volumenTaladros = cuantos * Math.PI * (v.diametro / 2) ** 2 * modelo.reglas.ESPESOR;
-  assert.ok(Math.abs(frontal.reduce((s, pieza) => s + measureVolume(pieza.forma), 0) - volumenAnterior + volumenTaladros) < 500);
+  assert.ok(Math.abs(frontal.reduce((s, pieza) => s + measureVolume(pieza.forma), 0) - volumenFrontal + volumenTaladros) < 500);
   const cama = modelo.componentes.get('Caja/Interior/Dormitorio/cama');
   const baseCama = envolvente(cama.cuerpo('base_colchon').forma);
   const colchon = envolvente(cama.cuerpo('colchon').forma);
@@ -143,7 +147,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const medir = (b, eje) => Math.round(b[eje][1] - b[eje][0]);
   assert.deepEqual(['x', 'y', 'z'].map(e => medir(plato, e)), [700, 750, 40]);
   const hoja = cuerpo('acceso_bano/cerrada', 'hpl_acceso');
-  assert.deepEqual(['x', 'y', 'z'].map(e => medir(hoja, e)), [534, 12, 1794]);
+  assert.deepEqual(['x', 'y', 'z'].map(e => medir(hoja, e)), [534, 12, 1786]);
   assert.ok(Math.abs(hoja.y[0] - fuera.y[0]) < 0.01);
   const hpl = modelo.despiece.filter(p => modelo.componentes.get(p.ruta).cuerpo(p.pieza).material === modelo.reglas.HPL.material);
   assert.deepEqual(hpl.map(p => p.espesor).sort((a, b) => a - b), [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 12, 12, 12, 12, 12]);
@@ -160,7 +164,7 @@ test('el despiece y las cotas del baño corresponden al modelo', async () => {
   const desplegada = cuerpo('ducha_abierta/ducha_revestimientos', 'hpl_lavabo');
   const montante = cuerpo('ducha_marco', 'perfil_40120_pared');
   assert.equal(medir(desplegada, 'y'), 565);
-  assert.equal(medir(desplegada, 'z'), 1810);
+  assert.equal(medir(desplegada, 'z'), 1802);
   assert.equal(Math.round(montante.y[0] - desplegada.y[1]), 60);
   const apoyoJunta = cuerpo('ducha_marco', 'perfil_apoyo_junta_ducha');
   assert.equal(medir(apoyoJunta, 'y'), 5);

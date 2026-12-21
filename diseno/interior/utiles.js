@@ -275,23 +275,26 @@ export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR } = {
   return comp;
 }
 
-// Suelo elevado: tablero, cerco perimetral y travesaños (R3).
-export function plataforma(comp, nombre, c) {
+// Suelo elevado: tablero, cerco perimetral y travesaños (R3). Con perfil,
+// el cerco y los travesaños son perfiles de esa sección, sin despiece.
+export function plataforma(comp, nombre, c, perfil = 0) {
   const t = ESPESOR;
+  const borde = perfil || t;
+  const pieza = perfil ? bloque : panel;
   const tablero = [c.z[1] - t, c.z[1]];
   const cerco = [c.z[0], tablero[0]];
   panel(comp, nombre + '_tablero', c.x, c.y, tablero);
-  panel(comp, nombre + '_cerco_x0', [c.x[0], c.x[0] + t], c.y, cerco);
-  panel(comp, nombre + '_cerco_x1', [c.x[1] - t, c.x[1]], c.y, cerco);
-  for (const [lado, banda] of [[0, [c.y[0], c.y[0] + t]], [1, [c.y[1] - t, c.y[1]]]]) {
-    panel(comp, `${nombre}_cerco_y${lado}`, [c.x[0] + t, c.x[1] - t], banda, cerco);
+  pieza(comp, nombre + '_cerco_x0', [c.x[0], c.x[0] + borde], c.y, cerco);
+  pieza(comp, nombre + '_cerco_x1', [c.x[1] - borde, c.x[1]], c.y, cerco);
+  for (const [lado, banda] of [[0, [c.y[0], c.y[0] + borde]], [1, [c.y[1] - borde, c.y[1]]]]) {
+    pieza(comp, `${nombre}_cerco_y${lado}`, [c.x[0] + borde, c.x[1] - borde], banda, cerco);
   }
-  const largo = c.x[1] - c.x[0] - 2 * t;
+  const largo = c.x[1] - c.x[0] - 2 * borde;
   const huecos = Math.max(1, Math.trunc(largo / R.SUELO_ELEVADO.travesanos + 0.999));
   for (let k = 1; k < huecos; k++) {
-    const centro = c.x[0] + t + (largo / huecos) * k;
-    panel(comp, `${nombre}_travesano${k}`, [centro - t / 2, centro + t / 2],
-      [c.y[0] + t, c.y[1] - t], cerco);
+    const centro = c.x[0] + borde + (largo / huecos) * k;
+    pieza(comp, `${nombre}_travesano${k}`, [centro - borde / 2, centro + borde / 2],
+      [c.y[0] + borde, c.y[1] - borde], cerco);
   }
 }
 

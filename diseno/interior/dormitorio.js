@@ -228,7 +228,8 @@ export function dormitorio() {
 export function sueloElevado(pasoDesague) {
   const comp = componente('suelo_elevado', INTERIOR);
   plataforma(comp, 'suelo_elevado',
-    { x: [TRASERA, CAMA_PIES], y: [COSTADO_PUERTA, COSTADO_COCINA], z: [0.0, SUELO] });
+    { x: [TRASERA, CAMA_PIES], y: [COSTADO_PUERTA, COSTADO_COCINA], z: [0.0, SUELO] },
+    R.SUELO_ELEVADO.perfil);
   comp.restar(comp.cuerpo('suelo_elevado_tablero'), pasoDesague);
   resumen.suelo_elevado = comp.cuerpos.length;
 }

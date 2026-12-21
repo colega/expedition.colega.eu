@@ -14,14 +14,14 @@ import { resumen } from './contexto.js';
 function frentesDeEncimera(comp, nombre, c, basePuerta) {
   const { junta, alto_cajon } = R.FRENTE;
   const x = [c.x[0] + junta / 2, c.x[1] - junta / 2];
-  const alto = c.z[1] - ESPESOR;
-  const baseCajon = alto - alto_cajon;
+  const alto = c.z[1] - (R.FRIGORIFICO.marco.alto - R.FRIGORIFICO.alto) / 2;
+  const baseCajon = c.z[1] - ESPESOR - alto_cajon;
   frente(comp, 'encimera_cajon_' + nombre, c, 'y', 0, x, [baseCajon, alto]);
   frente(comp, 'encimera_puerta_' + nombre, c, 'y', 0, x, [basePuerta, baseCajon - junta]);
 }
 
-// El remate superior comparte el plano de los frentes. La balda soporta el aparato
-// y por debajo quedan la caja extraíble del cajón y el juego para sus guías.
+// La balda soporta el aparato y por debajo quedan la caja extraíble del cajón
+// y el juego para sus guías.
 function frigorificoDeCocina(comp, c) {
   const r = R.FRIGORIFICO;
   const t = ESPESOR, junta = R.FRENTE.junta;
@@ -57,10 +57,6 @@ function frigorificoDeCocina(comp, c) {
   const tiradorX = [x[1] - 139, x[1] - 19], tiradorZ = [z[1] - 51, z[1] - 19];
   restar(frigo, puerta, bloque(frigo, 'corte_tirador', tiradorX, [caraFrente - 1, caraFrente + 8], tiradorZ));
   bloque(frigo, 'vitrifrigo_tirador', tiradorX, [caraFrente + 5, caraFrente + 8], tiradorZ);
-  const altoRemate = (r.marco.alto - r.alto - 2) / 2;
-  bloque(frigo, 'vitrifrigo_marco_arriba', aLoAncho(r.marco.ancho),
-    [caraFrente, c.y[0]], [c.z[1] - altoRemate, c.z[1]]);
-
   const cajon = componente('cajon_frigorifico', COCINA);
   const cajaX = [paso[0] + r.cajon.guia, paso[1] - r.cajon.guia];
   const cajaY = [dentro[0], dentro[0] + r.cajon.fondo];

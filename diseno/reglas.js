@@ -387,8 +387,8 @@ export const VITRO = { largo: 520.0, ancho: 300.0, grueso: 8.0, holgura_hueco: 3
 // R130 Vitrifrigo C130L CHR HP gris de 130 L, entre la vitro y el fregadero.
 //      El mueble inferior comparte dos tabiques de 15 mm; el espacio recuperado
 //      se destina a la vitro, conservando el hueco útil del fregadero. Los
-//      frentes laterales cubren los tabiques. Solo queda el remate superior
-//      del perfil Door Inside; el aparato se fija por sus puntos previstos.
+//      frentes laterales cubren los tabiques y llegan a la altura de la nevera,
+//      con el mismo hueco superior. El aparato se fija por sus puntos previstos.
 //      La balda fija del frigorífico apoya en dos perfiles de aluminio en L
 //      de 15 x 15 x 2 mm. Debajo queda un cajón extraíble.
 //      La unidad remota y sus dos rejillas exteriores se acotan desde la

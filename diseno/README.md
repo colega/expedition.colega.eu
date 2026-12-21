@@ -26,11 +26,11 @@ elevado de 50 (R3). De la trasera a la cabina:
     vitro. El hueco de montaje mide 542 × 598 × 773 mm. Los frentes laterales
     cubren los cantos completos de los dos tabiques; el cajón del frigorífico
     deja 3 mm de junta a cada lado. La puerta del aparato, de 525 mm de ancho,
-    deja 8,5 mm respecto a cada frente lateral. Del perfil Door Inside solo
-    se representa el remate superior; se han retirado los dos laterales y el
-    inferior. El manual permite fijar el aparato por los orificios de su base
+    deja 8,5 mm respecto a cada frente lateral. Los cajones laterales terminan
+    a la altura de la nevera y dejan el mismo hueco superior de 6 mm. El manual
+    permite fijar el aparato por los orificios de su base
     frontal o sus casquillos interiores; faltan las cotas reales, tornillos y
-    dimensionado de esa fijación y del remate superior. Con un eje ideal en
+    dimensionado de esa fijación. Con un eje ideal en
     el canto frontal, el barrido de la puerta modelada alcanza la mesa a unos
     79°; hay que verificar la trayectoria de la bisagra real y el acceso antes
     de fabricar. También quedan por comprobar las guías del cajón. La balda tiene dos

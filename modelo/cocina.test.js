@@ -35,12 +35,12 @@ test('la cocina conserva huecos, apoyos y recorridos geométricos', async () => 
   const cerca = (a, b) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
   const izq = uno('encimera_tabique_vitro'), der = uno('encimera_tabique_fregadero');
   const balda = uno('encimera_frigo_balda'), cuerpo = uno('vitrifrigo_cuerpo');
-  const remate = uno('vitrifrigo_marco_arriba');
-  for (const n of ['vitrifrigo_marco_izq', 'vitrifrigo_marco_der', 'vitrifrigo_marco_abajo'])
+  for (const n of ['vitrifrigo_marco_izq', 'vitrifrigo_marco_der', 'vitrifrigo_marco_abajo', 'vitrifrigo_marco_arriba'])
     assert.ok(!todos.some(p => p.nombre === n), n);
   cerca(longitud(izq, 'x'), R.TABIQUE_COCINA); cerca(longitud(der, 'x'), R.TABIQUE_COCINA);
   cerca(der.x[0] - izq.x[1], R.FRIGORIFICO.hueco.ancho);
-  cerca(longitud(remate, 'x'), R.FRIGORIFICO.marco.ancho);
+  for (const n of ['encimera_cajon_vitro', 'encimera_cajon_fregadero'])
+    cerca(uno(n).z[1], cuerpo.z[1]);
   cerca(cuerpo.x[1] - cuerpo.x[0], R.FRIGORIFICO.ancho);
   assert.ok(cuerpo.x[0] > izq.x[1] && cuerpo.x[1] < der.x[0]);
   cerca(balda.z[1], cuerpo.z[0]);

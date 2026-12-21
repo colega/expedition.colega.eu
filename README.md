@@ -84,6 +84,8 @@ En el visor:
   `ducha_bastidor`. El marco y las bases fijas de las articulaciones quedan en `ducha_marco`. **Rampa** arranca
   abierta (R111), con la tapa horizontal de visera. **Todo** restablece
   las tres posiciones iniciales.
+- **Cajones escalón** alterna los tres cajones entre recogidos y extraídos
+  500 mm hacia el pasillo. El desplazamiento es visual y arranca recogido.
 - **Color**: el selector cambia el color de la caja y la cabina (el verde
   militar de R29) en vivo, sin reconstruir. Se recuerda entre recargas y
   **Original** vuelve al de las reglas. Para dejar uno de forma definitiva se

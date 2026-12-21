@@ -1,8 +1,8 @@
 // La distancia entre aristas: npm run prueba
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Vector3 } from 'three';
-import { entreAristas } from './medir.js';
+import { BufferGeometry, Float32BufferAttribute, Group, LineSegments, Vector3 } from 'three';
+import { arista, entreAristas } from './medir.js';
 
 const v = (x, y, z) => new Vector3(x, y, z);
 const recta = (a, b) => [[v(...a), v(...b)]];
@@ -35,4 +35,16 @@ test('un arco partido en segmentos contra una recta', () => {
 
 test('la misma arista dos veces', () => {
   cerca(entreAristas(recta([0, 0, 0], [10, 0, 0]), recta([0, 0, 0], [10, 0, 0]))[2], 0);
+});
+
+test('la arista sigue el desplazamiento del cajón', () => {
+  const geo = new BufferGeometry();
+  geo.setAttribute('position', new Float32BufferAttribute([0, 0, 0, 10, 0, 0], 3));
+  const borde = new LineSegments(geo), grupo = new Group();
+  borde.userData.grupos = [0, 2];
+  grupo.add(borde);
+  grupo.position.y = -500;
+  grupo.updateMatrixWorld(true);
+  const [[a, b]] = arista(borde, 0);
+  cerca(a.y, -500); cerca(b.y, -500); cerca(b.x, 10);
 });

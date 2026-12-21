@@ -54,7 +54,7 @@ export function entreAristas(a, b) {
 }
 
 // Los segmentos de la arista del grupo que contiene el vertice indice.
-function arista(borde, indice) {
+export function arista(borde, indice) {
   const g = borde.userData.grupos;
   const pos = borde.geometry.attributes.position;
   for (let k = 0; k < g.length; k += 2) {
@@ -62,7 +62,8 @@ function arista(borde, indice) {
     if (indice < inicio || indice >= inicio + cuantos) continue;
     const segmentos = [];
     for (let i = inicio; i < inicio + cuantos; i += 2) {
-      segmentos.push([new THREE.Vector3().fromBufferAttribute(pos, i), new THREE.Vector3().fromBufferAttribute(pos, i + 1)]);
+      segmentos.push([new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(borde.matrixWorld),
+        new THREE.Vector3().fromBufferAttribute(pos, i + 1).applyMatrix4(borde.matrixWorld)]);
     }
     return segmentos;
   }

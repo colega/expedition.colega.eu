@@ -11,6 +11,7 @@ import { dentro, desempaquetar } from '../modelo/mallas.js';
 import { crearMedir } from './medir.js';
 import { crearPaisaje, DIRECCION_SOL } from './paisaje.js';
 import { codificarEstado, leerEstado } from './estado.js';
+import { FRIGORIFICO } from '../diseno/reglas.js';
 
 // El modelo se empieza a pedir lo primero, mientras se monta la escena.
 const inicio = performance.now();
@@ -462,7 +463,8 @@ function cargar(componentes) {
   }
   // R111: el boton de cada pareja, solo si hay la abierta
   for (const [id, { abierta }] of Object.entries(PARES)) $(id).hidden = !nodos.has(abierta);
-  $('abrir').hidden = Object.keys(PARES).every((id) => $(id).hidden);
+  $('cajonesEscalon').hidden = !CAJONES_ESCALON.some((ruta) => nodos.has(ruta));
+  $('abrir').hidden = Object.keys(PARES).every((id) => $(id).hidden) && $('cajonesEscalon').hidden;
   pintaPares();
 }
 
@@ -535,6 +537,19 @@ const PARES = {
   rampa: { abierta: 'Caja/rampa_abierta', cerrada: 'Caja/rampa' },
   ducha: { abierta: 'Caja/Interior/Bano/ducha_abierta', cerrada: 'Caja/Interior/Bano/ducha_cerrada' },
   accesoBano: { abierta: ACCESO_BANO_ABIERTA, cerrada: ACCESO_BANO_CERRADA },
+};
+const CAJONES_ESCALON = ['vitro', 'frigo', 'fregadero'].map((nombre) => `Caja/Interior/Cocina/cajon_escalon_${nombre}`);
+$('cajonesEscalon').onclick = () => {
+  const extraidos = $('cajonesEscalon').getAttribute('aria-pressed') !== 'true';
+  for (const ruta of CAJONES_ESCALON) {
+    const grupo = nodos.get(ruta)?.grupo;
+    if (grupo) grupo.position.y = extraidos ? -FRIGORIFICO.cajon.fondo : 0;
+  }
+  raiz.updateMatrixWorld(true);
+  $('cajonesEscalon').setAttribute('aria-pressed', String(extraidos));
+  $('cajonesEscalon').querySelector('.par-estado').textContent = extraidos ? 'extraídos' : 'recogidos';
+  if (elegido) elegir(elegido);
+  pedirDibujo();
 };
 const seVeRama = (clave) => nodos.has(clave) && seVe(nodos.get(clave).grupo);
 function pintaPares() {
@@ -641,7 +656,7 @@ function elegir(malla) {
   malla.userData.fila.classList.add('elegido');
   // abre las ramas hasta el cuerpo, para verlo en el arbol
   for (let d = malla.userData.fila.parentElement; d && d.tagName === 'DETAILS'; d = d.parentElement) d.open = true;
-  const b = malla.geometry.boundingBox;
+  const b = malla.geometry.boundingBox.clone().applyMatrix4(malla.matrixWorld);
   info.querySelector('.nombre').textContent = `${malla.userData.nombre} · ${malla.userData.material || 'sin material'}`;
   info.querySelector('.ruta').textContent = malla.userData.ruta;
   info.querySelector('.medidas').textContent = `${r1(b.max.x - b.min.x)} x ${r1(b.max.y - b.min.y)} x ${r1(b.max.z - b.min.z)} mm`;

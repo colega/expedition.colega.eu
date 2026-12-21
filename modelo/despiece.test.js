@@ -9,6 +9,17 @@ import { measureVolume } from 'replicad';
 test('el despiece y las cotas del baño corresponden al modelo', async () => {
   await iniciar();
   const modelo = construir();
+  const sueloCaja = modelo.componentes.get('Caja/paredes/pared_suelo').cuerpo('contrachapado_suelo').forma;
+  const limitesSuelo = envolvente(sueloCaja);
+  assert.ok(limitesSuelo.x[0] <= modelo.reglas.TRASERA && limitesSuelo.x[1] >= modelo.reglas.FRONTAL);
+  assert.ok(limitesSuelo.y[0] <= modelo.reglas.COSTADO_PUERTA && limitesSuelo.y[1] >= modelo.reglas.COSTADO_COCINA);
+  for (const lado of ['pared_costado_izq', 'pared_costado_der', 'pared_frontal']) {
+    const panel = modelo.componentes.get(`Caja/paredes/${lado}`).cuerpos.find(p => p.nombre.startsWith('panel_'));
+    assert.equal(envolvente(panel.forma).z[0], limitesSuelo.z[0] - modelo.reglas.MURO.faldon);
+    for (const pared of modelo.componentes.get(`Caja/paredes/${lado}`).cuerpos) {
+      assert.ok(measureVolume(sueloCaja.clone().intersect(pared.forma.clone())) < 1, `suelo / ${pared.nombre}`);
+    }
+  }
   const garaje = modelo.componentes.get('Caja/Interior/Garaje/garaje');
   const frontal = ['garaje_faldon', 'garaje_tabique_bano', 'garaje_borde_cama'].map(n => garaje.cuerpo(n));
   assert.ok(frontal.every(Boolean));

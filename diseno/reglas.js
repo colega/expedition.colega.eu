@@ -13,14 +13,16 @@
 
 // --- caja y estructura ---------------------------------------------------
 // R1  Paredes y techo de panel sandwich de 50 con 15 de aislamiento. El suelo
-//     es contrachapado de carrocero de 20, sin aislamiento, continuo hasta el
-//     exterior. Por dentro quedan 4570 x 2370 x 2100.
-export const MURO = { panel: 50.0, aislamiento: 15.0 };
+//     es contrachapado de carrocero de 20, sin aislamiento, continuo entre las
+//     caras interiores de los paneles exteriores. Por dentro quedan 4570 x
+//     2370 x 2100. Los paneles de las paredes bajan 100 por debajo de la cara
+//     inferior del contrachapado y forman un faldon.
+export const MURO = { panel: 50.0, aislamiento: 15.0, faldon: 100.0 };
 export const SUELO_CAJA = { grueso: 20.0, material: 'Contrachapado de carrocero' };
 export const ALTO_INTERIOR = 2100.0;
 export const INTERIOR = { largo: 4570.0, ancho: 2370.0, alto: ALTO_INTERIOR };
-// altura exterior desde el contrachapado hasta la cara superior del techo
-export const CAJA_ALTO_EXT = ALTO_INTERIOR + MURO.panel + MURO.aislamiento + SUELO_CAJA.grueso;
+// altura exterior desde el borde inferior de las paredes hasta el techo
+export const CAJA_ALTO_EXT = ALTO_INTERIOR + MURO.panel + MURO.aislamiento + SUELO_CAJA.grueso + MURO.faldon;
 // cara de fuera del techo, en el marco del modelo
 export const TECHO_EXT = ALTO_INTERIOR + MURO.panel + MURO.aislamiento;
 // las cuatro paredes por dentro
@@ -33,7 +35,8 @@ export const COSTADO_COCINA = INTERIOR.ancho / 2.0;     // el izquierdo
 //      salen de sus fotos de perfil, escaladas con la caja de R1, asi que
 //      valen con unos 50 mm de margen:
 //        - el suelo interior de la caja queda a 1360 del suelo firme, y la cara
-//          de abajo de la caja a 1340: el eje queda 795 por encima del suelo,
+//          de abajo del contrachapado a 1340 y el borde de las paredes a 1240:
+//          el eje queda 795 por encima del suelo,
 //          bajo el bastidor, y el resto lo pone el radio de la rueda
 //        - el eje delantero va 970 por delante de la caja, en x 3320, y el
 //          trasero en x -690, bajo la esquina del sofa: 4010 de batalla y
@@ -49,7 +52,7 @@ export const ATEGO = { eje_delantero: 3320.0, eje_trasero: -690.0, rueda_diam: 1
 //     una vez. Sin pared trasera: su plano lo cubren la rampa y su tapa ciega
 //     (R21, R54).
 //     Los costados corren de punta a punta y envuelven 200 mm sobre la cara
-//     frontal y la trasera, y el suelo y el techo son la tapa entera. El frontal
+//     frontal y la trasera, y el techo es la tapa entera. El frontal
 //     va entre los retornos. Las esquinas verticales y el borde superior tienen
 //     un radio aproximado de 10 mm.
 //     Los huecos de ventana y de puerta se cortan contra las piezas a las que

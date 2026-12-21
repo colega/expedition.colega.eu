@@ -30,11 +30,11 @@ export function caja(modelo) {
   const PANEL = R.MURO.panel;
   const AISL = R.MURO.aislamiento;
   const BASE = -R.SUELO_CAJA.grueso;
-  const TOP = BASE + CAJA_EXT.alto;
+  const TOP = R.TECHO_EXT;
 
   const PX = LX - PANEL, PY = LY - PANEL;      // cara de dentro del panel
   const AX = PX - AISL, AY = PY - AISL;        // cara de dentro del aislamiento
-  const Z_PANEL = [-AISL, TOP - PANEL]; // tramo de pared entre suelo y techo
+  const Z_PANEL = [BASE - R.MURO.faldon, TOP - PANEL];
   const Z_AISL = [0, Z_PANEL[1] - AISL];
 
   // R34: el costado se lleva las esquinas y las envuelve hacia la cara frontal.
@@ -49,9 +49,8 @@ export function caja(modelo) {
   const ENTRE = LY - RETORNO;   // el frontal y la trasera van entre los retornos
 
   const piezas = [
-    // el suelo y el techo son la tapa entera, asi que se llevan tambien el
-    // redondeo vertical de las cuatro esquinas
-    [pared_suelo, 'contrachapado_suelo', rectangulo([-LX, LX], [-LY, LY]), [BASE, 0]],
+    // el contrachapado termina en la cara interior de los paneles exteriores
+    [pared_suelo, 'contrachapado_suelo', rectangulo([-PX, PX], [-PY, PY]), [BASE, 0]],
     [tapa, 'panel_techo', rectangulo([-LX, LX], [-LY, LY]), [TOP - PANEL, TOP]],
     [pared_costado_izq, 'panel_costado_izq', costado(1), Z_PANEL],
     [pared_costado_der, 'panel_costado_der', costado(-1), Z_PANEL],

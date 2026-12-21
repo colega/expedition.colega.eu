@@ -237,7 +237,7 @@ function redondeos(modelo) {
   // R34: la envolvente va partida en piezas y agrupada por pared, asi que cada
   // una se redondea por su cuenta, buscandola en el arbol de 'paredes'; la
   // tapa de arriba vive en el componente 'techo'. Las esquinas verticales las
-  // tienen el suelo, el techo y los dos costados, que son los que envuelven
+  // tienen el techo y los dos costados, que son los que envuelven
   // la esquina; el borde de arriba lo tiene solo el techo.
   const techo = modelo.buscar('techo');
   const pieza = (nombre) => {
@@ -247,7 +247,7 @@ function redondeos(modelo) {
     }
     return techo.cuerpo(nombre);
   };
-  for (const nombre of ['contrachapado_suelo', 'panel_techo', 'panel_costado_izq', 'panel_costado_der']) {
+  for (const nombre of ['panel_techo', 'panel_costado_izq', 'panel_costado_der']) {
     redondear(pieza(nombre), modelo.reglas.RADIO_CAJA, (e) => direccion(e) === 'z'
       && cerca(Math.abs(e.startPoint.x), 2350) && cerca(Math.abs(e.startPoint.y), 1250));
   }

@@ -7,8 +7,10 @@ y puerta abatible frente a la puerta de entrada.
 
 La caja va sobre un Mercedes Atego: 4570 x 2370 x 2100 por dentro, de panel
 sándwich de 50 con 15 de aislamiento en paredes y techo. Una plataforma continua
-de contrachapado de carrocero de 20 forma el suelo exterior de toda la caja,
-bajo el garaje y el suelo elevado, sin aislamiento inferior (R1). La casa va sobre un suelo
+de contrachapado de carrocero de 20 forma el suelo de toda la caja entre los
+paneles exteriores, bajo el garaje y el suelo elevado, sin aislamiento inferior.
+Los paneles de las paredes bajan 100 bajo la cara inferior del contrachapado y
+forman un faldón (R1). La casa va sobre un suelo
 elevado de 50 (R3). De la trasera a la cabina:
 
 - **Trasera.** Una rampa elevadora que hace de terraza (R54). Se puede ver

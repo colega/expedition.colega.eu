@@ -4,8 +4,8 @@
 // claraboya, depositos, cofre, rueda de repuesto, guardabarros traseros y
 // la proteccion lateral del camion de verdad (R108).
 //
-// Las cotas parten de la caja: la cara de abajo esta a -20 y la de arriba
-// a 2165 en el marco del modelo (R1).
+// Las cotas parten de la caja: el contrachapado acaba abajo en -20, las paredes
+// en -120 y el techo arriba en 2165 en el marco del modelo (R1).
 import { CAJA, CAMION, PAREDES, caja, cilindroCentrado, muros, ord } from './geo.js';
 import { ponerRueda } from './chasis.js';
 

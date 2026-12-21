@@ -1,9 +1,9 @@
-{"ruta":"Caja/paredes/pared_suelo","nombre":"contrachapado_suelo","caja":[-2350,2350,-1250,1250,-20,0],"litros":234.998,"area":23.7875,"material":"Contrachapado de carrocero","caras":10}
-{"ruta":"Caja/paredes/pared_costado_izq","nombre":"panel_costado_izq","caja":[-2350,2350,1050,1250,-15,2115],"litros":451.022,"area":19.6359,"material":"Verde militar","caras":47}
+{"ruta":"Caja/paredes/pared_suelo","nombre":"contrachapado_suelo","caja":[-2300,2300,-1200,1200,-20,0],"litros":220.8,"area":22.36,"material":"Contrachapado de carrocero","caras":6}
+{"ruta":"Caja/paredes/pared_costado_izq","nombre":"panel_costado_izq","caja":[-2350,2350,1050,1250,-120,2115],"litros":477.267,"area":20.6955,"material":"Verde militar","caras":47}
 {"ruta":"Caja/paredes/pared_costado_izq","nombre":"aisl_costado_izq","caja":[-2300,2300,1185,1200,0,2100],"litros":125.074,"area":17.0216,"material":"Blanco lacado","caras":22}
-{"ruta":"Caja/paredes/pared_costado_der","nombre":"panel_costado_der","caja":[-2350,2350,-1250,-1050,-15,2115],"litros":369.944,"area":16.8374,"material":"Verde militar","caras":47}
+{"ruta":"Caja/paredes/pared_costado_der","nombre":"panel_costado_der","caja":[-2350,2350,-1250,-1050,-120,2115],"litros":396.189,"area":17.897,"material":"Verde militar","caras":47}
 {"ruta":"Caja/paredes/pared_costado_der","nombre":"aisl_costado_der","caja":[-2300,2300,-1200,-1185,0,2100],"litros":102.269,"area":14.0535,"material":"Blanco lacado","caras":22}
-{"ruta":"Caja/paredes/pared_frontal","nombre":"panel_frontal","caja":[2300,2350,-1050,1050,-15,2115],"litros":223.65,"area":9.369,"material":"Verde militar","caras":6}
+{"ruta":"Caja/paredes/pared_frontal","nombre":"panel_frontal","caja":[2300,2350,-1050,1050,-120,2115],"litros":234.675,"area":9.8205,"material":"Verde militar","caras":6}
 {"ruta":"Caja/paredes/pared_frontal","nombre":"aisl_frontal","caja":[2285,2300,-1185,1185,0,2100],"litros":74.655,"area":10.0881,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/techo","nombre":"panel_techo","caja":[-2350,2350,-1250,1250,2115,2165],"litros":569.687,"area":23.5772,"material":"Verde militar","caras":22}
 {"ruta":"Caja/techo","nombre":"aisl_techo","caja":[-2285,2285,-1185,1185,2100,2115],"litros":157.214,"area":21.206,"material":"Blanco lacado","caras":10}

@@ -4,7 +4,7 @@ import {
   caja as cajaForma, placa as placaForma, cilindroEntre, DORMITORIO, GARAJE, INTERIOR,
 } from '../../modelo/geo.js';
 import {
-  componente, bloque, restar, unir, prisma, panel, placa, carcasa, estante, cajaGaraje, mueble, altoDePared, plataforma, ALTO, ESPESOR, SUELO, TRASERA, FRONTAL, COSTADO_PUERTA, COSTADO_COCINA, VUELO, CAMA_PIES,
+  componente, bloque, restar, unir, prisma, panel, placa, carcasa, estante, cajaGaraje, altoDePared, plataforma, ALTO, ESPESOR, SUELO, TRASERA, FRONTAL, COSTADO_PUERTA, COSTADO_COCINA, VUELO, CAMA_PIES,
 } from './utiles.js';
 import { M, resumen } from './contexto.js';
 
@@ -210,18 +210,18 @@ export function dormitorio() {
   resumen.cama = comp.cuerpos.length;
 
   // R65: los altos en U. El de los pies, sobre los perros, de 412 (R97)
-  mueble('alto_pies', DORMITORIO,
+  altoDePared('alto_pies', DORMITORIO,
     { x: [CAMA_PIES, FRONTAL], y: perros, z: [R.ALTOS_BAJO_COCINA, ALTO] },
-    { trasera: ['y', 1], puertas: true, t: R.ESPESOR_MUEBLE });
+    { trasera: ['y', 1], t: R.ESPESOR_MUEBLE });
   // el del fondo, entre las caras de las puertas de los dos de los costados
   const yAlmohadas = [COSTADO_PUERTA, COSTADO_PUERTA + R.ALTO_COMEDOR_FONDO];
   altoDePared('alto_cabina', DORMITORIO,
     { x: [FRONTAL - R.ALTO_FONDO_CAMA, FRONTAL], y: [yAlmohadas[1] + VUELO, perros[0] - VUELO],
       z: [R.ALTOS_BAJO_CAMA, ALTO] }, { t: R.ESPESOR_MUEBLE });
   // el de las almohadas, con el fondo del alto del comedor (R68)
-  mueble('alto_almohadas', DORMITORIO,
+  altoDePared('alto_almohadas', DORMITORIO,
     { x: [CAMA_PIES, FRONTAL], y: yAlmohadas, z: [R.ALTOS_BAJO_CAMA, ALTO] },
-    { trasera: ['y', 0], puertas: true, t: R.ESPESOR_MUEBLE });
+    { trasera: ['y', 0], t: R.ESPESOR_MUEBLE });
 }
 
 // R3: de la trasera a los pies de la cama y de costado a costado. El tablero

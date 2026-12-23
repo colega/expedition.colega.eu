@@ -124,7 +124,8 @@ export const SUELO_ELEVADO = { perfil: 40.0, junta: 80.0, travesanos: 600.0 };
 // R26 Los tableros de la carpinteria son de 18, salvo los de R147. Puertas y
 //     cajones vuelan 18 sobre la cara del mueble, con 3 de junta, y van en
 //     gris lacado. La cocina lleva frentes de cajón de 220 arriba, salvo el
-//     del frigorífico (R130). Los altos llevan cuatro puertas.
+//     del frigorífico (R130). Los altos llevan cuatro puertas, que cubren
+//     el suelo y el techo de su carcasa dejando 1,5 en cada borde.
 export const ESPESOR = 18.0;
 export const PISO = ESPESOR + SUELO_ELEVADO.perfil;                  // R3: 58
 export const ESPESOR_MUEBLE = 15.0;                                  // R147

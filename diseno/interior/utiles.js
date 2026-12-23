@@ -270,7 +270,10 @@ export function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahia
 export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR } = {}) {
   const comp = componente(nombre, ruta);
   carcasa(comp, nombre, c, { t, trasera });
-  frentes(comp, nombre, c, { trasera, t, bahias: Math.trunc(R.FRENTE.bahias_altos) });
+  // La puerta cubre el suelo y el techo: solo deja media junta por borde (R26).
+  const m = R.FRENTE.junta / 2;
+  frentes(comp, nombre, c, { trasera, t, bahias: Math.trunc(R.FRENTE.bahias_altos),
+    bandas: [[c.z[0] + m, c.z[1] - m]] });
   resumen[nombre] = comp.cuerpos.length;
   return comp;
 }

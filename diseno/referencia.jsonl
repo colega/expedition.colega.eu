@@ -337,7 +337,7 @@
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_2","caja":[-1896.5,-1512.5,694.6,712.6,1701.5,2098.5],"litros":2.744,"area":0.333,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_3","caja":[-1509.5,-1125.5,694.6,712.6,1701.5,2098.5],"litros":2.744,"area":0.333,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_4","caja":[-1122.5,-601.5,694.6,712.6,1701.5,2098.5],"litros":3.723,"area":0.4467,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/microondas","nombre":"microondas","caja":[-1105,-629,776,1165,1715,1987],"litros":50.365,"area":0.8409,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/microondas","nombre":"microondas","caja":[-1105,-629,732.6,1121.6,1715,1987],"litros":50.365,"area":0.8409,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/sofa","nombre":"sofa_tramo_fondo","caja":[-2285,-1013.7,-1185,-593.6,58,73],"litros":11.278,"area":1.5596,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/sofa","nombre":"sofa_tramo_lado_x1","caja":[-2285,-2270,-1185,-593.6,73,483],"litros":3.637,"area":0.515,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/sofa","nombre":"sofa_tramo_lado_x2","caja":[-1028.7,-1013.7,-1185,-593.6,73,483],"litros":3.637,"area":0.515,"material":"Blanco lacado","caras":6}

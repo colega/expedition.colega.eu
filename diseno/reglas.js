@@ -185,11 +185,12 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 export const ARRANQUE_VENTANAS_COCINA = 1688.0;
 // R152 Dentro del alto de la cocina, junto al baño, va un microondas LG
 //     MH6535GIS suelto (no empotrable) de 272 x 476 x 389 (alto x ancho x
-//     fondo), apoyado en el suelo del alto y a 20 de la pared. Su seccion,
-//     entre el costado del baño y una pared de HPL (R151), deja 504 libres:
+//     fondo), apoyado en el suelo del alto, con el frente a 20 de las
+//     puertas del alto. Su seccion, entre el costado del baño y una pared
+//     de HPL (R151), deja 504 libres:
 //     14 de margen a cada lado del aparato. Las otras tres puertas de ese
 //     alto son iguales entre si, con pared entre cada dos (R151).
-export const MICROONDAS = { modelo: 'LG MH6535GIS', alto: 272.0, ancho: 476.0, fondo: 389.0, margen: 14.0, pared: 20.0 };
+export const MICROONDAS = { modelo: 'LG MH6535GIS', alto: 272.0, ancho: 476.0, fondo: 389.0, margen: 14.0, puerta: 20.0 };
 
 // --- dormitorio ----------------------------------------------------------
 // R71 La cama va atravesada contra la pared de la cabina, de costado a

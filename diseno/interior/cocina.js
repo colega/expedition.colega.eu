@@ -271,7 +271,7 @@ export function cocina() {
   const xMicroFin = fin - R.ALTO_COCINA.espesor - R.MICROONDAS.margen;
   bloque(micro, 'microondas',
     [xMicroFin - R.MICROONDAS.ancho, xMicroFin],
-    [COSTADO_COCINA - R.MICROONDAS.fondo, COSTADO_COCINA],
+    [COSTADO_COCINA - R.MICROONDAS.pared - R.MICROONDAS.fondo, COSTADO_COCINA - R.MICROONDAS.pared],
     [zMicro, zMicro + R.MICROONDAS.alto]);
   resumen.microondas = micro.cuerpos.length;
 }

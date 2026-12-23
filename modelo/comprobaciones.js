@@ -79,6 +79,8 @@ export function huecos(modelo) {
         || ['frigorifico', 'cajon_frigorifico', 'unidad_frigorifico', 'froli'].includes(comp.nombre)
         || comp.nombre.startsWith('cajon_escalon_')
         || ['tratamiento_agua_cocina', 'residuos_hallbar'].includes(comp.nombre)
+        // R152: el microondas va suelto en su seccion, a 20 de la pared
+        || comp.nombre === 'microondas'
         // R28, R73: el fregadero y la vitro van embutidos en la encimera, y su
         // separacion de la pared es la de la regla
         || ['fregadero', 'vitroceramica'].includes(comp.nombre)

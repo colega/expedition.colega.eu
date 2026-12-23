@@ -122,10 +122,12 @@ export const ejes = (eje, a, otro, b, z) => ({ [eje]: a, [otro]: b, z });
 // delantera el frente se cierra con una tapa como la trasera (R101).
 // inicioCostados da la cota inferior de los costados que se acortan (R127).
 // Con techoYSueloEncima el suelo y el techo ocupan el ancho entero y los
-// costados van entre ambos, sin llegar a las caras de fuera (R148).
+// costados van entre ambos, sin llegar a las caras de fuera (R148). Con
+// sinTrasera no hay panel trasero y el suelo, el techo y los costados
+// llegan hasta la pared (R150).
 export function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde = 0.0,
   delantera = false, inicioCostados = [], conTecho = true, recorteTrasera = [0, 0],
-  techoYSueloEncima = false } = {}) {
+  techoYSueloEncima = false, sinTrasera = false } = {}) {
   const [eje, lado] = caraTrasera(c, trasera);
   const otro = otroEje(eje);
   let tras, dentro;
@@ -134,8 +136,12 @@ export function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde 
   } else {
     tras = [c[eje][1] - t, c[eje][1]]; dentro = [c[eje][0], c[eje][1] - t];
   }
-  let e = ejes(eje, tras, otro, [c[otro][0] + recorteTrasera[0], c[otro][1] - recorteTrasera[1]], c.z);
-  panel(comp, nombre + '_trasera', e.x, e.y, e.z);
+  if (sinTrasera) dentro = c[eje];
+  let e;
+  if (!sinTrasera) {
+    e = ejes(eje, tras, otro, [c[otro][0] + recorteTrasera[0], c[otro][1] - recorteTrasera[1]], c.z);
+    panel(comp, nombre + '_trasera', e.x, e.y, e.z);
+  }
   if (delantera) {
     const delante = lado === 0 ? [dentro[1] - t, dentro[1]] : [dentro[0], dentro[0] + t];
     dentro = lado === 0 ? [dentro[0], dentro[1] - t] : [dentro[0] + t, dentro[1]];
@@ -275,11 +281,25 @@ export function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahia
   return comp;
 }
 
-// Un alto contra la pared, con sus puertas (R80). El suelo y el techo
-// solapan por fuera de los costados (R148).
-export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR, ciegas = [] } = {}) {
+// Un alto contra la pared, con sus puertas (R80), sin trasera (R150). El
+// suelo y el techo solapan por fuera de los costados (R148).
+export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR, ciegas = [],
+  conParedes = true } = {}) {
   const comp = componente(nombre, ruta);
-  carcasa(comp, nombre, c, { t, trasera, techoYSueloEncima: true });
+  carcasa(comp, nombre, c, { t, trasera, techoYSueloEncima: true, sinTrasera: true });
+  // Entre dos puertas contiguas, una pared de HPL blanco de 10 (R151).
+  if (conParedes) {
+    const [eje] = caraTrasera(c, trasera);
+    const otro = otroEje(eje);
+    const bahias = Math.trunc(R.FRENTE.bahias_altos);
+    const paso = (c[otro][1] - c[otro][0]) / bahias;
+    const g = R.PARED_ENTRE_PUERTAS;
+    for (let k = 1; k !== bahias; k++) {
+      const centro = c[otro][0] + paso * k;
+      const e = ejes(eje, c[eje], otro, [centro - g / 2, centro + g / 2], [c.z[0] + t, c.z[1] - t]);
+      panel(comp, nombre + '_pared_' + k, e.x, e.y, e.z);
+    }
+  }
   // La puerta cubre el suelo y el techo: solo deja media junta por borde (R26).
   const m = R.FRENTE.junta / 2;
   frentes(comp, nombre, c, { trasera, t, bahias: Math.trunc(R.FRENTE.bahias_altos),

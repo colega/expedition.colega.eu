@@ -252,9 +252,10 @@ export function cocina() {
   residuosCocina(interiorFregadero);
   resumen.encimera = comp.cuerpos.length;
 
-  // R86: los altos, de la trasera al baño, de tablero de 20 por el horno
+  // R86: los altos, de la trasera al baño, de tablero de 20 por el horno.
+  // Sin paredes entre puertas: el horno va a lo largo (R86, R151).
   altoDePared('altos_cocina', COCINA,
     { x: [TRASERA, fin], y: [COSTADO_COCINA - R.ALTO_COCINA_FONDO, COSTADO_COCINA],
       z: [R.ALTOS_BAJO_COCINA, ALTO] },
-    { trasera: ['y', 1], t: R.ALTO_COCINA.espesor });
+    { trasera: ['y', 1], t: R.ALTO_COCINA.espesor, conParedes: false });
 }

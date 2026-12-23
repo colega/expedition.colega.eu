@@ -158,6 +158,16 @@ export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 185
 //     —la que queda contra el alto de la cabina— es una tapa ciega (R65):
 //     misma forma y posicion que las demas puertas, pero fija, porque el
 //     alto de la cabina impediria abrirla.
+// R150 Los altos no llevan panel de trasera: el suelo, el techo y los
+//     costados llegan a la pared de la caja y el mueble se ancla a ella
+//     con perfiles de aluminio en L. Los perfiles (y su tornilleria) estan
+//     por dimensionar y no se modelan todavia.
+// R151 Entre dos puertas contiguas de un alto va una pared de HPL blanco
+//     mate de 10, centrada en la junta entre las dos bahias, de la pared
+//     al frente y entre el suelo y el techo del mueble. En los altos de
+//     la cocina no: van sin verticales para que el horno quepa a lo largo
+//     donde se quiera (R86).
+export const PARED_ENTRE_PUERTAS = 10.0;                              // R151
 // R86 Los altos de la cocina se acotan por dentro, que ahi va un horno
 //     encastrado: 382 de hueco libre en vertical, con tablero de 15 arriba y
 //     abajo (R147). Son 412 de fuera y arrancan en 1688. Van de una pieza por dentro,

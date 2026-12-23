@@ -219,29 +219,35 @@
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_muebles_3","caja":[1145,1175,356,386,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"montante_mampara_3","caja":[1997,2027,356,386,0,822],"litros":0.74,"area":0.1004,"material":"Aluminio","caras":6}
 {"ruta":"Caja/Interior/Garaje/estructura_cama","nombre":"perfil_cabina","caja":[2255,2285,-1155,1155,822,852],"litros":2.079,"area":0.279,"material":"Aluminio","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_trasera","caja":[885,2285,1170,1185,1688,2100],"litros":8.652,"area":1.208,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado1","caja":[885,900,632,1170,1703,2085],"litros":3.083,"area":0.4386,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado2","caja":[2270,2285,632,1170,1703,2085],"litros":3.083,"area":0.4386,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_suelo","caja":[885,2285,632,1170,1688,1703],"litros":11.298,"area":1.5645,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_techo","caja":[885,2285,632,1170,2085,2100],"litros":11.298,"area":1.5645,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado1","caja":[885,900,632,1185,1703,2085],"litros":3.169,"area":0.4505,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_costado2","caja":[2270,2285,632,1185,1703,2085],"litros":3.169,"area":0.4505,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_suelo","caja":[885,2285,632,1185,1688,1703],"litros":11.613,"area":1.607,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_techo","caja":[885,2285,632,1185,2085,2100],"litros":11.613,"area":1.607,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_pared_1","caja":[1230,1240,632,1185,1703,2085],"litros":2.112,"area":0.4412,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_pared_2","caja":[1580,1590,632,1185,1703,2085],"litros":2.112,"area":0.4412,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_pared_3","caja":[1930,1940,632,1185,1703,2085],"litros":2.112,"area":0.4412,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_puerta_1","caja":[886.5,1233.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_puerta_2","caja":[1236.5,1583.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_puerta_3","caja":[1586.5,1933.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_tapa_ciega_4","caja":[1936.5,2283.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_trasera","caja":[2270,2285,-825.5,614,1850,2100],"litros":5.398,"area":0.7704,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_costado1","caja":[1981.8,2270,-825.5,-810.5,1865,2085],"litros":0.951,"area":0.1421,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_costado2","caja":[1981.8,2270,599,614,1865,2085],"litros":0.951,"area":0.1421,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_suelo","caja":[1981.8,2270,-825.5,614,1850,1865],"litros":6.223,"area":0.8816,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_techo","caja":[1981.8,2270,-825.5,614,2085,2100],"litros":6.223,"area":0.8816,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_costado1","caja":[1981.8,2285,-825.5,-810.5,1865,2085],"litros":1.001,"area":0.1491,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_costado2","caja":[1981.8,2285,599,614,1865,2085],"litros":1.001,"area":0.1491,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_suelo","caja":[1981.8,2285,-825.5,614,1850,1865],"litros":6.547,"area":0.9252,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_techo","caja":[1981.8,2285,-825.5,614,2085,2100],"litros":6.547,"area":0.9252,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_pared_1","caja":[1981.8,2285,-470.6,-460.6,1865,2085],"litros":0.667,"area":0.1439,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_pared_2","caja":[1981.8,2285,-110.7,-100.7,1865,2085],"litros":0.667,"area":0.1439,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_pared_3","caja":[1981.8,2285,249.1,259.1,1865,2085],"litros":0.667,"area":0.1439,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_puerta_1","caja":[1963.8,1981.8,-824,-467.1,1851.5,2098.5],"litros":1.587,"area":0.198,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_puerta_2","caja":[1963.8,1981.8,-464.1,-107.2,1851.5,2098.5],"litros":1.587,"area":0.198,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_puerta_3","caja":[1963.8,1981.8,-104.2,252.6,1851.5,2098.5],"litros":1.587,"area":0.198,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_puerta_4","caja":[1963.8,1981.8,255.6,612.5,1851.5,2098.5],"litros":1.587,"area":0.198,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_trasera","caja":[885,2285,-1185,-1170,1850,2100],"litros":5.25,"area":0.7495,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_costado1","caja":[885,900,-1170,-843.5,1865,2085],"litros":1.077,"area":0.1601,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_costado2","caja":[2270,2285,-1170,-843.5,1865,2085],"litros":1.077,"area":0.1601,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_suelo","caja":[885,2285,-1170,-843.5,1850,1865],"litros":6.857,"area":0.966,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_techo","caja":[885,2285,-1170,-843.5,2085,2100],"litros":6.857,"area":0.966,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_costado1","caja":[885,900,-1185,-843.5,1865,2085],"litros":1.127,"area":0.1671,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_costado2","caja":[2270,2285,-1185,-843.5,1865,2085],"litros":1.127,"area":0.1671,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_suelo","caja":[885,2285,-1185,-843.5,1850,1865],"litros":7.172,"area":1.0084,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_techo","caja":[885,2285,-1185,-843.5,2085,2100],"litros":7.172,"area":1.0084,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_pared_1","caja":[1230,1240,-1185,-843.5,1865,2085],"litros":0.751,"area":0.1615,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_pared_2","caja":[1580,1590,-1185,-843.5,1865,2085],"litros":0.751,"area":0.1615,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_pared_3","caja":[1930,1940,-1185,-843.5,1865,2085],"litros":0.751,"area":0.1615,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_puerta_1","caja":[886.5,1233.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_puerta_2","caja":[1236.5,1583.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_puerta_3","caja":[1586.5,1933.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
@@ -320,11 +326,10 @@
 {"ruta":"Caja/Interior/Cocina/residuos_hallbar","nombre":"hallbar_tapa_1","caja":[-1109.5,-846.5,605.7,817.7,535,543],"litros":0.446,"area":0.1191,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/residuos_hallbar","nombre":"hallbar_cubo_2","caja":[-1109.5,-846.5,826.3,1038.3,217,535],"litros":13.35,"area":0.3483,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/residuos_hallbar","nombre":"hallbar_tapa_2","caja":[-1109.5,-846.5,826.3,1038.3,535,543],"litros":0.446,"area":0.1191,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_trasera","caja":[-2285,-600,1170,1185,1688,2100],"litros":10.413,"area":1.4514,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_costado1","caja":[-2285,-2270,712.6,1170,1703,2085],"litros":2.621,"area":0.3746,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_costado2","caja":[-615,-600,712.6,1170,1703,2085],"litros":2.621,"area":0.3746,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_suelo","caja":[-2285,-600,712.6,1170,1688,1703],"litros":11.561,"area":1.6057,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_techo","caja":[-2285,-600,712.6,1170,2085,2100],"litros":11.561,"area":1.6057,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_costado1","caja":[-2285,-2270,712.6,1185,1703,2085],"litros":2.707,"area":0.3865,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_costado2","caja":[-615,-600,712.6,1185,1703,2085],"litros":2.707,"area":0.3865,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_suelo","caja":[-2285,-600,712.6,1185,1688,1703],"litros":11.94,"area":1.6567,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_techo","caja":[-2285,-600,712.6,1185,2085,2100],"litros":11.94,"area":1.6567,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_1","caja":[-2283.5,-1865.2,694.6,712.6,1689.5,2098.5],"litros":3.079,"area":0.3719,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_2","caja":[-1862.2,-1444,694.6,712.6,1689.5,2098.5],"litros":3.079,"area":0.3719,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_3","caja":[-1441,-1022.7,694.6,712.6,1689.5,2098.5],"litros":3.079,"area":0.3719,"material":"Gris lacado","caras":6}
@@ -398,11 +403,13 @@
 {"ruta":"Caja/Interior/Comedor/mesa","nombre":"mesa_tablero","caja":[-1945.4,-1043.6,-547.5,53.8,808,828],"litros":10.745,"area":1.1335,"material":"Blanco lacado","caras":7}
 {"ruta":"Caja/Interior/Comedor/mesa","nombre":"mesa_columna","caja":[-1539.5,-1449.5,-291.8,-201.8,78,808],"litros":5.913,"area":0.279,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/mesa","nombre":"mesa_base","caja":[-1694.5,-1294.5,-406.8,-86.9,58,78],"litros":2.56,"area":0.2848,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_trasera","caja":[-2285,200,-1185,-1170,1750,2100],"litros":13.046,"area":1.8246,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_costado1","caja":[-2285,-2270,-1170,-843.5,1765,2085],"litros":1.567,"area":0.2284,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_costado2","caja":[185,200,-1170,-843.5,1765,2085],"litros":1.567,"area":0.2284,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_suelo","caja":[-2285,200,-1170,-843.5,1750,1765],"litros":12.17,"area":1.7071,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_techo","caja":[-2285,200,-1170,-843.5,2085,2100],"litros":12.17,"area":1.7071,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_costado1","caja":[-2285,-2270,-1185,-843.5,1765,2085],"litros":1.639,"area":0.2384,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_costado2","caja":[185,200,-1185,-843.5,1765,2085],"litros":1.639,"area":0.2384,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_suelo","caja":[-2285,200,-1185,-843.5,1750,1765],"litros":12.729,"area":1.7821,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_techo","caja":[-2285,200,-1185,-843.5,2085,2100],"litros":12.729,"area":1.7821,"material":"Blanco lacado","caras":6}
+{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_pared_1","caja":[-1668.7,-1658.7,-1185,-843.5,1765,2085],"litros":1.093,"area":0.2318,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_pared_2","caja":[-1047.5,-1037.5,-1185,-843.5,1765,2085],"litros":1.093,"area":0.2318,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_pared_3","caja":[-426.2,-416.2,-1185,-843.5,1765,2085],"litros":1.093,"area":0.2318,"material":"HPL fenólico blanco mate","caras":6}
 {"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_puerta_1","caja":[-2283.5,-1665.2,-843.5,-825.5,1751.5,2098.5],"litros":3.862,"area":0.4638,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_puerta_2","caja":[-1662.2,-1044,-843.5,-825.5,1751.5,2098.5],"litros":3.862,"area":0.4638,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/altos_comedor","nombre":"altos_comedor_puerta_3","caja":[-1041,-422.7,-843.5,-825.5,1751.5,2098.5],"litros":3.862,"area":0.4638,"material":"Gris lacado","caras":6}

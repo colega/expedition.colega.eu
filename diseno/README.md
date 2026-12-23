@@ -324,6 +324,9 @@ De la trasera a la cabina:
   secciones y protecciones con la ficha exacta.
   [Panel LONGi](https://energytec.es/placas-solares/1514-panel-longi-490w-black-frame-himo-x10-max-lr7-54hvh-490m.html)
   · [Perfil Sunfer G1](https://www.obramat.es/productos/perfil-g1-sunfer-2350mm-25043482.html)
+- **Anclaje de los altos.** Dibujados sin trasera, llegan a la pared y se
+  anclarán con perfiles de aluminio en L (R150): falta dimensionar los
+  perfiles y la tornillería.
 - **Uniones y anclaje del bastidor.** No están dibujadas las escuadras de
   esquina 4040 de Aluxprofile ni las piezas de fijación al suelo, ni las
   escuadras con las que va sujeta cada batería (R124). El anclaje tiene que

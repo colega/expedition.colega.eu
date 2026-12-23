@@ -121,8 +121,11 @@ export const ejes = (eje, a, otro, b, z) => ({ [eje]: a, [otro]: b, z });
 // reborde es lo que los costados suben por encima del techo (R100). Con
 // delantera el frente se cierra con una tapa como la trasera (R101).
 // inicioCostados da la cota inferior de los costados que se acortan (R127).
+// Con techoYSueloEncima el suelo y el techo ocupan el ancho entero y los
+// costados van entre ambos, sin llegar a las caras de fuera (R148).
 export function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde = 0.0,
-  delantera = false, inicioCostados = [], conTecho = true, recorteTrasera = [0, 0] } = {}) {
+  delantera = false, inicioCostados = [], conTecho = true, recorteTrasera = [0, 0],
+  techoYSueloEncima = false } = {}) {
   const [eje, lado] = caraTrasera(c, trasera);
   const otro = otroEje(eje);
   let tras, dentro;
@@ -141,14 +144,17 @@ export function carcasa(comp, nombre, c, { t = ESPESOR, trasera = null, reborde 
   }
   [c[otro][0], c[otro][1] - t].forEach((extremo, k) => {
     const fondoCostado = recorteTrasera[k] ? [dentro[0] + R.PERFIL_CAMA, dentro[1] - (R.PERFIL_CAMA - t)] : dentro;
-    e = ejes(eje, fondoCostado, otro, [extremo, extremo + t], [inicioCostados[k] ?? c.z[0], c.z[1] + reborde]);
+    const zCostado = techoYSueloEncima
+      ? [Math.max(inicioCostados[k] ?? c.z[0], c.z[0] + t), c.z[1] - t + reborde]
+      : [inicioCostados[k] ?? c.z[0], c.z[1] + reborde];
+    e = ejes(eje, fondoCostado, otro, [extremo, extremo + t], zCostado);
     panel(comp, `${nombre}_costado${k + 1}`, e.x, e.y, e.z);
   });
-  const entre = [c[otro][0] + t, c[otro][1] - t];
-  e = ejes(eje, dentro, otro, entre, [c.z[0], c.z[0] + t]);
+  const anchoSueloTecho = techoYSueloEncima ? c[otro] : [c[otro][0] + t, c[otro][1] - t];
+  e = ejes(eje, dentro, otro, anchoSueloTecho, [c.z[0], c.z[0] + t]);
   panel(comp, nombre + '_suelo', e.x, e.y, e.z);
   if (conTecho) {
-    e = ejes(eje, dentro, otro, entre, [c.z[1] - t, c.z[1]]);
+    e = ejes(eje, dentro, otro, anchoSueloTecho, [c.z[1] - t, c.z[1]]);
     panel(comp, nombre + '_techo', e.x, e.y, e.z);
   }
 }
@@ -266,10 +272,11 @@ export function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahia
   return comp;
 }
 
-// Un alto contra la pared, con sus puertas (R80).
+// Un alto contra la pared, con sus puertas (R80). El suelo y el techo
+// solapan por fuera de los costados (R148).
 export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR } = {}) {
   const comp = componente(nombre, ruta);
-  carcasa(comp, nombre, c, { t, trasera });
+  carcasa(comp, nombre, c, { t, trasera, techoYSueloEncima: true });
   // La puerta cubre el suelo y el techo: solo deja media junta por borde (R26).
   const m = R.FRENTE.junta / 2;
   frentes(comp, nombre, c, { trasera, t, bahias: Math.trunc(R.FRENTE.bahias_altos),

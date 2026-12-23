@@ -148,6 +148,11 @@ export const NEGRO_CHASIS = [28, 28, 30];
 //         miden 250 y arrancan a 1850: sobre el colchon quedan 793
 export const ALTOS_BAJO_COMEDOR = ALTO_INTERIOR - 350.0;                  // 1750
 export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 1850
+// R148 En los altos, el suelo y el techo solapan por fuera de los costados:
+//     ocupan el ancho entero y los costados van entre ambos, sin llegar a
+//     la cara de abajo ni a la de arriba. Asi el canto inferior de los
+//     costados no se ve desde abajo. El hueco interior y las cotas
+//     exteriores de cada alto no cambian.
 // R86 Los altos de la cocina se acotan por dentro, que ahi va un horno
 //     encastrado: 382 de hueco libre en vertical, con tablero de 15 arriba y
 //     abajo (R147). Son 412 de fuera y arrancan en 1688. Van de una pieza por dentro,

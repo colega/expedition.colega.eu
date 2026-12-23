@@ -73,7 +73,7 @@ De la trasera a la cabina:
     posición definitiva se decidirá cuando esté resuelta la distribución de
     los demás componentes. En el modelo, la bandeja recogida queda a 56 mm
     del filtro y a 15 mm del reactor, medidos en la dirección del fondo.
-  - Altos de cocina de 412 por el horno, desde 1688 (R86, R147).
+  - Altos de cocina de 400 por el horno, desde 1700 (R86, R147).
   - **Baño de 1419 × 755** entre paramentos (R32). La [construcción,
     el despiece y las holguras](bano.md) detallan el acceso abatible,
     el plato de 700 × 750 y la mampara de 52 con lavabo, grifo, espejo

@@ -209,7 +209,7 @@ export function dormitorio() {
   almohadas(comp, 'almohada', c, colchonZ[1]);
   resumen.cama = comp.cuerpos.length;
 
-  // R65: los altos en U. El de los pies, sobre los perros, de 412 (R97).
+  // R65: los altos en U. El de los pies, sobre los perros, de 400 (R97).
   // La cuarta puerta de los dos altos laterales es tapa ciega (R149).
   altoDePared('alto_pies', DORMITORIO,
     { x: [CAMA_PIES, FRONTAL], y: perros, z: [R.ALTOS_BAJO_COCINA, ALTO] },

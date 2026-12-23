@@ -9,8 +9,9 @@ import {
 import { BANO, BANO_DENTRO, DG_PLATO_X } from './bano.js';
 import { resumen } from './contexto.js';
 
-// R93: las ventanas rematan con las de su costado.
-const DINTEL = { 'ancho+': R.dintelVentanas(R.ALTOS_BAJO_COCINA),
+// R93: las ventanas rematan con las de su costado. En la cocina el dintel
+// sale del arranque de las ventanas, no del de los altos (R86).
+const DINTEL = { 'ancho+': R.dintelVentanas(R.ARRANQUE_VENTANAS_COCINA),
   'ancho-': R.dintelVentanas(R.ALTOS_BAJO_COMEDOR) };
 const CENTRO_VENTANA = {
   ventana_cocina: TRASERA + R.VITRO.margen + R.VITRO.ancho + R.SEPARACION_PERSIANA_VITRO

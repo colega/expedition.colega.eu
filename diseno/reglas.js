@@ -141,8 +141,8 @@ export const VERDE_MILITAR = [116, 130, 85];
 export const NEGRO_CHASIS = [28, 28, 30];
 
 // R80 Los altos cuelgan del techo y son cajas rectas, sin cortes:
-//       - en el costado de la cocina arrancan a 1688: los de la cocina miden
-//         412 por el horno (R86) y el de los pies de la cama coge esa misma
+//       - en el costado de la cocina arrancan a 1700: los de la cocina miden
+//         400 por el horno (R86) y el de los pies de la cama coge esa misma
 //         cota (R97)
 //       - el del comedor mide 350 y arranca a 1750
 //       - los dos de la cama que quedan, el de las almohadas y el de la cabina,
@@ -171,14 +171,19 @@ export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 185
 //     donde se quiera (R86).
 export const PARED_ENTRE_PUERTAS = 10.0;                              // R151
 // R86 Los altos de la cocina se acotan por dentro, que ahi va un horno
-//     encastrado: 382 de hueco libre en vertical, con tablero de 15 arriba y
-//     abajo (R147). Son 412 de fuera y arrancan en 1688. Van de una pieza por dentro,
+//     encastrado: 370 de hueco libre en vertical, con tablero de 15 arriba y
+//     abajo (R147). Son 400 de fuera y arrancan en 1700, para darles margen
+//     sobre las ventanas de su costado (R93). Van de una pieza por dentro,
 //     sin verticales, asi que el horno cabe a lo largo donde se quiera; cuando
 //     se elija, su hueco tendra que ser una puerta sola.
-export const HORNO = { modelo: 'horno encastrable compacto (por elegir)', hueco_alto: 382.0 };
+export const HORNO = { modelo: 'horno encastrable compacto (por elegir)', hueco_alto: 370.0 };
 export const ALTO_COCINA = { espesor: ESPESOR_MUEBLE, interior: HORNO.hueco_alto };
-export const ALTO_COCINA_ALTO = ALTO_COCINA.interior + 2 * ALTO_COCINA.espesor;  // 412
-export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;               // 1688
+export const ALTO_COCINA_ALTO = ALTO_COCINA.interior + 2 * ALTO_COCINA.espesor;  // 400
+export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;               // 1700
+// Las ventanas del costado de la cocina no suben con los altos: su dintel
+// sigue saliendo del arranque anterior, 1688, para que el alto les deje
+// 16,5 de margen en vez de 4,5 (R86, R93).
+export const ARRANQUE_VENTANAS_COCINA = 1688.0;
 
 // --- dormitorio ----------------------------------------------------------
 // R71 La cama va atravesada contra la pared de la cabina, de costado a
@@ -226,7 +231,7 @@ export const ALMOHADA = { fondo: 400.0, alto: 120.0, margen: 60.0, junta: 40.0 }
 //     de la caja (R67). El del fondo se queda con lo que hay entre las caras
 //     de sus puertas.
 //       - el de los pies, sobre la colchoneta de los perros, con su mismo ancho
-//         y de 412, como los de la cocina (R97)
+//         y de 400, como los de la cocina (R97)
 //       - el de las almohadas, con el fondo del alto del comedor, 341.5: con
 //         mas, la cabeza se da con el al incorporarse (R68). De 250 (R80)
 //       - el de la cabina, 303.2 de fondo desde la pared de la cabina, de 250.
@@ -804,8 +809,9 @@ export function sobraPersiana(modeloVentana) {
 
 // R93 Cada ventana coge el modelo que le va por tamaño y por sitio, y todas
 //     las de un costado rematan a la misma cota: la persiana de las grandes
-//     queda 4.5 por debajo de donde arrancan los altos de la cocina en un
-//     costado y el del comedor en el otro (R80). Asi el paso acaba en 1600 en
+//     queda 4.5 por debajo de donde arrancan los altos del comedor y 16.5
+//     por debajo de los de la cocina, que arrancan 12 mas arriba que sus
+//     ventanas para darles margen (R86). Asi el paso acaba en 1600 en
 //     el de la cocina y en 1672 en el de la puerta. Lo que manda es el hueco
 //     de paso, y a lo ancho cada ventana va situada así:
 //       cocina      RA-35, con el borde de su persiana a 50 del borde de la
@@ -830,7 +836,8 @@ export const VENTANAS = [
 ];
 export const VENTANA_ALMOHADAS_X = 1546.1;
 
-// El dintel de las ventanas de un costado, de donde arrancan sus altos.
+// El dintel de las ventanas de un costado, desde el arranque de referencia
+// de sus altos (en la cocina, el de las ventanas: ARRANQUE_VENTANAS_COCINA).
 export function dintelVentanas(arranqueAltos) {
   return arranqueAltos - HOLGURA_PERSIANA_ALTO - sobraPersiana('RA-35');
 }

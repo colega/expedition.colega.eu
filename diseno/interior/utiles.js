@@ -296,7 +296,7 @@ export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR, cieg
   conParedes = true, anchos = null } = {}) {
   const comp = componente(nombre, ruta);
   carcasa(comp, nombre, c, { t, trasera, sueloEncima: true, sinTrasera: true });
-  // Entre dos puertas contiguas, una pared de HPL blanco de 10 (R151).
+  // Entre dos puertas contiguas, una pared de contrachapado HPL blanco de 10 (R151).
   // conParedes puede ser la lista de juntas que llevan pared: el numero
   // de la bahia anterior a cada junta.
   if (conParedes) {

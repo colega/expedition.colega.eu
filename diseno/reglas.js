@@ -164,8 +164,8 @@ export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 185
 //     costados llegan a la pared de la caja y el mueble se ancla a ella
 //     con perfiles de aluminio en L. Los perfiles (y su tornilleria) estan
 //     por dimensionar y no se modelan todavia.
-// R151 Entre dos puertas contiguas de un alto va una pared de HPL blanco
-//     mate de 10, centrada en la junta entre las dos bahias, de la pared
+// R151 Entre dos puertas contiguas de un alto va una pared de contrachapado
+//     HPL blanco de 10, centrada en la junta entre las dos bahias, de la pared
 //     al frente y entre el suelo y el techo del mueble, tambien en los
 //     altos de la cocina.
 export const PARED_ENTRE_PUERTAS = 10.0;                              // R151

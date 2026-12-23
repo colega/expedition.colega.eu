@@ -220,7 +220,7 @@ const POR_CONTIENE = [
   ['colchoneta', 'Tela gris'], ['colchon', 'Tela clara'],
   ['placa_solar', 'Fotovoltaico'], ['travesano_solar', 'Aluminio'],
   ['_cajon_', 'Gris lacado'], ['_puerta_', 'Gris lacado'], ['_tapa_ciega_', 'Gris lacado'],
-  ['_pared_', HPL.material],
+  ['_pared_', 'Contrachapado HPL blanco'],
 ];
 
 const cerca = (a, b, tol = 1.0) => Math.abs(a - b) < tol;

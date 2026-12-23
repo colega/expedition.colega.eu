@@ -149,11 +149,13 @@ export const NEGRO_CHASIS = [28, 28, 30];
 //         miden 250 y arrancan a 1850: sobre el colchon quedan 793
 export const ALTOS_BAJO_COMEDOR = ALTO_INTERIOR - 350.0;                  // 1750
 export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 1850
-// R148 En los altos, el suelo y el techo solapan por fuera de los costados:
-//     ocupan el ancho entero y los costados van entre ambos, sin llegar a
-//     la cara de abajo ni a la de arriba. Asi el canto inferior de los
-//     costados no se ve desde abajo. El hueco interior y las cotas
-//     exteriores de cada alto no cambian.
+// R148 En los altos, el suelo solapa por fuera de los costados y el techo
+//     va entre ellos: el suelo ocupa el ancho entero y los costados
+//     arrancan sobre el, sin llegar a la cara de abajo; arriba los
+//     costados llegan a la cara de arriba y tapan el canto del techo, que
+//     queda entre ambos. Asi no se ve el canto inferior de los costados
+//     desde abajo ni el del techo desde arriba. El hueco interior y las
+//     cotas exteriores de cada alto no cambian.
 // R149 En el alto de los pies y en el de las almohadas, la cuarta puerta
 //     —la que queda contra el alto de la cabina— es una tapa ciega (R65):
 //     misma forma y posicion que las demas puertas, pero fija, porque el

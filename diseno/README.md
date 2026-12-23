@@ -73,7 +73,7 @@ De la trasera a la cabina:
     posición definitiva se decidirá cuando esté resuelta la distribución de
     los demás componentes. En el modelo, la bandeja recogida queda a 56 mm
     del filtro y a 15 mm del reactor, medidos en la dirección del fondo.
-  - Altos de 422 por el horno, desde 1678 (R86).
+  - Altos de cocina de 412 por el horno, desde 1688 (R86, R147).
   - **Baño de 1419 × 755** entre paramentos (R32). La [construcción,
     el despiece y las holguras](bano.md) detallan el acceso abatible,
     el plato de 700 × 750 y la mampara de 52 con lavabo, grifo, espejo
@@ -98,7 +98,7 @@ De la trasera a la cabina:
   - **Isotemp Slim 20 (602031S000003)** con mezcladora termostática y
     resistencia de 750 W a 230 V (R126). En horizontal, hacia la trasera y
     del lado del pasillo. Mide **645 × 285 × 295 mm** con apoyos. Quedan
-    **109 mm bajo la tapa** y **300 mm libres ante las conexiones** hacia
+    **115 mm bajo la tapa** y **300 mm libres ante las conexiones** hacia
     el centro del arcón, para servicio. Su único serpentín pertenece al
     circuito hidrónico de la célula. La aportación del motor se prevé por un
     intercambiador externo que separa ambos refrigerantes.
@@ -121,9 +121,9 @@ De la trasera a la cabina:
     [Ficha de la bomba](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/pds-4158-163-x75.pdf) · [Ficha del filtro](https://www.pentair.com/content/dam/extranet/web/nam/shurflo/data-sheets/sf-255-water-strainers-ds.pdf) · [Ficha del Refix](https://reflex-winkelmann.de/en/products/7381500)
   - Aparador entre el sofá y la puerta, con reborde redondeado (R36, R100).
   - Depósito de agua de polietileno blanco bajo el aparador, el retorno y la
-    esquina del sofá (R127). El hueco entre tableros mide 1177,7 × 1055,4 ×
-    404 mm. Con 25 mm de margen total por cota y paredes de 10 mm, el cuerpo
-    mide 1152,7 × 1030,4 × 379 mm y tiene una capacidad interior de **410,9 L**.
+    esquina del sofá (R127). El hueco entre tableros mide 1183,7 × 1061,4 ×
+    410 mm. Con 25 mm de margen total por cota y paredes de 10 mm, el cuerpo
+    mide 1158,7 × 1036,4 × 385 mm y tiene una capacidad interior de **422,4 L**.
     La tapa de inspección de Ø200 mm queda bajo el asiento del retorno. El
     desagüe atraviesa el fondo del retorno y acaba dentro del falso suelo,
     sin tuberías conectadas. Los separadores del sofá quedan como largueros

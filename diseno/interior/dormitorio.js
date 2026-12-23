@@ -209,19 +209,19 @@ export function dormitorio() {
   almohadas(comp, 'almohada', c, colchonZ[1]);
   resumen.cama = comp.cuerpos.length;
 
-  // R65: los altos en U. El de los pies, sobre los perros, de 422 (R97)
+  // R65: los altos en U. El de los pies, sobre los perros, de 412 (R97)
   mueble('alto_pies', DORMITORIO,
     { x: [CAMA_PIES, FRONTAL], y: perros, z: [R.ALTOS_BAJO_COCINA, ALTO] },
-    { trasera: ['y', 1], puertas: true });
+    { trasera: ['y', 1], puertas: true, t: R.ESPESOR_MUEBLE });
   // el del fondo, entre las caras de las puertas de los dos de los costados
   const yAlmohadas = [COSTADO_PUERTA, COSTADO_PUERTA + R.ALTO_COMEDOR_FONDO];
   altoDePared('alto_cabina', DORMITORIO,
     { x: [FRONTAL - R.ALTO_FONDO_CAMA, FRONTAL], y: [yAlmohadas[1] + VUELO, perros[0] - VUELO],
-      z: [R.ALTOS_BAJO_CAMA, ALTO] });
+      z: [R.ALTOS_BAJO_CAMA, ALTO] }, { t: R.ESPESOR_MUEBLE });
   // el de las almohadas, con el fondo del alto del comedor (R68)
   mueble('alto_almohadas', DORMITORIO,
     { x: [CAMA_PIES, FRONTAL], y: yAlmohadas, z: [R.ALTOS_BAJO_CAMA, ALTO] },
-    { trasera: ['y', 0], puertas: true });
+    { trasera: ['y', 0], puertas: true, t: R.ESPESOR_MUEBLE });
 }
 
 // R3: de la trasera a los pies de la cama y de costado a costado. El tablero

@@ -183,13 +183,13 @@ export function redondearPunta(comp, nombre, radio) {
   }
 }
 
-export function estante(comp, nombre, c, cotas, trasera = null) {
+export function estante(comp, nombre, c, cotas, trasera = null, t = ESPESOR) {
   const [eje, lado] = caraTrasera(c, trasera);
   const otro = otroEje(eje);
-  const dentro = lado === 0 ? [c[eje][0] + ESPESOR, c[eje][1]] : [c[eje][0], c[eje][1] - ESPESOR];
-  const entre = [c[otro][0] + ESPESOR, c[otro][1] - ESPESOR];
+  const dentro = lado === 0 ? [c[eje][0] + t, c[eje][1]] : [c[eje][0], c[eje][1] - t];
+  const entre = [c[otro][0] + t, c[otro][1] - t];
   cotas.forEach((z, k) => {
-    const e = ejes(eje, dentro, otro, entre, [z, z + ESPESOR]);
+    const e = ejes(eje, dentro, otro, entre, [z, z + t]);
     panel(comp, `${nombre}_estante${k + 1}`, e.x, e.y, e.z);
   });
 }
@@ -252,15 +252,15 @@ export function frentes(comp, nombre, c, { bahias = 1, bandas = null, t = ESPESO
 
 // Un mueble de una pieza: carcasa, estantes y puertas.
 export function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahias = null,
-  estantes = [], bandas = null, reborde = null, delantera = false, inicioCostados = [] } = {}) {
+  estantes = [], bandas = null, reborde = null, delantera = false, inicioCostados = [], t = ESPESOR } = {}) {
   const comp = componente(nombre, ruta);
-  carcasa(comp, nombre, c, { trasera, reborde: reborde ? reborde.alto : 0.0, delantera, inicioCostados });
+  carcasa(comp, nombre, c, { t, trasera, reborde: reborde ? reborde.alto : 0.0, delantera, inicioCostados });
   if (reborde) redondearPunta(comp, nombre, reborde.radio);
   const alto = c.z[1] - c.z[0];
   const cotas = estantes.map((f) => c.z[0] + alto * f);
-  if (cotas.length) estante(comp, nombre, c, cotas, trasera);
+  if (cotas.length) estante(comp, nombre, c, cotas, trasera, t);
   if (puertas) {
-    frentes(comp, nombre, c, { trasera, bandas, bahias: Math.trunc(bahias || R.FRENTE.bahias_altos) });
+    frentes(comp, nombre, c, { t, trasera, bandas, bahias: Math.trunc(bahias || R.FRENTE.bahias_altos) });
   }
   resumen[nombre] = comp.cuerpos.length;
   return comp;

@@ -117,12 +117,17 @@ export const SUELO_ELEVADO = { perfil: 40.0, junta: 80.0, travesanos: 600.0 };
 //     como pieza real. Ante la duda, se prefiere la pieza sencilla y
 //     repetible a la pieza fantastica ajustada al conjunto.
 
-// R26 Los tableros de la carpinteria son de 18. Puertas y cajones vuelan 18
-//     sobre la cara del mueble, con 3 de junta, y van en gris lacado. La
-//     cocina lleva frentes de cajón de 220 arriba, salvo el del frigorífico
-//     (R130). Los altos llevan cuatro puertas.
+// R147 Los altos y los muebles de la cocina y el comedor van con tableros
+//     de 15 en vez de 18. Los frentes mantienen su grueso de 18 (R26) y el
+//     resto de la casa sigue a 18.
+
+// R26 Los tableros de la carpinteria son de 18, salvo los de R147. Puertas y
+//     cajones vuelan 18 sobre la cara del mueble, con 3 de junta, y van en
+//     gris lacado. La cocina lleva frentes de cajón de 220 arriba, salvo el
+//     del frigorífico (R130). Los altos llevan cuatro puertas.
 export const ESPESOR = 18.0;
 export const PISO = ESPESOR + SUELO_ELEVADO.perfil;                  // R3: 58
+export const ESPESOR_MUEBLE = 15.0;                                  // R147
 export const FRENTE = { grueso: 18.0, vuelo: 18.0, junta: 3.0,
   alto_cajon: 220.0, bahias_altos: 4 };
 
@@ -134,8 +139,8 @@ export const VERDE_MILITAR = [116, 130, 85];
 export const NEGRO_CHASIS = [28, 28, 30];
 
 // R80 Los altos cuelgan del techo y son cajas rectas, sin cortes:
-//       - en el costado de la cocina arrancan a 1678: los de la cocina miden
-//         422 por el horno (R86) y el de los pies de la cama coge esa misma
+//       - en el costado de la cocina arrancan a 1688: los de la cocina miden
+//         412 por el horno (R86) y el de los pies de la cama coge esa misma
 //         cota (R97)
 //       - el del comedor mide 350 y arranca a 1750
 //       - los dos de la cama que quedan, el de las almohadas y el de la cabina,
@@ -143,14 +148,14 @@ export const NEGRO_CHASIS = [28, 28, 30];
 export const ALTOS_BAJO_COMEDOR = ALTO_INTERIOR - 350.0;                  // 1750
 export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 1850
 // R86 Los altos de la cocina se acotan por dentro, que ahi va un horno
-//     encastrado: 382 de hueco libre en vertical, con tablero de 20 arriba y
-//     abajo. Son 422 de fuera y arrancan en 1678. Van de una pieza por dentro,
+//     encastrado: 382 de hueco libre en vertical, con tablero de 15 arriba y
+//     abajo (R147). Son 412 de fuera y arrancan en 1688. Van de una pieza por dentro,
 //     sin verticales, asi que el horno cabe a lo largo donde se quiera; cuando
 //     se elija, su hueco tendra que ser una puerta sola.
 export const HORNO = { modelo: 'horno encastrable compacto (por elegir)', hueco_alto: 382.0 };
-export const ALTO_COCINA = { espesor: 20.0, interior: HORNO.hueco_alto };
-export const ALTO_COCINA_ALTO = ALTO_COCINA.interior + 2 * ALTO_COCINA.espesor;  // 422
-export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;               // 1678
+export const ALTO_COCINA = { espesor: ESPESOR_MUEBLE, interior: HORNO.hueco_alto };
+export const ALTO_COCINA_ALTO = ALTO_COCINA.interior + 2 * ALTO_COCINA.espesor;  // 412
+export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;               // 1688
 
 // --- dormitorio ----------------------------------------------------------
 // R71 La cama va atravesada contra la pared de la cabina, de costado a
@@ -198,7 +203,7 @@ export const ALMOHADA = { fondo: 400.0, alto: 120.0, margen: 60.0, junta: 40.0 }
 //     de la caja (R67). El del fondo se queda con lo que hay entre las caras
 //     de sus puertas.
 //       - el de los pies, sobre la colchoneta de los perros, con su mismo ancho
-//         y de 422, como los de la cocina (R97)
+//         y de 412, como los de la cocina (R97)
 //       - el de las almohadas, con el fondo del alto del comedor, 341.5: con
 //         mas, la cabeza se da con el al incorporarse (R68). De 250 (R80)
 //       - el de la cabina, 303.2 de fondo desde la pared de la cabina, de 250.
@@ -781,7 +786,7 @@ export function sobraPersiana(modeloVentana) {
 //     el de la cocina y en 1672 en el de la puerta. Lo que manda es el hueco
 //     de paso, y a lo ancho cada ventana va situada así:
 //       cocina      RA-35, con el borde de su persiana a 50 del borde de la
-//                   vitro en sentido longitudinal y 117.5 sobre ella (R96b)
+//                   vitro en sentido longitudinal y 127.5 sobre ella (R96b)
 //       baño        RA-03, centrada entre el tabique interior de cocina y
 //                   el cierre de la columna de la ducha. Remata con las de
 //                   su pared (R98)

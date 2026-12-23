@@ -8,6 +8,8 @@ import {
 } from './utiles.js';
 import { M, resumen } from './contexto.js';
 
+const T = R.ESPESOR_MUEBLE; // R147: tableros de los muebles del comedor de 15
+
 // ---------------------------------------------------------------- comedor
 // Respaldo trapezoidal contra una pared (R19).
 //
@@ -25,14 +27,14 @@ function respaldoTrapecio(comp, nombre, c, eje, lado, z0, z1, rango) {
   return prisma(comp, nombre, otroEje(eje), centro, largo, seccion);
 }
 
-const bajoTapaSofa = (suelo) => suelo + R.ASIENTO - R.COJIN_ASIENTO - ESPESOR;
+const bajoTapaSofa = (suelo) => suelo + R.ASIENTO - R.COJIN_ASIENTO - T;
 
 // Modulo de sofa: fondo, lados, tapa, cojin corrido y respaldos.
 //
 // paredes es una lista de [eje, lado, rango] con las paredes que llevan
 // respaldo. Los lados interiores del hueco del deposito quedan como largueros.
 function moduloSofa(comp, nombre, c, paredes, largueros = []) {
-  const t = ESPESOR;
+  const t = T;
   const suelo = c.z[0];
   const tapaZ = [bajoTapaSofa(suelo), suelo + R.ASIENTO - R.COJIN_ASIENTO];
   panel(comp, nombre + '_fondo', c.x, c.y, [suelo, suelo + t]);
@@ -66,11 +68,11 @@ function racorAgua(comp, nombre, eje, tramo, centro, radio, paso) {
 function calefactorAgua(tramo) {
   const comp = componente('calefactor_agua', COMEDOR);
   const r = R.CALEFACTOR_AGUA;
-  const base = tramo.z[0] + ESPESOR;
+  const base = tramo.z[0] + T;
   const radio = r.diametro / 2;
-  const centroY = tramo.y[1] - ESPESOR - r.margen_pasillo - radio;
+  const centroY = tramo.y[1] - T - r.margen_pasillo - radio;
   const ejeZ = base + r.alto - radio;
-  const cola = tramo.x[0] + ESPESOR + r.margen_trasera;
+  const cola = tramo.x[0] + T + r.margen_trasera;
   const extremo = cola + r.largo;
   const frente = extremo - r.frente;
   const acumulador = cilindroEntre('x', [centroY, ejeZ], [cola, frente], radio);
@@ -115,10 +117,10 @@ function prefiltradoAgua(tramo) {
   const comp = componente('prefiltrado_agua', COMEDOR);
   const r = R.PREFILTRADO_AGUA;
   const { malla, duo, union, soporte } = r;
-  const pared = tramo.y[0] + ESPESOR;
+  const pared = tramo.y[0] + T;
   const y = pared + r.eje_desde_costado;
   const z = bajoTapaSofa(tramo.z[0]) - r.margen_tapa;
-  const entrada = tramo.x[0] + ESPESOR + r.margen_trasera;
+  const entrada = tramo.x[0] + T + r.margen_trasera;
   const finMalla = entrada + malla.largo;
   const inicioDuo = finMalla + union.largo;
   const salida = inicioDuo + duo.largo;
@@ -271,8 +273,8 @@ function vasoExpansion(cabina, costado, base, r) {
 function depositoAgua(sofa, retorno, aparador) {
   const { margen, margen_inferior, pared, tapa, desague } = R.DEPOSITO_AGUA;
   const suelo = retorno.z[0];
-  const base = suelo + ESPESOR;
-  const retranqueo = ESPESOR + margen / 2;
+  const base = suelo + T;
+  const retranqueo = T + margen / 2;
   const x = [retorno.x[0] + retranqueo, aparador.x[1] - retranqueo];
   const y = [aparador.y[0] + retranqueo, aparador.y[1] - retranqueo];
   const z = [base + margen_inferior, bajoTapaSofa(suelo) - (margen - margen_inferior)];
@@ -280,7 +282,7 @@ function depositoAgua(sofa, retorno, aparador) {
   // El desague queda alineado con la tapa, entre travesaños del falso suelo.
   const centro = [retorno.x[0] + (retorno.x[1] - retorno.x[0]) * tapa.fraccion_x,
     (retorno.y[0] + retorno.y[1]) / 2];
-  const fondoDesague = SUELO - ESPESOR - desague.bajo_tablero;
+  const fondoDesague = SUELO - ESPESOR - desague.bajo_tablero; // ESPESOR: el tablero del suelo elevado (R3)
   const bocaSuperior = cilindroForma(centro, [iz[1], z[1]], tapa.paso / 2);
   const bocaInferior = cilindroForma(centro, [fondoDesague, iz[0]], desague.paso / 2);
 
@@ -342,10 +344,10 @@ export function comedor() {
   calefactorAgua(tramo);
   prefiltradoAgua(tramo);
   const presion = R.PRESURIZACION_AGUA;
-  const cabinaArcon = tramo.x[1] - ESPESOR;
-  const costadoArcon = tramo.y[0] + ESPESOR;
-  bombaAgua(cabinaArcon, costadoArcon, SUELO + ESPESOR, presion.bomba);
-  vasoExpansion(cabinaArcon, costadoArcon, SUELO + ESPESOR, presion.vaso);
+  const cabinaArcon = tramo.x[1] - T;
+  const costadoArcon = tramo.y[0] + T;
+  bombaAgua(cabinaArcon, costadoArcon, SUELO + T, presion.bomba);
+  vasoExpansion(cabinaArcon, costadoArcon, SUELO + T, presion.vaso);
 
   const m = R.MESA;
   const comp = componente('mesa', COMEDOR);
@@ -356,13 +358,13 @@ export function comedor() {
   altoDePared('altos_comedor', COMEDOR,
     { x: [TRASERA, R.FIN_COMEDOR], y: [COSTADO_PUERTA, COSTADO_PUERTA + R.ALTO_COMEDOR_FONDO],
       z: [R.ALTOS_BAJO_COMEDOR, ALTO] },
-    { trasera: ['y', 0] });
+    { trasera: ['y', 0], t: T });
 
   // R36: el aparador, del final del sofa al del comedor y hasta cubrir el
   // retorno, a la altura de la encimera
   const a = R.APARADOR;
   const aparador = { x: [fin, R.FIN_COMEDOR], y: [COSTADO_PUERTA, retorno.y[1]], z: [SUELO, COTA_ENCIMERA] };
-  mueble('aparador', COMEDOR, aparador, { trasera: ['y', 0], puertas: true, bahias: a.bahias,
+  mueble('aparador', COMEDOR, aparador, { trasera: ['y', 0], puertas: true, t: T, bahias: a.bahias,
     estantes: a.estantes, reborde: R.APARADOR_REBORDE, inicioCostados: [bajoTapaSofa(SUELO)] });
   return depositoAgua(sofa, retorno, aparador);
 }

@@ -239,8 +239,10 @@ export function frente(comp, nombre, c, eje, lado, rango, z) {
 // Tapas y puertas de un mueble, en la cara que da a la habitacion (R26).
 //
 // La cara de servicio es la contraria a la trasera, que es la que toca la
-// pared. bahias parte el frente a lo ancho y bandas a lo alto.
-export function frentes(comp, nombre, c, { bahias = 1, bandas = null, t = ESPESOR, trasera = null } = {}) {
+// pared. bahias parte el frente a lo ancho y bandas a lo alto. Las bahias
+// de ciegas son la misma pieza, con nombre de tapa_ciega: no abren (R149).
+export function frentes(comp, nombre, c, { bahias = 1, bandas = null, t = ESPESOR, trasera = null,
+  ciegas = [] } = {}) {
   const [eje, ladoTrasera] = caraTrasera(c, trasera);
   const lado = ladoTrasera === 1 ? 0 : 1;
   const otro = otroEje(eje);
@@ -250,7 +252,8 @@ export function frentes(comp, nombre, c, { bahias = 1, bandas = null, t = ESPESO
   bandas.forEach((banda, i) => {
     for (let k = 0; k < bahias; k++) {
       const rango = [c[otro][0] + paso * k + junta / 2, c[otro][0] + paso * (k + 1) - junta / 2];
-      const etiqueta = bandas.length === 1 ? `${nombre}_puerta_${k + 1}` : `${nombre}_tapa_${i + 1}_${k + 1}`;
+      const etiqueta = ciegas.includes(k + 1) ? `${nombre}_tapa_ciega_${k + 1}`
+        : bandas.length === 1 ? `${nombre}_puerta_${k + 1}` : `${nombre}_tapa_${i + 1}_${k + 1}`;
       frente(comp, etiqueta, c, eje, lado, rango, banda);
     }
   });
@@ -274,13 +277,13 @@ export function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahia
 
 // Un alto contra la pared, con sus puertas (R80). El suelo y el techo
 // solapan por fuera de los costados (R148).
-export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR } = {}) {
+export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR, ciegas = [] } = {}) {
   const comp = componente(nombre, ruta);
   carcasa(comp, nombre, c, { t, trasera, techoYSueloEncima: true });
   // La puerta cubre el suelo y el techo: solo deja media junta por borde (R26).
   const m = R.FRENTE.junta / 2;
   frentes(comp, nombre, c, { trasera, t, bahias: Math.trunc(R.FRENTE.bahias_altos),
-    bandas: [[c.z[0] + m, c.z[1] - m]] });
+    bandas: [[c.z[0] + m, c.z[1] - m]], ciegas });
   resumen[nombre] = comp.cuerpos.length;
   return comp;
 }

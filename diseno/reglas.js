@@ -125,7 +125,8 @@ export const SUELO_ELEVADO = { perfil: 40.0, junta: 80.0, travesanos: 600.0 };
 //     cajones vuelan 18 sobre la cara del mueble, con 3 de junta, y van en
 //     gris lacado. La cocina lleva frentes de cajón de 220 arriba, salvo el
 //     del frigorífico (R130). Los altos llevan cuatro puertas, que cubren
-//     el suelo y el techo de su carcasa dejando 1,5 en cada borde.
+//     el suelo y el techo de su carcasa dejando 1,5 en cada borde, salvo
+//     las tapas ciegas de R149.
 export const ESPESOR = 18.0;
 export const PISO = ESPESOR + SUELO_ELEVADO.perfil;                  // R3: 58
 export const ESPESOR_MUEBLE = 15.0;                                  // R147
@@ -153,6 +154,10 @@ export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 185
 //     la cara de abajo ni a la de arriba. Asi el canto inferior de los
 //     costados no se ve desde abajo. El hueco interior y las cotas
 //     exteriores de cada alto no cambian.
+// R149 En el alto de los pies y en el de las almohadas, la cuarta puerta
+//     —la que queda contra el alto de la cabina— es una tapa ciega (R65):
+//     misma forma y posicion que las demas puertas, pero fija, porque el
+//     alto de la cabina impediria abrirla.
 // R86 Los altos de la cocina se acotan por dentro, que ahi va un horno
 //     encastrado: 382 de hueco libre en vertical, con tablero de 15 arriba y
 //     abajo (R147). Son 412 de fuera y arrancan en 1688. Van de una pieza por dentro,

@@ -227,7 +227,7 @@
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_puerta_1","caja":[886.5,1233.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_puerta_2","caja":[1236.5,1583.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_puerta_3","caja":[1586.5,1933.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_puerta_4","caja":[1936.5,2283.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_pies","nombre":"alto_pies_tapa_ciega_4","caja":[1936.5,2283.5,614,632,1689.5,2098.5],"litros":2.555,"area":0.3111,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_trasera","caja":[2270,2285,-825.5,614,1850,2100],"litros":5.398,"area":0.7704,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_costado1","caja":[1981.8,2270,-825.5,-810.5,1865,2085],"litros":0.951,"area":0.1421,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_cabina","nombre":"alto_cabina_costado2","caja":[1981.8,2270,599,614,1865,2085],"litros":0.951,"area":0.1421,"material":"Blanco lacado","caras":6}
@@ -245,7 +245,7 @@
 {"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_puerta_1","caja":[886.5,1233.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_puerta_2","caja":[1236.5,1583.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_puerta_3","caja":[1586.5,1933.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_puerta_4","caja":[1936.5,2283.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Dormitorio/alto_almohadas","nombre":"alto_almohadas_tapa_ciega_4","caja":[1936.5,2283.5,-843.5,-825.5,1851.5,2098.5],"litros":1.543,"area":0.1928,"material":"Gris lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_vitro_trasera","caja":[-2285,-600,1170,1185,58,958],"litros":22.748,"area":3.1105,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_costado1","caja":[-2285,-2270,587,1170,58,958],"litros":7.871,"area":1.0939,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/encimera","nombre":"encimera_costado2","caja":[-615,-600,587,1170,58,958],"litros":7.871,"area":1.0939,"material":"Blanco lacado","caras":6}

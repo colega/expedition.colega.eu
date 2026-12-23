@@ -6,8 +6,11 @@ import { chromium } from 'playwright-core';
 const ruta = process.argv[2] ?? '/visor/';
 const destino = process.argv[3] ?? 'tmp/ai/visor.png';
 const chrome = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const url = new URL(ruta, 'http://127.0.0.1:5173');
-if (url.origin !== 'http://127.0.0.1:5173') throw new Error('La captura solo admite el visor local');
+// El puerto va por el entorno: el propietario usa siempre el 5173 para su
+// dev y el agente siempre el 5174 para el suyo (AGENTS.md).
+const puerto = Number(process.env.CAPTURA_PUERTO ?? 5173);
+const url = new URL(ruta, `http://127.0.0.1:${puerto}`);
+if (url.origin !== `http://127.0.0.1:${puerto}`) throw new Error('La captura solo admite el visor local');
 
 const navegador = await chromium.launch({
   executablePath: chrome,

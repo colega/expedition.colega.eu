@@ -247,19 +247,26 @@ export function frente(comp, nombre, c, eje, lado, rango, z) {
 // Tapas y puertas de un mueble, en la cara que da a la habitacion (R26).
 //
 // La cara de servicio es la contraria a la trasera, que es la que toca la
-// pared. bahias parte el frente a lo ancho y bandas a lo alto. Las bahias
+// pared. bahias parte el frente a lo ancho y bandas a lo alto; anchos da
+// el ancho de cada bahia en orden, si no son iguales. Las bahias
 // de ciegas son la misma pieza, con nombre de tapa_ciega: no abren (R149).
 export function frentes(comp, nombre, c, { bahias = 1, bandas = null, t = ESPESOR, trasera = null,
-  ciegas = [] } = {}) {
+  ciegas = [], anchos = null } = {}) {
   const [eje, ladoTrasera] = caraTrasera(c, trasera);
   const lado = ladoTrasera === 1 ? 0 : 1;
   const otro = otroEje(eje);
   const junta = R.FRENTE.junta;
   bandas = bandas || [[c.z[0] + t, c.z[1] - t]];
   const paso = (c[otro][1] - c[otro][0]) / bahias;
+  const tramos = [];
+  if (anchos) {
+    let desde = c[otro][0];
+    for (const ancho of anchos) { tramos.push([desde, desde + ancho]); desde += ancho; }
+  }
   bandas.forEach((banda, i) => {
     for (let k = 0; k < bahias; k++) {
-      const rango = [c[otro][0] + paso * k + junta / 2, c[otro][0] + paso * (k + 1) - junta / 2];
+      const tramo = anchos ? tramos[k] : [c[otro][0] + paso * k, c[otro][0] + paso * (k + 1)];
+      const rango = [tramo[0] + junta / 2, tramo[1] - junta / 2];
       const etiqueta = ciegas.includes(k + 1) ? `${nombre}_tapa_ciega_${k + 1}`
         : bandas.length === 1 ? `${nombre}_puerta_${k + 1}` : `${nombre}_tapa_${i + 1}_${k + 1}`;
       frente(comp, etiqueta, c, eje, lado, rango, banda);
@@ -286,18 +293,22 @@ export function mueble(nombre, ruta, c, { trasera = null, puertas = false, bahia
 // Un alto contra la pared, con sus puertas (R80), sin trasera (R150). El
 // suelo solapa por fuera de los costados y el techo va entre ellos (R148).
 export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR, ciegas = [],
-  conParedes = true } = {}) {
+  conParedes = true, anchos = null } = {}) {
   const comp = componente(nombre, ruta);
   carcasa(comp, nombre, c, { t, trasera, sueloEncima: true, sinTrasera: true });
   // Entre dos puertas contiguas, una pared de HPL blanco de 10 (R151).
+  // conParedes puede ser la lista de juntas que llevan pared: el numero
+  // de la bahia anterior a cada junta.
   if (conParedes) {
     const [eje] = caraTrasera(c, trasera);
     const otro = otroEje(eje);
     const bahias = Math.trunc(R.FRENTE.bahias_altos);
     const paso = (c[otro][1] - c[otro][0]) / bahias;
     const g = R.PARED_ENTRE_PUERTAS;
-    for (let k = 1; k !== bahias; k++) {
-      const centro = c[otro][0] + paso * k;
+    const juntas = Array.isArray(conParedes) ? conParedes
+      : Array.from({ length: bahias - 1 }, (_, i) => i + 1);
+    for (const k of juntas) {
+      const centro = c[otro][0] + (anchos ? anchos.slice(0, k).reduce((a, b) => a + b, 0) : paso * k);
       const e = ejes(eje, c[eje], otro, [centro - g / 2, centro + g / 2], [c.z[0] + t, c.z[1] - t]);
       panel(comp, nombre + '_pared_' + k, e.x, e.y, e.z);
     }
@@ -305,7 +316,7 @@ export function altoDePared(nombre, ruta, c, { trasera = null, t = ESPESOR, cieg
   // La puerta cubre el suelo y el techo: solo deja media junta por borde (R26).
   const m = R.FRENTE.junta / 2;
   frentes(comp, nombre, c, { trasera, t, bahias: Math.trunc(R.FRENTE.bahias_altos),
-    bandas: [[c.z[0] + m, c.z[1] - m]], ciegas });
+    bandas: [[c.z[0] + m, c.z[1] - m]], ciegas, anchos });
   resumen[nombre] = comp.cuerpos.length;
   return comp;
 }

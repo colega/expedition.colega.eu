@@ -166,16 +166,15 @@ export const ALTOS_BAJO_CAMA = ALTO_INTERIOR - 250.0;                     // 185
 //     por dimensionar y no se modelan todavia.
 // R151 Entre dos puertas contiguas de un alto va una pared de HPL blanco
 //     mate de 10, centrada en la junta entre las dos bahias, de la pared
-//     al frente y entre el suelo y el techo del mueble. En los altos de
-//     la cocina no: van sin verticales para que el horno quepa a lo largo
-//     donde se quiera (R86).
+//     al frente y entre el suelo y el techo del mueble, tambien en los
+//     altos de la cocina.
 export const PARED_ENTRE_PUERTAS = 10.0;                              // R151
 // R86 Los altos de la cocina se acotan por dentro, que ahi va un horno
 //     encastrado: 370 de hueco libre en vertical, con tablero de 15 arriba y
 //     abajo (R147). Son 400 de fuera y arrancan en 1700, para darles margen
-//     sobre las ventanas de su costado (R93). Van de una pieza por dentro,
-//     sin verticales, asi que el horno cabe a lo largo donde se quiera; cuando
-//     se elija, su hueco tendra que ser una puerta sola.
+//     sobre las ventanas de su costado (R93). Cada bahia lleva su pared
+//     (R151) y la cuarta, junto al baño, es la del microondas (R152); el
+//     hueco del horno tendra que salir de una sola bahia cuando se elija.
 export const HORNO = { modelo: 'horno encastrable compacto (por elegir)', hueco_alto: 370.0 };
 export const ALTO_COCINA = { espesor: ESPESOR_MUEBLE, interior: HORNO.hueco_alto };
 export const ALTO_COCINA_ALTO = ALTO_COCINA.interior + 2 * ALTO_COCINA.espesor;  // 400
@@ -184,6 +183,13 @@ export const ALTOS_BAJO_COCINA = ALTO_INTERIOR - ALTO_COCINA_ALTO;              
 // sigue saliendo del arranque anterior, 1688, para que el alto les deje
 // 16,5 de margen en vez de 4,5 (R86, R93).
 export const ARRANQUE_VENTANAS_COCINA = 1688.0;
+// R152 Dentro del alto de la cocina, junto al baño, va un microondas LG
+//     MH6535GIS suelto (no empotrable) de 272 x 476 x 389 (alto x ancho x
+//     fondo), apoyado en el suelo del alto y pegado a la pared. Su seccion,
+//     entre el costado del baño y una pared de HPL (R151), deja 504 libres:
+//     14 de margen a cada lado del aparato. Las otras tres puertas de ese
+//     alto son iguales entre si, con pared entre cada dos (R151).
+export const MICROONDAS = { modelo: 'LG MH6535GIS', alto: 272.0, ancho: 476.0, fondo: 389.0, margen: 14.0 };
 
 // --- dormitorio ----------------------------------------------------------
 // R71 La cama va atravesada contra la pared de la cabina, de costado a

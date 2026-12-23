@@ -253,9 +253,25 @@ export function cocina() {
   resumen.encimera = comp.cuerpos.length;
 
   // R86: los altos, de la trasera al baño, de tablero de 20 por el horno.
-  // Sin paredes entre puertas: el horno va a lo largo (R86, R151).
+  // La bahia del baño es la seccion del microondas (R152); las otras tres
+  // son iguales entre si y llevan pared entre cada dos puertas (R151).
+  const seccionMicro = R.ALTO_COCINA.espesor + R.MICROONDAS.ancho
+    + 2 * R.MICROONDAS.margen + R.PARED_ENTRE_PUERTAS / 2;
+  const restoAltos = (fin - TRASERA - seccionMicro) / (R.FRENTE.bahias_altos - 1);
+  const anchosAltos = Array.from({ length: R.FRENTE.bahias_altos - 1 }, () => restoAltos);
+  anchosAltos.push(seccionMicro);
   altoDePared('altos_cocina', COCINA,
     { x: [TRASERA, fin], y: [COSTADO_COCINA - R.ALTO_COCINA_FONDO, COSTADO_COCINA],
       z: [R.ALTOS_BAJO_COCINA, ALTO] },
-    { trasera: ['y', 1], t: R.ALTO_COCINA.espesor, conParedes: false });
+    { trasera: ['y', 1], t: R.ALTO_COCINA.espesor, anchos: anchosAltos });
+
+  // R152: el microondas va dentro de su seccion, junto al baño, sin empotrar.
+  const micro = componente('microondas', COCINA);
+  const zMicro = R.ALTOS_BAJO_COCINA + R.ALTO_COCINA.espesor;
+  const xMicroFin = fin - R.ALTO_COCINA.espesor - R.MICROONDAS.margen;
+  bloque(micro, 'microondas',
+    [xMicroFin - R.MICROONDAS.ancho, xMicroFin],
+    [COSTADO_COCINA - R.MICROONDAS.fondo, COSTADO_COCINA],
+    [zMicro, zMicro + R.MICROONDAS.alto]);
+  resumen.microondas = micro.cuerpos.length;
 }

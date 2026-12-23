@@ -330,10 +330,14 @@
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_costado2","caja":[-615,-600,712.6,1185,1715,2100],"litros":2.728,"area":0.3895,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_suelo","caja":[-2285,-600,712.6,1185,1700,1715],"litros":11.94,"area":1.6567,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_techo","caja":[-2270,-615,712.6,1185,2085,2100],"litros":11.727,"area":1.6275,"material":"Blanco lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_1","caja":[-2283.5,-1865.2,694.6,712.6,1701.5,2098.5],"litros":2.989,"area":0.3614,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_2","caja":[-1862.2,-1444,694.6,712.6,1701.5,2098.5],"litros":2.989,"area":0.3614,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_3","caja":[-1441,-1022.7,694.6,712.6,1701.5,2098.5],"litros":2.989,"area":0.3614,"material":"Gris lacado","caras":6}
-{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_4","caja":[-1019.7,-601.5,694.6,712.6,1701.5,2098.5],"litros":2.989,"area":0.3614,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_pared_1","caja":[-1903,-1893,712.6,1185,1715,2085],"litros":1.748,"area":0.3664,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_pared_2","caja":[-1516,-1506,712.6,1185,1715,2085],"litros":1.748,"area":0.3664,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_pared_3","caja":[-1129,-1119,712.6,1185,1715,2085],"litros":1.748,"area":0.3664,"material":"HPL fenólico blanco mate","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_1","caja":[-2283.5,-1899.5,694.6,712.6,1701.5,2098.5],"litros":2.744,"area":0.333,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_2","caja":[-1896.5,-1512.5,694.6,712.6,1701.5,2098.5],"litros":2.744,"area":0.333,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_3","caja":[-1509.5,-1125.5,694.6,712.6,1701.5,2098.5],"litros":2.744,"area":0.333,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/altos_cocina","nombre":"altos_cocina_puerta_4","caja":[-1122.5,-601.5,694.6,712.6,1701.5,2098.5],"litros":3.723,"area":0.4467,"material":"Gris lacado","caras":6}
+{"ruta":"Caja/Interior/Cocina/microondas","nombre":"microondas","caja":[-1105,-629,796,1185,1715,1987],"litros":50.365,"area":0.8409,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/sofa","nombre":"sofa_tramo_fondo","caja":[-2285,-1013.7,-1185,-593.6,58,73],"litros":11.278,"area":1.5596,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/sofa","nombre":"sofa_tramo_lado_x1","caja":[-2285,-2270,-1185,-593.6,73,483],"litros":3.637,"area":0.515,"material":"Blanco lacado","caras":6}
 {"ruta":"Caja/Interior/Comedor/sofa","nombre":"sofa_tramo_lado_x2","caja":[-1028.7,-1013.7,-1185,-593.6,73,483],"litros":3.637,"area":0.515,"material":"Blanco lacado","caras":6}

@@ -44,6 +44,7 @@ const MATERIALES = {
   alto_cabina: 'Blanco lacado',
   encimera: 'Blanco lacado',
   frigorifico: 'Negro mate',
+  microondas: 'Blanco lacado',                // R152
   cajon_frigorifico: 'Blanco lacado',
   cajon_escalon_vitro: 'Blanco lacado',
   cajon_escalon_frigo: 'Blanco lacado',
